@@ -13,6 +13,11 @@ for how it is put together, and the [consolidated roadmap](https://github.com/fm
 for current maintenance status and decisions. Audit references in older entries
 link to the historical documents preserved in Git.
 
+### Unreleased
+
+- **The data build reloads less.** `run_all.py` now pins the two tiny subsets, `documents` and `images` (under 1 MB of parquet between them), next to `articles` and `index`. With five subsets competing for four slots, each of the six generators that read all seven subsets reloaded at least one of them. The three that remain fit in the default bound, so the sweeps reload nothing. Output is unchanged (issue #47).
+- **`iwac_utils.py` is split by topic.** At 2,155 lines it now sits over four smaller modules: `iwac_cells` (cell parsing), `iwac_geo`, `iwac_lda` and `iwac_sentiment`. It re-exports every name, so no generator changes and the function bodies are moved verbatim (issue #47).
+
 ### v2.12.0 — a third timeline and bilingual copy-editing (2026-11-24)
 
 - **Timelines: *Intégrisme* in Côte d’Ivoire.** A third exhibit, `integrisme-cote-d-ivoire`, traces in 21 events how the word *intégrisme* was applied to Ivorian Muslims, 1985–2016: the state press’s accusations and its “good” and “bad” Muslims, the dispersal of the Conseil National Islamique’s founding assembly (1992), police raids on mosques, the 1994 electoral code, the jailing of *Plume Libre*’s journalists (1995), the replies of *Alif* and *Plume Libre* (“intégrisme laïc”, “intégrisme tribal et régional”), and the shift to “terrorism” up to Grand-Bassam (2016). Each event cites the press it draws on (18 with a facsimile), and 13 scientific references follow the sources. English and French; it is meant for the *Intégrisme in Côte d’Ivoire* pages (`westafrica/integrisme-cote-d-ivoire`, `afrique_ouest/integrisme-cote-d-ivoire`), where an editor places the IWAC Timeline block. A data change: it reaches the site with the next data pull.

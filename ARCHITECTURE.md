@@ -221,11 +221,15 @@ IwacVisualizations/
 │   ├── generate_world_map.py
 │   ├── gettext.js
 │   ├── i18n-strip.js                    # Empties the other locale's dictionaries for per-locale bundles
+│   ├── iwac_cells.py                    # Cell primitives (dates, pipes, clean_*); imports no other iwac_*
 │   ├── iwac_embeddings.py
 │   ├── iwac_frames.py                   # The FrameStore run_all installs
+│   ├── iwac_geo.py                      # Countries, coordinates, the Partie de walk
+│   ├── iwac_lda.py                      # Topic ids, mixtures, prevalence
+│   ├── iwac_sentiment.py                # Sentiment model registry and column resolver
 │   ├── iwac_stats.py
 │   ├── iwac_timeline.py
-│   ├── iwac_utils.py                    # Shared generator helpers (self-contained)
+│   ├── iwac_utils.py                    # Shared generator helpers; re-exports the four above
 │   ├── org_cooccurrence_targets.json
 │   ├── python-lock.js
 │   ├── README.md
