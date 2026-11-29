@@ -86,7 +86,9 @@ class FrameStore:
             towards ``max_subsets``. The runner pins ``articles`` and
             ``index``: nearly every generator reads them, and six generators
             sweep every subset in one loop, so an LRU that may evict them
-            re-converted ``articles`` wide once per sweep.
+            re-converted ``articles`` wide once per sweep. It also pins the
+            tiny ``documents`` and ``images``, so a sweep no longer rotates
+            five subsets through four slots.
     """
 
     def __init__(

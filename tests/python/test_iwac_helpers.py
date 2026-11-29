@@ -1322,7 +1322,9 @@ class FrameStoreTests(unittest.TestCase):
     def test_pinned_subsets_survive_a_sweep_of_every_subset(self) -> None:
         # Six generators read all seven subsets in one loop. With a plain
         # four-slot LRU each sweep pushed `articles` out and the next reader
-        # converted it wide again; the runner pins `articles` and `index`.
+        # converted it wide again; the runner pins `articles` and `index`,
+        # and (issue #47) the tiny `documents` and `images`, so the default
+        # bound holds the three left and a sweep reloads nothing.
         for name in iwac_utils.SUBSETS:
             self.frames.setdefault(name, pd.DataFrame({"o:id": [1]}))
         iwac_utils.set_frame_store(iwac_frames.FrameStore(
@@ -1333,8 +1335,8 @@ class FrameStoreTests(unittest.TestCase):
             for name in iwac_utils.SUBSETS:      # the sweep
                 iwac_utils.load_dataset_safe(name)
             iwac_utils.load_dataset_safe("articles")
-        self.assertEqual(self.calls.count(("articles", None)), 1)
-        self.assertEqual(self.calls.count(("index", None)), 1)
+        for name in iwac_utils.SUBSETS:
+            self.assertEqual(self.calls.count((name, None)), 1, name)
 
 
 class GeneratorRunnerTests(unittest.TestCase):

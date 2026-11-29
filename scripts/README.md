@@ -622,6 +622,17 @@ one at a time with output-diff checks.
 
 ## Shared helpers — `iwac_utils.py`
 
+Since issue #47 the code behind this table is spread over five files, layered
+so that none imports `iwac_utils`: `iwac_cells.py` (dates, Hijri columns,
+pipe-separated values, the `clean_*` casts, `find_column`, `fold_plain`) at
+the bottom; `iwac_geo.py` (countries, coordinates, the `Partie de` walk),
+`iwac_lda.py` (topic ids, mixtures, prevalence) and `iwac_sentiment.py` (the
+model registry and column resolver) on top of it; `iwac_utils.py` over all
+four, re-exporting every name. **Keep importing from `iwac_utils`** — the
+split is about where to read and edit a helper, not a new import path. A new
+helper goes in the module its section belongs to; a new module must not import
+`iwac_utils`, or importing it first becomes a circular import.
+
 Functions to use instead of rewriting. The **v0.9.0 refactor** promoted
 `clean_str`, `clean_float`, `extract_month_num`, `canonical_country`,
 and `canonicalize_country_field` out of individual generators into

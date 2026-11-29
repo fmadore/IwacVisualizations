@@ -3,7 +3,10 @@
 IWAC Shared Utilities
 
 Common functions used across IWAC data generation scripts.
-This module centralizes duplicated code from the generator scripts.
+This module centralizes duplicated code from the generator scripts. Since
+issue #47 several sections live in their own modules — ``iwac_cells`` (cell
+primitives), ``iwac_geo``, ``iwac_lda`` and ``iwac_sentiment`` — and are
+re-exported here, so every name below still imports from ``iwac_utils``.
 
 Functions:
 - canonical_country: Canonical display form for a country name
@@ -50,15 +53,13 @@ from __future__ import annotations
 import argparse
 import json
 import logging
-import math
-import numbers
 import os
 import re
 import unicodedata
 from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Any, Dict, Iterable, List, Optional, Tuple, Union
+from typing import Any, Dict, Iterable, List, Optional, Tuple
 
 try:
     import pandas as pd
@@ -82,17 +83,6 @@ projection without the full-text columns). Reading it requires a Hugging
 Face token: `datasets` picks up the ``HF_TOKEN`` environment variable
 automatically — set as a repo secret in CI, or locally via
 ``$env:HF_TOKEN`` / ``hf auth login``.
-"""
-
-IWAC_COUNTRIES = ["Bénin", "Burkina Faso", "Côte d'Ivoire", "Niger", "Nigeria", "Togo"]
-"""The six countries the collection covers, in the canonical spellings
-:func:`canonical_country` produces and ``asset/geo/iwac-countries.geojson``
-keys on.
-
-One list: the spatial generator restated it as ``FOCUS_COUNTRIES`` and four
-generators counted a raw ``country`` cell without canonicalising at all, so
-"Benin", "Bénin" and "benin" could land in three different buckets of the
-same chart.
 """
 
 SUBSETS = ["articles", "audiovisual", "documents", "images", "publications", "references", "index"]
@@ -178,718 +168,85 @@ def parse_standard_args(parser: "argparse.ArgumentParser", with_logger: bool = F
 
 
 # =============================================================================
-# Country/Location Normalization
+# Re-exports from the split helper modules (issue #47)
 # =============================================================================
-
-# Canonical spellings for country names that ``str.title()`` would mangle —
-# notably anything with apostrophes ("Cote D'Ivoire") or accents we want to
-# preserve. Keys are lowercased; values are the desired display form.
-COUNTRY_DISPLAY_OVERRIDES: Dict[str, str] = {
-    "cote d'ivoire":  "Côte d'Ivoire",
-    "côte d'ivoire":  "Côte d'Ivoire",
-    "cote divoire":   "Côte d'Ivoire",
-    "ivory coast":    "Côte d'Ivoire",
-    "burkina faso":   "Burkina Faso",
-    "benin":          "Bénin",
-    "bénin":          "Bénin",
-    "niger":          "Niger",
-    "nigeria":        "Nigeria",
-    "togo":           "Togo",
-}
-
-
-def canonical_country(name: str) -> str:
-    """Apply IWAC display overrides on top of ``str.title()``.
-
-    ``str.title()`` re-capitalizes after every non-letter, so
-    ``"côte d'ivoire".title() == "Côte D'Ivoire"`` — ugly. This helper
-    returns the canonical IWAC spelling for known names and falls back
-    to the title-cased input for anything else.
-    """
-    s = str(name).strip()
-    if not s:
-        return s
-    key = unicodedata.normalize('NFC', s.lower())
-    if key in COUNTRY_DISPLAY_OVERRIDES:
-        return COUNTRY_DISPLAY_OVERRIDES[key]
-    return s.title()
-
-
-def canonicalize_country_field(value: Any) -> Any:
-    """Map a DataFrame country cell to its canonical form.
-
-    Handles the three shapes the cell can take:
-      - None / NaN / empty → returned unchanged (so pandas apply() keeps
-        the column dtype sane)
-      - Pipe-separated string → canonicalized per segment and rejoined
-      - Plain string → canonicalized
-
-    Used by every generator that reads the ``country`` / ``countries``
-    columns and wants a stable display form before aggregating.
-    """
-    if value is None or (isinstance(value, float) and pd.isna(value)):
-        return value
-    s = str(value)
-    if not s.strip():
-        return value
-    if "|" in s:
-        return "|".join(
-            canonical_country(p) for p in s.split("|") if p.strip()
-        )
-    return canonical_country(s)
-
-
-def parse_country_list(value: Any) -> List[str]:
-    """The distinct canonical countries of a pipe-separated cell, in order.
-
-    For the index's computed ``countries`` column, which upstream writes as
-    the pipe-join of every country COMBINATION its scan met rather than of
-    the countries themselves: an item filed under "Bénin|Burkina Faso" adds
-    that pair as one member, so "Burkina Faso" arrives as
-    ``Bénin|Bénin|Burkina Faso|Bénin|Burkina Faso|Côte d'Ivoire|…`` — 37
-    segments naming six countries, and the Index table printed all 37.
-
-    The six collection countries come first in :data:`IWAC_COUNTRIES` order;
-    anything else follows, sorted without regard to accents.
-    """
-    seen: Dict[str, None] = {}
-    for part in parse_pipe_separated(value):
-        name = canonical_country(part)
-        if name:
-            seen.setdefault(name, None)
-    rank = {name: i for i, name in enumerate(IWAC_COUNTRIES)}
-    return sorted(seen, key=lambda c: (rank.get(c, len(rank)), fold_plain(c)))
-
-
-def normalize_country(
-    value: Any,
-    return_list: bool = True,
-    unknown_value: str = "Unknown"
-) -> Union[List[str], str]:
-    """
-    Normalize country values to a consistent format.
-
-    Handles:
-    - None/NaN values -> returns unknown_value
-    - Lists/tuples -> normalizes each element
-    - Strings with separators (|, ,, ;, /) -> splits and normalizes
-
-    Args:
-        value: The country value to normalize
-        return_list: If True, always return a list; if False, return single string
-        unknown_value: Value to use for missing/empty data
-
-    Returns:
-        List of normalized country names (if return_list=True) or single string
-
-    Examples:
-        >>> normalize_country("Benin")
-        ["Bénin"]
-        >>> normalize_country("benin|togo")
-        ["Bénin", "Togo"]
-        >>> normalize_country("cote d'ivoire")
-        ["Côte d'Ivoire"]
-        >>> normalize_country(None)
-        ["Unknown"]
-    """
-    if value is None or (isinstance(value, float) and pd.isna(value)):
-        return [unknown_value] if return_list else unknown_value
-
-    if isinstance(value, (list, tuple)):
-        countries = [canonical_country(c) for c in value if str(c).strip()]
-        result = countries if countries else [unknown_value]
-        return result if return_list else (result[0] if len(result) == 1 else ", ".join(result))
-
-    country_str = str(value).strip()
-    if not country_str:
-        return [unknown_value] if return_list else unknown_value
-
-    # Handle multiple countries separated by common delimiters
-    for sep in ["|", ";", ",", "/"]:
-        if sep in country_str:
-            countries = [canonical_country(c) for c in country_str.split(sep) if c.strip()]
-            result = countries if countries else [unknown_value]
-            return result if return_list else (result[0] if len(result) == 1 else ", ".join(result))
-
-    result = canonical_country(country_str)
-    return [result] if return_list else result
-
-
-def first_country(value: Any, *, skip_unknown: bool = False) -> str:
-    """The canonical first country of a pipe-separated cell, or ``""``.
-
-    Two rules, both deliberate, which is why this is one function with a
-    switch rather than two copies that drift:
-
-    * default — the FIRST segment, or ``""`` when that first segment is a
-      placeholder (``is_unknown``). An item whose cell opens with
-      "Unknown" is filed under no country: the dashboards and the topic /
-      template summaries ask "where is this item filed".
-    * ``skip_unknown=True`` — the first KNOWN segment. Keyness asks "which
-      country corpus does this item join", and an item naming a real
-      country after a placeholder joins that country's.
-
-    Splits on ``|`` only — the dataset's one multi-value separator — and
-    canonicalises the answer (``canonical_country``), so "Benin" and
-    "Bénin" land in one bucket.
-    """
-    for segment in parse_pipe_separated(value):
-        if not is_unknown(segment):
-            return canonical_country(segment)
-        if not skip_unknown:
-            return ""
-    return ""
-
-
-_WHITESPACE_RUN = re.compile(r"\s+")
-
-
-def normalize_location_name(name: str) -> str:
-    """
-    The one key every name-to-entity join matches on.
-
-    Applies:
-    - Unicode NFC normalization
-    - Lowercase conversion
-    - Whitespace stripping, and every internal whitespace run collapsed to
-      one space
-
-    Both sides of a join must go through this, which is the point of it
-    being one function: four generators used to build their own index
-    lookups — one raw and case-sensitive, one lowercasing and collapsing
-    whitespace without NFC, two through this — so the same tag linked to
-    its authority record in one block and not in another.
-
-    Args:
-        name: Location name to normalize
-
-    Returns:
-        Normalized location name string
-
-    Examples:
-        >>> normalize_location_name("  Abidjan  ")
-        "abidjan"
-        >>> normalize_location_name("Côte d'Ivoire")
-        "côte d'ivoire"
-        >>> normalize_location_name("Abdoulaye   Wade")
-        "abdoulaye wade"
-    """
-    if not name:
-        return ""
-    return _WHITESPACE_RUN.sub(" ", unicodedata.normalize('NFC', str(name).strip().lower()))
-
-
-# =============================================================================
-# Date Extraction
-# =============================================================================
-
-FULL_DATE_RE = re.compile(r"^(\d{4})-(\d{2})-(\d{2})$")
-"""Strict ISO full date (YYYY-MM-DD, anchored) with year/month/day groups.
-
-Strict: rejects year-only / year-month values and anything with a time
-suffix. (corpus-health's coverage metric deliberately keeps its looser
-prefix match — see generate_corpus_health.py.)"""
-
-
-# Nearly every date in this dataset is "YYYY", "YYYY-MM" or "YYYY-MM-DD".
-# `pd.to_datetime` on a single scalar is a full parser invocation, and
-# `extract_year` is called from ~40 sites, several passes deep over 12k
-# rows. Matching the ISO shape first answers the common case in
-# microseconds and hands everything else to pandas unchanged, so the
-# OUTPUT is identical and only the path taken differs.
-_ISO_YEAR_RE = re.compile(r"^(\d{4})(?:-\d{2}(?:-\d{2})?)?$")
-
-
-def extract_year(
-    value: Any,
-    min_year: int = 1800,
-    max_year: int = 2100
-) -> Optional[int]:
-    """
-    Extract year from various date formats.
-
-    Handles:
-    - datetime/Timestamp objects
-    - Strings in YYYY-MM-DD, YYYY-MM, or YYYY format
-    - Integer/float year values
-
-    Args:
-        value: Date value to extract year from
-        min_year: Minimum valid year (default: 1800)
-        max_year: Maximum valid year (default: 2100)
-
-    Returns:
-        Year as integer, or None if extraction fails
-
-    Examples:
-        >>> extract_year("2023-05-15")
-        2023
-        >>> extract_year("2023")
-        2023
-        >>> extract_year(datetime(2023, 5, 15))
-        2023
-        >>> extract_year("invalid")
-        None
-    """
-    if value is None or (isinstance(value, float) and pd.isna(value)):
-        return None
-
-    try:
-        # Handle datetime objects
-        if isinstance(value, (pd.Timestamp, datetime)):
-            year = value.year
-            if min_year <= year <= max_year:
-                return year
-            return None
-
-        # Handle strings
-        if isinstance(value, str):
-            value = value.strip()
-            if not value:
-                return None
-
-            # ISO first — see _ISO_YEAR_RE.
-            iso = _ISO_YEAR_RE.match(value)
-            if iso:
-                year = int(iso.group(1))
-                return year if min_year <= year <= max_year else None
-
-            # Try pandas datetime parsing
-            dt = pd.to_datetime(value, errors='coerce')
-            if pd.notna(dt):
-                year = dt.year
-                if min_year <= year <= max_year:
-                    return year
-
-            # Try extracting 4-digit year with regex
-            year_match = re.search(r'\b(19|20)\d{2}\b', value)
-            if year_match:
-                year = int(year_match.group())
-                if min_year <= year <= max_year:
-                    return year
-
-        # Handle numeric values — any real number, numpy's included.
-        # `isinstance(value, (int, float))` missed numpy.int64 (the dtype the
-        # pipeline's nullable int64 columns hand back cell by cell), which
-        # then fell through to pd.to_datetime below, which reads a bare
-        # integer as NANOSECONDS since the epoch: extract_year(np.int64(2020))
-        # returned 1970. A number is a year or nothing; it never reaches the
-        # datetime fallback.
-        elif isinstance(value, numbers.Real) and not isinstance(value, bool):
-            number = float(value)
-            if math.isnan(number) or math.isinf(number):
-                return None
-            year = int(number)
-            return year if min_year <= year <= max_year else None
-
-        # Try generic datetime conversion
-        dt = pd.to_datetime(value, errors='coerce')
-        if pd.notna(dt):
-            year = dt.year
-            if min_year <= year <= max_year:
-                return year
-
-    # Narrowed from a bare `except Exception`. What can actually be raised
-    # here is a bad value (ValueError), a type pandas will not take
-    # (TypeError), or an out-of-range timestamp (OverflowError) — a bare
-    # catch also swallowed a KeyboardInterrupt, or a bug in this function,
-    # and returned None as though the date were simply unparseable.
-    except (ValueError, TypeError, OverflowError):
-        pass
-
-    return None
-
-
-_MONTH_NUM_PATTERN = re.compile(r"^\d{4}-(\d{2})")
-
-
-def extract_month_num(date_str: Any) -> Optional[int]:
-    """Pull a 1–12 month number out of an ISO-ish ``YYYY-MM[-DD]`` date.
-
-    Returns ``None`` for bare year strings (``"1995"``), empty / NaN
-    inputs, or anything where the month segment is not a valid 1–12
-    integer.
-    """
-    if date_str is None or (isinstance(date_str, float) and pd.isna(date_str)):
-        return None
-    s = str(date_str)
-    if not s:
-        return None
-    m = _MONTH_NUM_PATTERN.match(s)
-    if not m:
-        return None
-    try:
-        n = int(m.group(1))
-    except (TypeError, ValueError):
-        return None
-    if 1 <= n <= 12:
-        return n
-    return None
-
-
-# The Hijri columns the dataset ships beside ``pub_date``, written
-# upstream by ``calculate_hijri_dates.py`` from the Umm al-Qura tables.
-# Read, never recomputed: the browser's ICU tables disagree with these on
-# ~75% of this collection's pre-2000 days, which at a month-granularity
-# grid moved 0.78% of items into the wrong lunar month back when the
-# client did the conversion itself.
 #
-# Present on ``articles``, ``publications``, ``documents``,
-# ``audiovisual`` and ``images``. ``references`` is excluded upstream on
-# purpose — an academic imprint date has no meaningful lunar reading.
-HIJRI_COLUMNS = ("hijri_year", "hijri_month", "hijri_day")
+# iwac_utils.py was 2,155 lines. Its cell primitives, geography, LDA and
+# sentiment sections now live in their own modules, layered so that none of
+# them imports this one: iwac_cells at the bottom, iwac_geo / iwac_lda /
+# iwac_sentiment on top of it, and this module over all four. Every name is
+# re-exported (the ``x as x`` form is the explicit re-export ruff honours), so
+# ``from iwac_utils import …`` and ``iwac_utils.x`` are unchanged for every
+# generator and test.
 
-
-def read_hijri_month(row: Any, cols: Dict[str, Optional[str]]
-                     ) -> Optional[Tuple[int, int]]:
-    """The row's stored ``(hijri_year, hijri_month)``, or None.
-
-    None means the dataset left the conversion empty, which it does for
-    every ``pub_date`` that is not a complete ``YYYY-MM-DD`` — the same
-    rows a day-precision extractor already drops.
-
-    Goes through ``int()`` inside the guard rather than trusting the
-    column dtype. The pipeline stores them nullable ``int64``, but
-    revisions published before its canonical types had ``float64`` on
-    several subsets. Pandas widens them to float on read anyway wherever
-    a partial date leaves a null, and returns numpy ``int64`` where none
-    does. ``int(nan)`` raises ``ValueError``, which is caught here.
-    """
-    y_col, m_col = cols.get("hijri_year"), cols.get("hijri_month")
-    if not y_col or not m_col:
-        return None
-    return read_hijri(row.get(y_col), row.get(m_col))
-
-
-def read_hijri(year: Any, month: Any, *day: Any) -> Optional[Tuple[int, ...]]:
-    """Stored Hijri cells → ``(year, month)`` or, given a day, ``(year,
-    month, day)``; None when any cell is empty, garbage or out of range.
-
-    The one rule behind :func:`read_hijri_month` and On This Day's day
-    keys: each cell through ``int()`` inside the guard (see
-    ``read_hijri_month`` for why the dtype cannot be trusted), year > 0,
-    month 1-12, day 1-30.
-    """
-    try:
-        parts = tuple(int(v) for v in (year, month, *day))
-    except (TypeError, ValueError):
-        return None
-    if parts[0] <= 0 or not 1 <= parts[1] <= 12:
-        return None
-    if len(parts) > 2 and not 1 <= parts[2] <= 30:
-        return None
-    return parts
-
-
-# =============================================================================
-# Coordinate Parsing
-# =============================================================================
-
-_COORD_PATTERN = re.compile(r'(-?\d+(?:\.\d+)?)[\s,]+(-?\d+(?:\.\d+)?)')
-
-
-def parse_coordinates(value: Any) -> Optional[Tuple[float, float]]:
-    """
-    Parse coordinates into a (lat, lng) tuple.
-
-    Accepted input shapes:
-      - ``"lat, lng"``  — comma-separated string (with or without space)
-      - ``"lat lng"``   — whitespace-separated string
-      - ``(lat, lng)`` / ``[lat, lng]`` — 2-element tuple or list
-
-    Returns ``None`` for anything that doesn't parse cleanly, or for
-    coordinates outside the valid geographic range (|lat| > 90 or
-    |lng| > 180).
-
-    Examples:
-        >>> parse_coordinates("12.34, -56.78")
-        (12.34, -56.78)
-        >>> parse_coordinates("12.34 -56.78")
-        (12.34, -56.78)
-        >>> parse_coordinates((12.34, -56.78))
-        (12.34, -56.78)
-        >>> parse_coordinates("invalid")
-        None
-    """
-    if value is None or (isinstance(value, float) and pd.isna(value)):
-        return None
-
-    if isinstance(value, (tuple, list)) and len(value) == 2:
-        try:
-            lat = float(value[0])
-            lng = float(value[1])
-        except (TypeError, ValueError):
-            return None
-        if -90 <= lat <= 90 and -180 <= lng <= 180:
-            return (lat, lng)
-        return None
-
-    s = str(value).strip()
-    if not s:
-        return None
-
-    match = _COORD_PATTERN.search(s)
-    if not match:
-        return None
-    try:
-        lat = float(match.group(1))
-        lng = float(match.group(2))
-    except ValueError:
-        return None
-    if -90 <= lat <= 90 and -180 <= lng <= 180:
-        return (lat, lng)
-    return None
-
-
-# =============================================================================
-# Multi-Value Field Parsing
-# =============================================================================
-
-def parse_pipe_separated(value: Any) -> List[str]:
-    """
-    Parse pipe-separated values into a list of trimmed strings.
-
-    Args:
-        value: Value to parse (string, list, or None)
-
-    Returns:
-        List of trimmed strings (empty list if no valid values)
-
-    Examples:
-        >>> parse_pipe_separated("value1|value2|value3")
-        ["value1", "value2", "value3"]
-        >>> parse_pipe_separated(["a", "b"])
-        ["a", "b"]
-        >>> parse_pipe_separated(None)
-        []
-    """
-    if value is None or (isinstance(value, float) and pd.isna(value)):
-        return []
-
-    if isinstance(value, (list, tuple)):
-        return [str(v).strip() for v in value if str(v).strip()]
-
-    value_str = str(value).strip()
-    if not value_str:
-        return []
-
-    # Split by pipe and clean
-    return [v.strip() for v in value_str.split('|') if v.strip()]
-
-
-def clean_str(value: Any) -> str:
-    """Strip-and-cast a DataFrame cell, treating NaN/None as empty.
-
-    Centralised so every generator agrees on the "empty" rules —
-    pandas cells that come back as ``float('nan')`` are common and
-    each generator used to reimplement this guard locally.
-    """
-    if value is None or (isinstance(value, float) and pd.isna(value)):
-        return ""
-    return str(value).strip()
-
-
-def clean_float(value: Any) -> Optional[float]:
-    """Cast a DataFrame cell to float, or None for NaN / missing / garbage."""
-    if value is None or (isinstance(value, float) and pd.isna(value)):
-        return None
-    try:
-        return float(value)
-    except (TypeError, ValueError):
-        return None
-
-
-def clean_int(value: Any) -> Optional[int]:
-    """Cast a DataFrame cell to int, or None for NaN / missing / garbage.
-
-    Integer counterpart of ``clean_float``; several generators carried a
-    local ``_int_or_none`` with this exact body.
-    """
-    try:
-        if value is None or (isinstance(value, float) and pd.isna(value)):
-            return None
-        return int(value)
-    except (TypeError, ValueError):
-        return None
-
-
-# Matches ISO 8601 durations like ``PT1H30M15S``, ``PT571M``, ``PT2M34S``.
-# ``dcterms:extent`` on the audiovisual subset is written in this form for
-# both populations — the deposited recordings (``PT571M``) and the YouTube
-# cohort (``PT2M34S``).
-_ISO8601_DURATION_RE = re.compile(
-    r"^P(?:(?P<days>\d+(?:\.\d+)?)D)?"
-    r"(?:T"
-    r"(?:(?P<hours>\d+(?:\.\d+)?)H)?"
-    r"(?:(?P<minutes>\d+(?:\.\d+)?)M)?"
-    r"(?:(?P<seconds>\d+(?:\.\d+)?)S)?"
-    r")?$"
+from iwac_cells import (  # noqa: E402
+    FULL_DATE_RE as FULL_DATE_RE,
+    _ISO_YEAR_RE as _ISO_YEAR_RE,
+    extract_year as extract_year,
+    _MONTH_NUM_PATTERN as _MONTH_NUM_PATTERN,
+    extract_month_num as extract_month_num,
+    HIJRI_COLUMNS as HIJRI_COLUMNS,
+    read_hijri_month as read_hijri_month,
+    read_hijri as read_hijri,
+    parse_pipe_separated as parse_pipe_separated,
+    clean_str as clean_str,
+    clean_float as clean_float,
+    clean_int as clean_int,
+    _ISO8601_DURATION_RE as _ISO8601_DURATION_RE,
+    _HMS_DURATION_RE as _HMS_DURATION_RE,
+    parse_duration_seconds as parse_duration_seconds,
+    row_duration_seconds as row_duration_seconds,
+    is_unknown as is_unknown,
+    clean_known_str as clean_known_str,
+    clean_values as clean_values,
+    reference_type as reference_type,
+    top_n_pipe as top_n_pipe,
+    find_column as find_column,
+    is_public_flag as is_public_flag,
+    fold_plain as fold_plain,
+)
+from iwac_geo import (  # noqa: E402
+    IWAC_COUNTRIES as IWAC_COUNTRIES,
+    COUNTRY_DISPLAY_OVERRIDES as COUNTRY_DISPLAY_OVERRIDES,
+    canonical_country as canonical_country,
+    canonicalize_country_field as canonicalize_country_field,
+    parse_country_list as parse_country_list,
+    normalize_country as normalize_country,
+    first_country as first_country,
+    _WHITESPACE_RUN as _WHITESPACE_RUN,
+    normalize_location_name as normalize_location_name,
+    _COORD_PATTERN as _COORD_PATTERN,
+    parse_coordinates as parse_coordinates,
+    MAX_PARTIE_DE_DEPTH as MAX_PARTIE_DE_DEPTH,
+    build_partie_de_lookup as build_partie_de_lookup,
+    resolve_focus_country as resolve_focus_country,
+    place_country_resolver as place_country_resolver,
+)
+from iwac_lda import (  # noqa: E402
+    lda_topic_id as lda_topic_id,
+    parse_topk as parse_topk,
+    parse_top_words as parse_top_words,
+    aggregate_prevalence as aggregate_prevalence,
+)
+from iwac_sentiment import (  # noqa: E402
+    POLARITE_ORDER as POLARITE_ORDER,
+    CENTRALITE_ORDER as CENTRALITE_ORDER,
+    _SENTIMENT_REGISTRY as _SENTIMENT_REGISTRY,
+    SENTIMENT_MODELS as SENTIMENT_MODELS,
+    SENTIMENT_MODEL_NAMES as SENTIMENT_MODEL_NAMES,
+    SENTIMENT_FIELD_SUFFIXES as SENTIMENT_FIELD_SUFFIXES,
+    SUBJECTIVITE_LABELS as SUBJECTIVITE_LABELS,
+    subjectivite_ordinal as subjectivite_ordinal,
+    sentiment_columns as sentiment_columns,
+    _SENTIMENT_WARNED as _SENTIMENT_WARNED,
+    resolve_sentiment_columns as resolve_sentiment_columns,
+    present_sentiment_models as present_sentiment_models,
 )
 
-# Matches ``HH:MM:SS`` or ``MM:SS``.
-_HMS_DURATION_RE = re.compile(r"^(?:(\d+):)?(\d{1,2}):(\d{2})$")
 
-
-def parse_duration_seconds(value: Any) -> Optional[int]:
-    """Parse a duration into whole seconds, or None when unparseable.
-
-    Accepts the three shapes the collection actually carries:
-
-    * ISO 8601 — ``PT1H30M15S``, ``PT571M``, ``PT2M34S`` (``dcterms:extent``)
-    * ``HH:MM:SS`` / ``MM:SS``
-    * a bare number, **read as seconds**
-
-    The bare-number contract is deliberate. An earlier local copy of this
-    parser returned numerics unit-agnostically and let the caller guess
-    ("median > 500 ⇒ seconds, else minutes"), which turns a corpus of short
-    clips into a 60× overcount the moment a numeric column appears: the
-    YouTube cohort's median runtime is ~183 s, so that heuristic would have
-    read three-minute videos as three-hour ones. Callers that hold a column
-    whose unit they know should convert it themselves rather than route it
-    through here.
-
-    Returns None (not 0) for garbage, so callers can distinguish "no
-    duration recorded" from "zero-length".
-    """
-    if value is None:
-        return None
-    try:
-        if bool(pd.isna(value)):
-            return None
-    except (TypeError, ValueError):
-        pass
-
-    if isinstance(value, bool):
-        return None
-    if isinstance(value, (int, float)):
-        return int(round(float(value))) if value >= 0 else None
-
-    s = str(value).strip()
-    if not s:
-        return None
-
-    try:
-        numeric = float(s)
-    except ValueError:
-        pass
-    else:
-        return int(round(numeric)) if numeric >= 0 else None
-
-    m = _ISO8601_DURATION_RE.match(s)
-    if m and any(m.group(g) for g in ("days", "hours", "minutes", "seconds")):
-        days = float(m.group("days") or 0)
-        hours = float(m.group("hours") or 0)
-        minutes = float(m.group("minutes") or 0)
-        seconds = float(m.group("seconds") or 0)
-        return int(round(days * 86400 + hours * 3600 + minutes * 60 + seconds))
-
-    m = _HMS_DURATION_RE.match(s)
-    if m:
-        hours = float(m.group(1) or 0)
-        minutes = float(m.group(2) or 0)
-        seconds = float(m.group(3) or 0)
-        return int(round(hours * 3600 + minutes * 60 + seconds))
-
-    return None
-
-
-
-def row_duration_seconds(
-    row: Any,
-    dur_col: Optional[str],
-    extent_col: Optional[str],
-) -> Optional[int]:
-    """Runtime of one row in whole seconds, or None when it has none.
-
-    The explicit ``duration_seconds`` column first, ISO 8601 ``extent`` as
-    the fallback; either column may be None (absent from the subset). Both
-    go through :func:`parse_duration_seconds`, so a fractional cell rounds
-    and a zero, negative or unparseable one falls through to ``extent``.
-    Per row, not per subset: the two audiovisual populations were mapped
-    at different times, so one snapshot can carry seconds for the YouTube
-    cohort and nothing but ``extent`` for the deposited one. Callers that
-    count a missing runtime as zero apply ``or 0``.
-    """
-    for col in (dur_col, extent_col):
-        if col:
-            seconds = parse_duration_seconds(row.get(col))
-            if seconds:
-                return seconds
-    return None
-
-def is_unknown(value: Any) -> bool:
-    """True for empty / 'unknown'-like labels (matches the JS-side P.isUnknown).
-
-    Centralises the local ``_is_unknown`` several generators duplicated. The
-    membership set covers the FR/EN placeholders the dataset uses for a missing
-    value: unknown / inconnu / n/a / na / none / null / em-dash.
-    """
-    if value is None:
-        return True
-    try:
-        if bool(pd.isna(value)):
-            return True
-    except (TypeError, ValueError):
-        # Non-scalar containers are not valid labels, but they are not an
-        # empty/unknown sentinel either; stringify consistently below.
-        pass
-    normalized = str(value).strip().lower()
-    return normalized == "" or normalized in {
-        "unknown", "inconnu", "n/a", "na", "none", "null", "—"
-    }
-
-
-def clean_known_str(value: Any) -> str:
-    """``clean_str`` that also blanks the dataset's unknown placeholders.
-
-    ``clean_str`` keeps "Unknown" as a string, which is right for a title
-    and wrong for a label that will be counted; this is the counting
-    variant (the references generator carried it as ``_clean_text``).
-    """
-    text = clean_str(value)
-    return "" if is_unknown(text) else text
-
-
-def clean_values(values: Any) -> List[str]:
-    """Strip a list of labels and drop the empty and unknown ones.
-
-    The usual companion of ``parse_pipe_separated``: the pipe splitter
-    keeps every non-empty segment, this drops the ``Unknown`` / ``n/a``
-    placeholders a multi-value cell can carry among real values.
-    """
-    return [v for v in (str(s).strip() for s in (values or [])) if v and not is_unknown(v)]
-
-
-def reference_type(row: Any) -> str:
-    """A reference's bibliographic type: its resource class, else ``type``.
-
-    The raw French label (``Article de revue``, ``Livre``, ``Thèse``…), which
-    the front end translates through ``ref_type_<label>``; ``"Unknown"`` when
-    neither field is filled. One rule for every block that counts references
-    by type — the References Overview and the Collection Introduction's
-    bibliography chapter — so the two can never disagree on a count.
-    """
-    raw = row.get("o:resource_class") or row.get("type") or ""
-    raw = str(raw).strip()
-    return raw or "Unknown"
-
-
-def top_n_pipe(rows: Any, field: str, n: Optional[int] = None) -> List[Dict[str, Any]]:
-    """Histogram of a pipe-separated column as ``[{name, count}, …]``.
-
-    Every value of every row counts once, unknowns dropped, most common
-    first; ``n=None`` keeps every value. Two overview generators carried
-    this as ``_top_n_pipe``.
-    """
-    counter: Counter = Counter()
-    for value in rows.get(field, []):
-        for v in clean_values(parse_pipe_separated(value)):
-            counter[v] += 1
-    return [
-        {"name": name, "count": int(count)}
-        for name, count in counter.most_common(n)
-    ]
-
+# =============================================================================
+# Entity index
+# =============================================================================
 
 ENTITY_TYPE_ORDER: Tuple[str, ...] = (
     "Personnes",
@@ -1014,100 +371,6 @@ def build_entity_index(
 
 
 # =============================================================================
-# Place → country (the ``Partie de`` walk)
-# =============================================================================
-
-# ``Partie de`` chains are shallow (place → region → country) but guard
-# against cycles / malformed data anyway.
-MAX_PARTIE_DE_DEPTH = 6
-
-
-def build_partie_de_lookup(index_df: Optional[pd.DataFrame]) -> Dict[str, str]:
-    """Normalized index title → that record's raw ``Partie de`` cell.
-
-    First writer wins; an index without the column gives an empty map, and
-    every place then resolves only if it is itself one of the countries.
-    """
-    out: Dict[str, str] = {}
-    if index_df is None or index_df.empty:
-        return out
-    title_col = find_column(index_df, ["Titre", "dcterms:title"])
-    partie_col = find_column(index_df, ["Partie de"])
-    if not title_col or not partie_col:
-        return out
-    for title, parent in zip(index_df[title_col].tolist(), index_df[partie_col].tolist()):
-        title = clean_str(title)
-        if title:
-            out.setdefault(normalize_location_name(title), clean_str(parent))
-    return out
-
-
-def resolve_focus_country(
-    title: str,
-    partie_de_by_key: Dict[str, str],
-    focus_set: Optional[Dict[str, str]] = None,
-) -> Optional[str]:
-    """Walk the ``Partie de`` chain until a focus country is reached.
-
-    ``partie_de_by_key`` is :func:`build_partie_de_lookup`'s map;
-    ``focus_set`` maps normalized country names to their canonical
-    spelling (default: :data:`IWAC_COUNTRIES`). The location's own title
-    counts too (the six countries are themselves Lieux entries). None when
-    the chain ends, loops or leaves the collection's countries — a place in
-    France has no IWAC country, and must not be given one.
-    """
-    if focus_set is None:
-        focus_set = {normalize_location_name(c): c for c in IWAC_COUNTRIES}
-    seen = set()
-    current = title
-    for _ in range(MAX_PARTIE_DE_DEPTH):
-        key = normalize_location_name(current)
-        if not key or key in seen:
-            return None
-        seen.add(key)
-        canon = focus_set.get(normalize_location_name(canonical_country(current)))
-        if canon:
-            return canon
-        parents = parse_pipe_separated(partie_de_by_key.get(key, ""))
-        if not parents:
-            return None
-        current = parents[0]
-    return None
-
-
-def place_country_resolver(
-    index_df: Optional[pd.DataFrame],
-    countries: Iterable[str] = IWAC_COUNTRIES,
-) -> Any:
-    """``country_of(place_title) -> Optional[str]`` over one index snapshot.
-
-    THE place → country lookup. The index's ``countries`` column lists the
-    countries whose press MENTIONS an entity, so ``countries[0]`` of a place
-    is usually "Bénin" — the most-catalogued press — whatever the place is.
-    Three generators read it that way; the index overview had already
-    dropped it from its own map for exactly that reason. This resolves the
-    country the place is located IN, through ``Partie de``, or None when it
-    is not in (or under) one of ``countries``.
-
-    Memoized per normalized title, so it is cheap to call per tag.
-    """
-    partie = build_partie_de_lookup(index_df)
-    focus = {normalize_location_name(c): c for c in countries}
-    cache: Dict[str, Optional[str]] = {}
-
-    def country_of(title: Any) -> Optional[str]:
-        text = clean_str(title)
-        key = normalize_location_name(text)
-        if not key:
-            return None
-        if key not in cache:
-            cache[key] = resolve_focus_country(text, partie, focus)
-        return cache[key]
-
-    return country_of
-
-
-# =============================================================================
 # Top entities by tag membership
 # =============================================================================
 
@@ -1229,32 +492,6 @@ def compute_top_entities(
 # Small shared parsers
 # =============================================================================
 
-def lda_topic_id(value: Any) -> Optional[int]:
-    """An ``lda_topic_id`` cell as a topic id, or None.
-
-    The column is stored nullable ``int64`` (``float64`` on revisions before
-    the pipeline's canonical types) and reads as ``float64`` in pandas on
-    every modelled subset, because the nulls force the widening; a cell may
-    also arrive as ``pd.NA`` or a numpy scalar. So it goes through
-    ``float`` first, whichever dtype it came in. None for
-    NaN / None / garbage and for every negative id: ``-1`` is the
-    ``articles`` outlier bucket, and the null-not-``-1`` convention of
-    ``publications`` / ``references`` means a negative id there is a change
-    of upstream convention that should degrade to "uncovered" rather than
-    invent topic -1. A caller that reports the outlier residual separately
-    tests for a present value first (``clean_float``) and then for None
-    here.
-
-    Read the topic id beside ``lda_model_name``: three subsets carry four
-    unrelated numbering schemes, so an id alone names no topic.
-    """
-    number = clean_float(value)
-    if number is None or not math.isfinite(number):
-        return None
-    topic = int(number)
-    return topic if topic >= 0 else None
-
-
 def dominant(counter: Any, default: Any = None) -> Any:
     """The most common key of a Counter-like mapping, ties broken by key.
 
@@ -1332,168 +569,6 @@ def tokenize(text: Any) -> List[str]:
         tok for tok in TOKEN_RE.findall(text.lower())
         if len(tok) >= 4 and tok not in STOPWORDS
     ]
-
-
-# =============================================================================
-# LDA Topic Mixtures
-# =============================================================================
-#
-# Moved here from generate_topic_explorer.py when the periodicals topics
-# panels became a second consumer — same reasoning as HIJRI_COLUMNS /
-# read_hijri_month in v1.39.0. The distinction these two encode matters
-# more on some subsets than others: `publications` measures a mean
-# dominant-topic probability of 0.345, so a full periodical issue is a
-# genuine mixture and a dominant-label view of it would be wrong about
-# two thirds of the time.
-
-def parse_topk(value: Any) -> List[Tuple[int, float]]:
-    """Parse an ``lda_topic_topk`` cell into ``[(topic_id, prob), …]``.
-
-    Format is ``"id:prob|id:prob|…"``, descending by probability, written
-    by the upstream LDA pass. Entries below the model's
-    ``minimum_probability`` are already dropped upstream, so a cell can
-    hold fewer than k pairs — never assume exactly three. Malformed
-    fragments are skipped rather than guessed at.
-    """
-    text = clean_str(value)
-    if not text:
-        return []
-    pairs: List[Tuple[int, float]] = []
-    for fragment in text.split('|'):
-        head, _, tail = fragment.partition(':')
-        if not tail:
-            continue
-        try:
-            topic_id = int(head)
-            prob = float(tail)
-        except (TypeError, ValueError):
-            continue
-        if topic_id < 0 or not (0.0 <= prob <= 1.0):
-            continue
-        pairs.append((topic_id, prob))
-    return pairs
-
-
-def parse_top_words(label: str, max_words: int = 10) -> List[str]:
-    """Split a ``lda_topic_label`` string into individual top words.
-
-    The labels are written as space- or hyphen-separated chains
-    (``"religion - islam - musulman - ..."``) — splitting on either
-    one produces a clean word list. Trims surrounding whitespace and
-    drops empty fragments.
-    """
-    if not label:
-        return []
-    # Replace en-dash / em-dash variants with a hyphen so the split
-    # below catches them regardless of source.
-    s = (label
-         .replace('–', '-')   # en-dash
-         .replace('—', '-'))  # em-dash
-    # Split on either ' - ' (space-dash-space) or ',' to be defensive
-    # about whatever separator the upstream model emitted.
-    parts: List[str] = []
-    for chunk in s.split(','):
-        parts.extend(p.strip() for p in chunk.split(' - ') if p.strip())
-    return parts[:max_words] if parts else [s.strip()]
-
-
-def aggregate_prevalence(
-    df: pd.DataFrame,
-    columns: Dict[str, Optional[str]],
-    labels: Dict[int, str],
-) -> Optional[Dict[str, Any]]:
-    """Probability-weighted topic prevalence per year, from ``lda_topic_topk``.
-
-    Counting dominant topics answers "how many documents is this topic the
-    single best label for". That is a coarse question: a document the model
-    splits 0.34 / 0.33 / 0.33 counts fully for one topic and not at all for
-    two near-equal others, which makes a genuinely mixed corpus look
-    sharper than it is. Weighting by probability mass instead asks "how
-    much of the corpus's attention went to this topic", which is the
-    quantity a prevalence-over-time claim actually needs.
-
-    **The mass is truncated, and the payload says so rather than hiding
-    it.** Only the top *k* topics per document are on the Hub (k=3 by
-    default; the full theta matrix is dropped before the push), so the
-    per-year masses sum to ``captured_mass`` — typically well under 1.0 —
-    not to 1.0. The obvious "fix" of renormalising each document to sum to
-    1 would inflate every number by the missing tail and quietly convert a
-    known partial measurement into a fake complete one, so it is not done.
-    The front end plots the un-normalised stack, which makes the shortfall
-    visible as headroom instead of a footnote.
-
-    ``columns`` is the caller's column map, read for ``topic_topk`` and
-    ``date`` (same convention as ``read_hijri_month``). Returns None when
-    the topk column is absent — a dataset predating the 2026-07 LDA re-run,
-    or a subset that was never modelled — so the caller simply keeps
-    whatever dominant-topic view it already had.
-    """
-    topk_col = columns.get('topic_topk')
-    date_col = columns.get('date')
-    if not topk_col or topk_col not in df.columns:
-        return None
-
-    year_docs: Counter = Counter()                    # year → contributing docs
-    year_mass: Dict[int, float] = {}                  # year → captured mass
-    year_topic: Dict[int, Dict[int, float]] = {}      # year → topic → mass
-    topic_mass: Dict[int, float] = {}                 # topic → total mass
-    docs = 0
-    total_mass = 0.0
-    max_k = 0
-
-    for _, row in df.iterrows():
-        pairs = parse_topk(row.get(topk_col))
-        if not pairs:
-            continue
-        year = extract_year(row.get(date_col)) if date_col else None
-        if year is None:
-            continue
-
-        docs += 1
-        max_k = max(max_k, len(pairs))
-        year_docs[year] += 1
-        per_topic = year_topic.setdefault(year, {})
-        for topic_id, prob in pairs:
-            per_topic[topic_id] = per_topic.get(topic_id, 0.0) + prob
-            topic_mass[topic_id] = topic_mass.get(topic_id, 0.0) + prob
-            year_mass[year] = year_mass.get(year, 0.0) + prob
-            total_mass += prob
-
-    if not docs:
-        return None
-
-    years = sorted(year_docs)
-
-    # Every topic gets a series: the front end folds its own long tail into
-    # an "Other topics" band, and that band is only exact if it is summing
-    # real numbers rather than a pre-truncated remainder.
-    series: List[Dict[str, Any]] = []
-    for topic_id in sorted(topic_mass, key=lambda t: -topic_mass[t]):
-        values = []
-        for year in years:
-            mass = year_topic.get(year, {}).get(topic_id, 0.0)
-            values.append(round(mass / year_docs[year], 4) if year_docs[year] else 0.0)
-        series.append({
-            'id':    topic_id,
-            'label': labels.get(topic_id, f'Topic {topic_id}'),
-            'mean':  round(topic_mass[topic_id] / docs, 4),
-            'values': values,
-        })
-
-    return {
-        'years':   years,
-        'n_docs':  [int(year_docs[y]) for y in years],
-        # Mean total probability mass the top-k pairs account for, per
-        # year. The gap to 1.0 is the tail the Hub does not carry.
-        'captured_mass': [
-            round(year_mass.get(y, 0.0) / year_docs[y], 4) if year_docs[y] else 0.0
-            for y in years
-        ],
-        'series':  series,
-        'k_max':   max_k,
-        'docs':    docs,
-        'mean_captured_mass': round(total_mass / docs, 4),
-    }
 
 
 # =============================================================================
@@ -1683,306 +758,6 @@ def _load_subset_frame(
     return df
 
 
-def find_column(
-    df: pd.DataFrame,
-    candidates: List[str],
-    required: bool = False
-) -> Optional[str]:
-    """
-    Find the first matching column name from a list of candidates.
-
-    Args:
-        df: DataFrame to search
-        candidates: List of possible column names to try
-        required: If True, raise ValueError if no column found
-
-    Returns:
-        First matching column name, or None if not found
-
-    Raises:
-        ValueError: If required=True and no column found
-
-    Examples:
-        >>> find_column(df, ["title", "Title", "dcterms:title"])
-        "title"
-        >>> find_column(df, ["missing"], required=True)
-        ValueError: Required column not found
-    """
-    for col in candidates:
-        if col in df.columns:
-            return col
-
-    if required:
-        raise ValueError(f"Required column not found. Tried: {candidates}")
-
-    return None
-
-
-# =============================================================================
-# AI sentiment columns
-# =============================================================================
-
-# Canonical scale orders. The JS renders stacks and matrix axes in this
-# exact order (most positive / most central first), and every generator that
-# buckets a sentiment column emits its counts in it. ONE definition: the
-# copies that lived in dashboard_aggregator, generate_compare_newspapers and
-# generate_sentiment_atlas were identical and had no reason to stay so.
-POLARITE_ORDER: Tuple[str, ...] = (
-    "Très positif",
-    "Positif",
-    "Neutre",
-    "Négatif",
-    "Très négatif",
-    "Non applicable",
-)
-CENTRALITE_ORDER: Tuple[str, ...] = (
-    "Très central",
-    "Central",
-    "Secondaire",
-    "Marginal",
-    "Non abordé",
-)
-
-_SENTIMENT_REGISTRY: Dict[str, Any] = json.loads(
-    (Path(__file__).resolve().parents[1] / "config/sentiment-models.json").read_text(encoding="utf-8")
-)
-
-SENTIMENT_MODELS: Tuple[str, ...] = tuple(model["id"] for model in _SENTIMENT_REGISTRY["active"])
-"""Canonical model ids the whole module keys on.
-
-The id **is** the Hugging Face column prefix, and it names the exact model
-that produced the annotation. It is also the key in every generated JSON
-payload, in the block JS and i18n catalogs, and — camel-cased — in the
-Omeka properties ``SentimentExtractor.php`` reads (``iwac:gpt56Luna*``,
-``iwac:mistralSmall2603*``, ``iwac:deepseekV4Flash0731*``,
-``iwac:gemma431bIt*``, ``iwac:qwen3827b*``, ``iwac:claudeHaiku55*``).
-
-This is a *wish list*, not a promise that the columns exist. A model
-joins the panel on Omeka first and reaches Hugging Face only once the
-upstream uploader has been taught it, so an id can sit here resolving to
-nothing for a while — ``gemma_4_31b_it`` did, and ``qwen3_8_27b`` was
-added the same day its columns landed, so neither is waiting now. Every
-generator therefore filters this tuple through
-:func:`resolve_sentiment_columns` and emits only the models it actually
-found — listing an id in a payload's ``models`` array with no data behind
-it hands the block a model picker whose entry draws an empty chart, which
-reads as breakage rather than as "not yet".
-
-``qwen3_8_27b`` is the one member whose coverage is *expected* to be
-short: its full-corpus pass plus three retry rounds reached 12,098 of the
-12,251 eligible articles and the remaining 153 were retired deliberately,
-so a gap here is a finding about the model rather than a failed run to
-repair. Compare models by proportion, never by raw count.
-
-``claude_haiku_5_5`` (2026-10-22) is short the other way: it joined
-without a pilot and its 2026-10-23 pass reached more articles than the
-rest of the panel, so a share of its rows have no other rater beside
-them. Anything computed over "the articles every model rated" therefore
-does not grow with it.
-
-This replaced the earlier *vendor slot* ids (``gemini`` / ``chatgpt`` /
-``mistral``, resolving to the ``gemini_3_flash_preview`` /  ``gpt_5_mini``
-/ ``ministral_14b_2512`` columns of the January–February 2026 generation-1
-campaign). Those columns still exist on the Hub but are no longer read
-here: the vendor slot recorded which *company* ran, not which model, and
-the generation-2 campaign of July–August 2026 does not reuse the same
-three vendors.
-"""
-
-SENTIMENT_MODEL_NAMES: Dict[str, str] = {
-    model["id"]: model["name"] for model in _SENTIMENT_REGISTRY["active"]
-}
-"""Model id → display name (``active[].name`` in ``config/sentiment-models.json``).
-
-Keyed on exactly :data:`SENTIMENT_MODELS`, so a generator that labels a
-model looks its name up here instead of carrying its own (id, label) list
-— a hand-kept list is how a retired model turns into a ``KeyError`` in CI
-and a new one silently goes missing from the output.
-"""
-
-SENTIMENT_FIELD_SUFFIXES: Dict[str, str] = {
-    "polarite": "polarite",
-    "centralite": "centralite_islam_musulmans",
-    "subjectivite": "subjectivite_score",
-}
-"""Internal field key → HF column suffix, for the scored fields.
-
-Each scored field also has a free-text ``*_justification`` sibling on HF
-(e.g. ``gpt_5_6_luna_polarite_justification``). The module does not
-aggregate those — the item page renders justifications straight from
-Omeka — so they are deliberately absent here.
-"""
-
-SUBJECTIVITE_LABELS: Dict[str, int] = {
-    "Très objectif": 1,
-    "Plutôt objectif": 2,
-    "Mixte": 3,
-    "Plutôt subjectif": 4,
-    "Très subjectif": 5,
-}
-"""Subjectivité label → ordinal 1-5, matching ``Module::SUBJECTIVITE_ITEMS``.
-
-Generation 2 changed this axis from a NUMBER to a LABEL: the HF column
-``{model}_subjectivite_score`` is a string here where generation 1 stored
-an ``int64``. Nothing in the column *name* signals that, so every reader
-must go through :func:`subjectivite_ordinal` rather than
-``pd.to_numeric`` / :func:`clean_float`, which silently coerce the whole
-axis to NaN and empty every subjectivity chart in the module.
-"""
-
-
-def subjectivite_ordinal(value: Any) -> Optional[int]:
-    """Ordinal 1-5 for a subjectivité value, from a label or a number.
-
-    Accepts the generation-2 French label, the generation-1 numeric score,
-    and the empty / NaN values both generations use where the model
-    declined to rate (~2-4% of rows even on a "complete" model — never
-    infer a score from the presence of a justification).
-
-    Args:
-        value: Raw cell from a ``{model}_subjectivite_score`` column
-
-    Returns:
-        1 (most objective) … 5 (most subjective), or None
-
-    Examples:
-        >>> subjectivite_ordinal("Plutôt objectif")
-        2
-        >>> subjectivite_ordinal(4)
-        4
-        >>> subjectivite_ordinal("") is None
-        True
-    """
-    if value is None:
-        return None
-    if isinstance(value, float) and pd.isna(value):
-        return None
-
-    text = str(value).strip()
-    if not text or text.lower() == "nan":
-        return None
-
-    if text in SUBJECTIVITE_LABELS:
-        return SUBJECTIVITE_LABELS[text]
-
-    # Legacy generation-1 numeric score (and the "3" / "3.0" strings a
-    # round-tripped JSON cache can produce).
-    try:
-        level = int(round(float(text)))
-    except (TypeError, ValueError):
-        return None
-    return level if 1 <= level <= 5 else None
-
-
-def sentiment_columns(model: str, field: str) -> List[str]:
-    """Candidate HF column names for one model × field, preferred first.
-
-    Args:
-        model: Canonical model id from :data:`SENTIMENT_MODELS`
-        field: Field key from :data:`SENTIMENT_FIELD_SUFFIXES`
-
-    Returns:
-        Column names to try
-
-    Examples:
-        >>> sentiment_columns("gpt_5_6_luna", "polarite")
-        ['gpt_5_6_luna_polarite']
-    """
-    return [f"{model}_{SENTIMENT_FIELD_SUFFIXES[field]}"]
-
-
-_SENTIMENT_WARNED: set = set()
-
-
-def resolve_sentiment_columns(
-    df: pd.DataFrame,
-    models: Optional[Tuple[str, ...]] = None,
-    fields: Optional[List[str]] = None,
-) -> Dict[str, Dict[str, Optional[str]]]:
-    """Resolve the sentiment columns actually present in ``df``.
-
-    A model that resolves to nothing logs a warning rather than failing
-    silently — sentiment quietly vanishing from every dashboard is exactly
-    how an upstream column rename lands otherwise. Warnings are emitted
-    once per process, so this is safe to call inside a per-slice loop.
-
-    Args:
-        df: DataFrame to inspect (normally the ``articles`` subset)
-        models: Model ids to resolve (default :data:`SENTIMENT_MODELS`)
-        fields: Field keys to resolve (default all scored fields)
-
-    Returns:
-        ``{model: {field: column_name_or_None}}``
-
-    Examples:
-        >>> cols = resolve_sentiment_columns(df)
-        >>> cols["gpt_5_6_luna"]["polarite"]
-        'gpt_5_6_luna_polarite'
-    """
-    logger = logging.getLogger(__name__)
-    models = models or SENTIMENT_MODELS
-    fields = fields or list(SENTIMENT_FIELD_SUFFIXES)
-
-    resolved: Dict[str, Dict[str, Optional[str]]] = {}
-    for model in models:
-        found = {
-            field: find_column(df, sentiment_columns(model, field))
-            for field in fields
-        }
-        if not any(found.values()):
-            if model not in _SENTIMENT_WARNED:
-                _SENTIMENT_WARNED.add(model)
-                logger.warning(
-                    f"No sentiment columns found for model '{model}' — tried "
-                    f"{[c for f in fields for c in sentiment_columns(model, f)]}. "
-                    "Sentiment for this model will be empty in the generated output."
-                )
-        elif any(v is None for v in found.values()):
-            missing = sorted(k for k, v in found.items() if v is None)
-            key = (model, tuple(missing))
-            if key not in _SENTIMENT_WARNED:
-                _SENTIMENT_WARNED.add(key)
-                logger.warning(
-                    f"Model '{model}' is missing sentiment field(s) {missing}"
-                )
-        resolved[model] = found
-    return resolved
-
-
-def present_sentiment_models(
-    resolved: Dict[str, Dict[str, Optional[str]]],
-    models: Optional[Tuple[str, ...]] = None,
-) -> List[str]:
-    """The models in ``resolved`` that carry at least one real column.
-
-    The counterpart to :func:`resolve_sentiment_columns`, and the thing a
-    generator should put in its payload's ``models`` array. Note the trap
-    this exists to close: ``resolved[model]`` is a dict of *three None
-    values* for a model with no columns, and a non-empty dict is truthy,
-    so the obvious ``[m for m in SENTIMENT_MODELS if resolved.get(m)]``
-    keeps every model — including the ones with nothing behind them.
-
-    Order follows :data:`SENTIMENT_MODELS`, so the block's model picker
-    opens on the same model from one regeneration to the next.
-
-    Args:
-        resolved: Output of :func:`resolve_sentiment_columns`
-        models: Ids to consider, in order (default :data:`SENTIMENT_MODELS`)
-
-    Returns:
-        Model ids with at least one resolved column
-
-    Examples:
-        >>> present_sentiment_models({"a": {"polarite": "a_polarite"},
-        ...                           "b": {"polarite": None}})
-        ['a']
-    """
-    return [
-        model for model in (models or SENTIMENT_MODELS)
-        if any((resolved.get(model) or {}).values())
-    ]
-
-
 # =============================================================================
 # File I/O
 # =============================================================================
@@ -2116,40 +891,3 @@ def create_metadata_block(
         **extra_fields
     }
     return metadata
-
-
-# =============================================================================
-# Rights flag and accent folding (shared with the Laïcité package)
-# =============================================================================
-#
-# Appended rather than slotted in beside the parsers above: both started life
-# in ``scripts/laicite/`` and moved here once a second reader needed them.
-# ``laicite.lexicon`` re-exports ``fold_plain`` so its callers are unchanged.
-
-def is_public_flag(value: Any) -> bool:
-    """Is this ``OCR_is_public`` cell a published *yes*?
-
-    True only for a real boolean True — Python's or numpy's, which is not a
-    subclass of ``bool`` and so fails an ``is True`` test. Everything else is
-    False: NaN and None (a missing flag is not a permission), and strings or
-    integers, which the column never legitimately holds. The flag gates
-    whether private full text may be quoted, so it fails CLOSED: a plain
-    ``bool(value)`` would read NaN as public.
-    """
-    return bool(pd.api.types.is_bool(value) and value)
-
-
-def fold_plain(text: Any) -> str:
-    """Lowercase and strip combining marks — the offset-agnostic fold.
-
-    For lexicon terms, tag comparisons and fingerprints, where only the
-    folded string matters. NFD can change the length of the text, so this is
-    NOT the fold to cut quotations with; ``laicite.lexicon.fold_preserving``
-    keeps a 1:1 character mapping for that. Non-strings fold to ``""``.
-    """
-    if not isinstance(text, str):
-        return ""
-    return "".join(
-        c for c in unicodedata.normalize("NFD", text.lower())
-        if unicodedata.category(c) != "Mn"
-    )
