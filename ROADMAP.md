@@ -36,6 +36,8 @@ are in [scripts/README.md](scripts/README.md) and [DATA_NOTES.md](DATA_NOTES.md)
 | Blanket chart decals | Keep semantic palettes and exact-value tables/CSV. Keyboard access to dense-stack data is tested; this does not assert every colour pair is perceptually distinct. |
 | Replace entity-network renderer | Keep the established renderer; no port is planned. |
 | Port KnowledgeGraph or TopicNetwork | Deliberate non-ports. The retained legacy dashboard migration is complete. |
+| Split feature CSS out of `iwac-core.css` (issue #47) | Declined after measurement, 2026-11-29. The minified sheet is 46.8 kB but only 7.4 kB gzipped; the d3 graph, table and timeline-events sections together are 1.5 kB of that (0.87 / 0.52 / 0.16), not the ~10 kB estimated. The graph toolbar is built by core `panels-boot.js` and the table rules serve `places-map.js`, `laicite/overview.js` and the recent-items panels, so the gateable part is under 1 kB, while every graph page would pay an extra render-blocking request. Reconsider if a section grows past a few kB gzipped. |
+| Split the largest JS files (issue #47) | Opportunistic: split `chart-options-special.js`, `sentiment-atlas.js` and `references-overview.js` when next working in them, keeping their public APIs. `iwac_utils.py` was split into `iwac_cells` / `iwac_geo` / `iwac_lda` / `iwac_sentiment` and re-exports them. |
 
 ## Verification and production acceptance
 
