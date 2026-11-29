@@ -97,17 +97,22 @@ GENERATORS: List[str] = [
 
 
 # Holding every subset wide at once is the one shape that could cost more
-# memory than it saves, so the store is bounded. `articles` and `index` are
-# PINNED outside that bound: nearly every generator reads them, and six
-# generators (collection_overview, world_map, index_overview, keyword_explorer,
-# spatial_exploration, corpus_health) sweep all seven subsets in one loop. A
-# plain four-slot LRU let each sweep push `articles` out, so it was converted
-# wide six times a run, not once. The bound now applies to the other five,
-# which still rotate (a sweep touches five, so they do reload). `--max-subsets
-# 0` lifts the bound; eviction is not lossy, an evicted subset is simply
-# reloaded on next use.
+# memory than it saves, so the store is bounded. Four subsets are PINNED
+# outside that bound. `articles` and `index`: nearly every generator reads
+# them, and six generators (collection_overview, world_map, index_overview,
+# keyword_explorer, spatial_exploration, corpus_health) sweep all seven subsets
+# in one loop; a plain four-slot LRU let each sweep push `articles` out, so it
+# was converted wide six times a run, not once. `documents` and `images`: they
+# are tiny (under 1 MB of parquet together, against 132 MB for `publications`),
+# and while they counted towards the bound, five evictable subsets in four
+# slots meant every sweep reloaded something (issue #47). The bound now applies
+# to `audiovisual`, `publications` and `references`, which a full run holds
+# without eviction; it bites under a smaller `--max-subsets` (1 keeps
+# `publications` from staying wide next to the other two). `--max-subsets 0`
+# lifts the bound; eviction is not lossy, an evicted subset is simply reloaded
+# on next use.
 DEFAULT_MAX_SUBSETS = 4
-PINNED_SUBSETS = ("articles", "index")
+PINNED_SUBSETS = ("articles", "index", "documents", "images")
 
 
 def module_name(name: str) -> str:
@@ -152,8 +157,9 @@ def main() -> int:
                         help="One process, but no frame memo — for A/B timing")
     parser.add_argument("--max-subsets", type=int, default=DEFAULT_MAX_SUBSETS,
                         metavar="N",
-                        help="Subsets held at once besides the pinned articles "
-                             "and index, 0 for unbounded (default: %(default)s)")
+                        help="Subsets held at once besides the pinned articles, "
+                             "index, documents and images, 0 for unbounded "
+                             "(default: %(default)s)")
     parser.add_argument("--strict", action="store_true",
                         help="Make every subset load required: a subset that fails "
                              "to load, or loads empty, stops the run instead of "
