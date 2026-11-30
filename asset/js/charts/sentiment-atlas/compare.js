@@ -66,6 +66,21 @@
         return [surface, primary];
     }
 
+    /**
+     * The kappa matrix's ramp when a pair falls below zero: the data-only
+     * secondary for "worse than chance", the neutral surface ON zero, the
+     * primary for agreement. Over a -1..1 range the middle stop sits at 0,
+     * so the positive half paints exactly as the two-stop ramp over 0..1
+     * does. Not the polarity palette: a negative kappa is not a negative
+     * rating.
+     */
+    function signedRamp() {
+        var tokens = (ns.getChartTokens && ns.getChartTokens()) || {};
+        var secondary = (ns.resolveCssVar && ns.resolveCssVar('--secondary')) || tokens.secondary;
+        var two = ramp();
+        return [secondary, two[0], two[1]];
+    }
+
     function kappaText(kappa) {
         if (kappa == null || !isFinite(kappa)) return P.t('sentiment.na_value');
         return P.formatNumber(Math.round(kappa * 100) / 100);
@@ -104,10 +119,17 @@
             cells.push({ value: [b, a, shown], pairIndex: idx, entry: entry });
             cells.push({ value: [a, b, shown], pairIndex: idx, entry: entry });
         });
+        // A kappa of 0 is chance agreement and one below it worse than
+        // chance: findings, not empty cells (issue #56). So kappa cells are
+        // all labelled, and when any pair is negative the scale runs from
+        // -1 with zero on the neutral middle stop, rather than clamping
+        // every negative onto the colour of zero.
+        var signed = !isPct && cells.some(function (c) { return c.value[2] < 0; });
         var option = C.heatmapMatrix({ xLabels: labels, yLabels: labels, cells: cells }, {
-            visualMin: 0,
+            visualMin: signed ? -1 : 0,
             visualMax: isPct ? 100 : 1,
-            ramp: ramp(),
+            ramp: signed ? signedRamp() : ramp(),
+            showZero: !isPct,
             grid: { left: 130, top: 16, bottom: 90 },
             xLabelRotate: 30,
             cellLabels: true,
@@ -316,6 +338,22 @@
             c.spread_mean == null ? P.t('sentiment.na_value') : P.formatNumber(c.spread_mean),
             P.t('sentiment.cons_spread_note')));
         return row;
+    };
+
+    /**
+     * The sentence the dissent panel's description ends on, sized to the
+     * panel that was actually compared. It used to be fixed copy — "a
+     * three–two split names no dissenter" — written for five models, and it
+     * stayed when the registry (config/sentiment-models.json) grew to six
+     * (issue #56). The count is the bundle's, i.e. the registry's active
+     * models when the generator ran, which is what the consensus figures
+     * were computed over. With fewer than four models there is no split of
+     * two against the rest to name, so the sentence is left out.
+     */
+    S.dissentSplitNote = function (modelCount) {
+        var n = Number(modelCount) || 0;
+        if (n < 4) return '';
+        return P.t('sentiment.dissent_split', { count: n, major: n - 2, minor: 2 });
     };
 
     /**

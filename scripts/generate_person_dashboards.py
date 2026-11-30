@@ -41,6 +41,7 @@ from dashboard_aggregator import (
     DashboardAggregator,
 )
 from iwac_utils import (
+    clean_str,
     expect_item_outputs,
     add_standard_args,
     DATASET_ID,
@@ -227,15 +228,15 @@ class PersonDashboardGenerator(DashboardAggregator):
         genre_col = self.genre_col
 
         countries = parse_country_list(row.get("countries"))
-        first = str(row.get("first_occurrence") or "").strip() or None
-        last = str(row.get("last_occurrence") or "").strip() or None
+        first = clean_str(row.get("first_occurrence")) or None
+        last = clean_str(row.get("last_occurrence")) or None
 
         return {
             "o_id": person_info["o_id"],
             "title": person_info["title"],
-            "prenom": str(row.get(prenom_col) or "").strip() if prenom_col else "",
-            "nom": str(row.get(nom_col) or "").strip() if nom_col else "",
-            "genre": str(row.get(genre_col) or "").strip() if genre_col else "",
+            "prenom": clean_str(row.get(prenom_col)) if prenom_col else "",
+            "nom": clean_str(row.get(nom_col)) if nom_col else "",
+            "genre": clean_str(row.get(genre_col)) if genre_col else "",
             "countries": countries,
             "first_occurrence": first,
             "last_occurrence": last,

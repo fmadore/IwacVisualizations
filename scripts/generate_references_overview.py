@@ -40,9 +40,12 @@ Payload shape (top-level keys):
                                  OCR_is_public count + word totals +
                                  per-type OCR coverage. The denominators
                                  for every semantic panel below.
-    topics                     — LDA topic distribution **per model**:
-                                 {models: [{model, language, n_docs,
-                                 n_topics, topics: [...]}]}. references
+    topics                     — LDA topic mixtures (lda_topic_topk)
+                                 **per model**: {models: [{model,
+                                 language, n_docs, n_topics,
+                                 captured_mass, mean_dominant_prob,
+                                 topics: [{topic_id, label, mass, share,
+                                 docs, dominant_count, items}]}]}. references
                                  is modelled twice (French + English)
                                  over the same lda_* columns, so the
                                  grouping key is (lda_model_name,
@@ -80,7 +83,6 @@ import argparse
 import hashlib
 import logging
 import os
-import re
 from collections import Counter, defaultdict
 from itertools import combinations
 from pathlib import Path
@@ -101,10 +103,12 @@ from iwac_utils import (
     clean_values,
     create_metadata_block,
     extract_year,
+    is_public_flag,
     lda_topic_id,
     load_dataset_safe,
     normalize_location_name,
     parse_pipe_separated,
+    parse_topk,
     reference_type,
     save_json,
     top_n_pipe,
@@ -151,7 +155,7 @@ DEFAULT_SUBJECT_NETWORK_MIN_WEIGHT = 1
 PROVENANCE_PUBLICATION_LIMIT = 50
 PROVENANCE_COLUMNS = ("provenance", "Provenance", "place", "Place", "lieu", "Lieu")
 
-# Representative references kept per LDA topic (highest lda_topic_prob).
+# Representative references kept per LDA topic (highest share of that topic).
 TOPIC_ITEMS_PER_TOPIC = 5
 
 # The references' vector column. Since 2026-10-13 it embeds title +
@@ -374,7 +378,7 @@ def compute_fulltext_coverage(rows: pd.DataFrame) -> Dict[str, Any]:
 
     public_content = 0
     if public_flags is not None:
-        public_content = int(sum(1 for v in public_flags if bool(v) is True))
+        public_content = int(sum(1 for v in public_flags if is_public_flag(v)))
 
     word_values: List[int] = []
     if words is not None:
@@ -416,85 +420,128 @@ def compute_fulltext_coverage(rows: pd.DataFrame) -> Dict[str, Any]:
 
 
 def compute_topics(rows: pd.DataFrame, items_per_topic: int) -> Dict[str, Any]:
-    """LDA topic distribution of the references, grouped per model.
+    """LDA topic **mixtures** of the references, grouped per model.
 
-    **The grouping key is ``(lda_model_name, lda_topic_id)``, never the
-    topic id alone.** Unlike ``articles`` — one French model, so its ids
-    are globally meaningful — ``references`` is topic-modelled twice,
-    once over the French texts and once over the English ones, and both
-    write the *same* ``lda_topic_*`` columns. The model names are opaque
-    bundle identities (``lda-legacy-sha256:…``) since 2026-10, so the
-    panel's language comes from the rows (``_model_language``). Topic 3 therefore exists twice with
-    unrelated meanings, and aggregating on the id would silently merge a
-    French topic with an English one into a single nonsense bucket.
+    **This reads ``lda_topic_topk``, not only the dominant topic.**
+    References are long documents (books, theses, articles) and the model
+    rarely gives one topic most of a reference: mean ``lda_topic_prob`` is
+    about 0.6, and the top three topics carry about 0.88 of the mass
+    (2026-11). Grouping on the dominant topic alone threw away close to
+    half of what the model says. Every topic in a reference's top-k scores
+    its own share, as on the periodicals panel
+    (``generate_periodicals_overview.compute_topics``).
 
-    Rows in the ``-1`` outlier bucket, or with no topic at all (no
-    extracted text), are excluded; the coverage panel reports how many
-    that is.
+    Per topic, three quantities kept apart:
+
+    ``mass`` / ``share``   summed probability mass, and that sum over the
+                           model's modelled references: how much of the
+                           corpus's attention went to this topic. The
+                           ranking key. **Not renormalised**: only the top
+                           k=3 are on the Hub, so a model's shares sum to
+                           its ``captured_mass``, below 1.0 (see
+                           ``iwac_utils.aggregate_prevalence`` for why).
+    ``docs``               references carrying the topic anywhere in
+                           their top-k.
+    ``dominant_count``     references where it is the single best label.
+
+    **The grouping key is ``(lda_model_name, topic id)``, never the id
+    alone.** ``references`` is topic-modelled twice, once over the French
+    texts and once over the English ones, and both write the *same*
+    ``lda_topic_*`` columns. The model names are opaque bundle identities
+    (``lda-legacy-sha256:…``) since 2026-10, so the panel's language comes
+    from the rows (``_model_language``). Topic 3 therefore exists twice
+    with unrelated meanings.
+
+    A row whose ``lda_topic_topk`` is empty but whose dominant topic is set
+    (a snapshot predating the mixture column) contributes its dominant
+    topic at ``lda_topic_prob`` (none on the 2026-11 mirror: every modelled
+    reference carries its mixture). Rows with no topic at all (no extracted
+    text) are excluded; the coverage panel reports how many that is.
+    ``items`` are a topic's most representative references, ranked by the
+    topic's share in each (``prob``), so a reference where it runs a strong
+    second can surface.
     """
-    if "lda_topic_id" not in rows.columns:
+    if "lda_topic_id" not in rows.columns and "lda_topic_topk" not in rows.columns:
         return {"models": []}
 
     has_model_column = "lda_model_name" in rows.columns
+    has_topk = "lda_topic_topk" in rows.columns
 
     # model → topic_id → accumulator
     models: Dict[str, Dict[int, Dict[str, Any]]] = defaultdict(dict)
     model_totals: Counter = Counter()
+    model_mass: Dict[str, float] = defaultdict(float)
+    model_dominant_probs: Dict[str, List[float]] = defaultdict(list)
     model_languages: Dict[str, Counter] = defaultdict(Counter)
+    labels: Dict[Tuple[str, int], str] = {}
 
     for position, (_, row) in enumerate(rows.iterrows()):
-        topic_id = lda_topic_id(row.get("lda_topic_id"))
-        if topic_id is None:
+        dominant_id = lda_topic_id(row.get("lda_topic_id"))
+        prob = _topic_prob(row.get("lda_topic_prob"))
+        pairs = parse_topk(row.get("lda_topic_topk")) if has_topk else []
+        if not pairs and dominant_id is not None:
+            # No probability either: the row still counts as modelled and
+            # for docs / dominant_count, with no mass to add.
+            pairs = [(dominant_id, prob if prob is not None else 0.0)]
+        if not pairs:
             continue
         model_name = clean_known_str(row.get("lda_model_name")) if has_model_column else ""
         model_name = model_name or "unknown"
 
-        bucket = models[model_name].setdefault(
-            topic_id,
-            {"topic_id": topic_id, "label": "", "count": 0, "prob_sum": 0.0, "items": []},
-        )
-        bucket["count"] += 1
         model_totals[model_name] += 1
+        if prob is not None and dominant_id is not None:
+            model_dominant_probs[model_name].append(prob)
         for language in set(clean_values(parse_pipe_separated(row.get("language")))):
             model_languages[model_name][language] += 1
 
+        # lda_topic_label rides on the dominant assignment, so a topic that
+        # never wins a reference arrives without one.
         label = clean_known_str(row.get("lda_topic_label"))
-        if label and not bucket["label"]:
-            bucket["label"] = label
-
-        prob = _topic_prob(row.get("lda_topic_prob"))
-        if prob is not None:
-            bucket["prob_sum"] += prob
+        if label and dominant_id is not None:
+            labels.setdefault((model_name, dominant_id), label)
 
         record = _publication_record(row, position)
-        record["prob"] = round(prob, 4) if prob is not None else None
-        bucket["items"].append(record)
+        for topic_id, topic_prob in pairs:
+            bucket = models[model_name].setdefault(
+                topic_id,
+                {"topic_id": topic_id, "mass": 0.0, "docs": 0, "dominant": 0, "items": []},
+            )
+            bucket["mass"] += topic_prob
+            bucket["docs"] += 1
+            model_mass[model_name] += topic_prob
+            if topic_id == dominant_id:
+                bucket["dominant"] += 1
+            bucket["items"].append({**record, "prob": round(topic_prob, 4)})
 
     out_models: List[Dict[str, Any]] = []
     for model_name, topics in models.items():
         n_docs = model_totals[model_name]
         topic_list: List[Dict[str, Any]] = []
         for bucket in topics.values():
-            items = sorted(
-                bucket["items"],
-                key=lambda entry: (entry.get("prob") is None, -(entry.get("prob") or 0.0)),
-            )[:items_per_topic]
+            items = sorted(bucket["items"], key=lambda entry: -entry["prob"])[:items_per_topic]
             topic_list.append({
-                "topic_id":  bucket["topic_id"],
-                "label":     bucket["label"],
-                "words":     [w for w in re.split(r"[,\s]+", bucket["label"]) if w][:10],
-                "count":     bucket["count"],
-                "share":     round(bucket["count"] / n_docs, 4) if n_docs else 0.0,
-                "mean_prob": round(bucket["prob_sum"] / bucket["count"], 4) if bucket["count"] else None,
-                "items":     items,
+                "topic_id":       bucket["topic_id"],
+                "label":          labels.get((model_name, bucket["topic_id"]), ""),
+                "mass":           round(bucket["mass"], 4),
+                "share":          round(bucket["mass"] / n_docs, 4) if n_docs else 0.0,
+                "docs":           bucket["docs"],
+                "dominant_count": bucket["dominant"],
+                "items":          items,
             })
-        topic_list.sort(key=lambda entry: (-entry["count"], entry["topic_id"]))
+        topic_list.sort(key=lambda entry: (-entry["mass"], entry["topic_id"]))
+        dominant_probs = model_dominant_probs[model_name]
         out_models.append({
-            "model":    model_name,
-            "language": _model_language(model_languages[model_name], n_docs),
-            "n_docs":   n_docs,
-            "n_topics": len(topic_list),
-            "topics":   topic_list,
+            "model":              model_name,
+            "language":           _model_language(model_languages[model_name], n_docs),
+            "n_docs":             n_docs,
+            "n_topics":           len(topic_list),
+            # The shortfall the un-normalised shares leave, and the number
+            # that makes the mixture reading necessary: both stated.
+            "captured_mass":      round(model_mass[model_name] / n_docs, 4) if n_docs else None,
+            "mean_dominant_prob": (
+                round(sum(dominant_probs) / len(dominant_probs), 4) if dominant_probs else None
+            ),
+            "topics":             topic_list,
         })
 
     # Largest corpus first, so the French model leads on a French-majority

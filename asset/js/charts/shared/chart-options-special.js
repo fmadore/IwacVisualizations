@@ -1721,6 +1721,14 @@
      *   yLabelWidth — truncation width for long y labels (default 140)
      *   cellLabels — render each non-zero value inside its cell (small
      *     square matrices only; the default off suits dense year axes)
+     *   showZero — with cellLabels, label every finite value, zero and
+     *     negative included. Off by default, which is right for a count
+     *     cross-tab (an empty cell is no finding and an unlabelled one reads
+     *     faster), and wrong for a statistic such as Cohen's kappa, where 0
+     *     (chance agreement) and below (worse than chance) are the findings.
+     *     Pair it with a `visualMin` below zero and a three-stop `ramp` whose
+     *     middle stop is the neutral surface, so 0 paints neutral and the
+     *     two signs paint apart instead of clamping onto the lowest stop
      *   cellBorder — 1px surface-colored separator between cells
      *   xLabelRotate — rotate the x labels (deg) and force interval 0,
      *     for term axes where every label must stay readable
@@ -1816,7 +1824,7 @@
                     show: true,
                     formatter: function (p) {
                         var v = p.value && p.value[2];
-                        if (!(v > 0)) return '';
+                        if (opts.showZero ? !(typeof v === 'number' && isFinite(v)) : !(v > 0)) return '';
                         if (!richInks) return fmt(v);
                         var fill = (typeof p.color === 'string' && p.color) || cellFill(v);
                         var ink = inkOn(fill);

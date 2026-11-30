@@ -21,6 +21,8 @@ Functions:
 - parse_coordinates: Parse "lat, lng" or "lat lng" strings (or tuple/list)
 - normalize_location_name: The one name-matching key (NFC, case, whitespace)
 - build_entity_index: The index subset as name / id / coordinate lookups
+- resolve_linked / resolve_linked_pairs: A linked cell's index entities,
+  through its ``*_ids`` companion first (``linked_cells`` pairs them up)
 - place_country_resolver: Place title -> the IWAC country it lies in
   (the ``Partie de`` walk), never the countries it is mentioned in
 - compute_top_entities: Entities ranked by subject + place tag memberships
@@ -62,6 +64,7 @@ from pathlib import Path
 from typing import Any, Dict, Iterable, List, Optional, Tuple
 
 try:
+    import numpy as np
     import pandas as pd
 except ImportError:
     raise ImportError(
@@ -370,6 +373,112 @@ def build_entity_index(
     return entity_lookup, id_to_entity, lieux
 
 
+def ids_column(field: str) -> str:
+    """The id companion of a linked label column (``subject`` → ``subject_ids``)."""
+    return f"{field}_ids"
+
+
+def linked_cells(df: Any, field: Optional[str]) -> List[Tuple[Any, Any]]:
+    """``(label_cell, ids_cell)`` per row of ``df`` for one linked field.
+
+    Either side is ``None`` where the frame lacks that column (a frame old
+    enough to have no ``*_ids``, or a projection that left one out), so the
+    pairs feed :func:`resolve_linked` / :func:`resolve_linked_pairs`
+    unchanged whatever the frame carries.
+    """
+    n = len(df)
+    if not field:
+        return [(None, None)] * n
+    labels = df[field].tolist() if field in df.columns else [None] * n
+    id_col = ids_column(field)
+    ids = df[id_col].tolist() if id_col in df.columns else [None] * n
+    return list(zip(labels, ids))
+
+
+def _cell_ids(ids_cell: Any) -> List[int]:
+    out: List[int] = []
+    for raw in parse_pipe_separated(ids_cell):
+        try:
+            out.append(int(raw))
+        except (TypeError, ValueError):
+            continue
+    return out
+
+
+def resolve_linked_pairs(
+    labels_cell: Any,
+    ids_cell: Any,
+    entity_lookup: Dict[str, Dict[str, Any]],
+    id_to_entity: Dict[int, Dict[str, Any]],
+) -> List[Tuple[str, Optional[Dict[str, Any]]]]:
+    """Each value of one linked cell with the index entity it links to.
+
+    **Ids first.** ``subject_ids`` / ``spatial_ids`` / ``author_ids`` … hold
+    the Omeka ids of the linked items, so a value resolves through
+    ``id_to_entity`` and two authorities sharing a title stay apart. An id
+    that is not in ``id_to_entity`` resolves to ``None``: a classless stub
+    outside the ``index`` subset, a placeholder record, or a type the
+    caller's index left out. It is **never** re-matched by its label, which
+    would hand the stub's items to whichever record happens to share its
+    title.
+
+    **Title only where the row has no ids** — a row whose values are all
+    free-text literals, or a frame too old to carry the companion. Then
+    each label goes through ``entity_lookup`` (``normalize_location_name``,
+    titles before aliases), the pre-id behaviour.
+
+    On the mirror (2026-11) the two columns align positionally whenever they
+    have the same length: the upload writes both from the same values, and
+    no label differed from its record's current title. They differ in
+    length only where a row mixes links with free-text literals (the ids
+    list then omits the literals and keeps the order). For those rows a
+    label is paired with the linked entity whose title it names, and the
+    remaining labels are literals (``None``).
+
+    Returns ``[(label, info-or-None), …]`` in the cell's order, duplicates
+    kept.
+    """
+    labels = parse_pipe_separated(labels_cell)
+    ids = _cell_ids(ids_cell)
+    if not ids:
+        return [(label, entity_lookup.get(normalize_location_name(label))) for label in labels]
+    if len(ids) == len(labels):
+        return [(label, id_to_entity.get(o_id)) for label, o_id in zip(labels, ids)]
+
+    pending = [info for info in (id_to_entity.get(o_id) for o_id in ids) if info is not None]
+    pairs: List[Tuple[str, Optional[Dict[str, Any]]]] = []
+    for label in labels:
+        key = normalize_location_name(label)
+        match = next(
+            (info for info in pending if normalize_location_name(info["title"]) == key), None,
+        )
+        if match is not None:
+            pending.remove(match)
+        pairs.append((label, match))
+    # A linked id whose label the cell does not carry still links the item.
+    pairs.extend((info["title"], info) for info in pending)
+    return pairs
+
+
+def resolve_linked(
+    labels_cell: Any,
+    ids_cell: Any,
+    entity_lookup: Dict[str, Dict[str, Any]],
+    id_to_entity: Dict[int, Dict[str, Any]],
+) -> List[Dict[str, Any]]:
+    """The index entities one linked cell points at, ids first.
+
+    :func:`resolve_linked_pairs` without the unmatched values: encounter
+    order, duplicates kept (callers that count an item once per entity
+    dedupe on ``o_id``).
+    """
+    return [
+        info
+        for _, info in resolve_linked_pairs(labels_cell, ids_cell, entity_lookup, id_to_entity)
+        if info is not None
+    ]
+
+
 # =============================================================================
 # Top entities by tag membership
 # =============================================================================
@@ -389,11 +498,10 @@ def compute_top_entities(
     """Top ``top_n`` index entries per type, ranked by tagged items.
 
     ``frequency`` is the number of content items whose ``subject`` or
-    ``spatial`` field names the entry — tag membership: each cell is
-    pipe-split and stripped, and a value matches an ``index.Titre`` as a
-    whole (``normalize_location_name`` on both sides), never as a
-    substring. An item counts once per entry however many of its fields
-    carry it.
+    ``spatial`` field links the entry — tag membership through the
+    ``*_ids`` companions (:func:`resolve_linked`), with a whole-value
+    ``index.Titre`` match only on rows that carry no ids. An item counts
+    once per entry however many of its fields carry it.
 
     Not ``index.frequency``: that column counts every role an entity plays
     (``author``, ``creator``, ``publisher`` …), so a journalist ranked on
@@ -429,7 +537,7 @@ def compute_top_entities(
     for df in frame_list:
         if df is None or df.empty:
             continue
-        columns = [df[f].tolist() for f in tag_fields if f in df.columns]
+        columns = [linked_cells(df, f) for f in tag_fields if f in df.columns]
         if not columns:
             continue
         n = len(df)
@@ -439,10 +547,9 @@ def compute_top_entities(
         for i in range(n):
             matched = set()
             for column in columns:
-                for tag in parse_pipe_separated(column[i]):
-                    info = lookup.get(normalize_location_name(tag))
-                    if info is not None:
-                        matched.add(info["o_id"])
+                labels, ids = column[i]
+                for info in resolve_linked(labels, ids, lookup, by_id):
+                    matched.add(info["o_id"])
             if not matched:
                 continue
             date = clean_str(dates[i])[:10]
@@ -654,12 +761,108 @@ def strict_loads() -> bool:
     return _STRICT_LOADS
 
 
+# =============================================================================
+# Public projection (issue #55)
+# =============================================================================
+#
+# The generators read the PRIVATE mirror, whose rows carry two visibility
+# columns the public dataset applies and drops: ``item_is_public`` (the Omeka
+# item's own flag) and ``private_fields`` (the flat columns of this row built
+# from an Omeka value that is private). Every output under asset/data is
+# world-readable, so the loader applies the same projection once, for every
+# generator, instead of each one remembering to (only On This Day did).
+
+#: The two per-row visibility columns. The loader reads them alongside any
+#: column projection and drops them again unless the caller asked for them.
+VISIBILITY_COLUMNS: Tuple[str, ...] = ("item_is_public", "private_fields")
+
+#: Content columns are NOT blanked when ``private_fields`` names them: the
+#: generators use private full text for aggregate output (word frequencies,
+#: keyness, embeddings neighbours), which is accepted, and every verbatim use
+#: is gated per row on ``OCR_is_public``. Naming ``OCR`` there sets that flag
+#: False instead, so the gate closes even if the two ever disagree upstream.
+CONTENT_COLUMNS = frozenset({"OCR", "lemma_text", "lemma_nostop"})
+
+_PROJECTION_WARNED: set = set()
+
+
+def private_field_set(value: Any) -> set:
+    """A ``private_fields`` cell (numpy array, list, pipe string or empty) as a set."""
+    if value is None or isinstance(value, float):
+        return set()
+    if isinstance(value, str):
+        return set(parse_pipe_separated(value))
+    try:
+        return {clean_str(v) for v in value if clean_str(v)}
+    except TypeError:
+        return set()
+
+
+def apply_public_projection(df: pd.DataFrame, subset: str = "") -> pd.DataFrame:
+    """Drop non-public rows and blank private cells, as the public dataset does.
+
+    * A row whose ``item_is_public`` is not a real True is dropped (fails
+      closed: a null flag is not a permission). Upstream's
+      ``references --stale-rows keep`` marks rows that left Omeka this way so
+      they are never republished; dropping them here keeps that promise.
+    * Each column named in a row's ``private_fields`` is blanked on that row
+      (``""`` for text columns, null otherwise), except the content columns.
+    * ``"OCR"`` in ``private_fields`` forces ``OCR_is_public`` to False.
+
+    A frame without the visibility columns (an old subset, a test fixture) is
+    returned unfiltered, with a warning once per subset.
+    """
+    if df is None or df.empty:
+        return df
+    absent = [c for c in VISIBILITY_COLUMNS if c not in df.columns]
+    if absent and subset not in _PROJECTION_WARNED:
+        _PROJECTION_WARNED.add(subset)
+        logging.getLogger(__name__).warning(
+            "Subset '%s' carries no %s: its rows cannot be checked against "
+            "the public projection.", subset or "?", ", ".join(absent))
+
+    if "item_is_public" in df.columns:
+        keep = df["item_is_public"].map(is_public_flag).astype(bool)
+        if not keep.all():
+            logging.getLogger(__name__).info(
+                "Subset '%s': dropped %d non-public row(s)", subset, int((~keep).sum()))
+            df = df[keep.to_numpy()]
+
+    if "private_fields" not in df.columns:
+        return df
+    rows_by_column: Dict[str, List[int]] = {}
+    for pos, cell in enumerate(df["private_fields"].to_numpy()):
+        for column in private_field_set(cell):
+            rows_by_column.setdefault(column, []).append(pos)
+    if not rows_by_column:
+        return df
+
+    df = df.copy(deep=False)       # copy-on-write: only blanked columns copy
+    for column, positions in rows_by_column.items():
+        if column in VISIBILITY_COLUMNS:
+            continue
+        target = "OCR_is_public" if column == "OCR" else column
+        if (column in CONTENT_COLUMNS and column != "OCR") or target not in df.columns:
+            continue
+        hit = np.zeros(len(df), dtype=bool)
+        hit[positions] = True
+        series = df[target]
+        if target == "OCR_is_public":
+            df[target] = series.mask(hit, False)
+        elif pd.api.types.is_string_dtype(series) or series.dtype == object:
+            df[target] = series.mask(hit, "")
+        else:
+            df[target] = series.mask(hit)      # the dtype's own null
+    return df
+
+
 def load_dataset_safe(
     config_name: str,
     repo_id: str = DATASET_ID,
     token: Optional[str] = None,
     columns: Optional[List[str]] = None,
     required: bool = False,
+    raw: bool = False,
 ) -> Optional[pd.DataFrame]:
     """
     Load a HuggingFace dataset subset with error handling.
@@ -681,6 +884,15 @@ def load_dataset_safe(
             whole output rests on one subset has nothing sensible to write
             without it — ``generate_wordcloud`` used to write an EMPTY payload
             and exit 0 in that case, which CI would then have published.
+        raw: Skip the public projection (:func:`apply_public_projection`):
+            keep non-public rows and private cells. Only for callers whose
+            output is counts about the mirror itself, never its values
+            (``generate_corpus_health``, ``run_all.privacy_evidence``).
+
+    The projection is applied here, on every call, and never below: the
+    frame store caches the raw frame, so a raw caller and a projected one
+    share one conversion. With ``columns``, the two visibility columns are
+    read alongside them and dropped again afterwards.
 
     Returns:
         Pandas DataFrame of the dataset, or None if loading fails and the
@@ -691,16 +903,26 @@ def load_dataset_safe(
         >>> df = load_dataset_safe("articles", columns=["o:id", "title", "pub_date"])
         >>> df = load_dataset_safe("index", repo_id="fmadore/islam-west-africa-collection")
     """
+    want = columns
+    if columns is not None and not raw:
+        want = list(columns) + [c for c in VISIBILITY_COLUMNS if c not in columns]
     store = _FRAME_STORE
     if store is not None:
-        return store.get(
+        frame = store.get(
             config_name, repo_id=repo_id, token=token,
-            columns=columns, required=required,
+            columns=want, required=required,
         )
-    return _load_subset_frame(
-        config_name, repo_id=repo_id, token=token,
-        columns=columns, required=required,
-    )
+    else:
+        frame = _load_subset_frame(
+            config_name, repo_id=repo_id, token=token,
+            columns=want, required=required,
+        )
+    if frame is None or raw:
+        return frame
+    frame = apply_public_projection(frame, config_name)
+    if columns is not None:
+        frame = frame[[c for c in columns if c in frame.columns]]
+    return frame
 
 
 def _load_subset_frame(
@@ -714,7 +936,8 @@ def _load_subset_frame(
 
     :func:`load_dataset_safe` is the door every generator uses; this is what
     is behind it when no :class:`iwac_frames.FrameStore` is installed, and
-    what the store itself calls on a miss.
+    what the store itself calls on a miss. It returns the RAW frame: the
+    public projection is the door's job.
     """
     logger = logging.getLogger(__name__)
     logger.info(f"Loading subset '{config_name}' from {repo_id}...")
@@ -728,7 +951,9 @@ def _load_subset_frame(
         data = dataset["train"]
         if columns:
             keep = [c for c in columns if c in data.column_names]
-            missing = sorted(set(columns) - set(keep))
+            # The visibility columns are asked for by the door itself; their
+            # absence is reported once by apply_public_projection.
+            missing = sorted(set(columns) - set(keep) - set(VISIBILITY_COLUMNS))
             if missing:
                 logger.warning(
                     f"Subset '{config_name}' lacks requested column(s): {missing}"

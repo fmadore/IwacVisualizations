@@ -293,7 +293,7 @@ IwacVisualizations/
 │   │   ├── omeka_boot.php
 │   │   ├── sync_form.php
 │   │   └── timeline.php
-│   ├── js/                              # 46 files — node:test units
+│   ├── js/                              # 47 files — node:test units
 │   ├── lib/
 │   │   ├── fake-items.php
 │   │   └── strict-errors.php
@@ -315,7 +315,9 @@ IwacVisualizations/
 │       ├── test_iwac_helpers.py
 │       ├── test_laicite_audit.py
 │       ├── test_laicite_methodology.py
+│       ├── test_linked_joins.py
 │       ├── test_on_this_day.py
+│       ├── test_public_projection.py
 │       ├── test_publication.py
 │       ├── test_sentiment_atlas.py
 │       └── test_timeline.py

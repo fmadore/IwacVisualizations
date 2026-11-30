@@ -14,7 +14,7 @@ When writing or modifying any Python that reads the HF dataset (anything under `
 
 - Verified per-subset schema (field names, types, `embedding_OCR` vs `embedding_tableOfContents`, the multi-model AI sentiment shape, `lda_topic_*` columns, etc.)
 - Conventions: pipe-separated multi-values, ISO dates, `lda_topic_id == -1` outliers, country canonicalization
-- Authority-record join pattern (`articles.subject` ↔ `index.Titre`)
+- Authority-record join pattern: the `*_ids` companions (`subject_ids`, `spatial_ids`, `author_ids`, …) ↔ `index.o:id`. Here that is `iwac_utils.resolve_linked` / `resolve_linked_pairs`, which fall back to the label ↔ `index.Titre` match only on a row with no ids; a label join merges homonyms and hands a classless stub's items to its namesake (issue #54, findings in [DATA_NOTES.md](DATA_NOTES.md)). A generator that projects columns must load the `*_ids` too.
 - Place geocoding via `index.Coordonnées`
 - Established TF-IDF entity co-occurrence formula and semantic kNN recipes
 - Omeka resource templates ↔ resource classes table (e.g. `articles` use template 8 and `publications` template 21 — classes 36 vs 60)

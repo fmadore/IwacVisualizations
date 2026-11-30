@@ -5,7 +5,7 @@ from __future__ import annotations
 from collections import Counter
 from typing import Any, Dict
 
-from iwac_utils import generate_timestamp, normalize_location_name
+from iwac_utils import generate_timestamp, resolve_linked_pairs
 
 
 
@@ -16,32 +16,34 @@ class PlacesMixin:
     def build_places(self) -> Dict[str, Any]:
         """Geocoded places tagged on dossier items (view 10).
 
-        Joins ``spatial`` (a pipe list of ``index.Titre`` values) against the
-        index's ``Lieux`` records that carry parseable ``Coordonnées``.
+        Joins ``spatial`` against the index's ``Lieux`` records that carry
+        parseable ``Coordonnées`` — through ``spatial_ids`` first, by title
+        only on an item without ids (``iwac_utils.resolve_linked_pairs``).
         Counted once per item, like the actors.
         """
         scans = self.scan_all()
-        by_name, _ = self._authority_index()
+        lookup, by_id, coords, _ = self._authority_index()
         stats: Dict[int, Dict[str, Any]] = {}
         unresolved: Counter = Counter()
 
         for s in scans:
             matched: Dict[int, Dict[str, Any]] = {}
-            for raw in s.spatial:
-                record = by_name.get(normalize_location_name(raw))
+            for raw, record in resolve_linked_pairs(
+                s.spatial, s.spatial_ids, lookup, by_id,
+            ):
                 if record is None:
                     unresolved[raw] += 1
                     continue
-                if record["type"] == "Lieux" and record["coords"]:
+                if record["type"] == "Lieux" and record["o_id"] in coords:
                     matched[record["o_id"]] = record
             for o_id, record in matched.items():
                 st = stats.get(o_id)
                 if st is None:
                     st = stats[o_id] = {
                         "o_id": o_id,
-                        "name": record["name"],
-                        "lat": record["coords"][0],
-                        "lng": record["coords"][1],
+                        "name": record["title"],
+                        "lat": coords[o_id][0],
+                        "lng": coords[o_id][1],
                         "items": 0,
                         "tagged": 0,
                         "by_frame": Counter(),

@@ -65,9 +65,9 @@ from iwac_utils import (
     iter_records,
     load_dataset_safe,
     normalize_country,
-    normalize_location_name,
     parse_pipe_separated,
     parse_standard_args,
+    resolve_linked_pairs,
     save_json,
     tokenize,
 )
@@ -170,6 +170,7 @@ class ArticleScan:
     counts: Dict[str, int] = field(default_factory=dict)
     tokens: Optional[Set[str]] = None
     spatial: Optional[List[str]] = None
+    spatial_ids: Optional[List[str]] = None
 
 
 # =============================================================================
@@ -215,7 +216,7 @@ class ScaryTermsGenerator:
     # The only columns the scan and its aggregations read. Without the
     # projection the 768-dim embedding and the raw OCR of every article were
     # converted to Python objects for nothing.
-    ARTICLE_COLUMNS = ["pub_date", "country", "spatial", "lemma_text", "lemma_nostop"]
+    ARTICLE_COLUMNS = ["pub_date", "country", "spatial", "spatial_ids", "lemma_text", "lemma_nostop"]
 
     def load(self) -> None:
         self.logger.info(f"Loading 'articles' subset from {self.repo_id}…")
@@ -299,6 +300,7 @@ class ScaryTermsGenerator:
                 }
                 if has_spatial:
                     rec.spatial = parse_pipe_separated(row.get("spatial"))
+                    rec.spatial_ids = parse_pipe_separated(row.get("spatial_ids"))
             scans.append(rec)
 
         hits = sum(1 for s in scans if s.counts)
@@ -645,7 +647,8 @@ class ScaryTermsGenerator:
         """Bubble-map aggregation: which geocoded places are tagged on
         articles containing scary terms.
 
-        Joins ``articles.spatial`` (pipe list of ``index.Titre`` values)
+        Joins ``articles.spatial`` (through ``spatial_ids``, by title only on
+        a row without ids — ``iwac_utils.resolve_linked_pairs``)
         against the ``index`` subset's ``Lieux`` authority records with
         parseable ``Coordonnées``. Alternative titles resolve to the same
         record. Per place: articles (once per article), per-family and
@@ -662,22 +665,16 @@ class ScaryTermsGenerator:
         # The shared places-only join (titles before aliases, so an alias
         # never shadows another place's canonical title), restricted to the
         # geocoded records.
-        lookup, _, coords = build_entity_index(index_df, types=["Lieux"])
-        name_to_place: Dict[str, Dict[str, Any]] = {}
-        places: Dict[int, Dict[str, Any]] = {}
-        for key, info in lookup.items():
-            o_id = info["o_id"]
-            if o_id not in coords:
-                continue
-            place = places.get(o_id)
-            if place is None:
-                place = places[o_id] = {
-                    "o_id": o_id,
-                    "name": info["title"],
-                    "lat": coords[o_id][0],
-                    "lng": coords[o_id][1],
-                }
-            name_to_place[key] = place
+        lookup, by_id, coords = build_entity_index(index_df, types=["Lieux"])
+        places: Dict[int, Dict[str, Any]] = {
+            o_id: {
+                "o_id": o_id,
+                "name": info["title"],
+                "lat": coords[o_id][0],
+                "lng": coords[o_id][1],
+            }
+            for o_id, info in by_id.items() if o_id in coords
+        }
 
         self.logger.info(f"Geocoded {len(places)} Lieux authority records")
 
@@ -689,8 +686,9 @@ class ScaryTermsGenerator:
                 continue
             # Resolve once per article; a place tagged twice still counts once.
             matched: Set[int] = set()
-            for raw in rec.spatial:
-                place = name_to_place.get(normalize_location_name(raw))
+            # spatial_ids first, the title only on a row without ids.
+            for raw, info in resolve_linked_pairs(rec.spatial, rec.spatial_ids, lookup, by_id):
+                place = places.get(info["o_id"]) if info is not None else None
                 if place is None:
                     unresolved[raw] += 1
                     continue

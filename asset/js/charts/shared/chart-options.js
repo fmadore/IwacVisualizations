@@ -289,6 +289,30 @@
     };
 
     /**
+     * A yearly mean with its count beside it, masked where the count is too
+     * small to stand for the year: a point under `min` becomes null, which a
+     * line series draws as a gap. Two of the module's trend lines plotted
+     * every year's mean however few items it averaged, so a year of three
+     * articles drew as confidently as one of three hundred (issue #56); the
+     * Sentiment Atlas's cross-model trend already left such points out.
+     * A missing count masks the point too: a mean nobody can weigh is not
+     * drawn as one.
+     *
+     * @param {Array<number|null>} values
+     * @param {Array<number>} counts  aligned with `values`
+     * @param {number} min            smallest count that is drawn
+     * @returns {Array<number|null>}
+     */
+    C.maskThinPoints = function (values, counts, min) {
+        var floor = Math.max(1, Number(min) || 1);
+        return (values || []).map(function (v, i) {
+            var n = counts ? counts[i] : null;
+            if (v == null || !isFinite(v)) return null;
+            return typeof n === 'number' && n >= floor ? v : null;
+        });
+    };
+
+    /**
      * Axis-trigger tooltip formatter for multi-series charts: a bold,
      * escaped axis-value header, then one line per series row, sorted by
      * value (desc by default) with empty rows dropped — so a 12-series

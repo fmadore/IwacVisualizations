@@ -261,8 +261,9 @@ python3 scripts/generate_collection_overview.py --minify     # compact JSON
   content subsets.
 - `top_entities` is `iwac_utils.compute_top_entities`, shared with the
   index overview: `frequency` is the number of content items (all six
-  subsets) whose `subject` or `spatial` field carries the entry — whole-value
-  tag membership against `index.Titre`, one count per item — and
+  subsets) whose `subject` or `spatial` field links the entry — tag
+  membership through `subject_ids` / `spatial_ids` (`resolve_linked`, the
+  title only on a row without ids), one count per item — and
   `first_occurrence` / `last_occurrence` / `countries` describe those same
   tagged items. It is deliberately NOT the index's precomputed `frequency`,
   which counts every role an entity plays (a journalist's is mostly bylines).
@@ -285,11 +286,12 @@ python3 scripts/generate_article_dashboards.py --top-k-related 20     # default
 **Workflow:**
 
 1. Load `articles` + `index` (articles carries the 768-dim `embedding_OCR` column)
-2. Build a normalized-name → entity lookup over `index` (same rules
-   as `generate_entity_dashboards.py` — NFC + lowercase, with
-   `Titre alternatif` aliases)
-3. For each article, resolve `subject` + `spatial` names to index
-   entity o_ids; record the inverted `entity → articles` map as a side-product
+2. Build the id → entity and normalized-name → entity lookups over
+   `index` (`build_entity_index`, the same pass as the entity dashboards)
+3. For each article, resolve `subject` + `spatial` to index entity o_ids
+   through `subject_ids` / `spatial_ids` (`resolve_linked`; the name only on
+   a row without ids); record the inverted `entity → articles` map as a
+   side-product
 4. **Semantic neighbours**: read upstream's `related_articles` (top 10 by
    `embedding_OCR` cosine, `"o:id:cosine|…"`) through
    `iwac_embeddings.parse_related`: the dataset's published ranking, by the
@@ -371,8 +373,9 @@ python3 scripts/generate_entity_networks.py --pairs "personnes-personnes,lieux-e
 **Workflow:**
 
 1. Reuse the `DashboardAggregator` loading + resolution pipeline
-   (index lookup with `Titre alternatif` aliases; per-item subject +
-   spatial references over articles / publications / references)
+   (`*_ids` → index o:id, the title with `Titre alternatif` aliases only on
+   a row without ids; per-item subject + spatial references over
+   articles / publications / references)
 2. **Global**: for each item and each configured type pair —
    cross-type (person↔org, events as connective tissue, subjects to
    every type) and the same-type pairs person↔person, org↔org,
@@ -409,8 +412,8 @@ from version 1). About 38 KB raw / 15 KB gzip per Gregorian day at the
 median, 71 KB / 24 KB at most; the Hijri files peak at 227 KB / 66 KB
 on `h/10-02`, the day after Eid al-Fitr. The two AI summaries are half of
 the bytes. The OCR excerpt is
-gated on `OCR_is_public` (fail closed), the other fields on the row's
-`private_fields`. `metadata.json` carries provenance, per-type counts and
+gated on `OCR_is_public` (fail closed); every other field arrives already
+projected by the loader (below). `metadata.json` carries provenance, per-type counts and
 `rich`, the day keys for a "random date" button. The module docstring
 documents every field, the privacy rules and the subject rule. Standard
 flags (`--repo`, `--output-dir`, `--minify/--no-minify`, `-v`) plus
@@ -421,9 +424,11 @@ flags (`--repo`, `--output-dir`, `--minify/--no-minify`, `-v`) plus
 Writes `asset/data/press-bylines.json` (~6 KB) for the Press Bylines page
 block: byline coverage summary, per-year signed/total counts, and the top
 `--top-n` (default 25) bylines with active span, top newspapers, frequent
-subjects, and the `Personnes` authority `o_id` where the name resolves
-(`Titre` + `Titre alternatif`, both sides through
-`normalize_location_name`). Extra flag: `--prolific-min` (default 10).
+subjects, and the `Personnes` authority `o_id` where `author_ids` links
+one (the name, `Titre` + `Titre alternatif`, only on a row without ids). A
+byline counts under its record, so namesakes stay apart; one linked to a
+classless stub or left as a literal counts under its name with `o_id: null`.
+Extra flag: `--prolific-min` (default 10).
 
 ### `generate_scary_terms.py` (extended — issues #2/#3/#4)
 
@@ -642,15 +647,16 @@ classic `"lat, lng"` form.
 
 | Function | What it does |
 |---|---|
-| `load_dataset_safe(config_name, repo_id, token)` | Fetch a HF subset as a pandas DataFrame. The heavyweight `datasets` client is imported only when this function is called; errors are logged and return `None`. |
+| `load_dataset_safe(config_name, repo_id, token, columns, required, raw)` | Fetch a HF subset as a pandas DataFrame. The heavyweight `datasets` client is imported only when this function is called; errors are logged and return `None`. Unless `raw=True`, the frame comes back with the **public projection** applied (`apply_public_projection`, issue #55): rows whose `item_is_public` is not a real True are dropped, every cell a row's `private_fields` names is blanked, and `"OCR"` there forces `OCR_is_public` to False (the content columns `OCR` / `lemma_*` stay, for aggregate use). `raw=True` is for counts about the mirror itself (`generate_corpus_health`, `run_all`'s privacy evidence); `validate_data.py --write-manifest` then refuses a published id of a non-public row or a string equal to a withheld cell. |
 | `canonical_country(name)` | Apply IWAC display overrides on top of `str.title()` — handles apostrophes ("Côte d'Ivoire") and accents. |
 | `canonicalize_country_field(value)` | `pandas.Series.apply()`-ready helper: maps a `country` cell to its canonical form, handling None/NaN, plain strings, and pipe-separated strings. Promoted from duplicates in 3 generators. |
 | `normalize_country(value, ...)` | Strip, title-case, handle `\|,;/` separators, `None` → `"Unknown"`. |
 | `first_country(value, *, skip_unknown=False)` | Canonical first country of a pipe-separated cell, `""` when that first segment is a placeholder (the dashboards' "where is it filed"); `skip_unknown=True` takes the first KNOWN one instead (keyness's "which corpus does it join"). |
 | `normalize_location_name(name)` | Unicode NFC + lowercase + strip + internal whitespace collapsed — THE key every name → index join matches on, on both sides. |
 | `build_entity_index(df, *, types, aliases, keep_row, on_entity)` | The index subset as `(name → entity, id → entity, Lieux id → (lat, lng))`. Titles are registered before aliases (an alias never shadows another record's title); `types` restricts the join (`["Lieux"]` for a places-only map). Every tag / byline / provenance join goes through it — four hand-written lookups used to normalise keys four ways. |
+| `resolve_linked(labels, ids, lookup, by_id)` / `resolve_linked_pairs(…)` / `linked_cells(df, field)` | THE authority join for a linked field (issue #54): each value resolves through its `*_ids` companion against `build_entity_index`'s id lookup, so homonyms stay apart and a link to a classless stub stays unlinked; the label goes through the name lookup only when the row's id cell is empty. Equal-length cells pair positionally; a shorter id list (links mixed with literals) pairs each id with the label naming it. `_pairs` keeps unmatched labels as `(label, None)`; `linked_cells` zips a frame's label and id columns (`None` where one is missing). |
 | `place_country_resolver(index_df)` | `country_of(place_title)` → the IWAC country the place lies IN, by walking `Partie de` (`resolve_focus_country`), or `None` outside the six. **Never use `index.countries[0]` for a place**: that column lists the countries whose press MENTIONS it. |
-| `compute_top_entities(index_df, frames, top_n)` | Top entities per type ranked by the content items whose `subject` / `spatial` fields carry them (whole-value tag membership, deduplicated per item) — not `index.frequency`, which counts bylines and every other role. Feeds both overview blocks' entity panels. |
+| `compute_top_entities(index_df, frames, top_n)` | Top entities per type ranked by the content items whose `subject` / `spatial` fields link them (`resolve_linked`, deduplicated per item) — not `index.frequency`, which counts bylines and every other role. Feeds both overview blocks' entity panels. |
 | `lda_topic_id(value)` | An `lda_topic_id` cell (float64) as an int topic id; `None` for NaN, garbage and every negative id (the articles' `-1` outliers). |
 | `dominant(counter, default=None)` | The most common key, ties broken by the smallest key — `most_common(1)` breaks ties on row order, so a newspaper's country could flip between regenerations. |
 | `extract_year(value, min_year, max_year)` | Pulls a 4-digit year from strings / datetimes / numbers with validation. |

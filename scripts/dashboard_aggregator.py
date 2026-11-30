@@ -75,13 +75,14 @@ from iwac_utils import (
     extract_year,
     find_column,
     first_country,
+    ids_column,
     iter_records,
     lda_topic_id,
     load_dataset_safe,
-    normalize_location_name,
-    parse_pipe_separated,
     present_sentiment_models,
     read_hijri_month,
+    resolve_linked,
+    resolve_linked_pairs,
     resolve_sentiment_columns,
     subjectivite_ordinal,
 )
@@ -457,10 +458,10 @@ class DashboardAggregator:
                 meta: Dict[str, Any] = {
                     "o_id": item_o_id,
                     "subset": subset,
-                    "title": str(row.get(title_col) or "").strip() if title_col else "",
-                    "pub_date": str(row.get(date_col) or "").strip() if date_col else "",
+                    "title": clean_str(row.get(title_col)) if title_col else "",
+                    "pub_date": clean_str(row.get(date_col)) if date_col else "",
                     "country": first_country(row.get(country_col)) if country_col else "",
-                    "newspaper": str(row.get(newspaper_col) or "").strip() if newspaper_col else "",
+                    "newspaper": clean_str(row.get(newspaper_col)) if newspaper_col else "",
                     "lda_label": (
                         clean_str(row.get(lda_label_col))
                         if lda_label_col and (
@@ -484,25 +485,28 @@ class DashboardAggregator:
                     )
                 self.items_meta[item_key] = meta
 
+                # Ids first (``*_ids`` → index o:id), the title only on a
+                # row that carries no ids — iwac_utils.resolve_linked.
                 roles: Dict[str, List[int]] = {role: [] for role in self.ROLE_FIELDS}
                 for role, col in role_cols.items():
                     if not col:
                         continue
-                    for name in parse_pipe_separated(row.get(col)):
-                        entity = self.entity_lookup.get(normalize_location_name(name))
-                        if entity:
-                            roles[role].append(entity["o_id"])
+                    for entity in resolve_linked(
+                        row.get(col), row.get(ids_column(col)),
+                        self.entity_lookup, self.id_to_entity,
+                    ):
+                        roles[role].append(entity["o_id"])
 
-                # Resolve spatial coverage names independently — these
-                # are place names, not entity references, but we look
-                # them up in the same name → entity index so subclasses
-                # can geocode them.
-                spatial_pairs: List[Tuple[str, Optional[Dict[str, Any]]]] = []
-                if spatial_col:
-                    for name in parse_pipe_separated(row.get(spatial_col)):
-                        spatial_pairs.append(
-                            (name, self.entity_lookup.get(normalize_location_name(name)))
-                        )
+                # Spatial coverage keeps every value, linked or not, so
+                # subclasses can list free-form names beside the geocoded
+                # ones; the entity half resolves the same way.
+                spatial_pairs: List[Tuple[str, Optional[Dict[str, Any]]]] = (
+                    resolve_linked_pairs(
+                        row.get(spatial_col), row.get(ids_column(spatial_col)),
+                        self.entity_lookup, self.id_to_entity,
+                    )
+                    if spatial_col else []
+                )
 
                 self._register_item(item_key, roles, spatial_pairs)
 

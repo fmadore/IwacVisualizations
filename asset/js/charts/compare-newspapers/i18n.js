@@ -28,8 +28,12 @@
         'Sentiment only on articles':    'Sentiment ratings cover articles only',
         'Places mentioned in each corpus, joined to the IWAC authority index. Bubble size scales with the number of items that tagged each place.':
             'Places mentioned in each corpus, matched against the IWAC authority index. The larger the bubble, the more items tagged that place.',
-        'Distribution of polarity and centrality in articles of each corpus, as rated by the AI models. The picker swaps the model; publications are not rated.':
-            'How polarity and centrality are distributed across the articles of each corpus, as rated by the AI models. Use the picker to change model; publications are not rated.',
+        'cmp_sentiment_desc': 'How polarity, centrality and subjectivity are distributed across the articles of each corpus, as rated by the AI models. Each bar is a share of the articles the selected model rated on that measure in that corpus, and both corpora share one scale, so selections of different sizes can be compared; hover a bar for its count. Subjectivity is the least reliable of the three: the models disagree on it far more than on the others, so read small differences with particular caution. Use the picker to change model; publications are not rated.',
+        'cmp_sentiment_share': '{pct} of rated articles ({count} articles)',
+        'cmp_sentiment_share_one': '{pct} of rated articles ({count} article)',
+        'cmp_sentiment_rated': '{count} articles rated on this measure',
+        'cmp_sentiment_rated_one': '{count} article rated on this measure',
+        'cmp_sentiment_share_col': 'Share of rated articles (%)',
         'Diverging A minus B':          'Difference: A minus B',
         'Single-newspaper corpus — no breakdown': 'Single-newspaper corpus: no breakdown',
     });
@@ -63,8 +67,12 @@
         'Places mentioned in each corpus, joined to the IWAC authority index. Bubble size scales with the number of items that tagged each place.':
             'Lieux mentionn\u00e9s dans chaque corpus, reli\u00e9s \u00e0 l\u2019index d\u2019autorit\u00e9 IWAC. La taille de la bulle est proportionnelle au nombre d\u2019articles o\u00f9 ce lieu est balis\u00e9.',
         'AI sentiment comparison':       'Comparaison des sentiments (IA)',
-        'Distribution of polarity and centrality in articles of each corpus, as rated by the AI models. The picker swaps the model; publications are not rated.':
-            'Distribution de la polarit\u00e9 et de la centralit\u00e9 des articles de chaque corpus, \u00e9valu\u00e9es par les mod\u00e8les d\u2019IA. Le s\u00e9lecteur change de mod\u00e8le\u00a0; les publications ne sont pas \u00e9valu\u00e9es.',
+        'cmp_sentiment_desc': 'Répartition de la polarité, de la centralité et de la subjectivité des articles de chaque corpus, évaluées par les modèles d’IA. Chaque barre représente une part des articles que le modèle sélectionné a évalués sur cette mesure dans ce corpus, et les deux corpus partagent la même échelle\u00a0: des sélections de tailles différentes restent comparables. Survolez une barre pour connaître son effectif. La subjectivité est la moins fiable des trois mesures\u00a0: les modèles divergent bien plus à son sujet que sur les autres, aussi les petits écarts demandent-ils une prudence particulière. Le sélecteur change de modèle\u202f; les publications ne sont pas évaluées.',
+        'cmp_sentiment_share': '{pct} des articles évalués ({count} articles)',
+        'cmp_sentiment_share_one': '{pct} des articles évalués ({count} article)',
+        'cmp_sentiment_rated': '{count} articles évalués sur cette mesure',
+        'cmp_sentiment_rated_one': '{count} article évalué sur cette mesure',
+        'cmp_sentiment_share_col': 'Part des articles évalués (%)',
         'Axis':                          'Axe',
         'Sentiment only on articles':    'Sentiments uniquement sur les articles',
         'Bubbles':                      'Bulles',

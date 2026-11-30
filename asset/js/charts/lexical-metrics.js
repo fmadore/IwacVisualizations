@@ -36,6 +36,14 @@
     // Ranking bars stay legible at the shared panel height with 15 rows.
     var TOP_N_NEWSPAPERS = 15;
 
+    // A year's mean is drawn only when at least this many articles were
+    // published that year (issue #56): 1961-1969 hold one to four articles
+    // each, and a mean of one text plotted on the same line as a mean of
+    // several hundred reads as the same kind of evidence. The bundle may
+    // name its own floor (`metadata.minArticlesPerYear`); 5 is the Sentiment
+    // Atlas's fallback minimum, so the two blocks mask alike.
+    var MIN_ARTICLES_PER_YEAR = 5;
+
     /* ----------------------------------------------------------------- */
     /*  Shared single-series trend line option                            */
     /* ----------------------------------------------------------------- */
@@ -46,14 +54,20 @@
      * and fonts come from the registered IWAC ECharts theme — no
      * literals here.
      *
+     * Straight segments with gaps, not a spline (issue #56): the means are
+     * yearly and uneven in weight, and `smooth: true` drew curvature
+     * between them that no year has. A year under `opts.min` articles is a
+     * gap; its tooltip says how few, and the table keeps its mean.
+     *
      * @param {Object} byYear  {years, count, <metric>} aligned arrays
      * @param {string} metricKey
-     * @param {Object} opts {metricLabel, valueName}
+     * @param {Object} opts {metricLabel, valueName, min}
      */
     function trendLineOption(byYear, metricKey, opts) {
         var years = byYear.years || [];
         var values = byYear[metricKey] || [];
         var counts = byYear.count || [];
+        var min = opts.min || MIN_ARTICLES_PER_YEAR;
         var dataZoom = C._dataZoom(years.length);
         var useZoom = dataZoom.length > 0;
 
@@ -66,10 +80,14 @@
                     if (!p) return '';
                     var i = p.dataIndex;
                     var lines = ['<strong>' + P.escapeHtml(p.axisValue) + '</strong>'];
-                    lines.push(opts.metricLabel + ': '
-                        + (p.value == null ? '—' : P.formatNumber(p.value)));
-                    if (counts[i] != null) {
-                        lines.push(P.t('Articles') + ': ' + P.formatNumber(counts[i]));
+                    if (p.value == null && values[i] != null) {
+                        lines.push(P.t('lexical.too_few', { count: counts[i] || 0, min: min }));
+                    } else {
+                        lines.push(opts.metricLabel + ': '
+                            + (p.value == null ? '—' : P.formatNumber(p.value)));
+                        if (counts[i] != null) {
+                            lines.push(P.t('Articles') + ': ' + P.formatNumber(counts[i]));
+                        }
                     }
                     return lines.join('<br>');
                 }
@@ -90,12 +108,27 @@
             dataZoom: dataZoom,
             series: [{
                 type: 'line',
-                smooth: true,
+                smooth: false,
+                connectNulls: false,
                 symbol: 'circle',
                 symbolSize: 4,
                 lineStyle: { width: 2 },
-                data: values
-            }]
+                data: C.maskThinPoints(values, counts, min)
+            }],
+            // Every year, masked or not, with its count: the gap is how the
+            // line is drawn, not a fact the table should hide.
+            iwacRows: function () {
+                return {
+                    columns: [
+                        { label: P.t('Year'), numeric: false },
+                        { label: opts.metricLabel, numeric: true },
+                        { label: P.t('Articles'), numeric: true }
+                    ],
+                    rows: years.map(function (y, i) {
+                        return [String(y), values[i] == null ? '' : values[i], counts[i] || 0];
+                    })
+                };
+            }
         };
     }
 
@@ -146,6 +179,7 @@
         var h = buildLayout(container, data.summary);
         var byYear = data.by_year || { years: [] };
         var minArticles = (data.metadata && data.metadata.minArticlesPerNewspaper) || 50;
+        var minPerYear = (data.metadata && data.metadata.minArticlesPerYear) || MIN_ARTICLES_PER_YEAR;
         var rankParams = { min: minArticles, top: TOP_N_NEWSPAPERS };
 
         // 1-3. The three trend lines.
@@ -176,7 +210,8 @@
             }
         ];
         trends.forEach(function (def) {
-            var panel = P.buildPanel(def.cls, P.t(def.title), P.t(def.desc));
+            var panel = P.buildPanel(def.cls, P.t(def.title),
+                P.t(def.desc) + ' ' + P.t('lexical.gap_note', { min: minPerYear }));
             h.grid.appendChild(panel.panel);
             if (!byYear.years || !byYear.years.length) {
                 panel.chart.appendChild(
@@ -186,7 +221,8 @@
             ns.registerChart(panel.chart, function (el, chart) {
                 chart.setOption(trendLineOption(byYear, def.metric, {
                     metricLabel: P.t(def.labelKey),
-                    valueName: def.valueName
+                    valueName: def.valueName,
+                    min: minPerYear
                 }));
             });
         });
@@ -219,6 +255,9 @@
             });
         });
     }
+
+    // The option builder, for tests/js (the block itself boots below).
+    ns.lexicalMetrics = { trendLineOption: trendLineOption };
 
     P.bootBlock({
         selector:       '.iwac-vis-lexical-metrics',

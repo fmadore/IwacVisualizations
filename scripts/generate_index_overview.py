@@ -57,7 +57,7 @@ import os
 import unicodedata
 from collections import Counter
 from pathlib import Path
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any, Dict, List, Optional
 
 import pandas as pd
 
@@ -71,12 +71,13 @@ from iwac_utils import (
     create_metadata_block,
     extract_year,
     find_column,
+    linked_cells,
     load_dataset_safe,
     normalize_location_name,
     parse_coordinates,
     parse_country_list,
-    parse_pipe_separated,
     place_country_resolver,
+    resolve_linked,
     save_json,
 )
 
@@ -326,9 +327,11 @@ def compute_place_mentions(
     places: List[Dict[str, Any]],
 ) -> List[Dict[str, Any]]:
     """Aggregate dct:spatial mentions across content subsets and
-    resolve each mention back to a place in ``places`` by normalized
-    title. Mentions that don't resolve to a known place authority are
-    dropped (no coordinates available for them).
+    resolve each mention back to a place in ``places`` — through
+    ``spatial_ids`` first, by normalized title only on a row that carries
+    no ids (``iwac_utils.resolve_linked_pairs``). Mentions that don't
+    resolve to a known place authority are dropped (no coordinates
+    available for them).
 
     Returns a sorted list of ``{ name, lat, lng, count }`` entries,
     usable as the per-mention bubble layer on the map.
@@ -336,27 +339,31 @@ def compute_place_mentions(
     if not places:
         return []
 
-    # Build a lookup from normalized title → (lat, lng, canonical title)
-    lookup: Dict[str, Tuple[float, float, str]] = {}
+    # The two lookups resolve_linked_pairs reads: o_id → place, and
+    # normalized title → place (first writer wins) for rows without ids.
+    by_id: Dict[int, Dict[str, Any]] = {}
+    by_name: Dict[str, Dict[str, Any]] = {}
     for p in places:
+        if p.get("o_id") is None:
+            continue
+        by_id.setdefault(p["o_id"], p)
         key = normalize_location_name(p["title"])
-        if key and key not in lookup:
-            lookup[key] = (p["lat"], p["lng"], p["title"])
+        if key:
+            by_name.setdefault(key, p)
 
     counts: Counter = Counter()
     for subset in CONTENT_SUBSETS:
         df = dataframes.get(subset)
         if df is None or df.empty or "spatial" not in df.columns:
             continue
-        for raw in df["spatial"]:
-            for name in parse_pipe_separated(raw):
-                key = normalize_location_name(name)
-                if key and key in lookup:
-                    counts[key] += 1
+        for labels, ids in linked_cells(df, "spatial"):
+            for place in resolve_linked(labels, ids, by_name, by_id):
+                counts[place["o_id"]] += 1
 
     rows: List[Dict[str, Any]] = []
-    for key, n in counts.most_common():
-        lat, lng, title = lookup[key]
+    for o_id, n in counts.most_common():
+        place = by_id[o_id]
+        lat, lng, title = place["lat"], place["lng"], place["title"]
         rows.append({
             "name": title,
             "lat": lat,

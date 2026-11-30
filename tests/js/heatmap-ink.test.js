@@ -58,6 +58,7 @@ function load(theme) {
     const tokens = {
         panelBg: TOKENS.values[theme]['--panel-bg'],
         primary: t['--primary'],
+        secondary: t['--secondary'],
         ink: t['--ink'],
         inkStrong: t['--ink-strong'],
         inkLight: t['--ink-light'],
@@ -155,5 +156,39 @@ for (const theme of ['light', 'dark']) {
         const onInk = labelInk(series, series.label.formatter({ value: [0, 0, 1], color: tokens.inkStrong }));
         assert.equal(onSurface, tokens.inkStrong);
         assert.equal(onInk, tokens.surface);
+    });
+    test(`showZero labels a kappa of 0 and below, legibly, on a signed ramp (${theme})`, () => {
+        // Issue #56: the agreement matrix hid every kappa <= 0, because the
+        // labels were written for count cross-tabs. With `showZero` and a
+        // -1..1 range, 0 sits on the neutral middle stop and a negative
+        // value paints towards the secondary, labelled like any other.
+        const { C, tokens } = load(theme);
+        const ramp = [tokens.secondary, tokens.surface, tokens.primary];
+        const values = [-1, -0.5, -0.12, 0, 0.26, 0.5, 1];
+        const cells = values.map((v, i) => [i, 0, v]);
+        const option = C.heatmapMatrix(
+            { xLabels: values.map(String), yLabels: ['row'], cells },
+            { cellLabels: true, showZero: true, ramp, visualMin: -1, visualMax: 1 });
+        assert.equal(option.visualMap.min, -1);
+        const series = option.series[0];
+        for (const cell of cells) {
+            const formatted = series.label.formatter({ value: cell });
+            assert.notEqual(formatted, '', `kappa ${cell[2]} is left unlabelled`);
+            const fill = lerp((cell[2] + 1) / 2, ramp);
+            const ratio = legibility(labelStyle(series, formatted), fill);
+            assert.ok(ratio >= 4.5, `kappa ${cell[2]} on ${fill} is ${ratio.toFixed(2)}:1`);
+        }
+        // A null cell is still blank: no value, no label.
+        assert.equal(series.label.formatter({ value: [0, 0, null] }), '');
+    });
+
+    test(`without showZero a count cross-tab still leaves its empty cells blank (${theme})`, () => {
+        const { C, tokens } = load(theme);
+        const option = C.heatmapMatrix(
+            { xLabels: ['a', 'b'], yLabels: ['row'], cells: [[0, 0, 0], [1, 0, 3]] },
+            { cellLabels: true, ramp: [tokens.surface, tokens.primary], visualMin: 0 });
+        const series = option.series[0];
+        assert.equal(series.label.formatter({ value: [0, 0, 0] }), '');
+        assert.notEqual(series.label.formatter({ value: [1, 0, 3] }), '');
     });
 }

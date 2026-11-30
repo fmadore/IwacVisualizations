@@ -28,7 +28,9 @@
             'lexical.np_rich_title':          'Newspapers by vocabulary diversity',
             'lexical.np_rich_desc':           'The {top} newspapers with the highest average vocabulary diversity (MATTR), among those with at least {min} articles. MATTR measures the proportion of different words in successive 50-word passages. Higher values indicate more varied vocabulary; only scored texts contribute to each average.',
             'lexical.axis_readability':       'Flesch score',
-            'lexical.axis_richness':          'MATTR'
+            'lexical.axis_richness':          'MATTR',
+            'lexical.gap_note':               'A year with fewer than {min} articles is left as a gap rather than drawn from a handful of texts.',
+            'lexical.too_few':                'Too few articles to show a mean ({count}; the minimum is {min})'
         });
         ns.addTranslations('fr', {
             'lexical.mean_readability':       'Lisibilité moyenne (Flesch)',
@@ -45,6 +47,8 @@
             'lexical.np_rich_title':          'Journaux selon la diversité du vocabulaire',
             'lexical.np_rich_desc':           'Les {top} journaux à la diversité moyenne du vocabulaire (MATTR) la plus élevée, parmi ceux comptant au moins {min} articles. Le MATTR mesure la proportion de mots différents dans des passages successifs de 50 mots. Une valeur élevée indique un vocabulaire plus varié\u202f; seuls les textes évalués contribuent à chaque moyenne.',
             'lexical.axis_readability':       'Score Flesch',
-            'lexical.axis_richness':          'MATTR'
+            'lexical.axis_richness':          'MATTR',
+            'lexical.gap_note':               'Une année comptant moins de {min} articles reste vide plutôt que d’être tracée à partir d’une poignée de textes.',
+            'lexical.too_few':                'Trop peu d’articles pour afficher une moyenne ({count}\u202f; le minimum est de {min})'
         });
 })();

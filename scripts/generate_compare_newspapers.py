@@ -70,11 +70,12 @@ from iwac_utils import (
     extract_year,
     find_column,
     is_unknown,
+    linked_cells,
     load_dataset_safe,
-    normalize_location_name,
     parse_pipe_separated,
     place_country_resolver,
     present_sentiment_models,
+    resolve_linked_pairs,
     resolve_sentiment_columns,
     save_json,
     subjectivite_ordinal,
@@ -207,6 +208,30 @@ def _count_pipe_field(series: pd.Series) -> Counter:
     return counter
 
 
+def _count_linked_field(
+    sub: pd.DataFrame, field: str, index: Optional[Tuple[Dict, Dict]],
+) -> Counter:
+    """Counter keyed ``(name, o_id-or-None)`` over one linked field.
+
+    A value resolves ids first (``iwac_utils.resolve_linked_pairs``: the
+    ``*_ids`` companion, the title only on a row without ids), so two
+    authorities that share a title stay two entries and a literal that
+    happens to spell a title is not linked. Unresolved values keep their
+    label with no o_id, as before; unknown markers are dropped.
+    """
+    counter: Counter = Counter()
+    if field not in sub.columns:
+        return counter
+    entity_lookup, id_to_entity = index or ({}, {})
+    for labels, ids in linked_cells(sub, field):
+        for label, info in resolve_linked_pairs(labels, ids, entity_lookup, id_to_entity):
+            if info is not None:
+                counter[(info["title"], info["o_id"])] += 1
+            elif not is_unknown(label):
+                counter[(label, None)] += 1
+    return counter
+
+
 def build_index_lookups(
     index_df: Optional[pd.DataFrame],
 ) -> Dict[str, Any]:
@@ -230,21 +255,31 @@ def build_index_lookups(
     first country whose press MENTIONS the place — which put most of the
     map's choropleth weight on Bénin whatever the place was.
     """
-    out: Dict[str, Dict[str, Any]] = {
+    out: Dict[str, Any] = {
         "subject_oid": {}, "place_oid": {}, "place_coords": {}, "place_country": {},
+        # The id-first join (``_count_linked_field``) and its by-id views.
+        "subject_index": ({}, {}), "place_index": ({}, {}),
+        "place_coords_by_id": {}, "place_country_by_id": {},
     }
     if index_df is None or index_df.empty:
         return out
     try:
-        subjects, _, _ = build_entity_index(
+        subjects, subject_ids, _ = build_entity_index(
             index_df, types=[t for t in ENTITY_TYPE_ORDER if t != "Lieux"],
         )
-        places, _, coords = build_entity_index(index_df, types=["Lieux"])
+        places, place_ids, coords = build_entity_index(index_df, types=["Lieux"])
     except RuntimeError:
         return out
     country_of = place_country_resolver(index_df)
 
     out["subject_oid"] = {key: info["o_id"] for key, info in subjects.items()}
+    out["subject_index"] = (subjects, subject_ids)
+    out["place_index"] = (places, place_ids)
+    out["place_coords_by_id"] = dict(coords)
+    for o_id, info in place_ids.items():
+        country = country_of(info["title"])
+        if country:
+            out["place_country_by_id"][o_id] = country
     for key, info in places.items():
         out["place_oid"][key] = info["o_id"]
         if info["o_id"] in coords:
@@ -346,30 +381,28 @@ def compute_corpus(
         "counts": [int(year_counts[y]) for y in years_sorted],
     }
 
-    subject_counter = _count_pipe_field(sub["subject"]) if "subject" in sub.columns else Counter()
-    spatial_counter = _count_pipe_field(sub["spatial"]) if "spatial" in sub.columns else Counter()
+    # Subject and place values are keyed (name, o_id-or-None), ids first.
+    subject_counter = _count_linked_field(sub, "subject", lookups.get("subject_index"))
+    spatial_counter = _count_linked_field(sub, "spatial", lookups.get("place_index"))
     language_counter = _count_pipe_field(sub["language"]) if "language" in sub.columns else Counter()
 
-    subject_oids = lookups.get("subject_oid") or {}
-    place_oids    = lookups.get("place_oid")     or {}
-    place_coords  = lookups.get("place_coords")  or {}
-    place_country = lookups.get("place_country") or {}
+    place_coords  = lookups.get("place_coords_by_id")  or {}
+    place_country = lookups.get("place_country_by_id") or {}
 
-    def top_list(counter: Counter, limit: int,
-                 name_to_oid: Optional[Dict[str, int]] = None) -> List[Dict[str, Any]]:
+    def top_linked(counter: Counter, limit: int) -> List[Dict[str, Any]]:
         result: List[Dict[str, Any]] = []
-        for n, c in counter.most_common(limit):
+        for (n, oid), c in counter.most_common(limit):
             entry: Dict[str, Any] = {"name": n, "count": int(c)}
-            if name_to_oid is not None:
-                oid = name_to_oid.get(normalize_location_name(n))
-                if oid is not None:
-                    entry["o_id"] = int(oid)
+            if oid is not None:
+                entry["o_id"] = int(oid)
             result.append(entry)
         return result
 
-    subjects = top_list(subject_counter, top_n, subject_oids)
-    spatial = top_list(spatial_counter, top_n, place_oids)
-    languages = top_list(language_counter, 10)
+    subjects = top_linked(subject_counter, top_n)
+    spatial = top_linked(spatial_counter, top_n)
+    languages = [
+        {"name": n, "count": int(c)} for n, c in language_counter.most_common(10)
+    ]
 
     # Geo points — every spatial tag that joins to a geocoded Lieux
     # authority record contributes a (lat, lng, count, o_id, country)
@@ -378,9 +411,8 @@ def compute_corpus(
     # place isn't an IWAC country drop out of the choropleth aggregation
     # but still appear as bubbles.
     geo_points: List[Dict[str, Any]] = []
-    for place_name, count in spatial_counter.most_common():
-        place_key = normalize_location_name(place_name)
-        coords = place_coords.get(place_key)
+    for (place_name, oid), count in spatial_counter.most_common():
+        coords = place_coords.get(oid) if oid is not None else None
         if coords is None:
             continue
         lat, lng = coords
@@ -390,16 +422,15 @@ def compute_corpus(
             "lat": float(lat),
             "lng": float(lng),
         }
-        oid = place_oids.get(place_key)
-        if oid is not None:
-            entry["o_id"] = int(oid)
+        entry["o_id"] = int(oid)
         # The country the place lies in, or no key at all outside the six.
-        country = place_country.get(place_key)
+        country = place_country.get(oid)
         if country:
             entry["country"] = country
         geo_points.append(entry)
 
     newspapers: List[Dict[str, Any]] = []
+    paper_counts: Counter = Counter()
     if scope == "country" and "newspaper" in sub.columns:
         # Break down contents by newspaper for a country-scope corpus.
         paper_counts = _count_pipe_field(sub["newspaper"])
@@ -434,7 +465,7 @@ def compute_corpus(
         "unique_subjects": len(subject_counter),
         "unique_spatial": len(spatial_counter),
         "unique_languages": len(language_counter),
-        "unique_newspapers": len(newspapers) if scope == "country" else 1,
+        "unique_newspapers": len(paper_counts) if scope == "country" else 1,
         "unique_geocoded_places": len(geo_points),
     }
     if top_country is not None:

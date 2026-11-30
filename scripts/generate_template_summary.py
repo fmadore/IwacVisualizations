@@ -120,7 +120,6 @@ from iwac_embeddings import EMBEDDING_COLUMNS as SUBSET_EMBEDDINGS
 from iwac_embeddings import RELATED_COLUMN, build_normalized_matrix, parse_related, top_k_cosine
 from iwac_utils import (
     add_standard_args,
-    DATASET_ID,
     clean_str,
     parse_standard_args,
     create_metadata_block,
@@ -564,7 +563,7 @@ def main() -> int:
 
     bundle = create_metadata_block(
         total_records=total_records,
-        data_source=DATASET_ID,
+        data_source=args.repo,
         subsets=list(subsets_out.keys()),
         # Per-subset totals so consumers (docs, tests, the block's own
         # copy) read a generated number instead of one frozen in prose.

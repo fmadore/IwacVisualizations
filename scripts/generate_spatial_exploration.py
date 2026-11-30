@@ -53,6 +53,7 @@ from iwac_utils import (
     IWAC_COUNTRIES,
     build_partie_de_lookup,
     canonical_country,
+    clean_str,
     create_metadata_block,
     find_column,
     load_dataset_safe,
@@ -120,10 +121,10 @@ def build_locations_and_pickers(index_df) -> Dict[str, Any]:
         o_id = _safe_int(row.get(id_col))
         if o_id <= 0:
             continue
-        entity_type = str(row.get(type_col) or "").strip()
+        entity_type = clean_str(row.get(type_col))
         if entity_type not in pickers:
             continue
-        title = str(row.get(title_col) or "").strip()
+        title = clean_str(row.get(title_col))
         if not title:
             continue
         freq = _safe_int(row.get(freq_col)) if freq_col else 0
@@ -371,8 +372,11 @@ def build_country_focus(
             ordered = {k: int(v) for k, v in sorted(unit_counts.items())}
             level_bounds = _combine_bounds(feature.get("_bounds") for feature in features)
             counts[country][level] = {
+                # Summed index ``frequency`` of the places in each unit, i.e.
+                # mentions. A distinct-article count would need the article
+                # rows here; the old ``countsArticles`` key was this same
+                # dict under a second name (map.js still falls back to it).
                 "countsMentions": ordered,
-                "countsArticles": ordered,
                 "matchedLocations": matched_locations,
                 "total": int(sum(ordered.values())),
                 "units": len(features),

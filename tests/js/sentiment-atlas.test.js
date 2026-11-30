@@ -22,6 +22,16 @@ const vm = require('node:vm');
 const ROOT = join(__dirname, '..', '..');
 const read = (file) => readFileSync(join(ROOT, 'asset', 'js', 'charts', 'sentiment-atlas', file), 'utf8');
 
+/** shared/chart-options.js run against stub panels, for its pure helpers. */
+function realChartOptions() {
+    const window = { IWACVis: { panels: { t: (k) => k, escapeHtml: String, formatNumber: String } } };
+    const context = { window, console };
+    vm.createContext(context);
+    vm.runInContext(readFileSync(join(ROOT, 'asset', 'js', 'charts', 'shared', 'chart-options.js'), 'utf8'),
+        context, { filename: 'chart-options.js' });
+    return window.IWACVis.chartOptions;
+}
+
 function load() {
     const ns = {
         panels: {
@@ -40,11 +50,17 @@ function load() {
             _legend: (o) => o || {},
             _percentAxisLabel: () => ({}),
             _valueAxisName: () => ({}),
+            // The real masking helper (shared/chart-options.js), not a copy.
+            maskThinPoints: realChartOptions().maskThinPoints,
+            // Records what the pair matrix asks the shared heatmap for.
+            heatmapMatrix: (data, opts) => ({ series: [{}], data, opts }),
         },
     };
+    ns.panels.itemUrl = (base, id) => `${base}/item/${id}`;
+    ns.panels.sentimentModelLabel = (key) => `label:${key}`;
     const context = { window: { IWACVis: ns }, console };
     vm.createContext(context);
-    for (const file of ['scales.js', 'compare.js', 'trends.js']) {
+    for (const file of ['scales.js', 'compare.js', 'trends.js', 'map.js']) {
         vm.runInContext(read(file), context, { filename: file });
     }
     return ns.sentimentAtlas;
@@ -176,4 +192,111 @@ test('decades sum the yearly counts before the share is taken', () => {
     const option = S.trendOption(data, { target: 'negative', period: 'year', cohort: 'common', min: 10 },
         models, () => '');
     assert.deepEqual(plain(option.series[2].data), [10, 30, null, null]);
+});
+
+/* ------------------------------------------------------------------ */
+/*  Issue #56: what the atlas's labels, lines and exports claim         */
+/* ------------------------------------------------------------------ */
+
+test('the dissent caption sizes its split example to the panel, in place of a fixed three–two', () => {
+    const S = load();
+    assert.equal(S.dissentSplitNote(6), 'sentiment.dissent_split:{"count":6,"major":4,"minor":2}');
+    assert.equal(S.dissentSplitNote(5), 'sentiment.dissent_split:{"count":5,"major":3,"minor":2}');
+    // Three models cannot split two against the rest: no sentence at all.
+    assert.equal(S.dissentSplitNote(3), '');
+    assert.equal(S.dissentSplitNote(0), '');
+});
+
+test('the dictionaries no longer name a five-model split', () => {
+    const registry = JSON.parse(readFileSync(join(ROOT, 'config', 'sentiment-models.json'), 'utf8'));
+    assert.ok(registry.active.length >= 4, 'the split sentence needs at least four models');
+    assert.doesNotMatch(read('i18n.js'), /three–two|trois contre deux/);
+});
+
+test('the trend minimum is the bundle’s, or 5 for a bundle without one', () => {
+    const S = load();
+    assert.equal(S.trendMinimum({ trends: { min_count: 20 } }), 20);
+    assert.equal(S.trendMinimum({}), 5);
+    assert.equal(S.trendMinimum(null), 5);
+});
+
+test('subjectivity by year draws straight segments and leaves thin years as gaps', () => {
+    const S = load();
+    const data = {
+        years: [2000, 2001, 2002, 2003],
+        trends: { min_count: 20 },
+        models: {
+            a: { subjectivity_by_year: { mean: [2.5, 3.9, 2.4, null], n: [120, 3, 20, 0] } },
+        },
+    };
+    const option = S.subjectivityOption(data, [{ key: 'a', label: 'A' }], () => '');
+    const line = option.series[0];
+    assert.equal(line.smooth, false, 'a spline overshoots between uneven yearly means');
+    assert.equal(line.connectNulls, false);
+    assert.deepEqual(plain(line.data), [2.5, null, 2.4, null]);
+
+    // The tooltip says why a point is missing; the table keeps every mean.
+    const tip = option.tooltip.formatter([{ axisValue: '2001', seriesIndex: 0, dataIndex: 1, value: null, marker: '', seriesName: 'A' }]);
+    assert.match(tip, /sentiment\.trend_too_few:\{"count":3\}/);
+    const table = plain(option.iwacRows());
+    assert.deepEqual(table.rows[1], ['2001', 3.9, 3]);
+    assert.deepEqual(table.rows[3], ['2003', '', 0]);
+});
+
+test('the kappa matrix labels zero, and runs below it only when a pair is negative', () => {
+    const S = load();
+    const models = [{ key: 'a', label: 'A' }, { key: 'b', label: 'B' }, { key: 'c', label: 'C' }];
+    function bundle(kappas) {
+        return {
+            reliability: {
+                polarity: {
+                    labels: ['x'],
+                    pairs: [
+                        { models: ['a', 'b'], n: 10, exact: 50, kappa: kappas[0] },
+                        { models: ['a', 'c'], n: 10, exact: 40, kappa: kappas[1] },
+                    ],
+                    panel: null,
+                },
+            },
+        };
+    }
+    const positive = S.pairMatrixOption(bundle([0.3, 0]), 'polarity', 'kappa', models);
+    assert.equal(positive.opts.showZero, true, 'a kappa of 0 is a finding, not an empty cell');
+    assert.equal(positive.opts.visualMin, 0);
+    assert.equal(positive.opts.ramp.length, 2);
+
+    const negative = S.pairMatrixOption(bundle([0.3, -0.12]), 'polarity', 'kappa', models);
+    assert.equal(negative.opts.visualMin, -1, 'a negative kappa must not clamp onto the colour of zero');
+    assert.equal(negative.opts.ramp.length, 3, 'zero sits on the neutral middle stop');
+    assert.ok(plain(negative.data.cells).some((c) => c.value[2] === -0.12));
+
+    // Exact agreement is a share of matching labels: no signed range, no zero labels.
+    const exact = S.pairMatrixOption(bundle([0.3, -0.12]), 'polarity', 'exact', models);
+    assert.equal(exact.opts.showZero, false);
+    assert.equal(exact.opts.visualMin, 0);
+});
+
+test('the places table carries the model’s mean rating and its rated count', () => {
+    const S = load();
+    const bundle = {
+        min_rated: 5,
+        places: [
+            { name: 'Cotonou', o_id: 7, n: 40 },
+            { name: 'Kano', o_id: 8, n: 3 },
+            { name: 'Nowhere', n: 0 },
+        ],
+        models: { m: { polarity: { n: [30, 2, 0], mean: [0.4567, -1, null] } } },
+    };
+    const table = plain(S.placeRows(bundle, { model: 'm', dim: 'polarity' }, '/s/x'));
+    assert.deepEqual(table.columns.map((c) => c.label), [
+        'Place', 'Articles',
+        'sentiment.map_col_mean:{"dimension":"Polarity","model":"label:m"}',
+        'sentiment.map_col_rated',
+    ]);
+    assert.deepEqual(table.rows, [
+        [{ text: 'Cotonou', href: '/s/x/item/7' }, 40, 0.46, 30],
+        // Under the map's threshold the bubble is grey; the table still
+        // gives the mean, beside the n that says how far to trust it.
+        [{ text: 'Kano', href: '/s/x/item/8' }, 3, -1, 2],
+    ]);
 });

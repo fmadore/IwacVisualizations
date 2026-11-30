@@ -283,3 +283,20 @@ test('no module ramp token mixes toward literal black or white', () => {
         .filter(([, line]) => /color-mix\([^;]*\b(?:black|white)\b/i.test(line));
     assert.deepEqual(offenders, [], 'mix toward --surface or --ink instead');
 });
+
+test('the table carries each grade once, with its true unsigned share, and the row n (issue #56)', () => {
+    const C = loadChartOptions();
+    const opt = build(C, { categoryName: 'Topic' });
+    assert.equal(typeof opt.iwacRows, 'function', 'the generic reader would export the plotting series');
+    const table = JSON.parse(JSON.stringify(opt.iwacRows()));
+    const labels = table.columns.map((c) => c.label);
+    assert.deepEqual(labels, ['Topic', ...SCALE.map((k) => `${k} (%)`), 'Articles']);
+    assert.equal(labels.filter((l) => l.startsWith(NEUTRAL)).length, 1, 'one Neutral column, not two halves');
+    // The empty row is not plotted, so it is not tabled either.
+    assert.equal(table.rows.length, 2);
+    assert.deepEqual(table.rows[0], ['positive row (full)', 0, 0, 20, 60, 20, 100]);
+    assert.deepEqual(table.rows[1], ['negative row (full)', 20, 30, 40, 10, 0, 100]);
+    for (const row of table.rows) {
+        row.slice(1, -1).forEach((v) => assert.ok(v >= 0, `share ${v} is signed`));
+    }
+});

@@ -200,3 +200,28 @@ test('the detail’s copy-link button hands out the topic’s address', async ({
     expect(await page.evaluate(() => navigator.clipboard.readText()))
         .toBe(new URL(`${FIXTURE}?topic=${id}`, page.url()).href);
 });
+
+/* ------------------------------------------------------------------ */
+/*  What the numbers are (issue #56)                                   */
+/* ------------------------------------------------------------------ */
+
+test('the overview prints no Outliers card: LDA has no outlier topic', async ({ page }) => {
+    await ready(page);
+    const labels = page.locator('.iwac-vis-topic-explorer__body .iwac-vis-summary-card__label');
+    await expect(labels.first()).toBeVisible();
+    await expect(labels.filter({ hasText: /Outliers/ })).toHaveCount(0);
+    await expect(labels.filter({ hasText: /Articles classified/ })).toHaveCount(1);
+});
+
+test('a representative article’s score is titled as a topic weight, not a similarity', async ({ page }) => {
+    const topic = DATA.topics[0];
+    await page.goto(FIXTURE + `?topic=${topic.id}`);
+    await expect(detailTitle(page)).toHaveText(`Topic ${topic.id}`);
+    const badge = page.locator('.iwac-vis-similar-card__score').first();
+    await expect(badge).toHaveAttribute('title', /Topic weight 0\.920/);
+    await expect(badge).not.toHaveAttribute('title', /uniformly high/);
+
+    await page.goto(FIXTURE + `?lang=fr&topic=${topic.id}`);
+    await expect(page.locator('.iwac-vis-similar-card__score').first())
+        .toHaveAttribute('title', /Poids du thème 0,920/);
+});

@@ -38,7 +38,7 @@ from typing import Any, Dict, Iterable, List, Optional, Tuple
 
 import pandas as pd
 
-from iwac_utils import DATASET_ID
+from iwac_utils import DATASET_ID, VISIBILITY_COLUMNS
 
 logger = logging.getLogger(__name__)
 
@@ -158,7 +158,7 @@ class FrameStore:
             # cannot change what the next caller sees.
             return frame.copy(deep=False)
         keep = [c for c in columns if c in frame.columns]
-        missing = sorted(set(columns) - set(keep))
+        missing = sorted(set(columns) - set(keep) - set(VISIBILITY_COLUMNS))
         if missing:
             logger.warning(
                 f"Subset '{config_name}' lacks requested column(s): {missing}"

@@ -575,3 +575,50 @@ test('the v0.4.0 payloads carry the keys validate_data.py requires of them', () 
         expect(block.distribution.polarity.reduce((a, b) => a + b, 0), model).toBe(block.rated);
     }
 });
+
+/* ------------------------------------------------------------------------ */
+/*  Issue #56: what the lines, the tables and the captions claim            */
+/* ------------------------------------------------------------------------ */
+
+test('subjectivity by year is straight, and a year under the minimum is a gap', async ({ page }) => {
+    await ready(page, '?bundle=v4');
+    const lines = await page.evaluate(() => {
+        const el = document.querySelector('[data-iwac-panel="subjectivity"] .iwac-vis-chart');
+        return window.echarts.getInstanceByDom(el).getOption().series
+            .map((s) => ({ smooth: s.smooth, data: s.data }));
+    });
+    const min = V4.trends.min_count;
+    Object.keys(V4.models).forEach((key, i) => {
+        const subj = V4.models[key].subjectivity_by_year;
+        expect(lines[i].smooth).toBeFalsy();
+        subj.n.forEach((n, y) => {
+            if (n < min) expect(lines[i].data[y], `${key} ${V4.years[y]} (n = ${n})`).toBeNull();
+            else expect(lines[i].data[y]).toBe(subj.mean[y]);
+        });
+    });
+    await expect(page.locator('[data-iwac-panel="subjectivity"] .iwac-vis-panel-desc'))
+        .toContainText(`fewer than ${min} articles is left as a gap`);
+});
+
+test('the diverging bars table each grade once, as an unsigned share', async ({ page }) => {
+    await ready(page);
+    const panel = page.locator('[data-iwac-panel="polarity-by-topic"]');
+    await panel.getByRole('button', { name: 'View as table' }).click();
+    const table = panel.locator('.iwac-vis-panel-table table');
+    const head = await table.locator('thead th').allTextContents();
+    expect(head).toEqual(['Topic', 'Very negative (%)', 'Negative (%)', 'Neutral (%)', 'Positive (%)', 'Very positive (%)', 'Articles']);
+    const cells = await table.locator('tbody tr').first().locator('td').allTextContents();
+    const shares = cells.slice(1, -1).map((c) => Number(c.replace(',', '.')));
+    shares.forEach((v) => expect(v).toBeGreaterThanOrEqual(0));
+    expect(Math.abs(shares.reduce((a, b) => a + b, 0) - 100)).toBeLessThan(0.6);
+});
+
+test('the dissent caption names no fixed five-model split', async ({ page }) => {
+    await ready(page, '?bundle=v4');
+    const desc = page.locator('[data-iwac-panel="model-dissent"] .iwac-vis-panel-desc');
+    await expect(desc).not.toContainText('three–two');
+    // Three models cannot split two against the rest, so the sentence is
+    // left out rather than written for a panel this bundle is not.
+    await expect(desc).not.toContainText('names no dissenter');
+    await expect(desc).toContainText('One model rated fewer articles');
+});

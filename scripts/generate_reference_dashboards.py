@@ -217,7 +217,16 @@ class ReferenceDashboardGenerator:
             if not authors and cols["editor"]:
                 authors = [a for a in parse_pipe_separated(row.get(cols["editor"])) if a]
             languages = parse_pipe_separated(row.get(cols["language"])) if cols["language"] else []
-            pages = clean_float(row.get(cols["pages"])) if cols["pages"] else None
+            # ``references.nb_pages`` is a string column: the source may hold
+            # a range ("12-15"), which clean_float would turn into None and
+            # drop. A whole number is published as an int, anything else
+            # verbatim.
+            pages_raw = clean_str(row.get(cols["pages"])) if cols["pages"] else ""
+            pages: Any = None
+            if pages_raw:
+                pages_num = clean_float(pages_raw)
+                pages = (int(pages_num) if pages_num is not None and pages_num.is_integer()
+                         else pages_raw)
             words = clean_float(row.get(cols["words"])) if cols["words"] else None
 
             self.meta[ref_id] = {
@@ -228,9 +237,9 @@ class ReferenceDashboardGenerator:
                 "date":      date,
                 "year":      year,
                 "language":  ", ".join(languages),
-                "country":   canonicalize_country_field(row.get(cols["country"]))
+                "country":   canonicalize_country_field(clean_str(row.get(cols["country"])))
                              if cols["country"] else "",
-                "pages":     int(pages) if pages is not None else None,
+                "pages":     pages,
                 "words":     int(words) if words is not None else None,
                 "doi":       clean_str(row.get(cols["doi"])) if cols["doi"] else "",
                 "abstract":  clean_str(row.get(cols["abstract"])) if cols["abstract"] else "",
@@ -394,7 +403,7 @@ class ReferenceDashboardGenerator:
                     "o_id":       art_id,
                     "title":      clean_str(art_row.get(title_col)) if title_col else "",
                     "newspaper":  clean_str(art_row.get(paper_col)) if paper_col else "",
-                    "country":    canonicalize_country_field(art_row.get(country_col))
+                    "country":    canonicalize_country_field(clean_str(art_row.get(country_col)))
                                   if country_col else "",
                     "date":       clean_str(art_row.get(date_col))[:10] if date_col else "",
                     "thumbnail":  clean_str(art_row.get(thumb_col)) if thumb_col else "",

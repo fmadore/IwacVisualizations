@@ -441,7 +441,207 @@ def check_references(name: str, payload: Any, sources: dict, population=None) ->
                 errors.append(f"{name}: invalid concordance item index")
             elif row.get("d") == "OCR" and str(items[index].get("o")) not in public_ids:
                 errors.append(f"{name}: non-public OCR concordance")
+    if name == "laicite-circulation.json" and isinstance(payload, dict):
+        # Verbatim OCR: each listed pair's text_check may carry a 700-char
+        # excerpt of either side, which only a public text may supply.
+        for pair in payload.get("pairs") or []:
+            check = pair.get("text_check") if isinstance(pair, dict) else None
+            if not isinstance(check, dict):
+                continue
+            for side in ("a", "b"):
+                item = pair.get(side) if isinstance(pair.get(side), dict) else {}
+                if check.get(f"excerpt_{side}") and str(item.get("o_id")) not in public_ids:
+                    errors.append(f"{name}: non-public OCR excerpt for {item.get('o_id')}")
     return errors
+
+
+# ---------------------------------------------------------------------------
+# The public projection, checked on the output (issue #55)
+# ---------------------------------------------------------------------------
+#
+# The loader drops non-public rows and blanks private cells
+# (iwac_utils.apply_public_projection). This pass checks the result rather
+# than trusting it: run_all builds the index below from a RAW load, and the
+# manifest step refuses a published item id of a non-public row, or a
+# published string equal to a private cell. Private values travel as
+# digests, never as text, so .iwac-build/provenance.json holds none.
+
+#: Content columns: aggregate use of private text is accepted, and every
+#: verbatim use has its own OCR_is_public check above.
+PRIVACY_EXEMPT_COLUMNS = frozenset({"OCR", "lemma_text", "lemma_nostop",
+                                    "item_is_public", "private_fields"})
+#: Shorter strings collide with ordinary values (a year, a code).
+PRIVATE_MIN_LENGTH = 4
+#: Keys that carry an item id in the bundles (``o`` in the concordances).
+ID_KEYS = ("o_id", "o:id", "o", "id", "item_id")
+
+
+def _digest(text: str) -> str:
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()[:24]
+
+
+def _private_cells(value: Any) -> set:
+    """A ``private_fields`` cell (array, list, pipe string, empty) as a set."""
+    if value is None or isinstance(value, float):
+        return set()
+    if isinstance(value, str):
+        return {v.strip() for v in value.split("|") if v.strip()}
+    try:
+        return {str(v).strip() for v in value if str(v).strip()}
+    except TypeError:
+        return set()
+
+
+def _cell_values(value: Any) -> set:
+    """A cell and, for a pipe list, each part: the forms a generator publishes."""
+    if value is None or (isinstance(value, float) and value != value):
+        return set()
+    text = str(value).strip()
+    if not text:
+        return set()
+    return {text} | {p.strip() for p in text.split("|") if p.strip()}
+
+
+def build_privacy_index(frames: Dict[str, Any]) -> Dict[str, Any]:
+    """Non-public ids and private strings, from RAW subset frames.
+
+    A private value the same column also holds publicly on another row is no
+    secret, so it is left out: the string check fires only on values the
+    public projection really withholds. Linked columns (``spatial`` /
+    ``spatial_ids`` and the like) are left out entirely: their values are
+    authority labels and ids that the ``index`` subset publishes anyway, so
+    what is private is the link on that row, which the loader blanks and no
+    string comparison can see.
+    """
+    hidden: set = set()
+    private: set = set()
+    for frame in frames.values():
+        if frame is None or "o:id" not in frame:
+            continue
+        ids = [str(v) for v in frame["o:id"]]
+        if "item_is_public" in frame:
+            # The loader's rule: only a real boolean True is public.
+            hidden.update(i for i, flag in zip(ids, frame["item_is_public"])
+                          if type(flag).__name__ not in ("bool", "bool_")
+                          or not flag)
+        if "private_fields" not in frame:
+            continue
+        named = [_private_cells(c) for c in frame["private_fields"]]
+        columns = set().union(*named) - PRIVACY_EXEMPT_COLUMNS if named else set()
+        for column in sorted(columns):
+            linked = column.endswith("_ids") or f"{column}_ids" in columns
+            if column not in frame or linked:
+                continue
+            secret: set = set()
+            public: set = set()
+            for names, cell in zip(named, frame[column]):
+                (secret if column in names else public).update(_cell_values(cell))
+            private.update(v for v in secret - public if len(v) >= PRIVATE_MIN_LENGTH)
+    return {"hidden_ids": hidden, "private_strings": private,
+            "digests": {_digest(v) for v in private},
+            "lengths": {len(v) for v in private}}
+
+
+def privacy_to_json(index: Dict[str, Any]) -> Dict[str, Any]:
+    """The provenance form: ids and digests, never the private text."""
+    return {"hiddenIds": sorted(index["hidden_ids"]),
+            "privateDigests": sorted(index["digests"]),
+            "privateLengths": sorted(index["lengths"])}
+
+
+def privacy_from_json(data: Optional[dict]) -> Dict[str, Any]:
+    data = data or {}
+    return {"hidden_ids": set(data.get("hiddenIds", [])),
+            "digests": set(data.get("privateDigests", [])),
+            "lengths": set(data.get("privateLengths", []))}
+
+
+def scan_privacy(name: str, payload: Any, privacy: Dict[str, Any]) -> List[str]:
+    """No item id of a non-public row, no string equal to a private cell.
+
+    Cheap by construction: a string is hashed only when some private value
+    has its length, and the id test is a set lookup on the id-carrying keys
+    (plus the fan-out filename and On This Day's row id).
+    """
+    hidden, digests, lengths = privacy["hidden_ids"], privacy["digests"], privacy["lengths"]
+    if not hidden and not digests:
+        return []
+    errors: List[str] = []
+    leaked: List[str] = []
+    match = re.search(r"/([0-9]+)\.json$", name)
+    if match and match.group(1) in hidden:
+        errors.append(f"{name}: a fan-out file for non-public item {match.group(1)}")
+
+    # Iterative and path-free: this runs over every published file.
+    stack = [payload]
+    while stack:
+        value = stack.pop()
+        if isinstance(value, dict):
+            for key, child in value.items():
+                if hidden and key in ID_KEYS:
+                    for item_id in child if isinstance(child, list) else [child]:
+                        if item_id is not None and str(item_id) in hidden:
+                            errors.append(f"{name}: non-public item {item_id}")
+                if len(key) in lengths and _digest(key.strip()) in digests:
+                    leaked.append(key.strip())
+                stack.append(child)
+        elif isinstance(value, list):
+            stack.extend(value)
+        elif isinstance(value, str):
+            text = value.strip()
+            if len(text) in lengths and _digest(text) in digests:
+                leaked.append(text)
+
+    if re.fullmatch(r"on-this-day/(?:h/)?[0-9]{2}-[0-9]{2}\.json", name) and isinstance(payload, dict):
+        for row in payload.get("items") or []:
+            if isinstance(row, list) and len(row) > 1 and str(row[1]) in hidden:
+                errors.append(f"{name}: non-public calendar item {row[1]}")
+    if leaked:
+        # Name the value only where the caller holds it in clear (tests);
+        # the manifest step has digests and reports a count.
+        shown = f": {leaked[0][:60]!r}" if leaked[0] in privacy.get("private_strings", ()) else ""
+        errors.append(f"{name}: {len(leaked)} string(s) equal to a private cell{shown}")
+    return errors
+
+
+# ---------------------------------------------------------------------------
+# A null rendered as text (issue #53)
+# ---------------------------------------------------------------------------
+#
+# ``str(NaN)`` is "nan" and ``str(pd.NA)`` "<NA>": a generator that casts a
+# null cell with str() publishes it as a word. read_json already refuses a
+# bare NaN/Infinity number. Albani's Hausa transcripts are exempt: "nan"
+# ("here") is an ordinary Hausa word there.
+NULL_TEXT = frozenset({"nan", "<na>", "nat"})
+NULL_TEXT_EXEMPT = ("albani-sermons/",)
+
+
+def null_text_problems(name: str, payload: Any) -> List[str]:
+    if name.startswith(NULL_TEXT_EXEMPT):
+        return []
+    hits: List[str] = []
+    stack = [payload]
+    while stack:                       # iterative and path-free, as above
+        value = stack.pop()
+        if isinstance(value, dict):
+            for key, child in value.items():
+                if len(key) <= 5 and key.strip().lower() in NULL_TEXT:
+                    hits.append(f"key {key!r}")
+                if isinstance(child, str):
+                    if len(child) <= 5 and child.strip().lower() in NULL_TEXT:
+                        hits.append(f"key {key!r}")
+                else:
+                    stack.append(child)
+        elif isinstance(value, list):
+            for child in value:
+                if isinstance(child, str):
+                    if len(child) <= 5 and child.strip().lower() in NULL_TEXT:
+                        hits.append("a list item")
+                else:
+                    stack.append(child)
+    if not hits:
+        return []
+    return [f"{name}: {len(hits)} null cell(s) published as text, e.g. at {hits[0]}"]
 
 
 def write_manifest(data_dir: Path, provenance: Path) -> None:
@@ -456,10 +656,13 @@ def write_manifest(data_dir: Path, provenance: Path) -> None:
         raise ValueError(f"Output receipts differ: missing={sorted(expected - actual)}, unexpected={sorted(actual - expected)}")
     files = {}
     population = reference_population(proof["sources"])
+    # Absent from a provenance written before issue #55: nothing to compare.
+    privacy = privacy_from_json(proof.get("privacy"))
     for name in sorted(expected):
         path = data_dir / name
         payload = read_json(path)
         errors = check_references(name, payload, proof["sources"], population)
+        errors += scan_privacy(name, payload, privacy)
         if errors:
             raise ValueError("\n".join(errors))
         files[name] = {"sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
@@ -519,6 +722,7 @@ def validate(data_dir: Path) -> List[str]:
             value = read_json(path)
             if not isinstance(value, (dict, list)):
                 problems.append(f"{path}: expected an object or array")
+            problems.extend(null_text_problems(name, value))
             if name in REQUIRED_KEYS:
                 problems.extend(check_payload(name, value))
         except (ValueError, UnicodeError) as exc:
@@ -614,6 +818,25 @@ def self_test() -> List[str]:
     with tempfile.TemporaryDirectory() as tmp:
         if not validate(Path(tmp)):
             failures.append("an empty directory was accepted")
+
+    if not null_text_problems("x.json", {"items": [{"title": "nan"}]}):
+        failures.append("a null published as 'nan' was accepted")
+    if null_text_problems("x.json", {"items": [{"title": "Nana Benz"}]}):
+        failures.append("an ordinary word containing 'nan' was rejected")
+
+    sources = {"articles": {"ids": ["1", "2"], "publicOcrIds": ["1"]}}
+    circulation = {"pairs": [{"a": {"o_id": 1}, "b": {"o_id": 2},
+                              "text_check": {"excerpt_a": "x", "excerpt_b": "y"}}]}
+    if not check_references("laicite-circulation.json", circulation, sources):
+        failures.append("a non-public circulation excerpt was accepted")
+
+    privacy = privacy_from_json(privacy_to_json(build_privacy_index({"articles": {
+        "o:id": ["1", "9"], "item_is_public": [True, False],
+        "private_fields": [["title"], []], "title": ["Titre retenu", "x"]}})))
+    if not scan_privacy("x.json", {"o_id": 9}, privacy):
+        failures.append("a non-public item id was accepted")
+    if not scan_privacy("x.json", {"t": ["Titre retenu"]}, privacy):
+        failures.append("a private cell value was accepted")
 
     return failures
 

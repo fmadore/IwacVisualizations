@@ -26,6 +26,11 @@
  *   - `lowSignal`   (number)  Hide neighbours below this score (0–1).
  *                             Default 0.4 — embeddings of very short
  *                             items produce noisy "similar" results.
+ *   - `scoreKind`   (string)  What the score IS, which decides the
+ *                             badge's title: 'similarity' (default, an
+ *                             embedding cosine) or 'topic' (an LDA topic
+ *                             weight — the Topic Explorer's
+ *                             `topic_prob`). See SCORE_KINDS.
  *
  * Registered as `similarItems`. Predicate: array of length ≥ 1 with
  * any neighbour above lowSignal threshold.
@@ -64,10 +69,25 @@
      * EmbeddingGemma 2 vectors (2026-10) a cosine reads 0.9-something for
      * nearly every neighbour, so a percentage badge showed a row of 93s
      * and 95s that a reader takes for confidence. The order is the finding.
+     *
+     * What the tooltip may say about the number depends on what the number
+     * is. The similarity caveat ("scores from this model are uniformly
+     * high") describes embedding cosines; the Topic Explorer hands this
+     * renderer LDA topic weights — the share of an article the topic model
+     * assigns to one topic — which are neither uniformly high nor a
+     * similarity, and printed under that caveat they told the reader
+     * something about the wrong model (issue #56). Each kind names its own
+     * title; an unknown kind falls back to the similarity one.
      */
-    function scoreTitle(score, rank, total) {
+    var SCORE_KINDS = {
+        similarity: { titleKey: 'similar_score_title' },
+        topic:      { titleKey: 'similar_topic_score_title' }
+    };
+
+    function scoreTitle(score, rank, total, kind) {
         if (typeof score !== 'number' || isNaN(score)) return '';
-        return P.t('similar_score_title', {
+        var spec = SCORE_KINDS[kind] || SCORE_KINDS.similarity;
+        return P.t(spec.titleKey, {
             rank:  P.formatNumber(rank),
             total: P.formatNumber(total),
             score: P.formatNumber(score, { minimumFractionDigits: 3, maximumFractionDigits: 3 })
@@ -101,7 +121,7 @@
         };
     }
 
-    function buildCard(raw, ctx, rank, total) {
+    function buildCard(raw, ctx, rank, total, kind) {
         var item = normalize(raw);
         if (!item) return null;
 
@@ -137,7 +157,7 @@
                 'iwac-vis-similar-card__score',
                 P.t('similar_rank', { rank: P.formatNumber(rank) })
             );
-            var title = scoreTitle(item.score, rank, total);
+            var title = scoreTitle(item.score, rank, total, kind);
             if (title) badge.title = title;
             body.appendChild(badge);
         }
@@ -191,7 +211,7 @@
 
         var grid = P.el('div', 'iwac-vis-similar-strip');
         for (var i = 0; i < filtered.length; i++) {
-            var card = buildCard(filtered[i], ctx, i + 1, filtered.length);
+            var card = buildCard(filtered[i], ctx, i + 1, filtered.length, opts.scoreKind);
             if (card) grid.appendChild(card);
         }
         el.appendChild(grid);

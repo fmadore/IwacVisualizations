@@ -32,6 +32,120 @@
     S.TREND_COHORTS = ['common', 'available'];
     S.TREND_MINIMUMS = ['5', '20', '50'];
 
+    /**
+     * The smallest yearly count a trend point is drawn on: the generator's
+     * `trends.min_count`, or 5 for a bundle older than v0.4.0 (the
+     * smallest of the minimum facet's choices, as the facet defaults).
+     */
+    S.trendMinimum = function (data) {
+        var min = Number(((data || {}).trends || {}).min_count);
+        return min > 0 ? min : 5;
+    };
+
+    /**
+     * Mean subjectivity per year, one line per model.
+     *
+     * Straight segments and gaps, not a spline over every year (issue #56).
+     * It was `smooth: true` over raw yearly means: the generator nulls only
+     * a year with no rated article, so a year of three drew as confidently
+     * as one of three hundred, and the spline overshot between them —
+     * curvature the ratings never had. A year under `S.trendMinimum` is now
+     * a gap, as in the cross-model trend beside it, and its tooltip says
+     * how few articles it had.
+     *
+     * @param {Array<{key,label}>} models
+     * @param {function(string): string} modelColor
+     */
+    S.subjectivityOption = function (data, models, modelColor) {
+        var years = data.years || [];
+        var min = S.trendMinimum(data);
+        function block(key) {
+            return ((data.models || {})[key] || {}).subjectivity_by_year || {};
+        }
+        var series = models.map(function (m) {
+            var subj = block(m.key);
+            var color = modelColor(m.key);
+            var s = {
+                name: m.label,
+                type: 'line',
+                smooth: false,
+                connectNulls: false,
+                symbol: 'circle',
+                symbolSize: 4,
+                lineStyle: { width: 2 },
+                emphasis: { focus: 'series' },
+                data: C.maskThinPoints(subj.mean || [], subj.n || [], min)
+            };
+            if (color) {
+                s.lineStyle.color = color;
+                s.itemStyle = { color: color };
+            }
+            return s;
+        });
+
+        var dataZoom = C._dataZoom(years.length);
+        var useZoom = dataZoom.length > 0;
+        return {
+            grid: C._grid({ left: 64, bottom: useZoom ? 64 : 40 }),
+            legend: C._legend(),
+            tooltip: {
+                trigger: 'axis',
+                formatter: function (params) {
+                    if (!params || !params.length) return '';
+                    var lines = ['<strong>' + P.escapeHtml(params[0].axisValue) + '</strong>'];
+                    params.forEach(function (p) {
+                        var m = models[p.seriesIndex] || {};
+                        var n = (block(m.key).n || [])[p.dataIndex] || 0;
+                        var value;
+                        if (p.value != null) {
+                            value = P.t('sentiment.subj_tooltip', { value: P.formatNumber(p.value), count: n });
+                        } else {
+                            value = n ? P.t('sentiment.trend_too_few', { count: n }) : '—';
+                        }
+                        lines.push(p.marker + ' ' + P.escapeHtml(p.seriesName) + ': ' + value);
+                    });
+                    return lines.join('<br>');
+                }
+            },
+            xAxis: {
+                type: 'category',
+                data: years,
+                name: P.t('Year'),
+                nameLocation: 'middle',
+                nameGap: useZoom ? 34 : 26
+            },
+            yAxis: Object.assign(
+                { type: 'value', min: 1, max: 5 },
+                C._valueAxisName(P.t('Subjectivity'))
+            ),
+            dataZoom: dataZoom,
+            series: series,
+            // The table keeps every year's mean and n, masked or not: the
+            // gap is a drawing decision, and the reader of the table can
+            // weigh a small n for themselves.
+            iwacRows: function () {
+                var columns = [{ label: P.t('Year'), numeric: false }];
+                models.forEach(function (m) {
+                    columns.push({ label: m.label, numeric: true });
+                    columns.push({ label: m.label + ' (n)', numeric: true });
+                });
+                return {
+                    columns: columns,
+                    rows: years.map(function (y, i) {
+                        var row = [String(y)];
+                        models.forEach(function (m) {
+                            var subj = block(m.key);
+                            var mean = (subj.mean || [])[i];
+                            row.push(mean == null ? '' : Math.round(mean * 100) / 100);
+                            row.push((subj.n || [])[i] || 0);
+                        });
+                        return row;
+                    })
+                };
+            }
+        };
+    };
+
     /** The bundle's targets, or none for a bundle older than v0.4.0. */
     S.trendTargets = function (data) {
         return ((data.trends || {}).targets || []).slice();

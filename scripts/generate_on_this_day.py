@@ -111,14 +111,16 @@ publicly, so an OCR excerpt is emitted **only** when the row's
 ``publish_public.py`` applies to the public dataset. Never relax this: it is
 the one field in this fan-out that can carry full text.
 
-The other text fields follow the public projection's per-row rule instead:
-a field is blanked when the row's ``private_fields`` names its source
-column (``descriptionAI``, ``subject_ids``, ``thumbnail``, ``description``),
-and a row whose item is not public (``item_is_public``) is skipped. The AI
-summaries are **not** content columns: the public dataset carries them on
-every private-OCR article (measured 2026-11-24: 9,169 of 9,169), so they
-need no OCR gate. ``tableOfContents`` (periodicals) and ``description``
-(recordings, photos) are public columns likewise.
+Every other field follows the public projection's per-row rule, which the
+shared loader applies before this script sees a frame
+(``iwac_utils.apply_public_projection``): a row whose item is not public
+(``item_is_public``) never arrives, any cell its ``private_fields`` names
+(``title``, ``thumbnail``, ``description``, ``tableOfContents``, ``country``,
+``subject_ids``, the source column, the AI summaries…) arrives blank, and
+``"OCR"`` there arrives as ``OCR_is_public = False``. The AI summaries are
+**not** content columns: the public dataset carries them on every
+private-OCR article (measured 2026-11-24: 9,169 of 9,169), so they need no
+OCR gate.
 
 SUBJECT RULE
 ------------
@@ -159,7 +161,7 @@ import math
 import re
 from collections import Counter, defaultdict
 from pathlib import Path
-from typing import Any, Dict, Iterable, List, Optional, Sequence, Set, Tuple
+from typing import Any, Dict, Iterable, List, Optional, Sequence, Tuple
 
 from iwac_utils import (
     AUTHORITY_PLACEHOLDER_TYPE,
@@ -214,7 +216,7 @@ SOURCES = [
 TYPE_FLAGS = [flag for _, flag, *_ in SOURCES]
 
 COLUMNS = ["pub_date", "o:id", "title", "thumbnail", "country", "subject_ids",
-           "item_is_public", "private_fields", "hijri_year", "hijri_month", "hijri_day"]
+           "hijri_year", "hijri_month", "hijri_day"]
 MODE_COLUMNS = {"ocr": ["OCR", "OCR_is_public"], "contents": ["tableOfContents"],
                 "description": ["description"]}
 SUMMARY_COLUMNS = ["descriptionAI", "descriptionAI_en"]
@@ -313,16 +315,6 @@ def thumb_id(value: Any) -> str:
     """Storage id from an Omeka derivative URL; '' when there is no usable one."""
     m = THUMB_RE.search(clean_str(value))
     return m.group(1).lower() if m else ""
-
-
-def private_set(value: Any) -> Set[str]:
-    """A ``private_fields`` cell (numpy array, list, or empty) as a set."""
-    if value is None or isinstance(value, (str, float)):
-        return set(parse_pipe_separated(value)) if isinstance(value, str) else set()
-    try:
-        return {clean_str(v) for v in value if clean_str(v)}
-    except TypeError:
-        return set()
 
 
 # ---------------------------------------------------------------------------
@@ -528,9 +520,9 @@ def excerpt(mode: str, ocr: Any, is_public: Any, title: str,
     printing.
 
     ``mode`` is the subset's excerpt source (see SOURCES). ``"contents"``
-    takes the issue's ``tableOfContents`` as-is — a public column, no gate.
-    ``"description"`` takes the prose head of ``description`` — public too
-    (the caller blanks it when ``private_fields`` names it). ``"ocr"`` runs
+    takes the issue's ``tableOfContents`` as-is and ``"description"`` the
+    prose head of ``description``; neither needs a gate here, because the
+    loader has already blanked either cell where ``private_fields`` names it. ``"ocr"`` runs
     the lede hunt, and only when ``is_public`` is a real True: that is the
     privacy gate described in the module docstring, not an optimisation,
     because the fan-out is world-readable and this script reads the private
@@ -668,7 +660,7 @@ def collect_rows(repo_id: str) -> Tuple[List[Dict[str, Any]], Counter, Dict[str,
         if df is None or df.empty:
             raise RuntimeError(f"Could not load the {subset} subset")
         logger.info("  %d rows", len(df))
-        absent = [c for c in HIJRI_COLUMNS + ("item_is_public",) if c not in df.columns]
+        absent = [c for c in HIJRI_COLUMNS if c not in df.columns]
         if absent:
             logger.warning("%s carries no %s.", subset, ", ".join(absent))
 
@@ -678,23 +670,17 @@ def collect_rows(repo_id: str) -> Tuple[List[Dict[str, Any]], Counter, Dict[str,
         kept = 0
         for (pub_date, oid_raw, title_raw, source_raw, thumb_raw, ocr_raw, pub_ok,
              contents_raw, desc_raw, ai_fr, ai_en, country_raw, subj_raw,
-             item_public, private_raw, hy, hm, hd) in zip(
+             hy, hm, hd) in zip(
                 col("pub_date"), col("o:id"), col("title"), col(source_col),
                 col("thumbnail"), col("OCR"), col("OCR_is_public"),
                 col("tableOfContents"), col("description"), col("descriptionAI"),
                 col("descriptionAI_en"), col("country"), col("subject_ids"),
-                col("item_is_public"), col("private_fields"),
                 col("hijri_year"), col("hijri_month"), col("hijri_day")):
             m = FULL_DATE_RE.match(clean_str(pub_date))
             if not m:
                 continue
             year, month, day = int(m.group(1)), int(m.group(2)), int(m.group(3))
             if not valid_day(year, month, day):
-                continue
-            # A private item is dropped from the public dataset outright;
-            # it does not reach a public day file either. Fails closed.
-            if not is_public_flag(item_public):
-                stats["private_item"] += 1
                 continue
             o_id = clean_str(oid_raw)
             # Photos carry their title and caption as pipe-separated
@@ -704,12 +690,7 @@ def collect_rows(repo_id: str) -> Tuple[List[Dict[str, Any]], Counter, Dict[str,
                 desc_raw = _first(desc_raw)
             if not o_id or not title:
                 continue
-            private = private_set(private_raw)
-
-            def public(column, value):
-                return "" if column in private else value
-
-            subject_ids = [] if "subject_ids" in private else parse_pipe_separated(subj_raw)
+            subject_ids = parse_pipe_separated(subj_raw)
             weight.update(set(subject_ids))
             hijri = read_hijri(hy, hm, hd)
             if hijri is None:
@@ -725,13 +706,13 @@ def collect_rows(repo_id: str) -> Tuple[List[Dict[str, Any]], Counter, Dict[str,
                     title,
                     _first(source_raw),
                     flag,
-                    thumb_id(public("thumbnail", thumb_raw)),
+                    thumb_id(thumb_raw),
                     excerpt(mode, ocr_raw, pub_ok, title, contents_raw,
-                            public("description", desc_raw)),
+                            desc_raw),
                     hijri[0] if hijri else 0,
                     first_country(country_raw),
-                    summary(public("descriptionAI", ai_fr)) if has_summary else "",
-                    summary(public("descriptionAI_en", ai_en)) if has_summary else "",
+                    summary(ai_fr) if has_summary else "",
+                    summary(ai_en) if has_summary else "",
                 ],
             })
             kept += 1

@@ -34,6 +34,7 @@ class FakeElement {
         this.className = className;
         this.innerHTML = '';
         this.style = {};
+        this.dataset = {};
         this.textContent = '';
         this.classList = {
             add: (...names) => {
@@ -151,4 +152,89 @@ test('sentiment palettes resolve modern CSS colours before ECharts receives them
         );
         assert.equal(call.fallbackColor, 'resolved:--iwac-vis-sent-neutral');
     }
+});
+
+/**
+ * Render the panel for one model, on stubs, and return its host. Each
+ * chart's `setOption` is counted per measure.
+ */
+function renderPanel(model) {
+    const P = {
+        buildEmptyState: () => new FakeElement('empty'),
+        buildFacetButtons: () => ({ root: new FakeElement('facets') }),
+        el: (tag, className) => new FakeElement(className || ''),
+        sentimentModelLabel: (key) => key,
+        t: (key, params) => (params ? `${key}:${JSON.stringify(params)}` : key),
+    };
+    const ns = {
+        panels: P,
+        chartOptions: { segmentedBar: () => ({ series: [] }) },
+        readColorVar: (name) => name,
+        registerChart(el, paint) {
+            const chart = { clear() {}, isDisposed: () => false, setOption() {}, resize() {} };
+            paint(el, chart);
+            return chart;
+        },
+    };
+    const context = { console, document: { body: {} }, window: { IWACVis: ns } };
+    vm.createContext(context);
+    vm.runInContext(CHART_OPTIONS, context, { filename: 'shared/chart-options.js' });
+    vm.runInContext(SOURCE, context, { filename: 'person-dashboard/sentiment.js' });
+    const host = new FakeElement('host');
+    ns.personDashboard.sentiment.render(
+        { chart: host },
+        { sentiment: { by_role: { all: { models: ['m'], by_model: { m: model } } } } },
+        { role: 'all', subscribe() {} }
+    );
+    return host;
+}
+
+const byMeasure = (host, cls) => Object.fromEntries(host.children
+    .filter((c) => c.className.split(/\s+/).includes(cls))
+    .map((c) => [c.dataset.measure, c]));
+
+test('each measure is gated on its own ratings and captioned with its own count (issue #56)', () => {
+    // Polarity and centrality rated on 7 articles, subjectivity on none: the
+    // panel used to test polarity alone and leave the subjectivity host
+    // empty on screen, under one "7 articles" caption for all three bars.
+    const host = renderPanel({
+        rated_articles: 7,
+        polarite: [{ name: 'Positif', count: 5 }, { name: 'Neutre', count: 2 }],
+        centralite: [{ name: 'Très central', count: 7 }],
+        subjectivite: [{ name: '1', count: 0 }, { name: '2', count: 0 }],
+    });
+    const charts = byMeasure(host, 'iwac-vis-sentiment__chart');
+    const captions = byMeasure(host, 'iwac-vis-sentiment__caption');
+    assert.deepEqual(Object.keys(charts), ['polarite', 'centralite', 'subjectivite']);
+    assert.equal(charts.polarite.style.display, '');
+    assert.equal(charts.centralite.style.display, '');
+    assert.equal(charts.subjectivite.style.display, 'none', 'an unrated measure must not leave an empty host');
+    assert.equal(captions.subjectivite.style.display, 'none');
+    assert.equal(captions.polarite.textContent, 'sentiment_measure_rated:{"measure":"Polarity","count":7}');
+    assert.equal(captions.centralite.textContent, 'sentiment_measure_rated:{"measure":"Centrality","count":7}');
+    const empty = host.children.find((c) => c.className === 'empty');
+    assert.equal(empty.style.display, 'none');
+});
+
+test('a model that rated a measure the others lack still shows that measure', () => {
+    // Partial coverage the other way round: no polarity, some subjectivity.
+    const host = renderPanel({
+        rated_articles: 0,
+        polarite: [],
+        centralite: [],
+        subjectivite: [{ name: '2', count: 4 }, { name: '4', count: 2 }],
+    });
+    const charts = byMeasure(host, 'iwac-vis-sentiment__chart');
+    const captions = byMeasure(host, 'iwac-vis-sentiment__caption');
+    assert.equal(charts.subjectivite.style.display, '');
+    assert.equal(captions.subjectivite.textContent, 'sentiment_measure_rated:{"measure":"Subjectivity","count":6}');
+    assert.equal(charts.polarite.style.display, 'none');
+    assert.equal(host.children.find((c) => c.className === 'empty').style.display, 'none');
+});
+
+test('a model with no rating on any measure shows the empty state alone', () => {
+    const host = renderPanel({ rated_articles: 0, polarite: [], centralite: [], subjectivite: [] });
+    const charts = byMeasure(host, 'iwac-vis-sentiment__chart');
+    for (const el of Object.values(charts)) assert.equal(el.style.display, 'none');
+    assert.equal(host.children.find((c) => c.className === 'empty').style.display, '');
 });

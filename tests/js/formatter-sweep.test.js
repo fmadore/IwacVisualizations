@@ -192,7 +192,7 @@ test('every shared builder\'s tooltips escape a hostile label', () => {
 // Public chartOptions functions that return something other than a chart
 // option: tooltip pieces (itemTooltip has its own test), palettes, sizes and
 // the word-cloud layout primitives.
-const NOT_BUILDERS = ['centralityPalette', 'foldTopicTail', 'ganttHeight', 'itemTooltip', 'polarityCssVars', 'polarityPalette', 'readableInks',
+const NOT_BUILDERS = ['centralityPalette', 'foldTopicTail', 'ganttHeight', 'itemTooltip', 'maskThinPoints', 'polarityCssVars', 'polarityPalette', 'readableInks',
     'sortedAxisTooltip', 'subjectivityPalette', 'tooltipDot', 'typeColors', 'wordcloudInks', 'wordcloudLayout'];
 
 test('a new shared builder cannot skip the sweep', () => {

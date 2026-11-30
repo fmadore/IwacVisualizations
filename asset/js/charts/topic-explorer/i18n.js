@@ -37,7 +37,6 @@
         'All topics':                   'Tous les th\u00e8mes',
         'Topics':                       'Th\u00e8mes',
         'Articles classified':          'Articles classifi\u00e9s',
-        'Outliers':                     'Hors th\u00e8me',
         'Back to all topics':           'Retour \u00e0 tous les th\u00e8mes',
         'cal_panel_title':              'Calendrier de publication',
         'topic_copy_link':              'Copier le lien vers ce th\u00e8me',

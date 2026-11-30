@@ -20,6 +20,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts"))
 
 import generate_on_this_day as otd  # noqa: E402
+import iwac_utils  # noqa: E402
 import validate_data as validation  # noqa: E402
 
 LEDE = ("La visite du ministre de l'Enseignement technique et professionnel a permis "
@@ -112,10 +113,12 @@ class PrivacyGateTests(unittest.TestCase):
         self.assertNotIn("facebook", out.lower())
 
     def test_private_fields_cell_shapes(self):
-        self.assertEqual(otd.private_set(np.array(["OCR", "thumbnail"])), {"OCR", "thumbnail"})
-        self.assertEqual(otd.private_set(None), set())
-        self.assertEqual(otd.private_set(float("nan")), set())
-        self.assertEqual(otd.private_set([]), set())
+        cells = iwac_utils.private_field_set
+        self.assertEqual(cells(np.array(["OCR", "thumbnail"])), {"OCR", "thumbnail"})
+        self.assertEqual(cells(None), set())
+        self.assertEqual(cells(float("nan")), set())
+        self.assertEqual(cells([]), set())
+        self.assertEqual(cells("OCR|title"), {"OCR", "title"})
 
 
 class SummaryTests(unittest.TestCase):
@@ -176,9 +179,17 @@ def _frames():
     articles = pd.DataFrame({**base, "newspaper": ["Togo-Presse", "X"],
                              "OCR": [LEDE, LEDE], "OCR_is_public": [False, True],
                              "descriptionAI": ["Résumé.", ""], "descriptionAI_en": ["Summary.", ""]})
-    images = pd.DataFrame({**base, "o:id": ["20", "21"], "creator": ["Photographe", ""],
-                           "title": ["Mosquée|Mosque", "x"], "description": ["", ""],
-                           "item_is_public": [True, None]})
+    images = pd.DataFrame({**base, "o:id": ["20", "21", "22"], "creator": ["Photographe", "", "P"],
+                           "title": ["Mosquée|Mosque", "x", "Privé"],
+                           "description": ["", "", "Légende privée"],
+                           "pub_date": ["1997-11-24", "2001", "1997-11-24"],
+                           "thumbnail": ["", "", "https://islam.zmo.de/files/medium/" + "b" * 40 + ".jpg"],
+                           "country": ["", "", ""], "subject_ids": ["", "", "7"],
+                           "item_is_public": [True, None, True],
+                           "private_fields": [np.array([]), np.array([]),
+                                              np.array(["title", "thumbnail", "description"])],
+                           "hijri_year": [1418.0, None, 1418.0], "hijri_month": [7.0, None, 7.0],
+                           "hijri_day": [23.0, None, 23.0]})
     index = pd.DataFrame({"o:id": ["7", "8"], "Titre": ["Sujet A", "Notice"],
                           "Type": ["Sujets", otd.AUTHORITY_PLACEHOLDER_TYPE]})
     return {"articles": articles, "images": images, "index": index}
@@ -189,7 +200,9 @@ class RowContractTests(unittest.TestCase):
         frames = _frames()
 
         def fake_load(subset, repo_id=None, columns=None, **_):
-            frame = frames.get(subset, pd.DataFrame())
+            # The loader's projection, as load_dataset_safe applies it: On
+            # This Day relies on it rather than masking fields itself.
+            frame = iwac_utils.apply_public_projection(frames.get(subset, pd.DataFrame()), subset)
             return frame[[c for c in (columns or frame.columns) if c in frame.columns]]
 
         sources = [s for s in otd.SOURCES if s[0] in ("articles", "images")]
@@ -215,6 +228,21 @@ class RowContractTests(unittest.TestCase):
         self.assertEqual(image[0][2], "Mosquée")
         self.assertEqual(image[0][3], "Photographe")
         self.assertEqual(stats["type_i"], 1)
+
+    def test_private_cells_reach_no_day_file(self):
+        frames = _frames()
+        # An article whose title and OCR are private: no title means no row,
+        # and the OCR flag the loader forces False keeps any excerpt out.
+        articles = frames["articles"]
+        articles.loc[0, "OCR_is_public"] = True
+        articles["private_fields"] = [np.array(["OCR"]), np.array([])]
+        projected = iwac_utils.apply_public_projection(articles, "articles")
+        self.assertFalse(bool(projected["OCR_is_public"].iloc[0]))
+        greg, _, _ = self.collect()
+        flat = repr(greg)
+        self.assertNotIn("Privé", flat)
+        self.assertNotIn("Légende privée", flat)
+        self.assertNotIn("b" * 40, flat)
 
     def test_rich_days_are_deterministic(self):
         days = {"01-01": [[1990, 1, "", "", "a", "x", "", 0, "", "", "", []],
