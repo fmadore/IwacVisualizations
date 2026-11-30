@@ -234,12 +234,12 @@ $dashboard = html_entity_decode($view->render(
         'resource' => $resource,
     ]))->setTemplate('iwac-visualizations/embed/resource')
 ), ENT_QUOTES | ENT_HTML5, 'UTF-8');
-if (strpos($dashboard, '<h2>Amadou Hampâté Bâ</h2>') === false || strpos($dashboard, 'data-embed-slug="item/4321"') === false
+if (strpos($dashboard, '<h2 class="block--self-ruled">Amadou Hampâté Bâ</h2>') === false || strpos($dashboard, 'data-embed-slug="item/4321"') === false
     || strpos($dashboard, 'iwac-vis-person') === false) {
     throw new \RuntimeException('The person dashboard embed lost its title or its embed slug');
 }
 $onPage = $view->partial('common/resource-page-block-layout/item-set-dashboard', ['resource' => $resource]);
-if (strpos($onPage, '<h2>Visualisations</h2>') === false || strpos($onPage, 'data-embed-slug="item-set&#x2F;4321"') === false) {
+if (strpos($onPage, '<h2 class="block--self-ruled">Visualisations</h2>') === false || strpos($onPage, 'data-embed-slug="item-set&#x2F;4321"') === false) {
     throw new \RuntimeException('The item-set dashboard lost its heading or its embed slug on the page');
 }
 
