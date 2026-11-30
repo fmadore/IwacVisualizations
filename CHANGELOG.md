@@ -13,7 +13,7 @@ for how it is put together, and the [consolidated roadmap](https://github.com/fm
 for current maintenance status and decisions. Audit references in older entries
 link to the historical documents preserved in Git.
 
-### Unreleased
+### v2.14.0 — lighter pages, slimmer zip, stricter data checks (2026-11-30)
 
 - **Article and reference pages no longer download ECharts.** Article pages (about 16,700), reference pages and the Entity Networks and Spatial Exploration blocks draw no ECharts chart, yet each fetched and ran the ~360 kB (compressed) chart library once the block came into view; article and reference pages also loaded the chart-builder bundle. All four now skip both, and a page that loads nothing from jsDelivr no longer opens a connection to it. A build check now fails when a block's declaration and its code disagree about needing ECharts (issue #52).
 - **No doubled rule above blocks under the IWAC theme.** The theme draws a 2px rule above every page section after the first, and the blocks that open on their own 2px rule (an h2 block heading, the Collection Introduction, the Pipeline Explainer, the IWAC Timeline and On This Day) stacked a second one under it. They now carry the class `block--self-ruled`, and the doubled rule disappears with IWAC-theme 2.39.0, which honours it (IWAC-theme#55). Without the theme, as on the embed pages, nothing changes.
