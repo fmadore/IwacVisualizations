@@ -13,7 +13,7 @@ for how it is put together, and the [consolidated roadmap](https://github.com/fm
 for current maintenance status and decisions. Audit references in older entries
 link to the historical documents preserved in Git.
 
-### Unreleased
+### v2.13.0 — chart fixes, honest labels, accessibility, printing and robustness (2026-11-30)
 
 - **The data build reloads less.** `run_all.py` now pins the two tiny subsets, `documents` and `images` (under 1 MB of parquet between them), next to `articles` and `index`. With five subsets competing for four slots, each of the six generators that read all seven subsets reloaded at least one of them. The three that remain fit in the default bound, so the sweeps reload nothing. Output is unchanged (issue #47).
 - **`iwac_utils.py` is split by topic.** At 2,155 lines it now sits over four smaller modules: `iwac_cells` (cell parsing), `iwac_geo`, `iwac_lda` and `iwac_sentiment`. It re-exports every name, so no generator changes and the function bodies are moved verbatim (issue #47).
