@@ -358,16 +358,36 @@
      * raw key. Read at call time, not at load, so the light/dark swap in
      * dashboard-core repaints without remounting the panel.
      */
+    var POLARITY_TOKENS = {
+        'Très positif':   '--iwac-vis-sent-pos-strong',
+        'Positif':        '--iwac-vis-sent-pos',
+        'Neutre':         '--iwac-vis-sent-neutral',
+        'Négatif':        '--iwac-vis-sent-neg',
+        'Très négatif':   '--iwac-vis-sent-neg-strong',
+        'Non applicable': '--iwac-vis-sent-na'
+    };
+
     C.polarityPalette = function () {
         var read = ns.readColorVar || function () { return ''; };
-        return {
-            'Très positif':   read('--iwac-vis-sent-pos-strong'),
-            'Positif':        read('--iwac-vis-sent-pos'),
-            'Neutre':         read('--iwac-vis-sent-neutral'),
-            'Négatif':        read('--iwac-vis-sent-neg'),
-            'Très négatif':   read('--iwac-vis-sent-neg-strong'),
-            'Non applicable': read('--iwac-vis-sent-na')
-        };
+        var out = {};
+        Object.keys(POLARITY_TOKENS).forEach(function (label) {
+            out[label] = read(POLARITY_TOKENS[label]);
+        });
+        return out;
+    };
+
+    /**
+     * The same map for DOM marks, as `var(--iwac-vis-sent-*)` references:
+     * a resolved colour written into an inline style keeps the theme it was
+     * read in, and nothing repaints DOM on a toggle (issue #57 — the
+     * laïcité polarity bands). A reference re-resolves with the cascade.
+     */
+    C.polarityCssVars = function () {
+        var out = {};
+        Object.keys(POLARITY_TOKENS).forEach(function (label) {
+            out[label] = 'var(' + POLARITY_TOKENS[label] + ')';
+        });
+        return out;
     };
 
     /**

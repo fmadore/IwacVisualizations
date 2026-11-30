@@ -135,6 +135,7 @@
         var controls = P.el('div', 'iwac-vis-ngram-controls');
         root.appendChild(controls);
 
+        var foldedTerms = null;    // P.foldAccents of each index term
         var search = P.buildSearchDropdown({
             placeholder: P.t('ngram.search'),
             emptyText: P.t('ngram.no_matches'),
@@ -142,7 +143,15 @@
             // share of the controls row.
             classes: { root: 'iwac-vis-search iwac-vis-ngram-search' },
             getMatches: function (query) {
-                query = query.toLowerCase();
+                // Accent-insensitive on both sides, so `laicite` finds
+                // `laïcité` and `benin` finds `bénin`. The folded index is
+                // built once, on the first keystroke.
+                query = P.foldAccents(query);
+                if (!foldedTerms) {
+                    foldedTerms = terms.map(function (pair) {
+                        return P.foldAccents(pair[0]);
+                    });
+                }
                 // Prefix matches first, then substring matches; the index
                 // is frequency-sorted so both groups come out
                 // most-frequent-first.
@@ -150,8 +159,7 @@
                 var infix = [];
                 for (var i = 0; i < terms.length
                         && prefix.length + infix.length < SUGGESTION_LIMIT * 3; i++) {
-                    var t = terms[i][0];
-                    var pos = t.indexOf(query);
+                    var pos = foldedTerms[i].indexOf(query);
                     if (pos === 0) prefix.push(terms[i]);
                     else if (pos > 0) infix.push(terms[i]);
                 }
@@ -209,7 +217,13 @@
             if (seriesCache[term]) return Promise.resolve(seriesCache[term]);
             var key = shardKey(term);
             if (!shardPromises[key]) {
-                shardPromises[key] = P.fetchJSON(dataBase + 'term-trends/' + key + '.json');
+                // A rejected fetch is evicted, so one network blip does
+                // not break every term under that letter until reload.
+                shardPromises[key] = P.fetchJSON(dataBase + 'term-trends/' + key + '.json')
+                    .catch(function (err) {
+                        delete shardPromises[key];
+                        throw err;
+                    });
             }
             return shardPromises[key].then(function (shard) {
                 Object.keys(shard).forEach(function (t) {

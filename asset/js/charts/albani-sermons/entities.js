@@ -93,7 +93,7 @@
             ],
             onChange: function (key) {
                 state.view = key;
-                frame(600);
+                frame(P.mapMotion(600));
             }
         });
         controls.appendChild(view.root);

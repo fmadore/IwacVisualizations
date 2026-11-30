@@ -107,8 +107,11 @@ class DataController extends AbstractActionController
 
         // Checked before anything below acts on a running job. The job
         // validates the tag again; this is the admin's readable answer.
-        $tag = trim((string) $form->get('tag')->getValue());
-        if ($tag !== '' && !SyncData::isValidTag($tag)) {
+        // An array (`tag[]=x`) is refused, not cast: `(string)` made it
+        // 'Array', which passes the tag pattern and dispatched a job that 404s.
+        $tagValue = $form->get('tag')->getValue() ?? '';
+        $tag = is_string($tagValue) ? trim($tagValue) : null;
+        if ($tag === null || ($tag !== '' && !SyncData::isValidTag($tag))) {
             $this->messenger()->addError('The release tag may contain only letters, digits, dots, hyphens and underscores, and must start and end with a letter or digit.'); // @translate
             return $this->redirect()->toRoute('admin/iwac-visualizations');
         }

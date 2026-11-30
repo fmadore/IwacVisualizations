@@ -361,6 +361,31 @@ namespace {
         $csp[1] === "script-src 'none'; frame-ancestors *, default-src https:; frame-ancestors *",
         'every policy in a CSP policy list must relax frame-ancestors'
     );
+    // A second policy that opens with a valueless directive is still a
+    // policy (issue #59): it was swallowed into the frame-ancestors value
+    // and dropped, at the end of the field, before a `;` and before a `,`.
+    $valueless = EmbedFramingListener::relaxFrameAncestorsPolicies([
+        "default-src 'self'; frame-ancestors 'self', upgrade-insecure-requests",
+        "frame-ancestors 'none', upgrade-insecure-requests; img-src data:",
+        "frame-ancestors 'self', block-all-mixed-content, img-src https://cdn.example",
+        "frame-ancestors 'self' https://a.example, https://b.example",
+    ]);
+    check(
+        $valueless[0] === "default-src 'self'; frame-ancestors *, upgrade-insecure-requests; frame-ancestors *",
+        'a valueless directive ending the field must start its own policy: ' . $valueless[0]
+    );
+    check(
+        $valueless[1] === "frame-ancestors *, upgrade-insecure-requests; img-src data:; frame-ancestors *",
+        'a valueless directive before `;` must start its own policy: ' . $valueless[1]
+    );
+    check(
+        $valueless[2] === "frame-ancestors *, block-all-mixed-content; frame-ancestors *, img-src https://cdn.example; frame-ancestors *",
+        'a valueless directive before `,` must start its own policy: ' . $valueless[2]
+    );
+    check(
+        $valueless[3] === "frame-ancestors *",
+        'a scheme-qualified source after a comma is not a directive name: ' . $valueless[3]
+    );
     check(
         EmbedFramingListener::relaxFrameAncestorsPolicies([]) === ['frame-ancestors *'],
         'missing CSP did not receive a framing policy'

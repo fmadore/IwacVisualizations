@@ -133,6 +133,26 @@ class Recording:
         return bool(self.languages) and all(lang == "Anglais" for lang in self.languages)
 
 
+def media_urls(rec: Recording) -> List[str]:
+    """The media file behind each part, as the URL strings the block links to.
+
+    ``rec.media`` holds ``{"url", "duration"}`` dicts; a bundle carries the
+    URLs alone. Issue #49: one emit site published the dicts, and every
+    passage link it fed read ``[object Object]#t=…``.
+    """
+    return [str(m["url"]) for m in rec.media]
+
+
+def item_entry(rec: Recording) -> Dict[str, Any]:
+    """A recording as a bundle's ``items`` row: id, title, page, year, media.
+
+    The one spelling of the row, shared by the concordance, the overlap
+    passages and the rhetoric passages, so the sites cannot diverge again.
+    """
+    return {"o": rec.o_id, "t": rec.title, "u": rec.url, "y": rec.year,
+            "m": media_urls(rec)}
+
+
 def _segment_mode(turns: List[TurnScan]) -> str:
     words: Counter = Counter()
     for turn in turns:

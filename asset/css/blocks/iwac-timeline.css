@@ -78,7 +78,10 @@
 /* The quiet button's states (.iwac-vis-btn, the theme's base button) at
  * the timeline's 44px touch target; pressed is the module's selected recipe. */
 .iwac-vis-timeline button:disabled { color: var(--muted, #66696e); opacity: 0.7; cursor: default; }
-.iwac-vis-timeline button:hover:not(:disabled) { background: var(--surface-sunken, #f4f1ef); border-color: var(--border-strong, #aeb1b7); color: var(--ink-strong, #05070c); }
+/* `:where()` holds hover at (0,2,1), the pressed rule's weight, so pressed
+ * wins on order. A bare `:not(:disabled)` made hover (0,3,1), and a pressed
+ * button lost its selected look under the pointer (issue #51). */
+.iwac-vis-timeline button:hover:where(:not(:disabled)) { background: var(--surface-sunken, #f4f1ef); border-color: var(--border-strong, #aeb1b7); color: var(--ink-strong, #05070c); }
 .iwac-vis-timeline button[aria-pressed="true"] { border-color: var(--iwac-vis-selected-border); background: var(--iwac-vis-selected-bg); color: var(--iwac-vis-selected-ink); }
 
 /* Icon-only squares: the toolbar's steps, the event's link, the embed code

@@ -304,7 +304,10 @@
      * at the top of the block already established the idiom.
      */
     function buildPolarityComparison(data) {
-        var colors = polarityColors();
+        // CSS references, not resolved colours: these bands are DOM, rebuilt
+        // only on a model or state change, so a resolved rgb() kept the
+        // previous theme's colours after a toggle (issue #57).
+        var colors = C.polarityCssVars();
         var wrap = P.el('div', 'iwac-vis-laicite-polarity');
         wrap.appendChild(P.el('h5', 'iwac-vis-laicite-polarity-title',
             P.t('laicite.polarity_title')));

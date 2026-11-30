@@ -318,6 +318,32 @@
             draw();
         });
 
+        /**
+         * One panel, one toolbar, several views: point its outputs at the
+         * view on screen. The map registers a rows provider on the panel,
+         * and a provider wins over the chart's option, so before this one
+         * visit to the Map view left every other view's table and CSV
+         * listing places, and the map's "Download chart" exported the
+         * hidden ECharts canvas (issue #50). Off the map: no provider (the
+         * table reads the chart again) and the chart is the image. On it:
+         * the map's provider — an empty one while the places bundle is
+         * still on its way, never the hidden chart's numbers — and the map.
+         */
+        var toolbarSyncedFor = null;
+        function syncToolbar() {
+            var onMap = state.view === 'map';
+            // Once per change of target, not on every race frame.
+            var key = onMap ? (mapController ? 'map' : 'map-pending') : 'chart';
+            if (key === toolbarSyncedFor) return;
+            toolbarSyncedFor = key;
+            if (P.setPanelRows) {
+                P.setPanelRows(panel, onMap
+                    ? ((mapController && mapController.panelRows) || function () { return null; })
+                    : null);
+            }
+            if (P.setDownloadTarget) P.setDownloadTarget(panel, onMap ? mapEl : chartEl);
+        }
+
         function draw() {
             if (!currentInstance || currentInstance.isDisposed()) return;
             // Toggle view-specific modifier classes on the panel so CSS
@@ -325,6 +351,7 @@
             // matrix) and swap the ECharts host for the MapLibre host.
             panel.classList.toggle('iwac-vis-scary-panel--matrix', state.view === 'matrix');
             panel.classList.toggle('iwac-vis-scary-panel--map', state.view === 'map');
+            syncToolbar();
             currentInstance.hideLoading();
             detailsHost.innerHTML = '';
 

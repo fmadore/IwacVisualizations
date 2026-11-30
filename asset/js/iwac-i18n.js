@@ -533,6 +533,8 @@
             'Polarity':     'Polarit\u00e9',
             'Centrality':   'Centralit\u00e9',
             'Subjectivity': 'Subjectivit\u00e9',
+            // The sentiment panel's table: one row per measure \u00d7 category.
+            'Measure':      'Mesure',
 
             // AI sentiment — polarité category labels (pass-through in fr)
             'Très positif':   'Tr\u00e8s positif',

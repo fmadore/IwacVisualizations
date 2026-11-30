@@ -4,7 +4,8 @@ The browser fixture for the Albani Zaria sermons block reads these bundles.
 They are the generator's real output on a four-recording corpus: the
 current-format test transcript twice — one public, one private, so the
 concordance has lines and the withheld count is not zero — one recording in
-the legacy format and one not yet transcribed. Re-run after a change to the
+the legacy format and one not yet transcribed. The public one carries a
+media URL per part. Re-run after a change to the
 generator's payload shape:
 
     python tests/browser/build_albani_fixture.py
@@ -23,6 +24,7 @@ from iwac_utils import save_json  # noqa: E402
 FIXTURES = ROOT / "tests" / "fixtures" / "albani"
 OUT = ROOT / "tests" / "browser" / "fixtures" / "data" / "albani-sermons"
 CREATOR = "Muhammad Auwal Albani Zaria"
+MEDIA_URL = "https://islam.zmo.de/files/original/albani-{o}-{part}.mp3"
 
 
 def row(o_id, title, **fields):
@@ -48,6 +50,14 @@ def main() -> None:
     ])
     with tempfile.TemporaryDirectory() as tmp:
         gen = AlbaniSermonsGenerator(Path(tmp), frame=frame, fetch_manifests=False)
+        # The public recording gets the media fetch_media would read from its
+        # IIIF manifest (one {"url", "duration"} a part), so window links
+        # resolve to the file — the case issue #49 broke in rhetoric.json.
+        # The others keep none, and link to the item page.
+        for rec in gen.load():
+            if rec.o_id == "15889":
+                rec.media = [{"url": MEDIA_URL.format(o=rec.o_id, part=part), "duration": 1200}
+                             for part in range(1, rec.parts + 1)]
         bundles = gen.build_all()
         gen.check_rights(bundles)
     OUT.mkdir(parents=True, exist_ok=True)

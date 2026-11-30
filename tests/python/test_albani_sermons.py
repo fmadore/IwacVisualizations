@@ -547,6 +547,47 @@ class RightsTests(unittest.TestCase):
         gen_pub.check_rights(bundles_pub)
 
 
+class MediaUrlTests(unittest.TestCase):
+    """Issue #49: every recording row carries its media as URL strings."""
+
+    URLS = ["https://islam.zmo.de/files/original/part-1.mp3",
+            "https://islam.zmo.de/files/original/part-2.mp3"]
+
+    def build(self):
+        gen = generator(frame({"o:id": "1", "OCR": CURRENT, "OCR_is_public": True}))
+        for rec in gen.load():
+            # What fetch_media leaves on a recording: one dict a part.
+            rec.media = [{"url": url, "duration": 1200} for url in self.URLS[:rec.parts]]
+        return gen.build_all()
+
+    def test_every_bundle_emits_media_as_url_strings(self):
+        from albani.generator import check_media_urls
+        bundles = self.build()
+        check_media_urls(bundles)
+        seen = []
+        rows = [("metadata.json", r) for r in bundles["metadata.json"]["recordings"]]
+        rows += [("rhetoric.json", i) for i in bundles["rhetoric.json"]["passages"]["items"]]
+        rows += [("overlap.json", i) for i in bundles["overlap.json"]["passages"]["items"]]
+        rows += [(n, i) for n, p in bundles.items() if n.startswith("concordance-")
+                 for i in p["items"]]
+        for name, row in rows:
+            with self.subTest(name):
+                self.assertTrue(all(isinstance(u, str) for u in row["m"]), row["m"])
+                self.assertEqual(row["m"], self.URLS[:len(row["m"])])
+                seen.append(name)
+        # The site that broke is among the ones checked.
+        self.assertIn("rhetoric.json", seen)
+
+    def test_the_guard_refuses_a_media_dict(self):
+        from albani.generator import check_media_urls
+        bundles = self.build()
+        bundles["rhetoric.json"]["passages"]["items"][0]["m"] = [{"url": self.URLS[0], "duration": 1}]
+        with self.assertRaises(ValueError):
+            check_media_urls(bundles)
+        # A score cell's `m` (a count) and a KWIC row's (the match) are not media.
+        check_media_urls({"x.json": {"grid": [{"o": "1", "m": 3}], "rows": [{"i": 0, "m": "Sarkin"}]}})
+
+
 class RhetoricTests(unittest.TestCase):
     def test_detects_tier1_schemes_and_tier2_candidates(self):
         from albani.layers import resources

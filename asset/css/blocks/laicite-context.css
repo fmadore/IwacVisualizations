@@ -374,6 +374,20 @@ a.iwac-vis-laicite-circ-title:hover {
     color: var(--ink-subtle, #5a5e63);
 }
 
+/*  The two excerpts a text-reuse check compared. Bare `<blockquote>`s, so
+ *  on the live site they took the theme's full quotation treatment (issue
+ *  #51); iwac-core.css now resets that, and this sets them as what they
+ *  are — press text, in the reading face, held off by a hairline. */
+.iwac-vis-laicite-circ-pair-list blockquote {
+    margin: var(--space-2, 0.5rem) 0 0;
+    padding-inline-start: var(--space-3, 0.75rem);
+    border-inline-start: 1px solid var(--border, #ced1d6);
+    font-family: var(--font-serif-text, "Source Serif 4", "Source Serif Pro", Georgia, "Times New Roman", serif);
+    font-size: var(--text-sm, 0.9375rem);
+    line-height: var(--line-height-snug, 1.4);
+    color: var(--ink-subtle, #5a5e63);
+}
+
 
 /* =================================================================== */
 /*  Bylines (issue #19 F)                                               */

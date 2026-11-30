@@ -234,10 +234,17 @@
     /**
      * The media file at the window's start, or the item page when the
      * generator could not read the item's IIIF manifest.
+     *
+     * A part's media is a URL string. rhetoric.json published before
+     * issue #49 carries `{url, duration}` objects instead, which read as
+     * `[object Object]#t=…`; both shapes resolve, so the published data
+     * works until it is regenerated, and anything else falls back to the
+     * item page.
      */
     A.windowHref = function (ctx, item, part, start) {
-        var media = (item && item.m) ? item.m[part - 1] : null;
-        if (media) return media + '#t=' + (start || 0);
+        var media = (item && Array.isArray(item.m)) ? item.m[part - 1] : null;
+        if (media && typeof media === 'object') media = media.url;
+        if (typeof media === 'string' && media) return media + '#t=' + (start || 0);
         return A.itemHref(ctx, item && item.o, item && item.u);
     };
 

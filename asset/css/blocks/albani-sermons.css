@@ -812,6 +812,29 @@
     border: 1px solid var(--muted, #66696e);
 }
 
+/*  Forced colours drop the fills, so only the outlined "untranscribed" bars
+ *  were left (issue #57). Keep the fills, in system colours the user's
+ *  contrast theme picks: transcribed in CanvasText, legacy in GrayText —
+ *  as the strip cells above do. */
+@media (forced-colors: active) {
+    .iwac-vis-albani__glance-bar,
+    .iwac-vis-albani__glance-swatch {
+        forced-color-adjust: none;
+        background: CanvasText;
+    }
+
+    .iwac-vis-albani__glance-bar.is-legacy,
+    .iwac-vis-albani__glance-key-item.is-legacy .iwac-vis-albani__glance-swatch {
+        background: GrayText;
+    }
+
+    .iwac-vis-albani__glance-bar.is-untranscribed,
+    .iwac-vis-albani__glance-key-item.is-untranscribed .iwac-vis-albani__glance-swatch {
+        background: Canvas;
+        border-color: CanvasText;
+    }
+}
+
 .iwac-vis-albani__glance-note {
     margin: var(--space-1, 0.25rem) 0 0;
     font-size: var(--text-xs, 0.8125rem);
@@ -920,6 +943,11 @@
     font-weight: 600;
     color: var(--primary, #18298d);
     text-decoration: none;
+}
+
+/*  The theme's `a:visited` (0,1,1) would grey it (issue #51). */
+.iwac-vis-albani__card-more:visited {
+    color: var(--primary, #18298d);
 }
 
 .iwac-vis-albani__card-more::after {

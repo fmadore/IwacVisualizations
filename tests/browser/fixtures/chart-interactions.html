@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>IWAC chart interactions fixture</title>
+    <script>
+        // One page block per load, picked with `?block=` — the four blocks
+        // whose interactions issue #50 found broken: Press Bylines and
+        // Distinctive Vocabulary (custom tooltips), Semantic Landscape (the
+        // panel toolbar) and Scary Terms (Table/CSV across its views).
+        // Each row is what its BlockRegistry shell renders and loads.
+        const fixtureParams = new URLSearchParams(location.search);
+        const fixtureLang = /^fr/i.test(fixtureParams.get('lang') || '') ? 'fr' : 'en';
+        document.documentElement.lang = fixtureLang;
+        const FIXTURE_BLOCKS = {
+            'press-bylines':          { cls: 'iwac-vis-press-bylines', css: 'press-bylines' },
+            'distinctive-vocabulary': { cls: 'iwac-vis-keyness', css: 'distinctive-vocabulary', ui: true },
+            'semantic-landscape':     { cls: 'iwac-vis-semantic-landscape', ui: true },
+            'scary-terms':            { cls: 'iwac-vis-scary', css: 'scary-terms', ui: true, map: true },
+        };
+        const fixtureBlock = FIXTURE_BLOCKS[fixtureParams.get('block')] ? fixtureParams.get('block') : 'press-bylines';
+        const fixtureCfg = FIXTURE_BLOCKS[fixtureBlock];
+        document.write('<link rel="stylesheet" href="/asset/css/iwac-core.min.css">');
+        if (fixtureCfg.map) document.write('<link rel="stylesheet" href="/asset/css/iwac-maplibre.min.css">');
+        if (fixtureCfg.css) document.write('<link rel="stylesheet" href="/asset/css/blocks/' + fixtureCfg.css + '.min.css">');
+    </script>
+    <style>
+        main { max-width: 1180px; margin: 0 auto; }
+    </style>
+</head>
+<body>
+    <script src="/tests/browser/fixtures/theme-stand-in.js"></script>
+    <script>
+        // The bundles come from files/iwac-visualizations/; serve the small
+        // synthetic ones in tests/browser/fixtures/data/chart-interactions/
+        // instead. A file not there (the optional Scary Terms sidecars) is a
+        // 404 response, which the blocks read as "not deployed" — the same
+        // answer a data pull without them gives.
+        window.__fetched = [];
+        (function () {
+            const realFetch = window.fetch.bind(window);
+            const present = new Set([
+                'press-bylines.json', 'keyness.json', 'semantic-landscape.json',
+                'scary-terms-metadata.json', 'scary-terms-temporal.json', 'scary-terms-countries.json',
+                'scary-terms-global.json', 'scary-terms-places.json',
+            ]);
+            window.fetch = function (url, init) {
+                const u = String(url);
+                window.__fetched.push(u);
+                const m = /\/files\/iwac-visualizations\/([^?]+)/.exec(u);
+                if (!m) return Promise.reject(new Error('unexpected fetch: ' + u));
+                if (!present.has(m[1])) return Promise.resolve(new Response('', { status: 404 }));
+                return realFetch('/tests/browser/fixtures/data/chart-interactions/' + m[1], init);
+            };
+        })();
+    </script>
+    <main>
+        <h1>Chart interactions</h1>
+        <script>
+            document.write('<div class="iwac-vis-block ' + fixtureCfg.cls + '"'
+                + ' data-base-path="" data-site-base="/s/iwac">'
+                + '<div class="iwac-vis-loading" role="status" aria-live="polite">'
+                + '<div class="iwac-vis-spinner" aria-hidden="true"></div><span>Loading…</span></div></div>');
+        </script>
+    </main>
+    <script>
+        // The on-view loader's parallel MapLibre import, stood in for.
+        if (fixtureCfg.map) document.write('<script src="/tests/browser/fixtures/maplibre-stub.js"><\/script>');
+    </script>
+    <script src="/node_modules/echarts/dist/echarts.min.js"></script>
+    <script>
+        // Site\AssetPlan::bundles() order; shared-core and every block here
+        // are built per locale.
+        document.write('<script src="/asset/js/dist/shared-core.' + fixtureLang + '.min.js"><\/script>');
+        document.write('<script src="/asset/js/dist/shared-charts.min.js"><\/script>');
+        if (fixtureCfg.ui) document.write('<script src="/asset/js/dist/shared-ui.min.js"><\/script>');
+        if (fixtureCfg.map) document.write('<script src="/asset/js/dist/shared-map.min.js"><\/script>');
+        document.write('<script src="/asset/js/dist/blocks/' + fixtureBlock + '.' + fixtureLang + '.min.js"><\/script>');
+    </script>
+</body>
+</html>

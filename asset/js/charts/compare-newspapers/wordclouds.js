@@ -24,6 +24,7 @@
         var wrap = P.el('div', 'iwac-vis-compare-wordclouds');
         panel.appendChild(wrap);
 
+        var parts = [];
         [['A', dataA], ['B', dataB]].forEach(function (pair) {
             var side = pair[0];
             var data = pair[1];
@@ -33,6 +34,7 @@
             var host = P.el('div', 'iwac-vis-compare-wordcloud__chart');
             col.appendChild(host);
             wrap.appendChild(col);
+            parts.push({ label: data.name, el: host });
 
             var pairs = data.wordcloud || [];
             ns.registerChart(host, function (el, instance) {
@@ -66,6 +68,11 @@
                 }
             });
         });
+
+        // Both clouds in one table, joined on the word: the toolbar binds
+        // the first chart only, so the CSV used to list side A alone
+        // (issue #50). A word missing from one side's list is blank there.
+        if (P.setJoinedPanelRows) P.setJoinedPanelRows(panel, parts);
 
         return panel;
     }

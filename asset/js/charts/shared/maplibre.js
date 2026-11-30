@@ -488,7 +488,7 @@
                     ? feature.geometry.coordinates.slice() : e.lngLat);
             if (cfg.ease) {
                 try {
-                    map.easeTo({ center: at, offset: cfg.ease.offset || [0, 80], duration: cfg.ease.duration || 300 });
+                    map.easeTo({ center: at, offset: cfg.ease.offset || [0, 80], duration: cfg.ease.duration != null ? cfg.ease.duration : 300 });
                 } catch (err) { /* map may not be ready yet */ }
             }
             var popup = P.createIwacPopup(cfg.popup || { closeButton: true, closeOnClick: true });

@@ -94,9 +94,10 @@
             return {
                 title: place.name,
                 titleHref: siteBase ? P.itemUrl(siteBase, place.o_id) : null,
-                subtitleLines: [P.t('article_place_subtitle')],
-                articles: [],
-                siteBase: siteBase
+                // No `articles` key: an empty array is buildMapPopup's
+                // "No data available" state, and an article page's place
+                // has no list to show — only the title and subtitle.
+                subtitleLines: [P.t('article_place_subtitle')]
             };
         }
 

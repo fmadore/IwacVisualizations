@@ -157,6 +157,14 @@
             wrap.appendChild(placeB);
         }
 
+        // One table for both corpora: the toolbar binds the first chart
+        // only, so the CSV used to carry side A alone (issue #50).
+        if (P.setJoinedPanelRows) {
+            P.setJoinedPanelRows(panel, sides.map(function (s) {
+                return { label: s.data.name, el: s.host };
+            }));
+        }
+
         function rerenderAll() {
             sides.forEach(function (s) {
                 var live = ns.getLiveChart ? ns.getLiveChart(s.host) : s.chart;

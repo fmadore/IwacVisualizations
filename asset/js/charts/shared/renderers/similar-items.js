@@ -121,7 +121,8 @@
 
         if (item.thumbnail) {
             var thumb = P.el('span', 'iwac-vis-similar-card__thumb');
-            thumb.style.backgroundImage = 'url(' + JSON.stringify(item.thumbnail).slice(1, -1) + ')';
+            // Quoted: an unquoted url() drops on a `)` or a space in the path.
+            thumb.style.backgroundImage = 'url(' + JSON.stringify(String(item.thumbnail)) + ')';
             if (runtime) {
                 thumb.appendChild(P.el('span', 'iwac-vis-similar-card__duration', runtime));
             }

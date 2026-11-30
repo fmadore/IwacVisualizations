@@ -118,12 +118,13 @@
 
     function renderTop(panel, rows, ctx) {
         var instance = ns.registerChart(panel.chart, function (el, chart) {
-            var option = C.horizontalBar(rows, {});
-            option.tooltip = {
-                trigger: 'axis',
-                axisPointer: { type: 'shadow' },
-                formatter: function (params) {
-                    var p = params && params[0];
+            // Through `tooltipFormatter`, never `option.tooltip = …`: the
+            // return is R.withMedia's `{baseOption, media}` wrapper, where a
+            // top-level tooltip is dropped (issue #50). `clickable`: the bars
+            // navigate to the byline's record, so they show a pointer.
+            var option = C.horizontalBar(rows, {
+                clickable: true,
+                tooltipFormatter: function (p) {
                     var row = p && rows[p.dataIndex];
                     if (!row) return '';
                     var lines = ['<strong>' + P.escapeHtml(row.name) + '</strong>'];
@@ -141,7 +142,7 @@
                     }
                     return lines.join('<br>');
                 }
-            };
+            });
             chart.setOption(option, true);
         });
         P.navigateOnClick(instance, ctx.siteBase, function (p) {

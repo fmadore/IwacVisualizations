@@ -302,6 +302,51 @@
     };
 
     /* ----------------------------------------------------------------- */
+    /*  Several charts, one table                                         */
+    /* ----------------------------------------------------------------- */
+
+    /**
+     * Join the tables of a panel's side-by-side charts on their first
+     * column: one row per key, one value column per chart. The toolbar
+     * binds one chart per panel, so a panel drawing corpus A beside corpus
+     * B exported A alone (issue #50); this is the rows provider such a
+     * panel registers instead (`P.setPanelRows`).
+     *
+     * Each part is `{ label, table }`, `table` being what `optionToRows`
+     * returned for that chart (key in the first cell, value in the
+     * second). A part with no table — a side painted with an empty state —
+     * is left out rather than shown as a column of blanks. A key one part
+     * lacks is null in that column: absent from that chart, not zero.
+     * Keys keep the order they first appear in, part by part.
+     *
+     * @param {Array<{label: string, table: ?Object}>} parts
+     * @returns {{columns: Array, rows: Array<Array>}|null}
+     */
+    P.joinRows = function (parts) {
+        var live = (parts || []).filter(function (p) {
+            return p && p.table && p.table.rows && p.table.rows.length;
+        });
+        if (!live.length) return null;
+        var keyColumn = live[0].table.columns && live[0].table.columns[0];
+        var columns = [{ label: keyColumn ? keyColumn.label : t('Category'), numeric: false }];
+        var order = [];
+        var byKey = {};
+        live.forEach(function (part, i) {
+            columns.push({ label: String(part.label), numeric: true });
+            part.table.rows.forEach(function (row) {
+                var key = cellText(row[0]);
+                if (!Object.prototype.hasOwnProperty.call(byKey, key)) {
+                    byKey[key] = [row[0]];
+                    for (var k = 0; k < live.length; k++) byKey[key].push(null);
+                    order.push(key);
+                }
+                byKey[key][i + 1] = row[1] == null ? null : row[1];
+            });
+        });
+        return { columns: columns, rows: order.map(function (key) { return byKey[key]; }) };
+    };
+
+    /* ----------------------------------------------------------------- */
     /*  CSV                                                               */
     /* ----------------------------------------------------------------- */
 

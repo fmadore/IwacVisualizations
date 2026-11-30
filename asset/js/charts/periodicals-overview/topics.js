@@ -177,7 +177,8 @@
             if (item.thumbnail) {
                 var thumb = P.el('span', 'iwac-vis-similar-card__thumb');
                 thumb.style.backgroundImage =
-                    'url(' + JSON.stringify(item.thumbnail).slice(1, -1) + ')';
+                    // Quoted, so a `)` or a space in the path keeps the image.
+                    'url(' + JSON.stringify(String(item.thumbnail)) + ')';
                 card.appendChild(thumb);
             }
 

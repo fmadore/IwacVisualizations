@@ -583,20 +583,13 @@ class SyncData extends AbstractJob
             return;
         }
 
-        $logger->warn('IWAC data sync: ext-curl unavailable — falling back to the PHP stream wrapper.');
-        $ctx = stream_context_create([
-            'http' => [
-                'follow_location' => 1,
-                'max_redirects'   => 5,
-                'timeout'         => 600,
-                'user_agent'      => 'IwacVisualizations SyncData',
-            ],
-            'ssl' => ['verify_peer' => true, 'verify_peer_name' => true],
-        ]);
-        if (!@copy($url, $dest, $ctx)) {
-            $err = error_get_last();
-            throw new \RuntimeException('Download failed: ' . ($err['message'] ?? 'unknown error'));
-        }
+        // No stream-wrapper fallback: PHP's http wrapper follows a redirect to
+        // http:// as readily as to https://, and has no equivalent of
+        // CURLOPT_REDIR_PROTOCOLS. The archive is digest-checked, but a
+        // download that cannot pin the scheme is refused rather than trusted.
+        throw new \RuntimeException(
+            'Download failed: the PHP curl extension (ext-curl) is required to pull the data archive.'
+        );
     }
 
     /**

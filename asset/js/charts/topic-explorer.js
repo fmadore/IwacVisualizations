@@ -616,10 +616,12 @@
 
         // Bring the detail header into view smoothly so the user
         // doesn't have to scroll up after clicking a topic deep
-        // in the overview's card grid.
+        // in the overview's card grid — instantly under
+        // prefers-reduced-motion.
         if (scroll) {
+            var reduced = !!(ns.prefersReducedMotion && ns.prefersReducedMotion());
             try {
-                detail.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                detail.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
             } catch (e) { /* old browsers ignore the options bag */ }
         }
         return true;

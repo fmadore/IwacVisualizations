@@ -105,7 +105,8 @@ final class Sources
      */
     public static function cards(array $timeline, object $api, string $locale, ?callable $language = null): array
     {
-        return self::build(self::itemIds($timeline), $api, $locale, $language);
+        $cited = self::itemIds($timeline);
+        return self::build($cited, self::fetch(array_keys($cited), $api), $locale, $language);
     }
 
     /**
@@ -119,23 +120,63 @@ final class Sources
      */
     public static function referenceCards(array $timeline, object $api, string $locale, ?callable $language = null): array
     {
-        return self::build(array_fill_keys(self::referenceIds($timeline), []), $api, $locale, $language);
+        $referenced = array_fill_keys(self::referenceIds($timeline), []);
+        return self::build($referenced, self::fetch(array_keys($referenced), $api), $locale, $language);
+    }
+
+    /**
+     * Both lists — `cards()` and `referenceCards()` — from ONE API search:
+     * the two id sets are disjoint (a cited reference is listed with the
+     * sources), so a single read of their union serves both.
+     *
+     * @param array{events?: array[], references?: mixed} $timeline
+     * @return array{sources: array<int, array>, references: array<int, array>}
+     */
+    public static function lists(array $timeline, object $api, string $locale, ?callable $language = null): array
+    {
+        $cited = self::itemIds($timeline);
+        $referenced = array_fill_keys(self::referenceIds($timeline), []);
+        $items = self::fetch(array_merge(array_keys($cited), array_keys($referenced)), $api);
+        return [
+            'sources' => self::build($cited, $items, $locale, $language),
+            'references' => self::build($referenced, $items, $locale, $language),
+        ];
+    }
+
+    /**
+     * The readable items among `$ids`, by id, in one search — none when
+     * there is nothing to ask for. A private or deleted item is absent.
+     *
+     * @param int[] $ids
+     * @return array<int, object>
+     */
+    private static function fetch(array $ids, object $api): array
+    {
+        if (!$ids) {
+            return [];
+        }
+        $items = [];
+        foreach ($api->search('items', ['id' => $ids])->getContent() as $item) {
+            $items[(int) $item->id()] = $item;
+        }
+        return $items;
     }
 
     /**
      * @param array<int, string[]> $cited item id => citing event ids, in order
+     * @param array<int, object> $items the readable items, by id (`fetch()`)
      * @return array<int, array{id: int, url: string, title: string, lang: string, thumbnail: string, creators: string[], publisher: string, date: string, events: string[]}>
      */
-    private static function build(array $cited, object $api, string $locale, ?callable $language): array
+    private static function build(array $cited, array $items, string $locale, ?callable $language): array
     {
         if (!$cited) {
             return [];
         }
         $order = array_flip(array_keys($cited));
         $cards = [];
-        foreach ($api->search('items', ['id' => array_keys($cited)])->getContent() as $item) {
-            $id = (int) $item->id();
-            if (!isset($cited[$id])) {
+        foreach ($cited as $id => $events) {
+            $item = $items[$id] ?? null;
+            if ($item === null) {
                 continue;
             }
             $date = ItemValue::text($item->value('dcterms:date'));
@@ -152,7 +193,7 @@ final class Sources
                 'publisher' => ItemValue::text($item->value('dcterms:publisher')),
                 'date' => self::dateLabel($date, $locale),
                 'sortDate' => $date,
-                'events' => $cited[$id],
+                'events' => $events,
             ];
         }
         usort($cards, static function (array $a, array $b) use ($order) {

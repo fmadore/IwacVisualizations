@@ -369,7 +369,21 @@
                 inRange: { color: stops }
             },
             calendar: calendars,
-            series: series
+            series: series,
+            // A calendar series has no category axis for chart-rows.js to
+            // read the rows from: without this the table opened on "No data
+            // available" and the CSV did nothing (issue #50). One row per
+            // dated cell, in date order — the ISO date the tooltip prints.
+            iwacRows: function () {
+                var rows = cells
+                    .filter(function (c) { return c && c[0] && Number(c[1]) > 0; })
+                    .map(function (c) { return [String(c[0]), Number(c[1])]; })
+                    .sort(function (a, b) { return a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0; });
+                return rows.length ? {
+                    columns: [{ label: P.t('Date'), numeric: false }, { label: P.t('Count'), numeric: true }],
+                    rows: rows
+                } : null;
+            }
         };
     }
 
