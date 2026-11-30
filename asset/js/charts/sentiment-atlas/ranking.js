@@ -11,7 +11,7 @@
  * whether two titles' difference survives their sample sizes, which is what
  * the extreme means of small titles otherwise hide. The interval describes
  * variation among one model's ratings of one title's collected articles —
- * not what the archive did not collect, and not annotation error.
+ * not what the collection did not gather, and not annotation error.
  *
  * Data: the generator's `ranking` section. Load order: after scales.js.
  */

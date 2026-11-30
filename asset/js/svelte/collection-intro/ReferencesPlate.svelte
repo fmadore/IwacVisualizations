@@ -51,7 +51,7 @@
 							></span></span
 						>
 						<span class="iwac-vis-intro__tick" aria-hidden="true">{tick(cell)}</span>
-						<span class="iwac-vis-intro__sr">{spoken(cell)}</span>
+						<span class="iwac-vis-sr iwac-vis-intro__sr">{spoken(cell)}</span>
 					</li>
 				{/each}
 			</ol>

@@ -5,7 +5,7 @@
 //
 // ECharts renders a tooltip formatter's return value as HTML, and the labels
 // in it — newspaper titles, entity names, place names, topic words — come
-// from the archive and its imports. tooltip.test.js pins the one helper most
+// from the collection and its imports. tooltip.test.js pins the one helper most
 // formatters share (C.itemTooltip); this sweeps the rest. Each builder gets
 // an input whose every text field is an <img onerror> payload, every tooltip
 // formatter FUNCTION in the option it returns is called with params built

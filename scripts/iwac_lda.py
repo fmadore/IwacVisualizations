@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """IWAC LDA topics — topic ids, mixtures and per-year prevalence.
 
-- ``lda_topic_id``: an ``lda_topic_id`` cell as a topic id, or None (-1 is
-  the outlier bucket)
+- ``lda_topic_id``: an ``lda_topic_id`` cell as a topic id, or None (null or
+  negative: LDA has no outlier topic)
 - ``parse_topk``: an ``lda_topic_topk`` mixture cell
 - ``parse_top_words``: an ``lda_topic_label`` chain as its top words
 - ``aggregate_prevalence``: probability-weighted per-year prevalence
@@ -39,13 +39,12 @@ def lda_topic_id(value: Any) -> Optional[int]:
     every modelled subset, because the nulls force the widening; a cell may
     also arrive as ``pd.NA`` or a numpy scalar. So it goes through
     ``float`` first, whichever dtype it came in. None for
-    NaN / None / garbage and for every negative id: ``-1`` is the
-    ``articles`` outlier bucket, and the null-not-``-1`` convention of
-    ``publications`` / ``references`` means a negative id there is a change
+    NaN / None / garbage and for every negative id. LDA has no outlier
+    topic (``-1`` is a BERTopic convention): every modelled row carries a
+    topic and an unmodelled one is null, so a negative id would be a change
     of upstream convention that should degrade to "uncovered" rather than
-    invent topic -1. A caller that reports the outlier residual separately
-    tests for a present value first (``clean_float``) and then for None
-    here.
+    invent topic -1. A caller that counts such rows separately tests for a
+    present value first (``clean_float``) and then for None here.
 
     Read the topic id beside ``lda_model_name``: three subsets carry four
     unrelated numbering schemes, so an id alone names no topic.

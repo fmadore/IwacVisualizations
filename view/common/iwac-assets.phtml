@@ -139,6 +139,8 @@ $needMaplibre   = !empty($needs['maplibre']);
 // `d3` pulls d3-force + the IWAC canvas force-graph renderer (graph-canvas →
 // graph-force → graph-panel). Opt-in: only the item-page ego networks need it.
 $needD3         = !empty($needs['d3']);
+// ECharts is ON unless the caller passes 'echarts' => false.
+$needEcharts    = !isset($needs['echarts']) || $needs['echarts'];
 // -- The bundle manifest --------------------------------------------------
 // Read once per request (static), so the partial can validate the block's
 // bundle name and follow its `uses` (panel sets shared between blocks). A
@@ -184,8 +186,14 @@ $resourceHint = function (string $rel, string $href, bool $cors = false) use ($h
     }
     $headLink($attributes, 'PREPEND');
 };
-$resourceHint('preconnect',   'https://cdn.jsdelivr.net', true);
-$resourceHint('dns-prefetch', 'https://cdn.jsdelivr.net');
+// Only when this block fetches something from jsDelivr: every CDN pin above
+// lives there, and a block with ECharts off and no map or d3 (the reference
+// page, the minimal-item dashboards, the Collection Introduction) loads
+// nothing from it, so the hint would open a socket nobody uses (issue #52).
+if ($needEcharts || $needD3 || $needMaplibre) {
+    $resourceHint('preconnect',   'https://cdn.jsdelivr.net', true);
+    $resourceHint('dns-prefetch', 'https://cdn.jsdelivr.net');
+}
 
 // A map block pays a SECOND cold connection the moment MapLibre initializes —
 // the style JSON from basemaps.cartocdn.com, then tiles and Noto glyph ranges
@@ -246,7 +254,7 @@ foreach ((array) $blockCss as $sheet) {
 $scripts = [];
 
 // CDN libraries (echarts must precede the IWAC theme + panels).
-if (!isset($needs['echarts']) || $needs['echarts']) {
+if ($needEcharts) {
     $scripts[] = $cdnEcharts;
 }
 if ($needD3) {

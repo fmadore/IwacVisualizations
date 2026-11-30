@@ -232,6 +232,13 @@ jobs:
             echo "::error::development files leaked into the release archive — check .gitattributes export-ignore"
             exit 1
           fi
+          # Build inputs (issue #61): the runtime loads asset/js/dist/** and
+          # *.min.css only, so an unminified source here is dead weight.
+          if grep -nE '^IwacVisualizations/(asset/js/(charts|svelte)/|asset/js/[^/]+\.js$|docs/images/)' /tmp/list \
+             || grep -nE '^IwacVisualizations/asset/css/.*\.css$' /tmp/list | grep -v '\.min\.css$'; then
+            echo "::error::build inputs leaked into the release archive — check .gitattributes export-ignore"
+            exit 1
+          fi
 
           echo "$(wc -l < /tmp/list) files, $(du -h "$ZIP" | cut -f1)"
 
@@ -259,9 +266,12 @@ jobs:
   # signature needs is minted for whatever runs in the job that holds
   # `id-token: write`: here only first-party actions and sha256sum, never
   # the build's npm code.
+  #
+  # It waits for every gate, so a tag that fails one never leaves a signed
+  # statement behind in the attestation store for a zip that did not ship.
   attest:
     name: Attest the archive's build provenance
-    needs: [build]
+    needs: [gate-build, gate-lint, gate-omeka, gate-cdn, build]
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:

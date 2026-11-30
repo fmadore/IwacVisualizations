@@ -240,8 +240,8 @@
     <!-- The CDN libraries the template's needs ask for, from the test-only npm
          copies at the versions view/common/iwac-assets.phtml pins (asserted in
          article-dashboard.spec.js), in the partial's load order: d3's UMD
-         modules share one global, so d3-force comes last. -->
-    <script src="/node_modules/echarts/dist/echarts.min.js"></script>
+         modules share one global, so d3-force comes last. No ECharts: the
+         template opts out (issue #52), so the page must render without it. -->
     <script src="/node_modules/d3-dispatch/dist/d3-dispatch.min.js"></script>
     <script src="/node_modules/d3-quadtree/dist/d3-quadtree.min.js"></script>
     <script src="/node_modules/d3-timer/dist/d3-timer.min.js"></script>
@@ -252,7 +252,6 @@
     <script>
         document.write('<script src="/asset/js/dist/shared-core.' + fixtureLang + '.min.js"><\/script>');
     </script>
-    <script src="/asset/js/dist/shared-charts.min.js"></script>
     <script src="/asset/js/dist/shared-ui.min.js"></script>
     <script src="/asset/js/dist/shared-layout.min.js"></script>
     <script src="/asset/js/dist/shared-map.min.js"></script>

@@ -211,8 +211,10 @@ class Visualizations implements ResourcePageBlockLayoutInterface
         'reference' => [
             'assets' => [
                 'blockCss' => 'reference-dashboard',
+                // A sibling sparkline (inline SVG) and similar-item cards:
+                // neither ECharts nor the chart-options builders (issue #52).
                 'needs' => [
-                    'chartOptions' => true,
+                    'echarts'      => false,
                     'layout'       => true,
                 ],
                 'bundle' => 'reference-dashboard',

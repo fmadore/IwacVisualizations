@@ -96,7 +96,7 @@
         var progress = P.el('span', 'iwac-vis-timeline__progress');
         navigation.append(previousEnd, progress, nextEnd);
         section.appendChild(navigation);
-        var status = P.el('span', 'iwac-vis-timeline__status');
+        var status = P.el('span', 'iwac-vis-sr iwac-vis-timeline__status');
         status.setAttribute('role', 'status');
         status.setAttribute('aria-live', 'polite');
         status.setAttribute('aria-atomic', 'true');
@@ -109,7 +109,7 @@
                 label: article.dataset.dateLabel + ' · ' + headline(article) };
         }), function (id) { view = 'narrative'; choose(id, true, 'below'); });
 
-        var newTab = P.el('span', 'iwac-vis-timeline__status', ns.t('timeline_new_tab'));
+        var newTab = P.el('span', 'iwac-vis-sr iwac-vis-timeline__status', ns.t('timeline_new_tab'));
         newTab.id = instance + '-new-tab';
         newTab.hidden = true;
         section.appendChild(newTab);

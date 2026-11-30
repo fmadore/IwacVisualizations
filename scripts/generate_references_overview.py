@@ -173,7 +173,8 @@ DEFAULT_LANDSCAPE_MIN_DIST = 0.15
 LANDSCAPE_MIN_POINTS = 30
 LANDSCAPE_TITLE_LEN = 70
 
-# The LDA outlier bucket (-1) is excluded from the topic panel, as
+# A negative topic id (LDA has no -1 outlier topic, so it would be an
+# upstream convention change) is excluded from the topic panel, as
 # everywhere else in the module — iwac_utils.lda_topic_id rejects it.
 
 # A topic model's language is read off the rows it labelled — the

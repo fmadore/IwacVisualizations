@@ -635,7 +635,7 @@
         dropdown.style.display = 'none';
         // What a sighted reader sees as the list opens — how many
         // suggestions, or none — said once, politely.
-        var status = P.el('div', 'iwac-vis-search__status');
+        var status = P.el('div', 'iwac-vis-sr iwac-vis-search__status');
         status.setAttribute('role', 'status');
         status.setAttribute('aria-live', 'polite');
         status.setAttribute('aria-atomic', 'true');
@@ -866,7 +866,7 @@
      * of 82 press runs behind a thin slider with no count anywhere, so the
      * honest reading of its default state was "IWAC holds about a dozen
      * newspapers". A window is fine. An UNSTATED window is a false claim about
-     * the size of the collection, which on an archive's own overview page is
+     * the size of the collection, which on a collection's own overview page is
      * the one thing the page must not get wrong.
      *
      * So: say how many of how many, and offer the rest. The note is a

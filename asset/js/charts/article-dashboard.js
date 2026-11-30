@@ -30,7 +30,9 @@
     'use strict';
 
     var ns = window.IWACVis;
-    if (!ns || !ns.panels || !ns.chartOptions || !ns.dashboardLayout) {
+    // No ns.chartOptions: nothing here draws an ECharts chart, and the page
+    // loads neither ECharts nor shared-charts (article.phtml, issue #52).
+    if (!ns || !ns.panels || !ns.dashboardLayout) {
         console.warn('IWACVis article dashboard: missing dependencies — check script load order');
         return;
     }
@@ -89,6 +91,8 @@
         classToken: 'article',
         dataDir:    'article-dashboards',
         layout:     'article',
-        warnLabel:  'IWACVis article dashboard'
+        warnLabel:  'IWACVis article dashboard',
+        // A force graph, cards and a map: no ECharts renderer in this layout.
+        requireECharts: false
     });
 })();

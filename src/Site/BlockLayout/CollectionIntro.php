@@ -12,7 +12,7 @@ use Omeka\Api\Representation\SiteRepresentation;
 
 /**
  * Collection Introduction page block: a short guided introduction to IWAC in
- * four chapters, its figures read from the Collection Overview's data.
+ * five chapters (the last optional), its figures read from the Collection Overview's data.
  *
  * One setting, the heading level of its title, so the block fits the outline
  * of the page it opens. It names nothing else, so its embed needs no

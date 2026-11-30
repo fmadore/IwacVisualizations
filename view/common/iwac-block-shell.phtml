@@ -166,8 +166,13 @@ if ($noscript !== '' && $prerendered === '') {
 <div class="<?= $escapeAttr($wrapperClass) ?>"<?php foreach ($attrs as $name => $value): ?>
      data-<?= $escapeAttr($name) ?>="<?= $escapeAttr($value) ?>"<?php endforeach; ?>>
 <?php if ($heading !== ''): ?>
+<?php
+    // An h2 block heading opens on its own 2px rule (iwac-core.css); under a
+    // theme section that is already ruled, IWAC-theme drops the second one
+    // through `block--self-ruled` (IWAC-theme#55). Inert without the theme.
+?>
 
-    <<?= $headingLevel ?>><?= $escapeHtml($heading) ?></<?= $headingLevel ?>>
+    <<?= $headingLevel ?><?= $headingLevel === 'h2' ? ' class="block--self-ruled"' : '' ?>><?= $escapeHtml($heading) ?></<?= $headingLevel ?>>
 <?php endif; ?>
 <?php if ($prerendered !== ''): ?>
 

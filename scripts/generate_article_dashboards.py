@@ -98,7 +98,7 @@ from iwac_utils import (
 # (`embedding_abstract`) rather than full text: an article's text against
 # a work's abstract is still a same-space comparison, and an abstract is
 # a better summary of what a work argues than an average of its chunks. That is a question this
-# archive is unusually well placed to answer — a press corpus and its own
+# collection is unusually well placed to answer — a press corpus and its own
 # secondary literature, in one embedding space — so the bridge is worth
 # the extra load.
 ARTICLES_SUBSET = "articles"

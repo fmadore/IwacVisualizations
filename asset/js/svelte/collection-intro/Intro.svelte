@@ -89,7 +89,7 @@
 	});
 </script>
 
-<section class="iwac-vis-intro__figure iwac-vis-intro__figure--drawn" aria-labelledby={titleId}>
+<section class="iwac-vis-intro__figure iwac-vis-intro__figure--drawn block--self-ruled" aria-labelledby={titleId}>
 	<div class="iwac-vis-intro__head">
 		<svelte:element this={content.headingLevel} class="iwac-vis-intro__title" id={titleId}
 			>{content.title}</svelte:element

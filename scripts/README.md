@@ -176,7 +176,7 @@ with the currently verified uv release:
 npm run lock:python
 ```
 
-The command uses `uv==0.12.1`, resolves for the GitHub runner platform, writes
+The command uses the uv release pinned as `UV_VERSION` in `scripts/python-lock.js` (0.13.5 at the time of writing), resolves for the GitHub runner platform, writes
 hashes for every artifact, and records the input-file digest. `npm run lint`
 fails if the input and lock drift apart.
 
@@ -657,7 +657,7 @@ classic `"lat, lng"` form.
 | `resolve_linked(labels, ids, lookup, by_id)` / `resolve_linked_pairs(…)` / `linked_cells(df, field)` | THE authority join for a linked field (issue #54): each value resolves through its `*_ids` companion against `build_entity_index`'s id lookup, so homonyms stay apart and a link to a classless stub stays unlinked; the label goes through the name lookup only when the row's id cell is empty. Equal-length cells pair positionally; a shorter id list (links mixed with literals) pairs each id with the label naming it. `_pairs` keeps unmatched labels as `(label, None)`; `linked_cells` zips a frame's label and id columns (`None` where one is missing). |
 | `place_country_resolver(index_df)` | `country_of(place_title)` → the IWAC country the place lies IN, by walking `Partie de` (`resolve_focus_country`), or `None` outside the six. **Never use `index.countries[0]` for a place**: that column lists the countries whose press MENTIONS it. |
 | `compute_top_entities(index_df, frames, top_n)` | Top entities per type ranked by the content items whose `subject` / `spatial` fields link them (`resolve_linked`, deduplicated per item) — not `index.frequency`, which counts bylines and every other role. Feeds both overview blocks' entity panels. |
-| `lda_topic_id(value)` | An `lda_topic_id` cell (float64) as an int topic id; `None` for NaN, garbage and every negative id (the articles' `-1` outliers). |
+| `lda_topic_id(value)` | An `lda_topic_id` cell (float64) as an int topic id; `None` for NaN, garbage and every negative id (LDA has no `-1` outlier topic, so a negative id would be an upstream convention change). |
 | `dominant(counter, default=None)` | The most common key, ties broken by the smallest key — `most_common(1)` breaks ties on row order, so a newspaper's country could flip between regenerations. |
 | `extract_year(value, min_year, max_year)` | Pulls a 4-digit year from strings / datetimes / numbers with validation. |
 | `extract_month_num(date_str)` | Pull a 1–12 month number out of an ISO-ish `YYYY-MM[-DD]` date. `None` for bare years or unparseable input. |
@@ -678,9 +678,10 @@ Constants: `DATASET_ID = "fmadore/islam-west-africa-collection-full"` (the
 private full mirror; `--repo` on every generator overrides it) and
 `SUBSETS = ["articles", "audiovisual", "documents", "images", "publications", "references", "index"]`.
 
-Sentiment constants: `SENTIMENT_MODELS = ("gpt_5_6_luna",
-"mistral_small_2603", "deepseek_v4_flash_0731", "gemma_4_31b_it")` — the
-canonical ids, which are also the Hugging Face column prefixes and the keys
+Sentiment constants: `SENTIMENT_MODELS`, read from the `active` list of
+`config/sentiment-models.json` (today `gpt_5_6_luna`, `mistral_small_2603`,
+`deepseek_v4_flash_0731`, `gemma_4_31b_it`, `qwen3_8_27b`,
+`claude_haiku_5_5`) — the canonical ids, which are also the Hugging Face column prefixes and the keys
 every generated payload, block JS file and i18n catalog uses.
 `resolve_sentiment_columns(df)` binds them to the columns actually present
 and warns when a model resolves to nothing.

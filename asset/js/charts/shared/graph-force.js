@@ -155,7 +155,7 @@
         tooltip.hidden = true;
         container.appendChild(tooltip);
 
-        var status = P.el('p', 'iwac-vis-graph-status');
+        var status = P.el('p', 'iwac-vis-sr');
         status.setAttribute('aria-live', 'polite');
         container.appendChild(status);
 

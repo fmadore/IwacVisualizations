@@ -53,7 +53,7 @@
 		{#each data.decades as cell, j (cell.decade)}
 			<li class="iwac-vis-intro__decade iwac-vis-intro__rise" style:flex-grow={cell.years} style:--iwac-vis-intro-j={j}>
 				<span class="iwac-vis-intro__tick" aria-hidden="true">{cell.start}</span>
-				<span class="iwac-vis-intro__sr">{decade(cell)}</span>
+				<span class="iwac-vis-sr iwac-vis-intro__sr">{decade(cell)}</span>
 				<span class="iwac-vis-intro__num">{fmt.number(cell.total)}</span>
 			</li>
 		{/each}

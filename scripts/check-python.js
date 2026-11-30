@@ -17,11 +17,12 @@
  * places. The old invocation passed `scripts/` explicitly and had already
  * drifted once: it linted the generators and never `tests/python/`.
  *
- * pyflakes stays as a FALLBACK, not a second standard - a contributor whose
- * venv predates this change still gets the `F` rules rather than a skip. It
- * checks `scripts/` only, which is what it always did.
+ * The pyflakes fallback for venvs that predated the swap is gone (issue
+ * #60): CI lints with ruff alone, so a second checker locally could only
+ * pass what CI fails, and its pin in tests/python/requirements.txt was
+ * installed in CI for nothing.
  *
- * Deliberately NON-FATAL when neither is installed. Wiring a hard Python
+ * Deliberately NON-FATAL when ruff is not installed. Wiring a hard Python
  * dependency into `npm run build` would break the JS-only workflow for anyone
  * without it, and a check nobody can run is worse than one that skips loudly.
  * CI installs ruff explicitly and enforces there, so a skip locally costs a
@@ -31,9 +32,7 @@
 
 const { spawnSync } = require('child_process');
 const path = require('path');
-const { walkFiles } = require('./lib/fs');
 
-const SCRIPTS_DIR = path.join(__dirname);
 const ROOT = path.join(__dirname, '..');
 
 /** Candidate interpreters, most-specific first. */
@@ -54,22 +53,6 @@ function candidates() {
     );
     list.push('python3', 'python', 'py');
     return list;
-}
-
-/**
- * Every .py under scripts/, RECURSIVELY — for the pyflakes fallback only.
- *
- * ruff finds its own files from ruff.toml. This list exists because pyflakes
- * does not: a flat readdir was correct only while every generator was one
- * top-level file, and since the laicite generator became a package (Tier 8 /
- * P4) it would check the 30-line CLI shim and skip the 2,400 lines behind it.
- * __pycache__ is skipped because .pyc is not .py.
- */
-function pythonFiles(dir = SCRIPTS_DIR) {
-    return walkFiles(dir, {
-        include: (_full, name) => name.endsWith('.py'),
-        skipDir: (_full, name) => name === '__pycache__' || name.startsWith('.'),
-    }).sort();
 }
 
 /** Does `<exe> -m <mod> --version` work? */
@@ -94,14 +77,8 @@ function report(result, label, scope) {
 }
 
 function run() {
-    const files = pythonFiles();
-    if (files.length === 0) {
-        console.log('✓ python lint: no Python files to check');
-        return 0;
-    }
-
-    // ruff first, from the repo root so it reads ruff.toml and covers
-    // tests/python/ as well as the generators.
+    // From the repo root, so ruff reads ruff.toml (rule set and file
+    // discovery) and covers tests/python/ as well as the generators.
     for (const exe of candidates()) {
         if (!has(exe, 'ruff')) continue;
         return report(
@@ -110,18 +87,8 @@ function run() {
         );
     }
 
-    // Fallback: an older venv. Same rules, narrower scope.
-    for (const exe of candidates()) {
-        if (!has(exe, 'pyflakes')) continue;
-        console.log('• ruff not installed - falling back to pyflakes (same `F` rules).');
-        return report(
-            spawnSync(exe, ['-m', 'pyflakes', ...files], { encoding: 'utf8' }),
-            'pyflakes', `${files.length} generator files`
-        );
-    }
-
     console.log(
-        '• python lint SKIPPED: no interpreter with ruff or pyflakes found. '
+        '• python lint SKIPPED: no interpreter with ruff found. '
         + 'Install it with `pip install ruff==0.16.10` to catch unused imports '
         + 'and undefined names before CI does.'
     );

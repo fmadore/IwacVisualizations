@@ -50,6 +50,25 @@ DESIGN.md           export-ignore
 PRODUCT.md          export-ignore
 .impeccable/        export-ignore
 
+# Build inputs (issue #61). Omeka loads only the built twins: every script
+# from asset/js/dist/ through `AssetPlan::bundlePath` (the manifest
+# asset/js/bundles.json, which AssetPlan and Module.php read at runtime, stays
+# in), every stylesheet as `*.min.css`. The unminified sources are what
+# `npm run build` reads, so they belong to the repository, not the module.
+# The sourcemaps under dist/ DO ship: each bundle ends in a
+# `//# sourceMappingURL=` comment, and without its `.map` DevTools 404s and a
+# stack trace from the live site is unreadable. `release.yml` re-runs the
+# Omeka discovery test on the unpacked zip, so an over-eager rule here fails
+# the release rather than the site.
+asset/js/charts/        export-ignore
+asset/js/svelte/        export-ignore
+asset/js/*.js           export-ignore
+asset/css/**/*.css      export-ignore
+asset/css/**/*.min.css  -export-ignore
+# Review screenshots linked from docs/TIMELINES.md: read on GitHub, never
+# shown by the module.
+docs/images/            export-ignore
+
 # Golden generator output (tests/python/test_golden.py): regenerated with
 # UPDATE_GOLDEN=1, never hand-edited, so collapse it in review diffs.
 tests/golden/**     linguist-generated

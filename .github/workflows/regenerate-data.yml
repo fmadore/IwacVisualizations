@@ -253,6 +253,28 @@ jobs:
           RUN_TAG: data-build-${{ github.run_id }}-${{ github.run_attempt }}
         run: |
           set -euo pipefail
+          # Validate the requested tag BEFORE anything is created (issue #60):
+          # checked after the run release, a bad or taken tag left an orphan
+          # `data-build-*` release behind with the pointer unmoved. The shape
+          # is SyncData::TAG_PATTERN (and no `..`), the only tags the admin
+          # sync will pull; `data` is the moving pointer and `data-build-*`
+          # the run releases, so neither may be typed in.
+          if [ -n "$REQUESTED_TAG" ]; then
+            if ! [[ "$REQUESTED_TAG" =~ ^[A-Za-z0-9]([A-Za-z0-9._-]{0,98}[A-Za-z0-9])?$ ]] \
+               || [[ "$REQUESTED_TAG" == *..* ]]; then
+              echo "::error::tag '$REQUESTED_TAG' is not one the Sync Data job accepts (letters, digits, '.', '_', '-'; a letter or digit at each end; no '..')"
+              exit 1
+            fi
+            if [ "$REQUESTED_TAG" = data ] || [[ "$REQUESTED_TAG" == data-build-* ]]; then
+              echo "::error::tag '$REQUESTED_TAG' is reserved for the pointer and the run releases"
+              exit 1
+            fi
+            if gh release view "$REQUESTED_TAG" >/dev/null 2>&1 \
+               || gh api "repos/$GH_REPO/git/ref/tags/$REQUESTED_TAG" >/dev/null 2>&1; then
+              echo "::error::tag '$REQUESTED_TAG' already exists; snapshot releases are immutable"
+              exit 1
+            fi
+          fi
           gh release create "$RUN_TAG" iwac-data.zip iwac-data.zip.sha256 \
             --title "Precomputed data $RUN_TAG" --notes "Generated from $GITHUB_SHA" --latest=false
           # A versioned override is immutable too: existing tags fail, never clobber.

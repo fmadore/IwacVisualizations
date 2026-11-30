@@ -12,9 +12,9 @@ assignment per article in three columns (see ``DATA_NOTES.md``):
     * ``lda_topic_id``    — nullable int64 on the Hub (float64 before
                              the pipeline's canonical types), float64 in
                              pandas wherever a row is null; the
-                             most-likely topic index, or ``-1`` for
-                             "outlier" articles that didn't attach to any
-                             topic strongly.
+                             most-likely topic index, null for an
+                             article the model never saw. LDA has no
+                             ``-1`` outlier topic.
     * ``lda_topic_prob``  — float64; the model's confidence in that
                              assignment (0..1).
     * ``lda_topic_label`` — string; the top words for the topic
@@ -128,9 +128,11 @@ DEFAULT_TOP_ARTICLES = 10
 # trim. Past 15 the horizontal bar chart becomes a wall of labels.
 MAX_DISTRIBUTION_BARS = 15
 
-# Outlier articles (lda_topic_id == -1, which iwac_utils.lda_topic_id
-# rejects) are excluded from per-topic aggregations but counted in the
-# metadata so the user can see the size of the un-classified residual.
+# LDA gives every modelled article a topic: there is no -1 outlier
+# bucket (that is a BERTopic convention). A row with a null lda_topic_id
+# was never modelled and is skipped; a present but negative id, which
+# iwac_utils.lda_topic_id rejects, would be an upstream convention change
+# and is counted in metadata.outliers rather than aggregated.
 
 
 logger: Optional[logging.Logger] = None

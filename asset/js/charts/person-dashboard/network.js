@@ -601,7 +601,7 @@
             scroll.setAttribute('role', 'region');
             scroll.setAttribute('aria-label', P.t('Associated entities over time'));
             var table = P.el('table', 'iwac-vis-time-matrix__table');
-            var caption = P.el('caption', 'iwac-vis-time-matrix__caption',
+            var caption = P.el('caption', 'iwac-vis-sr',
                 P.t('Associated entities over time'));
             table.appendChild(caption);
 

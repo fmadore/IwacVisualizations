@@ -456,7 +456,7 @@
      *   layers — a layer id, an array of ids, or a function returning them
      *   pick(features) — choose among several hits (default: the first)
      *   content(feature, e) — a P.buildMapPopup config, a DOM node, or null
-     *     to open nothing. Never an HTML string: popup text is archive data,
+     *     to open nothing. Never an HTML string: popup text is collection data,
      *     and a DOM body cannot carry unescaped markup
      *   lngLat(feature, e) — the anchor (default: a point feature's own
      *     coordinates, else the click point)

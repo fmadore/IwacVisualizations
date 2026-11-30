@@ -81,7 +81,7 @@
     // Hijri copy too, until the dashboards' year × month panel became a third
     // consumer and made the drift risk concrete. Transliterations there follow
     // the forms used in the IWAC corpus's own francophone press rather than a
-    // strict academic scheme, so a reader moving between the archive and the
+    // strict academic scheme, so a reader moving between the collection and the
     // chart sees the same words.
 
     function monthLabels(calendar) {

@@ -77,8 +77,9 @@ $watchUrl = $subset === 'audiovisual' ? ItemValue::watchUrl(ItemValue::text($res
 echo $this->partial('common/iwac-block-shell', Visualizations::shell('item', (int) $resource->id(), $embedHeading ?? null, $this->plugin('translate'), [
     'assets' => [
         'blockCss' => 'minimal-item',
+        // A sparkline and cards: neither ECharts nor the chart-options
+        // builders in shared-charts (issue #52).
         'needs' => ['echarts' => false,
-            'chartOptions' => true,
             'layout'       => true,
         ],
         'bundle' => 'minimal-item-dashboard',

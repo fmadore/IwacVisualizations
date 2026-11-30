@@ -265,11 +265,13 @@ echo $this->partial('common/iwac-block-shell', Visualizations::shell('item', (in
         // controls, the arc list, the time matrix) that it never used.
         'blockCss' => 'article-dashboard',
         'needs' => [
+            // No ECharts and no chart-options builders: the context network
+            // is a canvas force graph (d3-force, article-dashboard/network.js),
+            // further reading is DOM cards and the places a MapLibre map. Both
+            // loaded on all ~16,700 article pages for nothing until issue #52.
+            'echarts'      => false,
             'maplibre'     => true,
-            // The context network is a canvas force graph (d3-force), not an
-            // ECharts series — see article-dashboard/network.js.
             'd3'           => true,
-            'chartOptions' => true,
             'facetButtons' => true,
             'table'        => true,
             'layout'       => true,

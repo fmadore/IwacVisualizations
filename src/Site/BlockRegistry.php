@@ -117,7 +117,7 @@ final class BlockRegistry
             'invokable'   => 'collectionIntro',
             'class'       => BlockLayout\CollectionIntro::class,
             'label'       => 'Collection Introduction', // @translate
-            'description' => 'Introduce the collection in four short animated chapters: what it holds, the countries it comes from, the years it covers, and its languages and most frequently indexed entries. A guided reading for a homepage or an About page, with figures from the Collection Overview data; use the Collection Overview block to explore those data in depth.', // @translate
+            'description' => 'Introduce the collection in five short animated chapters: what it holds, the countries it comes from, the years it covers, its languages and most frequently indexed entries, and the scholarship it gathers (left out of the animation when the data carries no bibliography). A guided reading for a homepage or an About page, with figures from the Collection Overview data; use the Collection Overview block to explore those data in depth.', // @translate
         ],
         'compare-newspapers' => [
             'invokable'   => 'compareNewspapers',
@@ -169,6 +169,8 @@ final class BlockRegistry
                 'assets' => [
                     'blockCss' => 'entity-networks',
                     'needs' => [
+                        // d3-force and MapLibre draw everything (issue #52).
+                        'echarts' => false,
                         'maplibre' => true,
                         // The selected entry's neighbourhood graph.
                         'd3' => true,
@@ -457,6 +459,8 @@ final class BlockRegistry
                 'assets' => [
                     'blockCss' => 'spatial-exploration',
                     'needs' => [
+                        // A MapLibre map and DOM pickers only (issue #52).
+                        'echarts' => false,
                         'maplibre' => true,
                     ],
                     'bundle' => 'spatial-exploration',

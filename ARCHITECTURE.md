@@ -42,7 +42,7 @@ IwacVisualizations/
 │   ├── data/
 │   │   ├── laicite-events.json
 │   │   └── scary-terms-events.json
-│   ├── geo/                             # 9 files — static map geometry, the only committed data
+│   ├── geo/                             # 8 files — static map geometry, the only committed data
 │   ├── img/
 │   │   └── ai-logos/
 │   │       ├── ChatGPT_logo.svg
@@ -675,7 +675,7 @@ The HF dataset updates roughly monthly, so the workflow regenerates on a monthly
 
 ## Build & development
 
-JS sources under `asset/js/` are bundled by `scripts/build-js.js` (esbuild) into `asset/js/dist/`, in the order `asset/js/bundles.json` states — the one place the load order lives. Six shared bundles (`shared-core`, always; `shared-charts`, `shared-ui`, `shared-layout`, `shared-map`, `shared-d3`, each behind a `$needs` flag in the asset partial), one bundle per shared panel set (`panels/person`, drawn by the person and entity dashboards), and one bundle per block (`blocks/<name>`, panels in order, orchestrator last). Every bundle has a `.map` beside it pointing back at the original sources with their contents embedded, so the browser's devtools show the unminified files. Templates name their bundle (`'bundle' => 'laicite'`) and their needs; the partial emits the bundles in a fixed order and nothing else.
+JS sources under `asset/js/` are bundled by `scripts/build-js.js` (esbuild) into `asset/js/dist/`, in the order `asset/js/bundles.json` states — the one place the load order lives. The shared bundles (`shared-core`, always; `shared-charts`, `shared-ui`, `shared-layout`, `shared-map`, `shared-d3`, each behind a `$needs` flag in the asset partial; `shared-lazy`, the on-view loader itself; `shared-svelte`, the Svelte runtime `AssetPlan` adds ahead of a Svelte block; and `shared-embed-height` / `shared-embed-gallery` for the embed routes), one bundle per shared panel set (`panels/person`, drawn by the person and entity dashboards), and one bundle per block (`blocks/<name>`, panels in order, orchestrator last). Every bundle has a `.map` beside it pointing back at the original sources with their contents embedded, so the browser's devtools show the unminified files. Templates name their bundle (`'bundle' => 'laicite'`) and their needs; the partial emits the bundles in a fixed order and nothing else.
 
 ```bash
 npm install          # esbuild, eslint, csso (one-time)
@@ -701,7 +701,7 @@ naming 6 `BlockLayout` classes out of 21.
 
 `node_modules/` is gitignored; `asset/js/dist/` **is** committed, so a fresh clone works without running the build. Re-run `npm run build:js` after editing any `.js` source and commit both the source and the bundles. The build fails when a source is missing, listed in two bundles, or in none — a new file has to be added to the manifest, which is how the order stays data.
 
-A block is now three to seven script requests (the ECharts CDN, `shared-core`, the shared bundles it needs, its own) instead of about thirty-three; 155 sources → 34 bundles, ≈ 1.93 MB → 722 KB (−62.7%). Shared code never goes into a block bundle: the on-view loader de-duplicates by URL, so two blocks on one page share every bundle they have in common and each executes once, whereas a shared file inlined into two block bundles would execute twice.
+Bundling made a block three to seven script requests (the ECharts CDN, `shared-core`, the shared bundles it needs, its own) instead of about thirty-three; when it landed, 155 sources became 34 bundles, ≈ 1.93 MB → 722 KB (−62.7%). Shared code never goes into a block bundle: the on-view loader de-duplicates by URL, so two blocks on one page share every bundle they have in common and each executes once, whereas a shared file inlined into two block bundles would execute twice.
 
 Every sheet under `asset/css/` is hand-authored; the styles are split per-block, mirroring the JS architecture:
 

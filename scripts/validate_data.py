@@ -126,6 +126,24 @@ REQUIRED_KEYS: Dict[str, Tuple[str, ...]] = {
     "albani-sermons/rhetoric.json":   ("devices", "scopes", "passages"),
     "albani-sermons/concordance-youth.json":    ("items", "rows", "counts"),
     "albani-sermons/concordance-politics.json": ("items", "rows", "counts"),
+    # Presence-only until issue #60: in REQUIRED_FILES but never opened, so
+    # a generator that wrote one without its data still published. Read off
+    # each generator's payload dict and its golden output (tests/golden/).
+    "compare-newspapers/index.json":  ("subsets",),
+    "keyword-explorer-spatial.json":  ("years", "top_keywords", "global_series", "by_country"),
+    "keyword-explorer-subjects.json": ("years", "top_keywords", "global_series", "by_country"),
+    "index-overview-table.json":      ("index_table",),
+    "on-this-day/metadata.json":      ("rich",),
+    "scary-terms-countries.json":     (),          # a bare country -> slice map
+    "scary-terms-global.json":        ("data",),
+    "scary-terms-cooccurrence.json":  ("terms", "global", "countries"),
+    "scary-terms-trends.json":        ("years", "families", "global", "by_country"),
+    "scary-terms-places.json":        ("families", "places"),
+    "scary-terms-wordcloud.json":     ("global", "by_family", "by_country", "by_year_bucket"),
+    # The two hand-curated sidecars (COMMITTED): the trends charts read both
+    # lists, and a hand edit that dropped one would leave the overlay blank.
+    "scary-terms-events.json":        ("point_events", "period_events"),
+    "laicite-events.json":            ("point_events", "period_events"),
 }
 
 #: Nested figures a consumer OUTSIDE this module reads, keyed by
@@ -187,7 +205,21 @@ def _shape_problem(where: str, key: str, value: Any) -> Optional[str]:
 #: Their provenance lives in the sibling metadata bundle the same block
 #: fetches; the exemption is named rather than inferred, so a bundle that
 #: grows an envelope loses the exemption by being deleted from this list.
-NO_ENVELOPE = ("scary-terms-temporal.json",)
+NO_ENVELOPE = (
+    "scary-terms-temporal.json",
+    "scary-terms-countries.json",
+    # Written without one by their generators; the block reads provenance
+    # from the metadata bundle it fetches beside them
+    # (keyword-explorer-metadata.json, scary-terms-metadata.json).
+    "keyword-explorer-spatial.json",
+    "keyword-explorer-subjects.json",
+    "scary-terms-global.json",
+    "scary-terms-cooccurrence.json",
+    "scary-terms-trends.json",
+    # Hand-curated, committed: their provenance is the git history.
+    "scary-terms-events.json",
+    "laicite-events.json",
+)
 
 #: Directories that must contain at least one JSON file (the per-item fan-outs).
 REQUIRED_FANOUT = (
@@ -229,6 +261,7 @@ REQUIRED_FILES = (
     "corpus-health.json",
     "entity-networks-global.json",
     "entity-networks-spatial.json",
+    "index-overview-table.json",
     "index-overview.json",
     "keyness.json",
     "keyword-explorer-metadata.json",
@@ -252,6 +285,7 @@ REQUIRED_FILES = (
     "laicite-sentiment.json",
     "laicite-trends.json",
     "lexical-metrics.json",
+    "on-this-day/metadata.json",
     "org-cooccurrence.json",
     "periodicals-landscape.json",
     "periodicals-overview.json",
@@ -732,6 +766,22 @@ def validate(data_dir: Path) -> List[str]:
         if name not in seen:
             problems.append(f"{name}: missing")
 
+    # The per-subset concordance files are named by their index, not by a
+    # fixed list: the subsets that have rows are the generator's to decide,
+    # but a file the index points the block at must exist.
+    index = data_dir / "laicite-concordance.json"
+    if index.is_file():
+        try:
+            by_subset = read_json(index).get("by_subset")
+        except (ValueError, UnicodeError, AttributeError):
+            by_subset = None  # already reported as invalid JSON or a shape problem
+        for subset, entry in (by_subset.items() if isinstance(by_subset, dict) else ()):
+            target = entry.get("file") if isinstance(entry, dict) else None
+            if not isinstance(target, str) or not target:
+                problems.append(f"laicite-concordance.json: by_subset.{subset} names no file")
+            elif target not in seen:
+                problems.append(f"{target}: missing (named by laicite-concordance.json)")
+
     for name in COMMITTED:
         path = data_dir / name
         if not path.is_file() or path.stat().st_size == 0:
@@ -815,9 +865,24 @@ def self_test() -> List[str]:
                       "nodes": [], "edges": []}):
         failures.append("the `_meta` spelling was rejected")
 
+    # A bundle that was presence-only until issue #60, and a bare map that
+    # carries no envelope.
+    places = {"generated_at": "2026-09-07T05:00:00Z", "families": [], "places": []}
+    if check_payload("scary-terms-places.json", places):
+        failures.append("a well-formed scary-terms-places payload was rejected")
+    if not check_payload("scary-terms-places.json", {k: v for k, v in places.items() if k != "places"}):
+        failures.append("scary-terms-places without places was accepted")
+    if check_payload("scary-terms-countries.json", {"Bénin": {"data": []}}):
+        failures.append("the bare scary-terms-countries map was rejected")
+
     with tempfile.TemporaryDirectory() as tmp:
         if not validate(Path(tmp)):
             failures.append("an empty directory was accepted")
+        # A per-subset concordance file the index names must exist.
+        Path(tmp, "laicite-concordance.json").write_text(json.dumps(
+            {"by_subset": {"articles": {"file": "laicite-concordance-articles.json"}}}))
+        if not any("laicite-concordance-articles.json: missing" in p for p in validate(Path(tmp))):
+            failures.append("a concordance file named by the index but absent was accepted")
 
     if not null_text_problems("x.json", {"items": [{"title": "nan"}]}):
         failures.append("a null published as 'nan' was accepted")

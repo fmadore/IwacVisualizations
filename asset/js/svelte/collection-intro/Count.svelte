@@ -34,5 +34,5 @@
 </script>
 
 <span class="iwac-vis-intro__count" aria-hidden="true">{format(shown === null ? value : shown)}</span><span
-	class="iwac-vis-intro__sr">{format(value)}</span
+	class="iwac-vis-sr iwac-vis-intro__sr">{format(value)}</span
 >

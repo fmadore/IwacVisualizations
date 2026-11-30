@@ -10,10 +10,10 @@
 ## What this is
 
 An Omeka S module that adds interactive visualizations to the **Islam West Africa
-Collection (IWAC)** at ZMO Berlin — a francophone West African digital archive of
+Collection (IWAC)** at ZMO Berlin — a francophone West African digital collection of
 newspaper articles, Islamic publications, archival documents, audiovisual records
-and academic references from Benin, Burkina Faso, Côte d'Ivoire, Niger, Nigeria,
-Senegal and Togo.
+and academic references from Benin, Burkina Faso, Côte d'Ivoire, Niger, Nigeria
+and Togo.
 
 It is not a standalone dashboard product. It is a **guest inside a host page**: every
 visualization renders as an Omeka block on a site that the IWAC theme has already
@@ -44,11 +44,12 @@ is never the afterthought locale.
 
 ## What it ships
 
-Twenty-two page blocks (IWAC Timeline, Collection Overview, Audiovisual Overview, Index Overview,
-References Overview, Scary Terms, Laïcité, Topic Explorer, Periodicals Overview, two
-Semantic Landscapes, Sentiment Atlas, Press Language, Spatial Exploration, Entity
-Networks, Compare Newspapers, On This Day, Press Bylines, Islamic Organisations
-Co-occurrence, Term Trends, Distinctive Vocabulary, Press Reprints) plus
+Twenty-five page blocks (IWAC Timeline, Collection Introduction, Collection Overview,
+Audiovisual Overview, Index Overview, References Overview, Scary Terms, Laïcité, Topic
+Explorer, Periodicals Overview, two Semantic Landscapes, Sentiment Atlas, Press Language,
+Spatial Exploration, Entity Networks, Compare Newspapers, On This Day, Press Bylines,
+Islamic Organisations Co-occurrence, Term Trends, Distinctive Vocabulary, Press Reprints,
+Albani Zaria Sermons, Pipeline Explainer) plus
 template-dispatched resource-page
 dashboards for items, persons, entities, articles, publications, references and item
 sets. Blocks are declared once in `src/Site/BlockRegistry.php` and embeddable via a

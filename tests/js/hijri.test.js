@@ -121,7 +121,7 @@ test('month names come from the module table, not ICU, and follow the locale', (
     assert.equal(en.monthName(1), 'Muharram');
     assert.equal(fr.monthName(1), 'Mouharram');
     // The divergence that motivates the table: ICU's French for Sha'ban is
-    // not the academic spelling the archive uses.
+    // not the academic spelling the collection uses.
     assert.equal(fr.monthName(8), 'Chaabane');
     assert.equal(en.MONTHS.en.length, 12);
     assert.equal(en.MONTHS.fr.length, 12);

@@ -734,7 +734,7 @@ class ScanMixin:
         whole collection — so a collocate means "sits near the word, more
         than elsewhere in writing already about the word", which is the
         question the view asks. A whole-corpus reference would instead
-        rediscover every way laïcité documents differ from the archive at
+        rediscover every way laïcité documents differ from the collection at
         large, which the other views already show.
 
         The lexicon's own surface forms are excluded from both sides: they

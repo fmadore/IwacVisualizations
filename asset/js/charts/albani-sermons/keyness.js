@@ -95,7 +95,7 @@
                 g2: P.formatNumber(Math.round(term.g2 || 0)) });
             li.title = (fullGloss ? fullGloss + ' · ' : '') + ratio + ' · ' + detail;
             // The ratio for screen readers, which never see a `title`.
-            li.appendChild(P.el('span', 'iwac-vis-albani__sr', ' (' + ratio + ')'));
+            li.appendChild(P.el('span', 'iwac-vis-sr', ' (' + ratio + ')'));
             list.appendChild(li);
         });
         el.appendChild(list);

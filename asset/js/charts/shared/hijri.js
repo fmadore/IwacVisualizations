@@ -12,8 +12,8 @@
  *      `null` drop the Hijri affordance rather than serve Gregorian numbers
  *      under Hijri month names.
  *
- *   2. The month names the archive uses. ICU's French names differ from the
- *      academic scheme IWAC follows, so a reader moving between the archive
+ *   2. The month names the collection uses. ICU's French names differ from the
+ *      academic scheme IWAC follows, so a reader moving between the collection
  *      and a chart would meet two spellings of the same month. The table
  *      below is the module's, and the order is day-month-year in both
  *      locales — the scholarly convention for Hijri dates, and the reason

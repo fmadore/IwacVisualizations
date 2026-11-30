@@ -593,7 +593,7 @@
 .iwac-vis-timeline__marker[aria-current] .iwac-vis-timeline__marker-headline { color: var(--ink-strong, #05070c); font-weight: 600; }
 .iwac-vis-timeline__range { position: absolute; height: var(--accent-line-sm, 2px); background: var(--border-strong, #aeb1b7); pointer-events: none; }
 .iwac-vis-timeline__range.is-current { background: var(--primary, #18298d); }
-.iwac-vis-timeline__status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+/* .iwac-vis-timeline__status is visually hidden by the shared .iwac-vis-sr (iwac-core.css). */
 
 /* -------------------------------------------------------------------
  *  Sources — the documents the events cite, under the axis. The cards

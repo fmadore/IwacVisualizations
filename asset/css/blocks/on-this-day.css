@@ -601,16 +601,9 @@
     gap: var(--space-1, 0.25rem);
 }
 
-/*  The two selects read as one date; their shared name stays in the
- *  accessibility tree ("Choose a date"), out of the reader's way. */
-.iwac-vis-otd-daynav__label {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
-}
+/*  The two selects read as one date; their shared name
+ *  (`.iwac-vis-otd-daynav__label`, "Choose a date") stays in the
+ *  accessibility tree, out of the reader's way, through `.iwac-vis-sr`. */
 
 /*  One arrow, drawn by the block (shared.js `selectShell`). The selects
  *  used to rely on the theme's bare `select` rule for both halves of it —

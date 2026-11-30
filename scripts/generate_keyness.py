@@ -133,7 +133,7 @@ DEFAULT_MIN_LOG_RATIO = 0.585
 #
 # MEASURED EFFECT ON THE REAL CORPUS: almost none on the *rate*. Subjects
 # with a burst went 325 -> 323 of 341; the 95% figure did not move. That is
-# the strongest evidence yet that the rate reflects the archive rather than
+# the strongest evidence yet that the rate reflects the collection rather than
 # the threshold — even demanding three times its own average, essentially
 # every subject qualifies somewhere across 65 years, because press coverage
 # concentrates around events. No realistic value of s will make this number

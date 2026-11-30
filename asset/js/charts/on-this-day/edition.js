@@ -451,7 +451,7 @@
         // Named for everyone, shown to no one: the two selects read as one
         // date, and the label beside them was a third thing to read before
         // the first document.
-        var label = P.el('label', 'iwac-vis-otd-daynav__label', P.t('otd.ed_choose'));
+        var label = P.el('label', 'iwac-vis-sr iwac-vis-otd-daynav__label', P.t('otd.ed_choose'));
         label.htmlFor = 'iwac-vis-otd-day-' + uid;
         pick.appendChild(label);
 

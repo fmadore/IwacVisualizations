@@ -45,14 +45,33 @@
  *      loads nothing and says nothing; AssetPlan now throws on it at render
  *      time, and this moves that failure to the build.
  *
+ * And ECharts parity (issue #52). The PHP `needs` flag decides whether the
+ * ~360 kB (gzipped) ECharts build loads; the JS `requireECharts` flag only
+ * decides whether the boot gives up when it is absent. Nothing tied them, so
+ * the article and reference pages and two map/graph blocks fetched ECharts
+ * and never drew a chart. For every place that names a bundle (registry
+ * shell, template, `Visualizations::DASHBOARDS` entry):
+ *  10. a bundle that draws no ECharts chart declares `'echarts' => false`.
+ *      "Draws" means its sources (own files, panel sets, Svelte tree, and the
+ *      shared layout renderers its slots name), comments stripped, call
+ *      `echarts.`, `registerChart(`, `initChart(` or read `chartOptions`;
+ *  11. a declaration with `'echarts' => false` names a bundle that draws
+ *      none, and whose boot passes `requireECharts: false`; otherwise the
+ *      boot guard reports "ECharts not loaded" and renders nothing.
+ * The converse the issue first proposed (`requireECharts: false` implies
+ * `'echarts' => false`) does not hold and is not asserted: Press Bylines and
+ * the item-set dashboard draw ECharts but still render their tables without
+ * it, and the publication dashboard's word cloud is ECharts beside a
+ * sparkline and cards that are not.
+ *
  * Usage: node scripts/check-blocks.js
  * Exit code 1 on any inconsistency (with the offending slug), else 0.
  */
-const { readdirSync, existsSync } = require('fs');
+const { readdirSync, existsSync, statSync } = require('fs');
 const { spawnSync } = require('child_process');
 const { join } = require('path');
 const { readText } = require('./lib/fs');
-const { MANIFEST_PATH, loadManifest } = require('./lib/manifest');
+const { MANIFEST_PATH, loadManifest, bundleSources, svelteEntry } = require('./lib/manifest');
 const { fail: failAndExit } = require('./lib/report');
 
 const ROOT = join(__dirname, '..');
@@ -69,6 +88,9 @@ const BLOCK_CSS_DIR = join(ROOT, 'asset', 'css', 'blocks');
 
 const problems = [];
 const fail = (msg) => problems.push(msg);
+
+/** Calls and reads that need the ECharts build, in comment-stripped JS. */
+const DRAWS_ECHARTS = /\becharts\.|\bregisterChart\s*\(|\binitChart\s*\(|\bchartOptions\b/;
 
 /**
  * Read `BlockRegistry::BLOCKS` — through PHP when there is a PHP, by regex
@@ -129,6 +151,7 @@ function parseRegistryWithPhp() {
             shellBlockCss: Boolean(shell && 'blockCss' in shell),
             // A PHP list json_encodes to an array, a keyed array to an object.
             needs: Array.isArray(needs) ? needs.map(String) : Object.keys(needs),
+            echartsOff: !Array.isArray(needs) && needs.echarts === false,
         };
     }
     return out;
@@ -183,6 +206,7 @@ function parseRegistryWithRegex() {
             blockCss,
             shellBlockCss: /^ {16}'blockCss'\s*=>/m.test(row),
             needs,
+            echartsOff: Boolean(needsBody && /^ {24}'echarts'\s*=>\s*false\b/m.test(needsBody[1])),
         };
     }
     return out;
@@ -349,6 +373,120 @@ for (const [slug, row] of Object.entries(registry)) {
     }
 }
 
+// 10-11. ECharts parity: see the header.
+if (manifest && manifest.blocks) {
+    const sites = [];
+    for (const slug of slugs) {
+        const row = registry[slug];
+        if (row.bundle) sites.push({ where: `BlockRegistry '${slug}'`, bundle: row.bundle, echartsOff: row.echartsOff });
+    }
+    for (const dir of [TEMPLATE_DIR, ...RESOURCE_TEMPLATE_DIRS]) {
+        if (!existsSync(dir)) continue;
+        for (const file of readdirSync(dir)) {
+            if (!file.endsWith('.phtml')) continue;
+            const src = stripPhpComments(readText(join(dir, file)));
+            const m = /'bundle'\s*=>\s*'([^']+)'/.exec(src);
+            if (m) {
+                sites.push({
+                    where: join(dir, file).slice(ROOT.length + 1).split('\\').join('/'),
+                    bundle: m[1],
+                    echartsOff: /'echarts'\s*=>\s*false\b/.test(src),
+                });
+            }
+        }
+    }
+    // Each DASHBOARDS entry lists its needs before its bundle.
+    const dashboards = stripPhpComments(readText(join(ROOT, 'src', 'Site', 'ResourcePageBlockLayout', 'Visualizations.php')));
+    for (const m of dashboards.matchAll(/'assets'\s*=>\s*\[([\s\S]*?)'bundle'\s*=>\s*'([^']+)'/g)) {
+        sites.push({
+            where: `Visualizations::DASHBOARDS '${m[2]}'`,
+            bundle: m[2],
+            echartsOff: /'echarts'\s*=>\s*false\b/.test(m[1]),
+        });
+    }
+
+    const renderers = layoutRendererFiles();
+    for (const site of sites) {
+        const entry = manifest.blocks[site.bundle];
+        if (!entry) continue; // reported by 6
+        const sources = bundleSourceTexts(entry, renderers);
+        const drawing = sources.filter((s) => DRAWS_ECHARTS.test(s.text)).map((s) => s.file);
+        if (!site.echartsOff && !drawing.length) {
+            fail(`${site.where}: bundle '${site.bundle}' draws no ECharts chart, so it must declare `
+                + "'echarts' => false in its needs; without it every page fetches and runs ECharts for nothing");
+        }
+        if (site.echartsOff && drawing.length) {
+            fail(`${site.where}: declares 'echarts' => false, but bundle '${site.bundle}' draws ECharts `
+                + `(${drawing.join(', ')}); the chart would never render`);
+        }
+        const boots = sources.some((s) => /\bboot(Block|PerItemDashboard)\s*\(/.test(s.text));
+        if (site.echartsOff && boots && !sources.some((s) => /\brequireECharts\s*:\s*false\b/.test(s.text))) {
+            fail(`${site.where}: declares 'echarts' => false, but bundle '${site.bundle}' boots without `
+                + '`requireECharts: false`; the boot guard would report "ECharts not loaded" and render nothing');
+        }
+    }
+}
+
+/** JS with its comments removed, so a comment naming ECharts proves nothing.
+ *  A `//` after a colon or a quote is kept: it is a URL in a string. */
+function stripJsComments(src) {
+    return src
+        .replace(/\/\*[\s\S]*?\*\//g, '')
+        .replace(/(^|[^:'"\\])\/\/.*$/gm, '$1');
+}
+
+function stripPhpComments(src) {
+    return src
+        .replace(/\/\*[\s\S]*?\*\//g, '')
+        .replace(/^\s*(\/\/|#).*$/gm, '');
+}
+
+/**
+ * Renderer name → its file, for the shared layout renderers only. Block-local
+ * renderers live in the block's own sources, and the panels bridge wraps
+ * panels that live in a block bundle or a panel set, so both are already read
+ * with the bundle.
+ */
+function layoutRendererFiles() {
+    const dir = join(ROOT, 'asset', 'js', 'charts', 'shared', 'renderers');
+    const out = {};
+    if (!existsSync(dir)) return out;
+    for (const file of readdirSync(dir)) {
+        if (!file.endsWith('.js')) continue;
+        const rel = `charts/shared/renderers/${file}`;
+        for (const m of readText(join(dir, file)).matchAll(/registerRenderer\(\s*'([^']+)'/g)) out[m[1]] = rel;
+    }
+    return out;
+}
+
+/**
+ * Every source a bundle runs, comment-stripped: its own files and panel sets,
+ * its Svelte tree, and the shared renderers its layout slots name.
+ */
+function bundleSourceTexts(entry, renderers) {
+    const base = join(ROOT, 'asset', 'js');
+    const files = bundleSources(manifest, entry);
+    const svelte = svelteEntry(entry);
+    if (svelte) {
+        const dir = svelte.replace(/[^/]+$/, '');
+        for (const file of readdirSync(join(base, dir))) {
+            if (statSync(join(base, dir, file)).isFile()) files.push(dir + file);
+        }
+    }
+    const texts = files
+        .filter((f) => existsSync(join(base, f)))
+        .map((f) => ({ file: f, text: stripJsComments(readText(join(base, f))) }));
+    for (const { text } of texts.slice()) {
+        for (const m of text.matchAll(/\bchart\s*:\s*'([^']+)'/g)) {
+            const rel = renderers[m[1]];
+            if (rel && !texts.some((t) => t.file === rel)) {
+                texts.push({ file: rel, text: stripJsComments(readText(join(base, rel))) });
+            }
+        }
+    }
+    return texts;
+}
+
 /**
  * `AssetPlan::FLAGS`, read from the source: `public const FLAGS = [ 'a', … ];`,
  * a flat list of single-quoted strings by contract (its docblock says so).
@@ -384,4 +522,4 @@ if (problems.length) {
         '\nThe slug is the spine: registry key = class SLUG = template filename = embedSlug.\n'
     );
 }
-console.log(`✓ block registry guard: ${slugs.length} blocks consistent, ${Object.keys((manifest && manifest.blocks) || {}).length} bundles named by a shell or a template, every blockCss and needs flag resolves`);
+console.log(`✓ block registry guard: ${slugs.length} blocks consistent, ${Object.keys((manifest && manifest.blocks) || {}).length} bundles named by a shell or a template, every blockCss and needs flag resolves, ECharts loaded exactly where a chart is drawn`);

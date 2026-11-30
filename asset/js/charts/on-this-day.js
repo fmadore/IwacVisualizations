@@ -512,6 +512,10 @@
             // is unchanged: see the panel-title rule in iwac-core.css.
             { heading: 'h2' }
         );
+        // The masthead's 2px rule opens the block; IWAC-theme drops it under
+        // a theme section that is already ruled (IWAC-theme#55).
+        var masthead = P.panelTitle(panel.panel);
+        if (masthead) masthead.classList.add('block--self-ruled');
         container.appendChild(panel.panel);
 
         var todayKey = S.gregKey(new Date());
@@ -843,7 +847,9 @@
      * control — and it REPLACES the spinner rather than joining it.
      */
     function buildFallback(container, ctx) {
-        var box = P.el('div', 'iwac-vis-otd-fallback');
+        // It opens on the masthead's 2px rule, in the masthead's place, so it
+        // takes the masthead's `block--self-ruled` too (IWAC-theme#55).
+        var box = P.el('div', 'iwac-vis-otd-fallback block--self-ruled');
         // It stands where a live region stood, so it has to be one: a
         // screen-reader user who heard "Loading on this day…" would otherwise
         // get silence where the outcome belongs.

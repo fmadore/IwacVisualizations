@@ -40,7 +40,7 @@ $several = count($content['routes']) > 1;
 
 ob_start();
 ?>
-<figure class="iwac-vis-pipeline__figure" data-preset="<?= $escapeAttr($content['preset']) ?>" aria-labelledby="<?= $escapeAttr($titleId) ?>">
+<figure class="iwac-vis-pipeline__figure block--self-ruled" data-preset="<?= $escapeAttr($content['preset']) ?>" aria-labelledby="<?= $escapeAttr($titleId) ?>">
     <div class="iwac-vis-pipeline__head">
         <<?= $level ?> class="iwac-vis-pipeline__title" id="<?= $escapeAttr($titleId) ?>"><?= $escapeHtml($content['title']) ?></<?= $level ?>>
     </div>

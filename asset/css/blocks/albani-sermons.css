@@ -550,9 +550,8 @@
     color: var(--muted, #66696e);
 }
 
-/*  `.iwac-vis-albani__sr` — the ratio, for screen readers only (a `title`
- *  never reaches them). Visually hidden by the shared rule in iwac-core.css
- *  (with `.iwac-vis-graph-status`), of which this was a verbatim copy. */
+/*  The keyness ratio, for screen readers only (a `title` never reaches
+ *  them), is visually hidden by the shared `.iwac-vis-sr` in iwac-core.css. */
 
 
 /* =================================================================== */

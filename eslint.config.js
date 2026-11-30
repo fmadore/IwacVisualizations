@@ -61,7 +61,7 @@ module.exports = [
             'no-empty': ['error', { allowEmptyCatch: true }],
             // `obj.hasOwnProperty(k)` on plain objects the module built itself.
             'no-prototype-builtins': 'off',
-            // Titles, names and OCR text come from the archive and its imports,
+            // Titles, names and OCR text come from the collection and its imports,
             // so markup built from data must pass the escaper on its way in:
             // `innerHTML = '<b>' + P.escapeHtml(name) + '</b>'` passes, the
             // same line without it fails. `esc` is the local alias most

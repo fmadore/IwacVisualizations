@@ -433,8 +433,8 @@ class DashboardAggregator:
             # resolving the label on every subset ranked four unrelated
             # numbering schemes in one bar chart. On other subsets these
             # resolve to None and the corresponding aggregators skip the
-            # item. The topic id gates the label: -1 is the articles
-            # outlier bucket, not a topic.
+            # item. The topic id gates the label: a null or negative
+            # id names no topic (LDA has no -1 outlier bucket).
             is_articles = subset == "articles"
             lda_label_col = (
                 find_column(df, ["lda_topic_label", "lda_topic"]) if is_articles else None
