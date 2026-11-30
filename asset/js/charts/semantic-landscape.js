@@ -259,9 +259,10 @@
             P.t(cfg.titleKey),
             P.t(cfg.descKey)
         );
-        // The landscape needs height — reuse the graph-host
-        // reservation (640px) instead of the default 320px.
-        panel.chart.classList.add('iwac-vis-graph-host');
+        // The landscape needs height: the 640px modifier, never
+        // `.iwac-vis-graph-host` — that class makes the panel toolbar stand
+        // down, which cost this chart its PNG / Table / CSV (issue #50).
+        panel.chart.classList.add('iwac-vis-chart--landscape');
         root.appendChild(panel.panel);
 
         var count = ((data.points || {}).o_id || []).length;

@@ -952,10 +952,10 @@
             // reads as a broken panel. The empty state says why instead.
             landscapeHasPoints(landscape) ? landscapeDescription(landscape) : null
         );
-        // A scatter needs room to separate; reuse the graph host's 640px
-        // reservation rather than the 320px default, as the landscape
-        // block does.
-        landscapePanel.chart.classList.add('iwac-vis-graph-host');
+        // A scatter needs room to separate: the 640px landscape modifier,
+        // as the landscape block uses. Not `.iwac-vis-graph-host`, which
+        // also turns the panel toolbar off (issue #50).
+        landscapePanel.chart.classList.add('iwac-vis-chart--landscape');
 
         [timelinePanel, typesPanel, languagesPanel, countriesPanel, provenancePanel,
          authorsPanel, networkPanel, publishersPanel,

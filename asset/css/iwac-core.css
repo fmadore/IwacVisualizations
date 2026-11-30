@@ -280,6 +280,68 @@ body {
     font-family: var(--font-body, "Public Sans", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif);
 }
 
+/*  The theme styles bare elements, and its sheet comes first on the live
+ *  site: Besley on every h1–h4, a 19–21px / 600 `dt`, a clearfix `::after`
+ *  on `dd`, primary-coloured list markers and spaced `li`s, italic
+ *  `figcaption`s, and a full quotation treatment on `blockquote` (flex,
+ *  tint, start rule, italic, deep indent, a quote glyph). None of it shows
+ *  in the fixtures or the embeds, which load no theme CSS, so module markup
+ *  was designed without it and met it only in production (issue #51).
+ *
+ *  This takes those back inside a block. The block is wrapped in `:where()`
+ *  so each selector weighs exactly what the theme's does — (0,0,1), or
+ *  (0,0,2)/(0,0,3) for `ul li` and its marker — and wins on source order,
+ *  while any class rule, here or in a block sheet, still beats it. Zero
+ *  specificity would not do: it loses to the theme's bare element.
+ *
+ *  The timeline's prose is editorial HTML written to read like the theme's
+ *  own pages (its quotations keep the theme's treatment on purpose), so it
+ *  is left out. */
+:where(.iwac-vis-block) :is(h3, h4):not(:where(.iwac-vis-timeline__prose *)),
+:where(.iwac-vis-panel) > h2 {
+    /*  Panel titles and the quiet block heading are UI labels: sans. The
+     *  serif headings name their face with a class (`.iwac-vis-block > h2`,
+     *  `.iwac-vis-block-header__title`, `.iwac-vis-section-heading`). */
+    font-family: var(--font-body, "Public Sans", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif);
+}
+
+:where(.iwac-vis-block) dt:not(:where(.iwac-vis-timeline__prose *)) {
+    font-size: inherit;
+    font-weight: inherit;
+    color: inherit;
+}
+
+:where(.iwac-vis-block) dd:not(:where(.iwac-vis-timeline__prose *))::after {
+    content: none;
+}
+
+:where(.iwac-vis-block) :is(ul, ol) li:not(:where(.iwac-vis-timeline__prose *)) {
+    margin-block-end: 0;
+}
+
+:where(.iwac-vis-block) :is(ul, ol) li:not(:where(.iwac-vis-timeline__prose *))::marker {
+    color: inherit;
+    font-weight: inherit;
+}
+
+:where(.iwac-vis-block) figcaption:not(:where(.iwac-vis-timeline__prose *)) {
+    font-style: normal;
+}
+
+:where(.iwac-vis-block) blockquote:not(:where(.iwac-vis-timeline__prose *)) {
+    display: block;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    font-style: normal;
+}
+
+:where(.iwac-vis-block) blockquote:not(:where(.iwac-vis-timeline__prose *))::before {
+    content: none;
+}
+
 /*  Panel titles stay sans-serif — they're UI labels above charts, not
  *  editorial headings. Bigger block / section titles (see the serif
  *  `.iwac-vis-section-heading` rule below) are serif so the block
@@ -695,6 +757,21 @@ body {
     min-height: 400px;
 }
 
+/*  The graph host's 640px floor (520px on a phone) for an ECharts
+ *  scatter that needs room to separate — the semantic landscapes. A
+ *  modifier, not `.iwac-vis-graph-host`: that class also tells the panel
+ *  toolbar to stand down (the graph panel brings its own), so borrowing
+ *  it for the height cost both landscapes their PNG / Table / CSV
+ *  buttons (issue #50). Fullscreen is the generic `.iwac-vis-chart` rule. */
+.iwac-vis-panel > .iwac-vis-chart.iwac-vis-chart--landscape {
+    min-height: 640px;
+}
+@media (max-width: 599px) { /* sm */
+    .iwac-vis-panel > .iwac-vis-chart.iwac-vis-chart--landscape {
+        min-height: 520px;
+    }
+}
+
 /* -------------------------------------------------------------------
  *  Likert host — a diverging bar spends one ROW per category, so its
  *  height is a function of the data rather than of the panel. The
@@ -1100,6 +1177,14 @@ body {
     text-underline-offset: 0.15em;
     text-decoration-thickness: 1px;
     transition: color var(--transition-fast, 150ms cubic-bezier(0.25, 1, 0.5, 1));
+}
+
+/*  The theme's `a:visited` (0,1,1) greys a visited link and outranks a
+ *  one-class rule; a module link keeps its colour (issue #51). Before the
+ *  `:hover` rule, which ties this and wins on order. */
+.iwac-vis-cross-block:visited {
+    color: var(--primary, #18298d);
+    text-decoration-color: currentColor;
 }
 
 .iwac-vis-cross-block:hover,
@@ -2188,6 +2273,11 @@ select.iwac-vis-control:hover {
     font-weight: 500;
 }
 
+/*  Not greyed by the theme's `a:visited` (see `.iwac-vis-cross-block`). */
+.iwac-vis-table__link:visited {
+    color: var(--primary, #18298d);
+}
+
 .iwac-vis-table__link:hover {
     text-decoration: underline;
 }
@@ -2570,11 +2660,19 @@ select.iwac-vis-control:hover {
     cursor: pointer;
 }
 
+/*  On the live site the theme's `input[type="checkbox"]` (0,1,1) draws the
+ *  box — `appearance: none`, its border, check glyph and tap area — and that
+ *  is the site's checkbox, so it stays. This rule ties it and wins on order
+ *  for the size, and takes back the theme's `translateY(0.2em)`: that nudge
+ *  sits a box on a text baseline, and this label centres it in a flex row,
+ *  so it only pushed the box low (issue #51). `accent-color` is for the
+ *  embed routes, which load no theme CSS and draw the native box. */
 .iwac-vis-check input {
     accent-color: var(--primary, #18298d);
     width: 1rem;
     height: 1rem;
     cursor: pointer;
+    transform: none;
 }
 
 .iwac-vis-check input:focus-visible {
@@ -2815,9 +2913,9 @@ select.iwac-vis-control:hover {
 /* =================================================================== */
 
 /*  Shared by the item-page ego networks (Associated entities on the
- *  person / entity dashboards, Article context). The ECharts graphs that
- *  remain — references-overview, semantic-landscape — keep using plain
- *  `.iwac-vis-graph-host`, which is why the flex column below is gated
+ *  person / entity dashboards, Article context). Hosts that are not
+ *  force graphs may still carry plain `.iwac-vis-graph-host` (the semantic
+ *  landscapes moved to `.iwac-vis-chart--landscape`), which is why the flex column below is gated
  *  behind the `--force` modifier rather than added to the base class.
  *
  *  Height flows DOWN, never up: the host has the 640px floor (and the
@@ -3222,6 +3320,11 @@ select.iwac-vis-control:hover {
     color: var(--primary, #18298d);
 }
 
+/*  Not greyed by the theme's `a:visited` (see `.iwac-vis-cross-block`). */
+.iwac-vis-graph-card__open:visited {
+    color: var(--primary, #18298d);
+}
+
 @media (max-width: 599px) { /* sm */
     /*  Full width at the bottom on a phone: a 17rem card floating over a
      *  narrow stage hides more graph than it explains. */
@@ -3455,6 +3558,37 @@ a.iwac-vis-kwic-title:hover {
     padding: var(--space-4, 1rem);
     text-align: center;
     color: var(--muted, #66696e);
+}
+
+
+/* =================================================================== */
+/*  Print                                                              */
+/* =================================================================== */
+/*  The theme's print sheet forces the light palette and strips its own
+ *  chrome; this strips ours. Toolbars, embed buttons, selects, sliders and
+ *  search boxes are screen affordances. Chips and tabs stay: they say
+ *  which view and filter the chart beside them shows. The charts repaint
+ *  in the light theme on `beforeprint` (dashboard-core.js), which also
+ *  opens collapsed data tables. */
+@media print {
+    /*  Scoped to the block, (0,2,0), so a block sheet's own `display` on
+     *  one of these (loaded after this file) does not bring it back. */
+    .iwac-vis-block :is(
+        .iwac-vis-panel-toolbar,
+        .iwac-vis-graph-toolbar,
+        .iwac-vis-toolbar,
+        .iwac-vis-embed-btn,
+        .iwac-vis-select-group,
+        .iwac-vis-year-slider,
+        .iwac-vis-search,
+        .iwac-vis-pagination__btn
+    ) {
+        display: none;
+    }
+
+    .iwac-vis-panel {
+        break-inside: avoid;
+    }
 }
 
 

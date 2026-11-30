@@ -46,8 +46,9 @@ function element(overrides = {}) {
 
 function loadCore() {
     const instances = [];
+    const errors = [];
     const context = {
-        console: { warn() {}, error() {} },
+        console: { warn() {}, error(...args) { errors.push(args.join(' ')); } },
         setTimeout,
         clearTimeout,
         MutationObserver: MutationObserverStub,
@@ -82,13 +83,15 @@ function loadCore() {
                 t: (key, params) => (params ? `${key}:${JSON.stringify(params)}` : key),
             },
             addEventListener() {},
+            innerWidth: 1024,
+            innerHeight: 768,
         },
         CustomEvent: class { constructor(type, init) { this.type = type; this.bubbles = !!(init && init.bubbles); } },
     };
     context.window.document = context.document;
     vm.createContext(context);
     vm.runInContext(CORE, context, { filename: 'dashboard-core.js' });
-    return { ns: context.window.IWACVis, instances };
+    return { ns: context.window.IWACVis, instances, errors };
 }
 
 test('a chart is described inside its own setOption — one pass, arguments intact', () => {
@@ -127,6 +130,30 @@ test('a chart is described inside its own setOption — one pass, arguments inta
     // The R.withMedia form describes and labels the base option.
     instance.setOption({ baseOption: { series: [{ data: [1] }] }, media: [] }, true);
     assert.equal(instance.calls[3][0].baseOption.aria.label.description, 'chart_aria_single:{"title":"Chart","count":1}');
+});
+
+test('a key set beside baseOption is reported, not silently dropped (issue #50)', () => {
+    const { ns, errors } = loadCore();
+    const el = element();
+
+    // The trap: C.horizontalBar / C.gantt return R.withMedia's wrapper, and
+    // `option.tooltip = …` on it is never read by ECharts.
+    const wrapped = { baseOption: { series: [{ data: [1] }] }, media: [{ option: {} }] };
+    wrapped.tooltip = { formatter: () => 'never shown' };
+    ns.registerChart(el, (host, chart) => chart.setOption(wrapped, true));
+    assert.equal(errors.length, 1);
+    assert.match(errors[0], /tooltip set beside baseOption/);
+    assert.deepEqual(Array.from(ns.misplacedOptionKeys({ baseOption: {}, series: [], iwacRows() {} })), ['series', 'iwacRows']);
+
+    // The right forms say nothing: a plain option (where `tooltip` IS read),
+    // and a wrapper with its keys on the base.
+    errors.length = 0;
+    ns.registerChart(element(), (host, chart) => {
+        chart.setOption({ tooltip: {}, series: [{ data: [1] }] }, true);
+        chart.setOption({ baseOption: { tooltip: {}, series: [{ data: [2] }] }, media: [] }, true);
+    });
+    assert.deepEqual(errors, []);
+    assert.deepEqual(Array.from(ns.misplacedOptionKeys({ tooltip: {}, series: [] })), []);
 });
 
 test('a dataZoom window is announced with its keyboard hint', () => {
@@ -293,4 +320,55 @@ test('the last data-bearing option is kept for the table, and each repaint is an
 
     instance.dispose();
     assert.equal(ns.lastOption(el), null);
+});
+
+/* ------------------------------------------------------------------ */
+/*  Theme swap — one rebuild, whatever the render callback passed      */
+/* ------------------------------------------------------------------ */
+
+test('a theme swap turns the render\'s first setOption into a not-merge, once (issue #59)', () => {
+    const { ns } = loadCore();
+    ns.getChartTheme = () => 'iwac-dark';
+    const el = element({ isConnected: true, getBoundingClientRect: () => ({ top: 0, left: 0, bottom: 10, right: 10, width: 10, height: 10 }) });
+    // A render in the collection-overview style: a plain merge setOption,
+    // then a deliberate partial merge on top of it.
+    const instance = ns.registerChart(el, (host, chart) => {
+        chart.setOption({ series: [{ type: 'bar', data: [1, 2] }] });
+        chart.setOption({ legend: { show: false } });
+    });
+    let setThemeCalls = 0;
+    instance._updateTheme = (name) => { instance._theme = { name }; };
+    instance.setTheme = () => { setThemeCalls++; };
+    instance.getOption = () => ({});
+    // The model a not-merge builds carries the installed theme.
+    const native = instance.calls;
+    Object.defineProperty(instance, '_model', {
+        get() {
+            const last = native.filter(([, arg]) => arg && arg.notMerge).length;
+            return last ? { getTheme: () => ({ option: instance._theme }) } : null;
+        },
+    });
+
+    const before = instance.calls.length;
+    assert.deepEqual(instance.calls.slice(0, before).map(([, arg]) => arg), [undefined, undefined],
+        'the first render is left as written');
+
+    ns.applyThemeToCharts();
+    const swap = instance.calls.slice(before).map(([, arg]) => JSON.parse(JSON.stringify(arg ?? null)));
+    assert.deepEqual(swap[0], { notMerge: true }, 'the first paint of the swap is a full rebuild');
+    assert.equal(swap[1], null, 'the merge after it is untouched');
+    assert.equal(setThemeCalls, 0, 'no second pass through setTheme()');
+    assert.equal(instance._iwacRebuildNext, false, 'the flag does not outlive the callback');
+
+    // Outside a swap, a plain setOption stays a merge.
+    instance.setOption({ legend: { show: true } });
+    assert.equal(instance.calls[instance.calls.length - 1][1], undefined);
+
+    // The object and legacy forms keep their lazyUpdate.
+    instance._iwacRebuildNext = true;
+    instance.setOption({ series: [] }, { lazyUpdate: true, replaceMerge: ['series'] });
+    assert.deepEqual(JSON.parse(JSON.stringify(instance.calls[instance.calls.length - 1][1])), { notMerge: true, lazyUpdate: true });
+    instance._iwacRebuildNext = true;
+    instance.setOption({ series: [] }, false, true);
+    assert.deepEqual(JSON.parse(JSON.stringify(instance.calls[instance.calls.length - 1][1])), { notMerge: true, lazyUpdate: true });
 });

@@ -1,0 +1,37 @@
+{
+ "params": {
+  "min_subject_total": 30,
+  "burst_s": 3
+ },
+ "keyness": {},
+ "bursts": {
+  "tested": 40,
+  "with_bursts": 2,
+  "subjects": [
+   {
+    "subject": "Hajj",
+    "total": 300,
+    "bursts": [
+     {
+      "start": 2005,
+      "end": 2007,
+      "mentions": 120,
+      "weight": 4.2
+     }
+    ]
+   },
+   {
+    "subject": "Ramadan",
+    "total": 500,
+    "bursts": [
+     {
+      "start": 2012,
+      "end": 2013,
+      "mentions": 90,
+      "weight": 2.5
+     }
+    ]
+   }
+  ]
+ }
+}

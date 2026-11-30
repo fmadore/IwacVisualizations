@@ -158,11 +158,22 @@
             }
         }
 
+        // The timeline embeds: a sandboxed iframe throws on replaceState,
+        // and a missing History API is the same case. Either way the
+        // address bar stays as it is (shared/store.js guards it alike).
+        function publishFragment(fragment) {
+            var h = window.history;
+            if (!h || typeof h.replaceState !== 'function') return;
+            try {
+                h.replaceState(h.state, '', fragment);
+            } catch (e) { /* sandboxed or cross-origin frame */ }
+        }
+
         function choose(id, publish, origin) {
             var index = ids.indexOf(id);
             if (index < 0) return;
             current = index;
-            if (publish) history.replaceState(history.state, '', M.fragment(slug, id, instance));
+            if (publish) publishFragment(M.fragment(slug, id, instance));
             render(publish);
             reveal(origin);
             var stranded = [previous, next, previousEnd, nextEnd].indexOf(document.activeElement) !== -1

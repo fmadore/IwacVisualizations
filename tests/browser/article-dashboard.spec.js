@@ -201,6 +201,10 @@ test('the map tabulates its places and opens a pin’s record', async ({ page })
     await expect(popup).toBeVisible();
     await expect(popup.getByRole('link', { name: 'Ouagadougou' })).toHaveAttribute('href', '/s/iwac/item/502');
     await expect(popup).toContainText('Mentioned in this article');
+    // An article's place has no list to show, so no "No data available"
+    // state (issue #50: map.js passed `articles: []`, and every popup said it).
+    await expect(popup.locator('.iwac-vis-map-popup__empty')).toHaveCount(0);
+    await expect(popup).not.toContainText('No data available');
 });
 
 test.describe('in French', () => {

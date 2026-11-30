@@ -46,6 +46,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 
+from albani.corpus import item_entry
 from albani.layers import ARABIC, Resources, label_tokens
 from albani.normalize import Token, fold, tokenize
 from albani.transcript import window_label
@@ -555,13 +556,9 @@ def build_rhetoric_bundle(
     def item_slot(rec: Any) -> int:
         if rec.o_id not in item_index:
             item_index[rec.o_id] = len(items)
-            items.append({
-                "o": rec.o_id,
-                "t": rec.title,
-                "u": rec.url,
-                "y": rec.year,
-                "m": rec.media,
-            })
+            # The shared row (corpus.item_entry): media as URL strings, the
+            # way every other bundle emits them (issue #49).
+            items.append(item_entry(rec))
         return item_index[rec.o_id]
 
     for rec in recs:

@@ -139,9 +139,8 @@ class IwacTimeline extends AbstractIwacBlockLayout implements ConfiguredEmbed
         // site; another theme has no such helper, and the titles go untagged.
         $language = $helpers->has('ResourceLanguage') ? $helpers->get('ResourceLanguage') : null;
         $site = $view->currentSite();
-        return [
-            'sources' => Sources::cards($timeline, $view->api(), $timeline['locale'], $language),
-            'references' => Sources::referenceCards($timeline, $view->api(), $timeline['locale'], $language),
+        // One API search for both lists (Sources::lists).
+        return Sources::lists($timeline, $view->api(), $timeline['locale'], $language) + [
             'sourceScripts' => Sources::themeScripts($site && defined('OMEKA_PATH') ? OMEKA_PATH . '/themes/' . $site->theme() : null),
         ];
     }

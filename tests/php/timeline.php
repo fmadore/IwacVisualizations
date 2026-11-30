@@ -122,6 +122,23 @@ check($references[1]['creators'] === ['Adrienne Vanvyve'] && $references[1]['pub
 check($references[0]['creators'] === ['Louis Audet Gosselin'], 'dcterms:creator wins over bibo:authorList when present');
 check(Sources::referenceCards($sourceTimeline, $referenceApi, 'en') === [] && count($referenceApi->queries) === 1,
     'no references, no API search');
+// The block reads both lists through one search of their union (issue #59),
+// and each list is exactly what its own reader returns.
+$bothApi = new FakeApi(array_merge(
+    [new FakeItem(8377, 'Ces Burkinabè oubliés du Soudan', ['dcterms:date' => [new FakeValue('2001-02-20')]])],
+    [new FakeItem(5037, "L'érosion de l'autorité musulmane à Ouagadougou", ['dcterms:date' => [new FakeValue('2016')]]),
+     new FakeItem(4983, 'Une nation pluraliste?', ['dcterms:date' => [new FakeValue('2009')]])]
+));
+$both = Sources::lists($referenceTimeline, $bothApi, 'en');
+check($bothApi->queries === [['items', ['id' => [8377, 6738, 999, 5037, 4983, 1234]]]],
+    'both lists must be read in one API search: ' . json_encode($bothApi->queries));
+check($both['sources'] === Sources::cards($referenceTimeline, $bothApi, 'en')
+    && $both['references'] === Sources::referenceCards($referenceTimeline, $bothApi, 'en'),
+    'the merged read must give each list exactly what its own reader does');
+check(array_column($both['sources'], 'id') === [8377] && array_column($both['references'], 'id') === [4983, 5037],
+    'a reference must not land in the sources, nor a source in the references');
+check(Sources::lists(['events' => []], $bothApi, 'en') === ['sources' => [], 'references' => []]
+    && count($bothApi->queries) === 3, 'a timeline citing nothing must not query the API');
 $themeRoot = sys_get_temp_dir() . '/iwac-timeline-theme-' . getmypid();
 @mkdir($themeRoot . '/asset/js/dist', 0777, true);
 check(Sources::themeScripts(null) === [] && Sources::themeScripts($themeRoot) === [],

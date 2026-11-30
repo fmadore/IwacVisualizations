@@ -110,9 +110,12 @@ class EmbedFramingListener
     {
         // A field value may contain a comma-separated CSP policy list. A comma
         // followed by a directive name starts another policy; ordinary source
-        // expressions do not use that shape.
+        // expressions do not use that shape. The name may end the policy
+        // without a value — `upgrade-insecure-requests` before a `;`, a `,`
+        // or the end — which a lookahead requiring whitespace missed, and
+        // the second policy was swallowed into the frame-ancestors value.
         $policyValues = preg_split(
-            '/\s*,\s*(?=[A-Za-z][A-Za-z0-9-]*\s)/',
+            '/\s*,\s*(?=[A-Za-z][A-Za-z0-9-]*(?:\s|;|,|$))/',
             trim($headerValue)
         );
         $relaxed = [];

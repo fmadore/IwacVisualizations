@@ -149,14 +149,14 @@ class EmbedController extends AbstractActionController
         // preference is a poor proxy for it (a dark-OS viewer on a light host
         // would otherwise get a dark widget on a light page). ?theme=dark opts
         // into dark; the layout treats anything but 'dark' as light.
-        $theme = strtolower((string) $this->params()->fromQuery('theme', ''));
+        $theme = strtolower($this->queryString('theme'));
         if ($theme !== 'light' && $theme !== 'dark') {
             $theme = '';
         }
 
         // Brand accent override: a bare or #-prefixed 3/6/8-digit hex, by the
         // one rule the layout derives the accent with; anything else is ''.
-        $primary = EmbedBrand::normalize((string) $this->params()->fromQuery('primary', ''));
+        $primary = EmbedBrand::normalize($this->queryString('primary'));
 
         if ($panel !== '') {
             $title .= ' — ' . $panel;
@@ -168,6 +168,17 @@ class EmbedController extends AbstractActionController
         $this->layout()->setVariable('embedTitle', $title);
         $this->layout()->setVariable('embedPanel', $panel);
         $this->cacheable();
+    }
+
+    /**
+     * One query parameter as a string, '' when absent — and '' when the
+     * URL sent an array (`?theme[]=x`), which a `(string)` cast turned into
+     * an "Array to string conversion" warning and the value 'Array'.
+     */
+    private function queryString(string $name): string
+    {
+        $value = $this->params()->fromQuery($name, '');
+        return is_string($value) ? $value : '';
     }
 
     /**
@@ -191,7 +202,7 @@ class EmbedController extends AbstractActionController
         $variables = [];
         $param = BlockRegistry::embedParam($slug);
         if ($param !== null) {
-            $value = (string) $this->params()->fromQuery($param, '');
+            $value = $this->queryString($param);
             $class = BlockRegistry::get($slug)['class'];
             $variables = $value === '' ? null : $class::embedVariables($this->viewHelpers(), $value);
             if ($variables === null) {

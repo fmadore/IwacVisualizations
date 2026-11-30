@@ -71,7 +71,8 @@
      * still hardcoding `'#fff'`, which measures 3.15:1 on the palette's
      * orange and worse on its light tints.
      *
-     * Private: the segmented bar is its one caller.
+     * Private: the segmented bar and the heatmap matrix's cell labels
+     * are its callers.
      *
      * @param {string} background  the fill the text sits on
      * @returns {string} a colour, or '' when tokens cannot be resolved
@@ -1760,6 +1761,53 @@
             }
         }
 
+        var visualMin = opts.visualMin != null ? opts.visualMin : 0;
+        var visualMap = opts.pieces ? piecewiseMap(opts.pieces, heatStops) : {
+            min: visualMin,
+            max: max,
+            calculable: true,
+            orient: 'horizontal',
+            left: 'center',
+            bottom: 4,
+            itemWidth: 14,
+            itemHeight: 120,
+            inRange: { color: heatStops }
+        };
+
+        // The fill a value lands on, read off the same visualMap the cells
+        // are painted from — so the label ink can be picked per cell.
+        var lerp = typeof echarts !== 'undefined' && echarts.color && echarts.color.lerp;
+        function cellFill(v) {
+            if (opts.pieces) {
+                var hit = '';
+                visualMap.pieces.forEach(function (piece) {
+                    if (!hit && v >= piece.min && (piece.max == null || v <= piece.max)) hit = piece.color;
+                });
+                return hit;
+            }
+            var span = max - visualMin;
+            var at = span > 0 ? (v - visualMin) / span : 1;
+            at = Math.max(0, Math.min(1, at));
+            return lerp ? lerp(at, heatStops) : heatStops[Math.round(at * (heatStops.length - 1))];
+        }
+
+        // One ink for every cell failed contrast at whichever end of the ramp
+        // is dark in the current theme. Each label now takes `inkOn()` of its
+        // own cell — the knockout or the deep ink — through two rich styles,
+        // because ECharts' `label.color` cannot be a callback. `p.color` is
+        // the cell's resolved visual (it also covers cells the slider has put
+        // out of range); the ramp lookup is the fallback. Mid-ramp, where
+        // neither extreme reaches 4.5:1 (the dark theme's middle stops, at
+        // about 4.3), that label alone gets a halo of the other extreme.
+        var richInks = tokens.surface && tokens.inkStrong;
+        function richLabel(ink, halo) {
+            var style = { color: ink, fontSize: 11 };
+            if (halo) {
+                style.textBorderColor = halo;
+                style.textBorderWidth = 2;
+            }
+            return style;
+        }
         var series = {
             type: 'heatmap',
             data: cells,
@@ -1768,10 +1816,26 @@
                     show: true,
                     formatter: function (p) {
                         var v = p.value && p.value[2];
-                        return v > 0 ? fmt(v) : '';
+                        if (!(v > 0)) return '';
+                        if (!richInks) return fmt(v);
+                        var fill = (typeof p.color === 'string' && p.color) || cellFill(v);
+                        var ink = inkOn(fill);
+                        var key = ink === tokens.surface ? 'ko' : 'deep';
+                        var inkRgb = _rgb(ink);
+                        var fillRgb = _rgb(fill);
+                        if (inkRgb && fillRgb && _contrast(inkRgb, fillRgb) < TEXT_CONTRAST_MIN) key += 'Halo';
+                        return '{' + key + '|' + fmt(v) + '}';
                     },
                     color: tokens.ink,
-                    fontSize: 11
+                    fontSize: 11,
+                    rich: richInks
+                        ? {
+                            ko: richLabel(tokens.surface),
+                            deep: richLabel(tokens.inkStrong),
+                            koHalo: richLabel(tokens.surface, tokens.inkStrong),
+                            deepHalo: richLabel(tokens.inkStrong, tokens.surface)
+                        }
+                        : undefined
                 }
                 : { show: false },
             itemStyle: opts.cellBorder
@@ -1830,17 +1894,7 @@
                 axisTick: { show: false },
                 splitArea: { show: false }
             },
-            visualMap: opts.pieces ? piecewiseMap(opts.pieces, heatStops) : {
-                min: opts.visualMin != null ? opts.visualMin : 0,
-                max: max,
-                calculable: true,
-                orient: 'horizontal',
-                left: 'center',
-                bottom: 4,
-                itemWidth: 14,
-                itemHeight: 120,
-                inRange: { color: heatStops }
-            },
+            visualMap: visualMap,
             series: [series]
         };
     };

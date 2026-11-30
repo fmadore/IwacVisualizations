@@ -227,12 +227,67 @@
      * prunes from the accessibility tree along with the rest of the subtree —
      * so the host carries the name itself or it is a focusable, unlabelled div.
      */
+    /**
+     * Keys ECharts reads beside `baseOption`. Anything else on an
+     * `R.withMedia` wrapper — a `tooltip`, a `series`, an `iwacRows` — is
+     * silently dropped: ECharts takes the base and the media rules and
+     * ignores the rest, and the table reads the base too. Issue #50 found
+     * two charts whose custom tooltips had never once been shown that way.
+     */
+    var WRAPPER_KEYS = { baseOption: 1, media: 1, options: 1, timeline: 1 };
+
+    /** The keys of `option` that ECharts will ignore (empty when none). */
+    ns.misplacedOptionKeys = function (option) {
+        if (!option || typeof option !== 'object' || !option.baseOption) return [];
+        return Object.keys(option).filter(function (key) {
+            return !WRAPPER_KEYS[key] && option[key] !== undefined;
+        });
+    };
+
+    /**
+     * `setOption`'s second argument (either form — `true`, or
+     * `{ lazyUpdate, … }`, or the legacy `(option, notMerge, lazyUpdate)`)
+     * rewritten as a not-merge. `replaceMerge` is dropped: a not-merge
+     * replaces everything already.
+     */
+    function asNotMerge(arg, legacyLazy) {
+        var out = { notMerge: true };
+        if (arg && typeof arg === 'object') {
+            for (var k in arg) {
+                if (Object.prototype.hasOwnProperty.call(arg, k) && k !== 'replaceMerge') out[k] = arg[k];
+            }
+            out.notMerge = true;
+        } else if (legacyLazy) {
+            out.lazyUpdate = true;
+        }
+        return out;
+    }
+
     function trackOptionChanges(instance, el) {
         if (!instance || instance._iwacAriaPatched) return;
         instance._iwacAriaPatched = true;
         var native = instance.setOption;
         instance.setOption = function (option, arg) {
             var description = null;
+            var args = arguments;
+            // A theme swap re-runs the render callback; its first paint is
+            // made a full rebuild here, so a callback that paints with a
+            // plain `setOption(option)` still builds its model on the theme
+            // `swapChartTheme` just installed — one pass, not a merge
+            // followed by `setTheme()`. Only the first call: a later one in
+            // the same callback may be a deliberate merge on top of it.
+            if (instance._iwacRebuildNext && option && typeof option === 'object') {
+                instance._iwacRebuildNext = false;
+                arg = asNotMerge(arg, arguments[2]);
+                args = [option, arg];
+            }
+            var misplaced = ns.misplacedOptionKeys(option);
+            if (misplaced.length) {
+                // An error, not a throw: the chart still draws (with the
+                // builder's defaults), and the browser suite fails on it.
+                console.error('IWACVis: ' + misplaced.join(', ')
+                    + ' set beside baseOption is ignored by ECharts; set it on option.baseOption');
+            }
             if (option && typeof option === 'object') {
                 try {
                     var base = option.baseOption || option;
@@ -253,7 +308,7 @@
                     base.aria = ariaWith(base.aria, description);
                 } catch (e) { description = null; /* enhancement only — never let aria break a render */ }
             }
-            var result = native.apply(instance, arguments);
+            var result = native.apply(instance, args);
             if (description && el && el.setAttribute) el.setAttribute('aria-label', description);
             notifyRepaint(el);
             return result;
@@ -847,7 +902,7 @@
      *
      * Both names are internal, so the result is checked rather than assumed:
      * unless the live model is built on the theme just installed — the
-     * render bailed out before painting, painted with a merge, or a future
+     * render bailed out before painting (an async paint), or a future
      * ECharts renamed either field — the public `setTheme()` runs after the
      * render, which is the old two-pass behaviour with the order swapped.
      */
@@ -857,7 +912,14 @@
             // Re-create components under the new theme, even when the
             // caller normally uses merged repaints.
             ns.forgetShape(instance);
-            if (typeof entry.render === 'function' && entry.el) entry.render(entry.el, instance);
+            if (typeof entry.render !== 'function' || !entry.el) return;
+            // The callback's first setOption becomes a not-merge (see
+            // trackOptionChanges), whether or not it passed `true`; the flag
+            // never outlives the callback, so an async paint after it, or a
+            // reader's later merge, is left as written.
+            instance._iwacRebuildNext = true;
+            try { entry.render(entry.el, instance); }
+            finally { instance._iwacRebuildNext = false; }
         };
         preserveChartView(instance, function () {
             if (!themeName || typeof instance.setTheme !== 'function') { render(); return; }
@@ -897,7 +959,12 @@
     // pass covers every chart again, in the newer theme.
     var themePass = 0;
 
-    ns.applyThemeToCharts = function () {
+    /**
+     * @param {{sync: boolean}} [opts]  `sync`: repaint every chart in this
+     *   task — for `beforeprint`, which snapshots before any frame runs.
+     */
+    ns.applyThemeToCharts = function (opts) {
+        var sync = !!(opts && opts.sync);
         if (typeof ns.refreshThemes === 'function') ns.refreshThemes();
         ns.pruneCharts();
         var pass = ++themePass;
@@ -943,7 +1010,7 @@
         var deferred = [];
         entries.forEach(function (entry) {
             if (entry.kind !== 'echarts') return;
-            if (inViewport(entry.el)) swapEntry(entry, themeName);
+            if (sync || inViewport(entry.el)) swapEntry(entry, themeName);
             else deferred.push(entry);
         });
         if (!deferred.length) return;
@@ -1057,8 +1124,58 @@
         window.addEventListener('resize', handleWindowResize, { passive: true });
     }
 
+    /* ----------------------------------------------------------------- */
+    /*  Print: charts in the light theme, collapsed tables open            */
+    /* ----------------------------------------------------------------- */
+    //
+    // The theme's print sheet forces the light palette on paper, but a
+    // canvas keeps the colours it was painted with, so a page printed from
+    // dark mode put dark charts on a white sheet (issue #57). `beforeprint`
+    // pins `body[data-theme="light"]` and repaints every chart in this task
+    // — the snapshot is taken before any animation frame — and `afterprint`
+    // puts the attribute back, which the observer above turns into a normal
+    // repaint. Closed `<details>` (the data tables) open for the sheet and
+    // close again after. MapLibre restyles asynchronously, so a map may
+    // print in the theme it had.
+
+    var _printState = null;
+
+    function handleBeforePrint() {
+        if (_printState) return;
+        var body = document.body;
+        _printState = { theme: null, details: [] };
+        if (ns.getCurrentTheme && ns.getCurrentTheme() === 'dark') {
+            _printState.theme = { had: body.hasAttribute('data-theme'), value: body.getAttribute('data-theme') };
+            body.setAttribute('data-theme', 'light');
+            _lastTheme = 'light';
+            ns.applyThemeToCharts({ sync: true });
+        }
+        var closed = document.querySelectorAll('.iwac-vis-block details:not([open])');
+        Array.prototype.forEach.call(closed, function (details) {
+            details.open = true;
+            _printState.details.push(details);
+        });
+    }
+
+    function handleAfterPrint() {
+        var state = _printState;
+        _printState = null;
+        if (!state) return;
+        state.details.forEach(function (details) { details.open = false; });
+        if (state.theme) {
+            if (state.theme.had) document.body.setAttribute('data-theme', state.theme.value);
+            else document.body.removeAttribute('data-theme');
+        }
+    }
+
+    function observePrint() {
+        window.addEventListener('beforeprint', handleBeforePrint);
+        window.addEventListener('afterprint', handleAfterPrint);
+    }
+
     function bootstrapObservers() {
         observeTheme();
+        observePrint();
         observeResize();
     }
 

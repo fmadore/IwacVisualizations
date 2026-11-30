@@ -191,3 +191,26 @@ test('an option that names its own rows is read first, before its series', () =>
     });
     assert.deepEqual(plain(table), rows);
 });
+
+test('joinRows puts side-by-side charts in one table, joined on the first column (issue #50)', () => {
+    const P = load();
+    const a = { columns: [{ label: 'Name', numeric: false }, { label: 'Value', numeric: true }],
+        rows: [['islam', 40], ['imam', 12]] };
+    const b = { columns: [{ label: 'Name', numeric: false }, { label: 'Value', numeric: true }],
+        rows: [['imam', 9], ['mosquée', 7]] };
+    assert.deepEqual(plain(P.joinRows([{ label: 'Le Sahel', table: a }, { label: 'Sidwaya', table: b }])), {
+        columns: [
+            { label: 'Name', numeric: false },
+            { label: 'Le Sahel', numeric: true },
+            { label: 'Sidwaya', numeric: true },
+        ],
+        // A key one side lacks is null there (absent from its list), not 0.
+        rows: [['islam', 40, null], ['imam', 12, 9], ['mosquée', null, 7]],
+    });
+
+    // A side painted with an empty state contributes no column at all.
+    assert.deepEqual(plain(P.joinRows([{ label: 'A', table: null }, { label: 'B', table: b }])).columns
+        .map((c) => c.label), ['Name', 'B']);
+    assert.equal(P.joinRows([{ label: 'A', table: null }, { label: 'B', table: { columns: [], rows: [] } }]), null);
+    assert.equal(P.joinRows([]), null);
+});

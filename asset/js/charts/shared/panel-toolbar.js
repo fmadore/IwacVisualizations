@@ -688,6 +688,27 @@
         refreshTableButtons(panelEl);
     };
 
+    /**
+     * The rows provider for a panel whose charts stand side by side (corpus
+     * A beside corpus B): every chart's painted option, joined on the first
+     * column by `P.joinRows`. Without it the table and the CSV read the
+     * first chart the panel registered and nothing else (issue #50). Read
+     * at open time, so it follows each chart's own repaints; those bubble
+     * to the panel, which refreshes an open table.
+     *
+     * @param {HTMLElement} panelEl
+     * @param {Array<{label: string, el: HTMLElement}>} parts  one per chart host
+     */
+    P.setJoinedPanelRows = function (panelEl, parts) {
+        if (!panelEl || !P.joinRows) return;
+        P.setPanelRows(panelEl, function () {
+            return P.joinRows((parts || []).map(function (part) {
+                var option = ns.lastOption ? ns.lastOption(part.el) : null;
+                return { label: part.label, table: option && P.optionToRows ? P.optionToRows(option) : null };
+            }));
+        });
+    };
+
     /** The rows behind a panel changed (a facet, a year): refresh the table. */
     P.panelRowsChanged = function (panelEl) {
         if (!panelEl || typeof panelEl.dispatchEvent !== 'function' || typeof CustomEvent !== 'function') return;

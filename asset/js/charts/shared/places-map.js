@@ -75,7 +75,10 @@
         // works while MapLibre is still arriving — or never does.
         var panel = mapEl && mapEl.closest ? mapEl.closest('.iwac-vis-panel') : null;
         if (!panel || !P.setPanelRows) return ctl;
-        P.setPanelRows(panel, function () {
+        // Kept on the controller too: a panel that shares its toolbar with
+        // other views (Scary Terms) clears the provider when it leaves the
+        // map and puts this one back when it returns (issue #50).
+        ctl.panelRows = function () {
             var places = cfg.places || [];
             var siteBase = cfg.siteBase || '';
             var rows = [];
@@ -92,7 +95,8 @@
                 columns: [{ label: P.t('Place'), numeric: false }, { label: P.t('Items'), numeric: true }],
                 rows: rows
             } : null;
-        });
+        };
+        P.setPanelRows(panel, ctl.panelRows);
         var update = ctl.update;
         ctl.update = function () {
             var out = update.apply(ctl, arguments);

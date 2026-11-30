@@ -146,6 +146,35 @@ test('the landing page sums up every chapter, with no other page to make', async
     expect(problems).toEqual([]);
 });
 
+test('the glance bars keep their fills in forced colours (issue #57)', async ({ page }) => {
+    // High Contrast replaces backgrounds with Canvas, which left only the
+    // outlined "untranscribed" bars; the forced-colors block keeps the
+    // fills in system colours.
+    await page.emulateMedia({ forcedColors: 'active' });
+    await page.goto(`${FIXTURE}?eager=1&sections=overview&nopages=1`);
+    await expect(page.locator('.iwac-vis-albani__glance-bar')).toHaveCount(4);
+    const paint = await page.locator('.iwac-vis-albani__glance-bar').evaluateAll((bars) => {
+        const probe = document.createElement('span');
+        probe.style.cssText = 'forced-color-adjust: none; background: Canvas';
+        document.body.appendChild(probe);
+        const canvas = getComputedStyle(probe).backgroundColor;
+        probe.remove();
+        return bars.map((bar) => {
+            const style = getComputedStyle(bar);
+            return {
+                cls: ['is-legacy', 'is-untranscribed'].find((c) => bar.classList.contains(c)) || 'transcribed',
+                filled: style.backgroundColor !== canvas && style.backgroundColor !== 'rgba(0, 0, 0, 0)',
+                border: parseFloat(style.borderTopWidth),
+            };
+        });
+    });
+    for (const bar of paint) {
+        if (bar.cls === 'is-untranscribed') expect(bar.border).toBe(1);
+        else expect(bar.filled, `${bar.cls} bar lost its fill`).toBe(true);
+    }
+    expect(paint.some((bar) => bar.cls !== 'is-untranscribed')).toBe(true);
+});
+
 test('a chapter opens on the same page, alone, and leads to its neighbours and back', async ({ page }) => {
     const problems = watch(page);
     await page.goto(`${FIXTURE}?eager=1&sections=overview&nopages=1`);
@@ -268,8 +297,9 @@ test('passages come from the public transcript only, and say what was withheld',
     // The emir, never the divine epithet that ends the same transcript.
     await expect(rows.locator('.iwac-vis-kwic-match')).toHaveText(["'yan siyasa", 'Sarkin']);
     await expect(politics).toContainText('counted above but not quoted');
-    // No IIIF manifest in the fixture: the window falls back to the item page.
-    await expect(rows.first().locator('.iwac-vis-albani__window')).toHaveAttribute('href', '/s/iwac/item/15889');
+    // The window opens the part's media file at the window's start.
+    await expect(rows.first().locator('.iwac-vis-albani__window'))
+        .toHaveAttribute('href', 'https://islam.zmo.de/files/original/albani-15889-2.mp3#t=0');
 });
 
 test('the methods are explained in plain terms, with their sources linked', async ({ page }) => {
@@ -429,6 +459,47 @@ test('style and rhetoric section states the methodological limit, shades by sche
     await expect(rows).toHaveCount(0);
 });
 
+// Issue #49: rhetoric.json emitted each part's media as a `{url, duration}`
+// object, and every passage link read `[object Object]#t=…`.
+test('a rhetoric passage links to its media file at the window, in either published shape', async ({ page }) => {
+    const MEDIA = 'https://islam.zmo.de/files/original/albani-15889-1.mp3';
+    const passageHrefs = async () => {
+        const passages = page.locator('[data-iwac-section="rhetoric"] [data-iwac-panel="albani-rhetoric-passages"]');
+        const links = passages.locator('.iwac-vis-kwic-row .iwac-vis-albani__window');
+        await expect(links).toHaveCount(3);
+        return links.evaluateAll((els) => els.map((a) => a.getAttribute('href')));
+    };
+
+    await ready(page);
+    expect(await passageHrefs()).toEqual([MEDIA + '#t=1200', MEDIA + '#t=1200', MEDIA + '#t=1200']);
+
+    // The data published before the fix: objects, not strings. The block
+    // reads both until the archive is regenerated.
+    await page.route('**/albani-sermons/rhetoric.json*', async (route) => {
+        const response = await route.fetch();
+        const rhetoric = await response.json();
+        rhetoric.passages.items.forEach((item) => {
+            item.m = item.m.map((url) => ({ url, duration: 1200 }));
+        });
+        await route.fulfill({ response, json: rhetoric });
+    });
+    await ready(page);
+    const legacy = await passageHrefs();
+    expect(legacy.every((href) => !href.includes('[object'))).toBe(true);
+    expect(legacy).toEqual([MEDIA + '#t=1200', MEDIA + '#t=1200', MEDIA + '#t=1200']);
+
+    // No media at all (no IIIF manifest): the item page.
+    await page.unroute('**/albani-sermons/rhetoric.json*');
+    await page.route('**/albani-sermons/rhetoric.json*', async (route) => {
+        const response = await route.fetch();
+        const rhetoric = await response.json();
+        rhetoric.passages.items.forEach((item) => { item.m = []; });
+        await route.fulfill({ response, json: rhetoric });
+    });
+    await ready(page);
+    expect(await passageHrefs()).toEqual(['/s/iwac/item/15889', '/s/iwac/item/15889', '/s/iwac/item/15889']);
+});
+
 test('the places named are mapped, the people and bodies listed by kind', async ({ page }) => {
     await ready(page);
     const section = page.locator('[data-iwac-section="entities"]');
@@ -585,4 +656,39 @@ test('a panel key no section claims frames the whole exhibition', async ({ page 
     await expect(page.locator('.iwac-vis-albani__section')).toHaveCount(9);
     await expect(page.locator('.iwac-vis-albani__header')).toBeVisible();
     await expect(page.locator('[data-iwac-panel-active]')).toHaveCount(0);
+});
+
+test('printing from dark mode repaints every chart light, opens tables, and restores (issue #57)', async ({ page }) => {
+    // The theme's print sheet forces the light palette, but a canvas keeps
+    // what it was painted with. `beforeprint` pins the light theme and
+    // repaints every chart in the same task (print snapshots before any
+    // frame); `afterprint` puts the reader's theme back.
+    await ready(page, '&theme=dark');
+    const result = await page.evaluate(() => {
+        const ns = window.IWACVis;
+        const block = document.querySelector('.iwac-vis-block');
+        const details = document.createElement('details');
+        details.innerHTML = '<summary>Data table</summary><p>rows</p>';
+        block.appendChild(details);
+        const calls = [];
+        const original = ns.applyThemeToCharts;
+        ns.applyThemeToCharts = function (opts) {
+            calls.push({ sync: !!(opts && opts.sync), theme: ns.getCurrentTheme() });
+            return original.apply(this, arguments);
+        };
+        window.dispatchEvent(new Event('beforeprint'));
+        const during = {
+            theme: document.body.getAttribute('data-theme'),
+            open: details.open,
+            calls: calls.slice(),
+        };
+        window.dispatchEvent(new Event('afterprint'));
+        return { during, after: { theme: document.body.getAttribute('data-theme'), open: details.open } };
+    });
+    expect(result.during.theme).toBe('light');
+    expect(result.during.open).toBe(true);
+    expect(result.during.calls).toEqual([{ sync: true, theme: 'light' }]);
+    expect(result.after).toEqual({ theme: 'dark', open: false });
+    // The observer turns the restored attribute into an ordinary repaint.
+    await expect.poll(() => page.evaluate(() => window.IWACVis.getCurrentTheme())).toBe('dark');
 });

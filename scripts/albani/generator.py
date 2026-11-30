@@ -49,7 +49,8 @@ from iwac_utils import (
 
 from albani.corpus import (
     ANALYSED, COLUMNS, EXCHANGE, EXCHANGE_MAIN_SHARE, LEGACY, MONOLOGUE,
-    Recording, SegmentScan, TurnScan, build_recording, fetch_media, is_albani,
+    Recording, SegmentScan, TurnScan, build_recording, fetch_media, is_albani, item_entry,
+    media_urls,
 )
 from albani.layers import ARABIC, ENGLISH_SHARE, FORMULA_PREFIX, HAUSA, formula_label, resources
 from albani.lexicon import Entry, Hit, Lexicon
@@ -247,7 +248,7 @@ class AlbaniSermonsGenerator:
                     "pub": rec.public,
                     "parts": rec.parts,
                     # The media file behind each part, for window links.
-                    "m": [m["url"] for m in rec.media],
+                    "m": media_urls(rec),
                     "segs": len(rec.segments),
                     "x": sum(1 for s in rec.segments if s.mode == EXCHANGE and s.counted),
                     "en": sum(1 for s in rec.segments if s.english),
@@ -802,8 +803,7 @@ class AlbaniSermonsGenerator:
             p_order.append((int(rec.o_id) if rec.o_id.isdigit() else 0, row.pop("_at"), id(row)))
             if rec.o_id not in p_index:
                 p_index[rec.o_id] = len(p_items)
-                p_items.append({"o": rec.o_id, "t": rec.title, "u": rec.url, "y": rec.year,
-                                "m": [m["url"] for m in rec.media]})
+                p_items.append(item_entry(rec))
             row["i"] = p_index[rec.o_id]
             if row["x"] is None:
                 del row["x"]
@@ -1061,8 +1061,7 @@ class AlbaniSermonsGenerator:
                 order.append((int(rec.o_id) if rec.o_id.isdigit() else 0, row.pop("_at"), id(row)))
                 if rec.o_id not in index_of:
                     index_of[rec.o_id] = len(items)
-                    items.append({"o": rec.o_id, "t": rec.title, "u": rec.url, "y": rec.year,
-                                  "m": [m["url"] for m in rec.media]})
+                    items.append(item_entry(rec))
                 row["i"] = index_of[rec.o_id]
                 if row["en"] == 0:
                     del row["en"]
@@ -1208,6 +1207,7 @@ class AlbaniSermonsGenerator:
     def write_all(self) -> Dict[str, Any]:
         bundles = self.build_all()
         self.check_rights(bundles)
+        check_media_urls(bundles)
         out_dir = self.output_dir / "albani-sermons"
         out_dir.mkdir(parents=True, exist_ok=True)
         for name, payload in bundles.items():
@@ -1367,6 +1367,33 @@ class AlbaniSermonsGenerator:
             rows = getattr(self, "_style_review_rows", [])
             write_style_review_sheet(rows, Path(style_review_sheet))
             self.logger.info(f"  style review sheet: {len(rows)} rows → {style_review_sheet}")
+
+
+def check_media_urls(bundles: Dict[str, Any]) -> None:
+    """Every recording row's ``m`` is a list of URL strings, in every bundle.
+
+    A recording row is a dict carrying ``o``, ``u`` and ``m`` (the metadata
+    recordings and every ``items`` list); a score cell's ``m`` is a count and
+    a KWIC row's is the matched text, and neither has a ``u``. Issue #49
+    shipped ``{"url", "duration"}`` dicts in rhetoric.json, and the block
+    linked every passage to ``[object Object]#t=…``.
+    """
+    def walk(name: str, payload: Any) -> None:
+        if isinstance(payload, dict):
+            if "o" in payload and "u" in payload and "m" in payload:
+                media = payload["m"]
+                if not isinstance(media, list) or not all(isinstance(u, str) for u in media):
+                    raise ValueError(
+                        f"{name}: item {payload['o']} media must be a list of URL strings, "
+                        f"got {media!r:.80}")
+            for value in payload.values():
+                walk(name, value)
+        elif isinstance(payload, (list, tuple)):
+            for value in payload:
+                walk(name, value)
+
+    for name, payload in bundles.items():
+        walk(name, payload)
 
 
 def _strings(payload: Any) -> Iterable[str]:

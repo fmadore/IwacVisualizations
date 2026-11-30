@@ -169,6 +169,9 @@
 
         function refresh() {
             var m = currentModel();
+            // The table reads the role and model, not the bars: a slice
+            // with no data repaints nothing, so say the rows changed.
+            if (P.panelRowsChanged && panelEl.panel) P.panelRowsChanged(panelEl.panel);
             if (!hasData()) {
                 emptyEl.style.display = '';
                 polEl.style.display = 'none';
@@ -216,6 +219,32 @@
                 }
             });
             pickerHost.appendChild(picker.root);
+        }
+
+        // One table for the three bars. The toolbar binds the panel's
+        // first chart, so the table and the CSV carried polarity alone
+        // (issue #50); this lists every measure the panel draws, for the
+        // role and model on screen, in the order the bars stack.
+        if (P.setPanelRows && panelEl.panel) {
+            P.setPanelRows(panelEl.panel, function () {
+                if (!hasData()) return null;
+                var m = currentModel();
+                var rows = [];
+                [['polarite', 'Polarity'], ['centralite', 'Centrality'], ['subjectivite', 'Subjectivity']]
+                    .forEach(function (pair) {
+                        (m[pair[0]] || []).forEach(function (seg) {
+                            rows.push([P.t(pair[1]), P.t(seg.name), seg.count || 0]);
+                        });
+                    });
+                return rows.length ? {
+                    columns: [
+                        { label: P.t('Measure'), numeric: false },
+                        { label: P.t('Category'), numeric: false },
+                        { label: P.t('Articles'), numeric: true }
+                    ],
+                    rows: rows
+                } : null;
+            });
         }
 
         refresh();

@@ -261,7 +261,10 @@
             // burst needs its own numbers (strength, mentions inside the
             // burst vs the subject's whole run).
             // In-panel: the bursts panel has a fullscreen control.
-            option.tooltip = C._inPanelTooltip({
+            // On the BASE: C.gantt returns R.withMedia's `{baseOption,
+            // media}` wrapper, where a top-level `tooltip` is never read
+            // (issue #50 — the burst numbers had never been shown).
+            (option.baseOption || option).tooltip = C._inPanelTooltip({
                 formatter: function (p) {
                     var row = rows[p.dataIndex] || {};
                     return [
