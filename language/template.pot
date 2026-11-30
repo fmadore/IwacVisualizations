@@ -19,31 +19,31 @@ msgstr ""
 msgid "Invalid or expired form submission. Please try again."
 msgstr ""
 
-#: src/Controller/Admin/DataController.php:112
+#: src/Controller/Admin/DataController.php:115
 msgid "The release tag may contain only letters, digits, dots, hyphens and underscores, and must start and end with a letter or digit."
 msgstr ""
 
-#: src/Controller/Admin/DataController.php:128
+#: src/Controller/Admin/DataController.php:131
 msgid "A data sync is already running."
 msgstr ""
 
-#: src/Controller/Admin/DataController.php:134
+#: src/Controller/Admin/DataController.php:137
 msgid "The interrupted sync was marked as failed: no worker held the data lock."
 msgstr ""
 
-#: src/Controller/Admin/DataController.php:140
+#: src/Controller/Admin/DataController.php:143
 msgid "Data sync started. Watch its progress below."
 msgstr ""
 
-#: src/Controller/Admin/DataController.php:239
+#: src/Controller/Admin/DataController.php:242
 msgid "Release tag (optional)"
 msgstr ""
 
-#: src/Controller/Admin/DataController.php:240
+#: src/Controller/Admin/DataController.php:243
 msgid "Leave blank to pull the latest build from the moving “data” release."
 msgstr ""
 
-#: src/Controller/Admin/DataController.php:252
+#: src/Controller/Admin/DataController.php:255
 msgid "Retry an interrupted sync if no worker holds the data lock"
 msgstr ""
 
@@ -323,199 +323,199 @@ msgstr ""
 msgid "Explore links between people, organisations, places, subjects and events recorded on the same items. Shared records indicate catalogue associations, which require interpretation through the sources."
 msgstr ""
 
-#: src/Site/BlockRegistry.php:180
+#: src/Site/BlockRegistry.php:182
 msgid "Loading entity networks"
 msgstr ""
 
-#: src/Site/BlockRegistry.php:186
+#: src/Site/BlockRegistry.php:188
 msgid "Index Overview"
 msgstr ""
 
-#: src/Site/BlockRegistry.php:187
+#: src/Site/BlockRegistry.php:189
 msgid "Explore the catalogue index and the use of subject and place tags over time. Counts describe recorded associations rather than word occurrences in the original texts."
 msgstr ""
 
-#: src/Site/BlockRegistry.php:200
+#: src/Site/BlockRegistry.php:202
 msgid "Loading index overview"
 msgstr ""
 
-#: src/Site/BlockRegistry.php:206
+#: src/Site/BlockRegistry.php:208
 msgid "Laïcité"
 msgstr ""
 
-#: src/Site/BlockRegistry.php:207
+#: src/Site/BlockRegistry.php:209
 msgid "Explore a dossier selected through the Laïcité subject tag and vocabulary in titles and available full text, including YouTube transcripts. Compare source types, terms in context, associated entries and AI ratings. Descriptive fields are excluded from vocabulary counts; extracts follow each field’s public status."
 msgstr ""
 
-#: src/Site/BlockRegistry.php:242
+#: src/Site/BlockRegistry.php:244
 msgid "Loading laïcité dossier"
 msgstr ""
 
-#: src/Site/BlockRegistry.php:248
+#: src/Site/BlockRegistry.php:250
 msgid "Press Language"
 msgstr ""
 
-#: src/Site/BlockRegistry.php:249
+#: src/Site/BlockRegistry.php:251
 msgid "Compare estimated reading ease, vocabulary diversity and article length over time and by newspaper. Measures use extracted text; the charts explain the scores and their limitations."
 msgstr ""
 
-#: src/Site/BlockRegistry.php:258
+#: src/Site/BlockRegistry.php:260
 msgid "Loading press language metrics"
 msgstr ""
 
-#: src/Site/BlockRegistry.php:264
+#: src/Site/BlockRegistry.php:266
 msgid "On This Day"
 msgstr ""
 
-#: src/Site/BlockRegistry.php:265
+#: src/Site/BlockRegistry.php:267
 msgid "Show articles and periodical issues published on today’s date in earlier years. Switch between Gregorian and converted Islamic-calendar dates, and between list, decade, clipping and front-page layouts, with day-by-day navigation in the front page. Only records with suitable dates can appear."
 msgstr ""
 
-#: src/Site/BlockRegistry.php:270
+#: src/Site/BlockRegistry.php:272
 msgid "Islamic Organisations Co-occurrence"
 msgstr ""
 
-#: src/Site/BlockRegistry.php:271
+#: src/Site/BlockRegistry.php:273
 msgid "Compare pairs of words found near the names of selected Islamic organisations in newspaper articles. Darker cells indicate pairs found together in more articles."
 msgstr ""
 
-#: src/Site/BlockRegistry.php:281
+#: src/Site/BlockRegistry.php:283
 msgid "Loading organisation co-occurrences"
 msgstr ""
 
-#: src/Site/BlockRegistry.php:287
+#: src/Site/BlockRegistry.php:289
 msgid "Periodicals Semantic Landscape"
 msgstr ""
 
-#: src/Site/BlockRegistry.php:288
+#: src/Site/BlockRegistry.php:290
 msgid "Explore Islamic periodical issues arranged by an AI comparison of their tables of contents. Nearby points suggest issues to compare; positions and distances are approximate."
 msgstr ""
 
-#: src/Site/BlockRegistry.php:300 src/Site/BlockRegistry.php:430
+#: src/Site/BlockRegistry.php:302 src/Site/BlockRegistry.php:432
 msgid "Loading semantic landscape"
 msgstr ""
 
-#: src/Site/BlockRegistry.php:306
+#: src/Site/BlockRegistry.php:308
 msgid "Periodicals Overview"
 msgstr ""
 
-#: src/Site/BlockRegistry.php:307
+#: src/Site/BlockRegistry.php:309
 msgid "Explore Islamic periodical holdings by year, publication, country, language and catalogue subject, with vocabulary and statistically modelled themes. Gaps in the collection do not establish gaps in publication."
 msgstr ""
 
-#: src/Site/BlockRegistry.php:317
+#: src/Site/BlockRegistry.php:319
 msgid "Loading periodicals overview"
 msgstr ""
 
-#: src/Site/BlockRegistry.php:325
+#: src/Site/BlockRegistry.php:327
 msgid "Pipeline Explainer"
 msgstr ""
 
-#: src/Site/BlockRegistry.php:326
+#: src/Site/BlockRegistry.php:328
 msgid "Explain one IWAC processing workflow — topic modelling, OCR with AI, entity extraction and metadata enrichment, the Albani Zaria sermons analysis, tables of contents for Islamic publications, Ask AI, press attitudes, embeddings and reprint detection, or how places reach the maps — as a short animated diagram with captions. It uses illustrative examples and requests no data."
 msgstr ""
 
-#: src/Site/BlockRegistry.php:332
+#: src/Site/BlockRegistry.php:334
 msgid "Press Bylines"
 msgstr ""
 
-#: src/Site/BlockRegistry.php:333
+#: src/Site/BlockRegistry.php:335
 msgid "Explore recorded journalists and press agencies, the share of articles with a byline, and their representation over time. A missing byline may reflect incomplete cataloguing."
 msgstr ""
 
-#: src/Site/BlockRegistry.php:343
+#: src/Site/BlockRegistry.php:345
 msgid "Loading press bylines"
 msgstr ""
 
-#: src/Site/BlockRegistry.php:349
+#: src/Site/BlockRegistry.php:351
 msgid "Press Reprints"
 msgstr ""
 
-#: src/Site/BlockRegistry.php:350
+#: src/Site/BlockRegistry.php:352
 msgid "Find articles from different newspapers with highly similar AI text representations. These candidate pairs may indicate shared dispatches, communiqués or reprints; read both articles before concluding that copying occurred."
 msgstr ""
 
-#: src/Site/BlockRegistry.php:361
+#: src/Site/BlockRegistry.php:363
 msgid "Loading press reprints"
 msgstr ""
 
-#: src/Site/BlockRegistry.php:367
+#: src/Site/BlockRegistry.php:369
 msgid "References Overview"
 msgstr ""
 
-#: src/Site/BlockRegistry.php:368
+#: src/Site/BlockRegistry.php:370
 msgid "Explore the bibliography by publication date, type, language, associated country, author and subject. Additional views show authorship links, available full text, modelled themes and text similarity."
 msgstr ""
 
-#: src/Site/BlockRegistry.php:383
+#: src/Site/BlockRegistry.php:385
 msgid "Loading references overview"
 msgstr ""
 
-#: src/Site/BlockRegistry.php:389
+#: src/Site/BlockRegistry.php:391
 msgid "Scary Terms"
 msgstr ""
 
-#: src/Site/BlockRegistry.php:390
+#: src/Site/BlockRegistry.php:392
 msgid "Explore selected vocabulary associated with radicalism and extremism in newspaper articles: occurrences, trends, countries, term pairs, surrounding vocabulary and tagged places. Counts describe language use, not the extremism of the people discussed."
 msgstr ""
 
-#: src/Site/BlockRegistry.php:411
+#: src/Site/BlockRegistry.php:413
 msgid "Loading scary terms"
 msgstr ""
 
-#: src/Site/BlockRegistry.php:417
+#: src/Site/BlockRegistry.php:419
 msgid "Semantic Landscape"
 msgstr ""
 
-#: src/Site/BlockRegistry.php:418
+#: src/Site/BlockRegistry.php:420
 msgid "Explore newspaper articles arranged by an AI comparison of their full texts, with colours for country, decade or modelled topic. Nearby points suggest texts to compare; distances are approximate."
 msgstr ""
 
-#: src/Site/BlockRegistry.php:436
+#: src/Site/BlockRegistry.php:438
 msgid "Sentiment Atlas"
 msgstr ""
 
-#: src/Site/BlockRegistry.php:437
+#: src/Site/BlockRegistry.php:439
 msgid "Compare AI assessments of tone towards Islam and Muslims, their prominence in articles, and subjectivity. Views show changes over time, differences between sources and model agreement. Ratings require checking against the texts, especially for subjectivity."
 msgstr ""
 
-#: src/Site/BlockRegistry.php:448
+#: src/Site/BlockRegistry.php:450
 msgid "Loading sentiment atlas"
 msgstr ""
 
-#: src/Site/BlockRegistry.php:454
+#: src/Site/BlockRegistry.php:456
 msgid "Spatial Exploration"
 msgstr ""
 
-#: src/Site/BlockRegistry.php:455
+#: src/Site/BlockRegistry.php:457
 msgid "Map places linked through catalogue records, with filters for countries and associated people, organisations, subjects or events. Only places with coordinates appear; the map does not include every location mentioned in the texts."
 msgstr ""
 
-#: src/Site/BlockRegistry.php:465
+#: src/Site/BlockRegistry.php:469
 msgid "Loading spatial exploration"
 msgstr ""
 
-#: src/Site/BlockRegistry.php:471
+#: src/Site/BlockRegistry.php:475
 msgid "Term Trends"
 msgstr ""
 
-#: src/Site/BlockRegistry.php:472
+#: src/Site/BlockRegistry.php:476
 msgid "Compare the number or share of dated newspaper articles containing selected words. Search the frequent-word vocabulary and compare up to eight terms. Each word counts once per article, and only articles with usable processed text enter the calculation."
 msgstr ""
 
-#: src/Site/BlockRegistry.php:482
+#: src/Site/BlockRegistry.php:486
 msgid "Loading term trends"
 msgstr ""
 
-#: src/Site/BlockRegistry.php:488
+#: src/Site/BlockRegistry.php:492
 msgid "Topic Explorer"
 msgstr ""
 
-#: src/Site/BlockRegistry.php:489
+#: src/Site/BlockRegistry.php:493
 msgid "Explore the themes a statistical topic model identifies in newspaper articles. Select a theme to examine its publication dates, countries, newspapers and example articles. Modelled themes differ from catalogue subject tags."
 msgstr ""
 
-#: src/Site/BlockRegistry.php:509
+#: src/Site/BlockRegistry.php:513
 msgid "Loading Topic Explorer"
 msgstr ""
 
@@ -1332,7 +1332,7 @@ msgid "How a place gets onto IWAC’s maps"
 msgstr ""
 
 #: src/Site/PipelinePresets.php:439
-msgid "IWAC’s maps do not search the texts for the names of towns. They draw the places that catalogue records link to: each place is an entry in the index, and the coordinates on that entry decide where its bubble goes."
+msgid "IWAC’s maps do not search the texts for place names. They plot the places that catalogue records link to: each place is an entry in the index, and the coordinates on that entry determine where its bubble appears."
 msgstr ""
 
 #: src/Site/PipelinePresets.php:445
@@ -1340,7 +1340,7 @@ msgid "A linked place"
 msgstr ""
 
 #: src/Site/PipelinePresets.php:446
-msgid "An item’s record links it to place entries in the index, under Spatial coverage or Subject. A town only named in the text has no link."
+msgid "An item’s record links it to place entries in the index, under Spatial coverage or Subject. A town named only in the text has no link."
 msgstr ""
 
 #: src/Site/PipelinePresets.php:447
@@ -1356,7 +1356,7 @@ msgid "Each place is an authority record of its own, with its name, the larger p
 msgstr ""
 
 #: src/Site/PipelinePresets.php:453
-msgid "Spelling variants of the name lead to the same record."
+msgid "Spelling variants of the name point to the same record."
 msgstr ""
 
 #: src/Site/PipelinePresets.php:457
@@ -1364,7 +1364,7 @@ msgid "Items per place"
 msgstr ""
 
 #: src/Site/PipelinePresets.php:458
-msgid "For each place, the maps count the items linked to it; an item counts once, even if it links the place twice."
+msgid "For each place, the maps count the items linked to it; an item counts once, even if it links to the place twice."
 msgstr ""
 
 #: src/Site/PipelinePresets.php:459
@@ -1376,11 +1376,11 @@ msgid "Bubbles"
 msgstr ""
 
 #: src/Site/PipelinePresets.php:464
-msgid "Each place becomes a bubble at its coordinates. Its radius grows with the square root of the count, so it is roughly the area that follows the number of items."
+msgid "Each place becomes a bubble at its coordinates. Its radius grows with the square root of the count, so its area is roughly proportional to the number of items."
 msgstr ""
 
 #: src/Site/PipelinePresets.php:465
-msgid "Nine times the items gives a bubble about three times as wide, not nine."
+msgid "Nine times as many items produce a bubble about three times as wide, not nine."
 msgstr ""
 
 #: src/Site/PipelinePresets.php:469
@@ -1388,15 +1388,15 @@ msgid "What stays off the map"
 msgstr ""
 
 #: src/Site/PipelinePresets.php:470
-msgid "A place whose entry has no coordinates, or an unreadable pair, is not drawn however many items link to it; a town named only in the text is not counted."
+msgid "A place whose entry has no coordinates, or an unreadable pair, is omitted however many items link to it; a town named only in the text is not counted."
 msgstr ""
 
 #: src/Site/PipelinePresets.php:471
-msgid "Country colours, where a map shows them, count the items filed under each country, a different measure from the bubbles."
+msgid "Country shading, where shown, counts items filed under each country: a different measure from the bubbles."
 msgstr ""
 
 #: src/Site/PipelinePresets.php:475
-msgid "A map shows what the catalogue links, not every place the texts mention. Where indexing is fuller, places look more important, and a place without coordinates is missing however often items cite it. Read a bubble as a count of linked items, not as a measure of a town’s importance."
+msgid "A map shows what the catalogue links, not every place mentioned in the texts. Where indexing is fuller, places appear more prominent, and a place without coordinates is omitted however often items mention it. Read a bubble as a count of linked items, not as a measure of a town’s importance."
 msgstr ""
 
 #: src/Site/PipelinePresets.php:476
@@ -1547,15 +1547,15 @@ msgstr ""
 msgid "Item Set Dashboard"
 msgstr ""
 
-#: src/Site/ResourcePageBlockLayout/Visualizations.php:165 src/Site/ResourcePageBlockLayout/Visualizations.php:188 view/common/resource-page-block-layout/item-set-dashboard.phtml:37 view/common/resource-page-block-layout/visualizations/article.phtml:286
+#: src/Site/ResourcePageBlockLayout/Visualizations.php:165 src/Site/ResourcePageBlockLayout/Visualizations.php:188 view/common/resource-page-block-layout/item-set-dashboard.phtml:37 view/common/resource-page-block-layout/visualizations/article.phtml:288
 msgid "Loading dashboard"
 msgstr ""
 
-#: src/Site/ResourcePageBlockLayout/Visualizations.php:204 src/Site/ResourcePageBlockLayout/Visualizations.php:221 view/common/resource-page-block-layout/visualizations/minimal-item.phtml:87
+#: src/Site/ResourcePageBlockLayout/Visualizations.php:204 src/Site/ResourcePageBlockLayout/Visualizations.php:223 view/common/resource-page-block-layout/visualizations/minimal-item.phtml:88
 msgid "Loading visualisations"
 msgstr ""
 
-#: src/Site/ResourcePageBlockLayout/Visualizations.php:244 src/Site/ResourcePageBlockLayout/Visualizations.php:258
+#: src/Site/ResourcePageBlockLayout/Visualizations.php:246 src/Site/ResourcePageBlockLayout/Visualizations.php:260
 msgid "Visualisations"
 msgstr ""
 
@@ -1587,11 +1587,11 @@ msgstr ""
 msgid "Loading on this day"
 msgstr ""
 
-#: view/common/iwac-assets.phtml:339
+#: view/common/iwac-assets.phtml:347
 msgid "The visualization could not load."
 msgstr ""
 
-#: view/common/iwac-assets.phtml:340
+#: view/common/iwac-assets.phtml:348
 msgid "Retry"
 msgstr ""
 

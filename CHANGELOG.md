@@ -13,6 +13,10 @@ for how it is put together, and the [consolidated roadmap](https://github.com/fm
 for current maintenance status and decisions. Audit references in older entries
 link to the historical documents preserved in Git.
 
+### Unreleased
+
+- **Copy: the place maps and the topic explorer read more precisely.** The Spatial Exploration map is titled “Places indexed in the collection” (« Lieux indexés dans la collection »), since it draws the places catalogue records link to, not every place a text names; its hint and description are tightened to match. The topic explorer's two weighting notes and the “How a place gets onto IWAC's maps” explainer are reworded for accuracy (a bubble's *area*, not its radius, follows the item count). The French text calls the collection « la CIAO » and its items « documents » throughout these blocks.
+
 ### v2.14.1 — lighter pages, slimmer zip, stricter data checks (2026-11-30)
 
 v2.14.0 was tagged but never published: the Omeka integration gate still expected the dashboard heading as a bare `<h2>`, without the `block--self-ruled` class this release adds to it. This release carries the v2.14.0 changes with the test updated.

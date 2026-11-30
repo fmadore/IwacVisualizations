@@ -664,7 +664,7 @@
             // One step wider than the shared view: this map also draws
             // administrative boundaries, which need their country in frame.
             zoom: 2.6,
-            title: P.t('Places mentioned in the collection'),
+            title: P.t('Places indexed in the collection'),
             onStyleReady: onStyleReady
         });
         if (!map) {

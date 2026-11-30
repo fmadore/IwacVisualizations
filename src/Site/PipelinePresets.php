@@ -436,43 +436,43 @@ final class PipelinePresets
         // the coordinates come from is not in the code, so no caption says.
         'places-map' => [
             'title' => 'How a place gets onto IWAC’s maps', // @translate
-            'lede' => 'IWAC’s maps do not search the texts for the names of towns. They draw the places that catalogue records link to: each place is an entry in the index, and the coordinates on that entry decide where its bubble goes.', // @translate
+            'lede' => 'IWAC’s maps do not search the texts for place names. They plot the places that catalogue records link to: each place is an entry in the index, and the coordinates on that entry determine where its bubble appears.', // @translate
             'routes' => [[
                 'id' => 'places',
                 'stages' => [
                     [
                         'art' => 'linked',
                         'name' => 'A linked place', // @translate
-                        'caption' => 'An item’s record links it to place entries in the index, under Spatial coverage or Subject. A town only named in the text has no link.', // @translate
+                        'caption' => 'An item’s record links it to place entries in the index, under Spatial coverage or Subject. A town named only in the text has no link.', // @translate
                         'note' => 'Links are made in the catalogue; some are proposed by entity extraction and confirmed by a researcher.', // @translate
                     ],
                     [
                         'art' => 'entry',
                         'name' => 'The place’s entry', // @translate
                         'caption' => 'Each place is an authority record of its own, with its name, the larger place it is part of, and its coordinates: a latitude and a longitude.', // @translate
-                        'note' => 'Spelling variants of the name lead to the same record.', // @translate
+                        'note' => 'Spelling variants of the name point to the same record.', // @translate
                     ],
                     [
                         'art' => 'counts',
                         'name' => 'Items per place', // @translate
-                        'caption' => 'For each place, the maps count the items linked to it; an item counts once, even if it links the place twice.', // @translate
+                        'caption' => 'For each place, the maps count the items linked to it; an item counts once, even if it links to the place twice.', // @translate
                         'note' => 'The count covers articles, Islamic publications, references and audiovisual items.', // @translate
                     ],
                     [
                         'art' => 'bubbles',
                         'name' => 'Bubbles', // @translate
-                        'caption' => 'Each place becomes a bubble at its coordinates. Its radius grows with the square root of the count, so it is roughly the area that follows the number of items.', // @translate
-                        'note' => 'Nine times the items gives a bubble about three times as wide, not nine.', // @translate
+                        'caption' => 'Each place becomes a bubble at its coordinates. Its radius grows with the square root of the count, so its area is roughly proportional to the number of items.', // @translate
+                        'note' => 'Nine times as many items produce a bubble about three times as wide, not nine.', // @translate
                     ],
                     [
                         'art' => 'absent',
                         'name' => 'What stays off the map', // @translate
-                        'caption' => 'A place whose entry has no coordinates, or an unreadable pair, is not drawn however many items link to it; a town named only in the text is not counted.', // @translate
-                        'note' => 'Country colours, where a map shows them, count the items filed under each country, a different measure from the bubbles.', // @translate
+                        'caption' => 'A place whose entry has no coordinates, or an unreadable pair, is omitted however many items link to it; a town named only in the text is not counted.', // @translate
+                        'note' => 'Country shading, where shown, counts items filed under each country: a different measure from the bubbles.', // @translate
                     ],
                 ],
             ]],
-            'caveat' => 'A map shows what the catalogue links, not every place the texts mention. Where indexing is fuller, places look more important, and a place without coordinates is missing however often items cite it. Read a bubble as a count of linked items, not as a measure of a town’s importance.', // @translate
+            'caveat' => 'A map shows what the catalogue links, not every place mentioned in the texts. Where indexing is fuller, places appear more prominent, and a place without coordinates is omitted however often items mention it. Read a bubble as a count of linked items, not as a measure of a town’s importance.', // @translate
             'example' => 'Illustrative example: the towns and their approximate coordinates are real; the article, its links and the counts are invented to show the method.', // @translate
         ],
     ];
