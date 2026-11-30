@@ -120,6 +120,36 @@ def module_name(name: str) -> str:
     return f"generate_{name}"
 
 
+def privacy_evidence() -> dict:
+    """What the public projection withholds, for validate_data's manifest pass.
+
+    Read RAW (the loader would have removed exactly what is being recorded):
+    first the two visibility columns, then only the columns some row names
+    as private. Private values leave here as digests.
+    """
+    import validate_data
+
+    frames = {}
+    for subset in iwac_utils.SUBSETS:
+        frame = iwac_utils.load_dataset_safe(
+            subset, columns=["o:id", *iwac_utils.VISIBILITY_COLUMNS], required=True, raw=True)
+        named = set()
+        if "private_fields" in frame:
+            for cell in frame["private_fields"]:
+                named |= iwac_utils.private_field_set(cell)
+        named -= validate_data.PRIVACY_EXEMPT_COLUMNS
+        if named:
+            frame = iwac_utils.load_dataset_safe(
+                subset, columns=["o:id", *iwac_utils.VISIBILITY_COLUMNS, *sorted(named)],
+                required=True, raw=True)
+        frames[subset] = frame
+    index = validate_data.build_privacy_index(frames)
+    logging.getLogger("run_all").info(
+        "Public projection: %d non-public row(s), %d withheld value(s)",
+        len(index["hidden_ids"]), len(index["private_strings"]))
+    return validate_data.privacy_to_json(index)
+
+
 def run_one(name: str, argv: Sequence[str]) -> None:
     """Import a generator and call its ``main()`` under the given argv.
 
@@ -206,6 +236,7 @@ def main() -> int:
     proof_path = proof_dir / "provenance.json"
     proof_path.unlink(missing_ok=True)
     sources = {}
+    privacy = None
     receipts = {}
     failures: List[str] = []
     started = time.monotonic()
@@ -222,6 +253,7 @@ def main() -> int:
                     if "OCR_is_public" in frame else None
                 )
                 sources[subset] = {"ids": ids.tolist(), "publicOcrIds": ids[public].tolist() if public is not None else []}
+            privacy = privacy_evidence()
         for name in selected:
             logger.info("::group::generate_%s", name)
             t0 = time.monotonic()
@@ -262,7 +294,8 @@ def main() -> int:
         logger.error("failed: %s", ", ".join(failures))
         return 1
     if publication:
-        proof = {"sources": sources, "revisions": iwac_utils._DATASET_REVISIONS,
+        proof = {"sources": sources, "privacy": privacy,
+                 "revisions": iwac_utils._DATASET_REVISIONS,
                  "outputs": receipts, "configuration": vars(args)}
         proof_dir.mkdir(exist_ok=True)
         proof_path.write_text(json.dumps(proof), encoding="utf-8")

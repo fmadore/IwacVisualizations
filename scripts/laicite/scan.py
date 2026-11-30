@@ -57,6 +57,7 @@ SUBSET_FIELDS: Dict[str, List[Tuple[str, bool]]] = {
 SUBSET_COLUMNS: Dict[str, List[str]] = {
     "articles": [
         "o:id", "title", "newspaper", "country", "pub_date", "subject", "spatial",
+        "subject_ids", "spatial_ids",
         "language", "OCR", "OCR_is_public", "nb_mots", "descriptionAI",
         "iwac_url", "hijri_month",
         # Bylines: who writes the beat, as against view 7's who it names.
@@ -74,21 +75,25 @@ SUBSET_COLUMNS: Dict[str, List[str]] = {
     ],
     "publications": [
         "o:id", "title", "newspaper", "country", "pub_date", "subject", "spatial",
+        "subject_ids", "spatial_ids",
         "language", "OCR", "OCR_is_public", "nb_mots", "tableOfContents",
         "iwac_url", "hijri_month",
     ],
     "documents": [
         "o:id", "title", "author", "country", "pub_date", "subject", "spatial",
+        "subject_ids", "spatial_ids",
         "language", "OCR", "OCR_is_public", "nb_mots", "descriptionAI", "iwac_url",
         "type", "nb_pages", "hijri_month",
     ],
     "references": [
         "o:id", "title", "author", "country", "pub_date", "subject", "spatial",
+        "subject_ids", "spatial_ids",
         "language", "OCR", "OCR_is_public", "nb_mots", "abstract", "iwac_url",
         "o:resource_class",
     ],
     "audiovisual": [
         "o:id", "title", "country", "pub_date", "subject", "spatial",
+        "subject_ids", "spatial_ids",
         "language", "OCR", "OCR_is_public", "nb_mots", "iwac_url",
         "source_type", "hijri_month",
     ],
@@ -309,6 +314,11 @@ class ItemScan:
     frame_counts: Dict[str, int] = field(default_factory=dict)
     occurrences: List[Occurrence] = field(default_factory=list)
     laity_demoted: int = 0
+    #: The ``subject_ids`` / ``spatial_ids`` companions of ``subjects`` /
+    #: ``spatial`` — what the actors and places views join on
+    #: (``iwac_utils.resolve_linked_pairs``); empty on a frame without them.
+    subject_ids: List[str] = field(default_factory=list)
+    spatial_ids: List[str] = field(default_factory=list)
     extra: Dict[str, Any] = field(default_factory=dict)
     #: Content tokens inside ±COLLOCATE_WINDOW of a membership-frame match…
     window_tokens: Counter = field(default_factory=Counter)
@@ -548,6 +558,8 @@ class ScanMixin:
             newspaper=meta.newspaper,
             subjects=subjects,
             spatial=parse_pipe_separated(row.get("spatial")),
+            subject_ids=parse_pipe_separated(row.get("subject_ids")),
+            spatial_ids=parse_pipe_separated(row.get("spatial_ids")),
             is_tagged=is_tagged,
             ocr_public=meta.ocr_public,
             nb_mots=clean_int(row.get("nb_mots")) or 0,

@@ -51,6 +51,8 @@ from typing import Any, Dict, List, Set
 
 from iwac_utils import (
     add_standard_args,
+    clean_int,
+    clean_str,
     extract_year,
     generate_timestamp,
     load_dataset_safe,
@@ -188,9 +190,11 @@ def generate(
     index_titles: Dict[int, str] = {}
     if index_df is not None:
         org_rows = index_df[index_df["Type"] == "Organisations"]
+        # A malformed id is skipped rather than aborting the whole run.
         index_titles = {
-            int(r["o:id"]): str(r["Titre"]).strip()
-            for _, r in org_rows.iterrows()
+            oid: clean_str(title)
+            for oid, title in zip(org_rows["o:id"].map(clean_int), org_rows["Titre"])
+            if oid is not None
         }
     for org in orgs:
         o_id = org.get("o_id")

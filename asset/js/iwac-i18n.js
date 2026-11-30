@@ -146,6 +146,9 @@
             'articles_count': '{count} articles',
             'articles_count_one': '{count} article',
             'articles_count_other': '{count} articles',
+            // Person / entity sentiment panel: one denominator per measure.
+            'sentiment_measure_rated': '{measure}: {count} rated articles',
+            'sentiment_measure_rated_one': '{measure}: {count} rated article',
             'references_count': '{count} references',
             'references_count_one': '{count} reference',
             'references_count_other': '{count} references',
@@ -299,6 +302,8 @@
             // the cosine: EmbeddingGemma 2 scores crowd into the 90s.
             'similar_rank':             'No. {rank}',
             'similar_score_title':      'Rank {rank} of {total}. Similarity score {score} on a 0–1 scale; scores from this model are uniformly high, so the order says more than the number.',
+            // The Topic Explorer's strip: an LDA topic weight, not a cosine.
+            'similar_topic_score_title': 'Rank {rank} of {total}. Topic weight {score}: the share of this article the topic model assigns to this theme, on a 0–1 scale.',
             'desc_sunburst':            'A breakdown by level, drawn as concentric rings. Each ring is one level, and the longer the arc, the higher the count.',
             'desc_treemap':             'A breakdown by level, drawn as nested rectangles. Click a rectangle to open it; the trail at the bottom leads back up.',
 
@@ -428,6 +433,8 @@
             'articles_count': '{count} articles',
             'articles_count_one': '{count} article',
             'articles_count_other': '{count} articles',
+            'sentiment_measure_rated': '{measure}\u00a0: {count} articles évalués',
+            'sentiment_measure_rated_one': '{measure}\u00a0: {count} article évalué',
             'references_count': '{count} r\u00e9f\u00e9rences',
             'references_count_one': '{count} référence',
             'references_count_other': '{count} références',
@@ -634,6 +641,7 @@
 
             'Items':                             'Documents',
             'Topic':                        'Th\u00e8me',
+            'Newspaper':                    'Journal',
             'Top countries':                'Principaux pays',
             'Top values':                   'Valeurs principales',
             'desc_horizontal_bar':          'Valeurs principales tri\u00e9es de la plus \u00e9lev\u00e9e \u00e0 la plus basse.',
@@ -667,6 +675,7 @@
             'desc_similar_items':       'Articles classés par comparaison de leurs textes intégraux au moyen d’une IA. Les correspondances sous le seuil de similarité retenu sont masquées. La similarité suggère des pistes de lecture, sans établir un argument ou une source communs.',
             'similar_rank':             'Nº {rank}',
             'similar_score_title':      'Rang {rank} sur {total}. Score de similarité {score} sur une échelle de 0 à 1 ; les scores de ce modèle sont uniformément élevés, l’ordre en dit donc plus que le chiffre.',
+            'similar_topic_score_title': 'Rang {rank} sur {total}. Poids du thème {score} : part de cet article que le modèle thématique attribue à ce thème, sur une échelle de 0 à 1.',
             'desc_sunburst':            'D\u00e9composition par niveaux, en anneaux concentriques. Chaque anneau est un niveau et plus l\u2019arc est long, plus le nombre est \u00e9lev\u00e9.',
             'desc_treemap':             'D\u00e9composition par niveaux, en rectangles imbriqu\u00e9s. Cliquez sur un rectangle pour l\u2019ouvrir\u202f; le fil d\u2019Ariane en bas permet de remonter.',
 

@@ -136,7 +136,7 @@ def main() -> int:
         rows.append({
             "o_id":    o_id,
             "title":   title,
-            "country": canonicalize_country_field(row.get(country_col)) if country_col else "",
+            "country": canonicalize_country_field(clean_str(row.get(country_col))) if country_col else "",
             "year":    extract_year(clean_str(row.get(date_col))) if date_col else None,
         })
 

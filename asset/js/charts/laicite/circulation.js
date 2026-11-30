@@ -82,6 +82,18 @@
             : option;
     }
 
+    /**
+     * A similarity score as the Press Reprints view prints it: the cosine
+     * itself, on its 0–1 scale, to three decimals. It used to go out as
+     * `cosine × 100` with a percent sign, which reads as a probability of
+     * copying — the one thing the score is not — and was the last view
+     * still doing so after #28 moved the others (issue #56).
+     */
+    function formatScore(value) {
+        return P.formatNumber(value, { minimumFractionDigits: 3, maximumFractionDigits: 3 });
+    }
+    L.formatSimilarityScore = formatScore;
+
     /** The outlet pairs that share copy most often. */
     function buildLinkList(bundle) {
         var links = (bundle.links || []).slice(0, 15);
@@ -121,7 +133,7 @@
             var li = P.el('li', 'iwac-vis-laicite-circ-pair');
             li.appendChild(P.el('span', 'iwac-vis-laicite-circ-sim',
                 P.t('laicite.circulation_similarity', {
-                    value: L.formatDecimal(pair.similarity * 100)
+                    value: formatScore(pair.similarity)
                 })));
             ['a', 'b'].forEach(function (side) {
                 var item = pair[side] || {};
@@ -199,7 +211,7 @@
         // it is a floor and never a census.
         panel.appendChild(P.el('p', 'iwac-vis-panel-desc iwac-vis-laicite-circ-note',
             P.t('laicite.circulation_note', {
-                threshold: L.formatDecimal((bundle.threshold || 0) * 100, 0)
+                threshold: formatScore(bundle.threshold || 0)
             })));
 
         if (!reprinted) {

@@ -91,7 +91,10 @@
             // for cosine-similarity scores; here we're passing topic_prob
             // values that can range from ~0.3 to 1.0 across topics, so
             // drop the threshold to surface every representative article.
-            options: { max: 10, lowSignal: 0 }
+            // `scoreKind: 'topic'`: the score is an LDA topic weight, and
+            // its tooltip must say so rather than repeat the embedding-
+            // similarity caveat (issue #56).
+            options: { max: 10, lowSignal: 0, scoreKind: 'topic' }
         }
     ]);
 
@@ -169,12 +172,19 @@
         var body = P.el('div', 'iwac-vis-topic-explorer__body');
         container.appendChild(body);
 
-        // Summary stat cards — corpus-level metadata
+        // Summary stat cards — corpus-level metadata.
+        //
+        // No "Outliers" card (issue #56). It printed `meta.outliers`, the
+        // count of rows in a `-1` bucket — a BERTopic convention LDA does
+        // not have: every modelled article gets a topic, so the card read 0
+        // whatever the corpus, as if every article had found its theme. The
+        // articles the model never saw are the null `lda_topic_id` rows,
+        // and the bundle does not count those, so there is no honest
+        // "Unmodelled" figure to put in its place.
         var meta = data.metadata || {};
         var summaryCards = [
             { value: meta.total_topics,             labelKey: 'Topics',             featured: true },
             { value: meta.total_articles_with_topic, labelKey: 'Articles classified' },
-            { value: meta.outliers,                  labelKey: 'Outliers' },
             { value: meta.newspapers,                labelKey: 'Newspapers' }
         ];
         body.appendChild(P.buildSummaryCards(summaryCards));
@@ -584,16 +594,16 @@
         }, nav.href));
 
         // Build the slice bundle the layout's slots will read from.
-        // Each key matches a slot's `dataKey`. Map topic_prob into the
-        // similar-items shape's expected `similarity` field so the
-        // existing renderer doesn't need a topic-explorer-specific
-        // branch.
+        // Each key matches a slot's `dataKey`. topic_prob goes into the
+        // renderer's generic `score` field; what that score means is the
+        // slot's `scoreKind`, so the strip's tooltip names a topic weight
+        // and not a similarity.
         var topArticles = (topic.top_articles || []).map(function (a) {
             var copy = {};
             for (var k in a) {
                 if (Object.prototype.hasOwnProperty.call(a, k)) copy[k] = a[k];
             }
-            copy.similarity = a.topic_prob;
+            copy.score = a.topic_prob;
             return copy;
         });
 

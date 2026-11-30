@@ -361,7 +361,9 @@ def aggregate_per_topic(
 # it as iwac_utils.parse_topk.
 
 
-def build_bundle(df: pd.DataFrame, top_articles: int) -> Dict[str, Any]:
+def build_bundle(
+    df: pd.DataFrame, top_articles: int, data_source: str = DATASET_ID,
+) -> Dict[str, Any]:
     columns = {
         'topic_id':    find_column(df, ['lda_topic_id'],    required=True),
         'topic_prob':  find_column(df, ['lda_topic_prob'],  required=True),
@@ -391,7 +393,7 @@ def build_bundle(df: pd.DataFrame, top_articles: int) -> Dict[str, Any]:
 
     bundle = create_metadata_block(
         total_records=meta['total_articles_with_topic'],
-        data_source=DATASET_ID,
+        data_source=data_source,
     )
     bundle.update({
         'metadata': meta,
@@ -420,7 +422,7 @@ def main() -> int:
         return 2
     logger.info('  %d articles', len(df))
 
-    bundle = build_bundle(df, top_articles=args.top_articles)
+    bundle = build_bundle(df, top_articles=args.top_articles, data_source=args.repo)
 
     logger.info(
         'Aggregated %d topics from %d articles (%d outliers)',

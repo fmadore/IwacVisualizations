@@ -80,10 +80,11 @@ from iwac_utils import (
     parse_standard_args,
     find_column,
     first_country,
+    ids_column,
     iter_records,
     load_dataset_safe,
-    normalize_location_name,
     parse_pipe_separated,
+    resolve_linked,
     save_json,
 )
 
@@ -357,16 +358,15 @@ class ArticleDashboardGenerator:
                 "thumbnail":         clean_str(row.get(thumbnail_col)) if thumbnail_col else "",
             }
 
+            # Ids first, the title only on a row without ids
+            # (iwac_utils.resolve_linked).
             refs: Set[int] = set()
-            if subject_col:
-                for name in parse_pipe_separated(row.get(subject_col)):
-                    entity = self.entity_lookup.get(normalize_location_name(name))
-                    if entity:
-                        refs.add(entity["o_id"])
-            if spatial_col:
-                for name in parse_pipe_separated(row.get(spatial_col)):
-                    entity = self.entity_lookup.get(normalize_location_name(name))
-                    if entity:
+            for col in (subject_col, spatial_col):
+                if col:
+                    for entity in resolve_linked(
+                        row.get(col), row.get(ids_column(col)),
+                        self.entity_lookup, self.id_to_entity,
+                    ):
                         refs.add(entity["o_id"])
 
             if refs:

@@ -76,6 +76,7 @@
      * @param {function(string): string} [cfg.labelFor]  Grade key → display name.
      * @param {{min:number,max:number}} [cfg.extent]  Pinned percent extent.
      * @param {string} [cfg.countName]  Header over the right-hand count gutter.
+     * @param {string} [cfg.categoryName]  Header of the table's first column.
      * @param {function(number): string} [cfg.countNote]  Row n → tooltip line.
      * @param {number} [cfg.labelWidth=210]  Category-label truncation width.
      */
@@ -244,7 +245,31 @@
                     axisLabel: { align: 'right', fontSize: 11, margin: countMargin(11) }
                 }
             ],
-            series: series
+            series: series,
+            // The table and the CSV read the rows, not the series. The series
+            // are plotting artefacts — the midpoint grade split into two
+            // half series, every grade left of zero signed negative — so the
+            // generic reader exported two half "Neutral" columns and negative
+            // shares (issue #56). Here each grade is one column with its true
+            // share of the row, in scale order, then the row's n.
+            iwacRows: function () {
+                var columns = [{ label: cfg.categoryName || P.t('Category'), numeric: false }];
+                order.forEach(function (k) {
+                    columns.push({ label: labelFor(k) + ' (%)', numeric: true });
+                });
+                columns.push({ label: cfg.countName || P.t('Articles'), numeric: true });
+                return {
+                    columns: columns,
+                    rows: rows.map(function (r, i) {
+                        var row = [r.full || r.name];
+                        order.forEach(function (k) {
+                            row.push(Math.round(shares[i][k] * 10) / 10);
+                        });
+                        row.push(totals[i]);
+                        return row;
+                    })
+                };
+            }
         };
 
         return R && R.withMedia

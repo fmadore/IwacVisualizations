@@ -71,6 +71,53 @@
     }
 
     /**
+     * The places as table rows for one model and dimension: mentions, then
+     * the model's mean rating of the articles that mention the place and
+     * how many of them it rated (issue #56). The shared places map exports
+     * a place and its count and nothing else, so the table and the CSV
+     * carried the bubble sizes without the colour they are about. The mean
+     * is given even under the map's rating threshold, beside its n, so the
+     * reader can weigh it; a place no article of which was rated has none.
+     *
+     * @param {Object} bundle  the places sidecar
+     * @param {{model: string, dim: string}} st
+     * @param {string} siteBase
+     */
+    S.placeRows = function (bundle, st, siteBase) {
+        var rows = [];
+        ((bundle && bundle.places) || []).forEach(function (place, i) {
+            var mentions = place.n || 0;
+            if (!(mentions > 0)) return;
+            var stats = statsFor(bundle, st.model, st.dim, i);
+            var mean = stats.n && stats.mean != null && isFinite(stats.mean)
+                ? Math.round(stats.mean * 100) / 100 : '';
+            rows.push([
+                siteBase && place.o_id ? { text: place.name, href: P.itemUrl(siteBase, place.o_id) } : place.name,
+                mentions,
+                mean,
+                stats.n
+            ]);
+        });
+        rows.sort(function (a, b) { return b[1] - a[1]; });
+        if (!rows.length) return null;
+        return {
+            columns: [
+                { label: P.t('Place'), numeric: false },
+                { label: P.t('Articles'), numeric: true },
+                {
+                    label: P.t('sentiment.map_col_mean', {
+                        dimension: S.dimensionLabel(st.dim),
+                        model: P.sentimentModelLabel ? P.sentimentModelLabel(st.model) : st.model
+                    }),
+                    numeric: true
+                },
+                { label: P.t('sentiment.map_col_rated'), numeric: true }
+            ],
+            rows: rows
+        };
+    };
+
+    /**
      * Mount the map into a panel. Returns a controller whose `update()`
      * repaints for the current model / dimension (read through `getState`
      * on every call); safe to call before the data or MapLibre arrive.
@@ -152,6 +199,13 @@
                     return lines;
                 }
             });
+            // Replace the shared map's place-and-count rows with ones that
+            // carry the rating the bubbles are coloured by.
+            var rowsFor = function () {
+                return S.placeRows(bundle, cfg.getState(), cfg.siteBase || '');
+            };
+            controller.panelRows = rowsFor;
+            if (P.setPanelRows) P.setPanelRows(panelEl.panel, rowsFor);
         }
 
         P.lazyInit(panelEl.panel, function () {

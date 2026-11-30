@@ -342,6 +342,7 @@
             labelFor: function (k) { return P.t(k); },
             extent: extent,
             countName: P.t('Articles'),
+            categoryName: P.t(kind === 'topic' ? 'Topic' : 'Newspaper'),
             countNote: function (n) {
                 return P.t('sentiment.rated_n', { count: n });
             },
@@ -367,70 +368,6 @@
             categoryName: P.t('Subjectivity'),
             valueName: P.t('Articles')
         });
-    }
-
-    function buildSubjectivityOption(data) {
-        var years = data.years || [];
-        var series = MODELS.map(function (m) {
-            var model = data.models[m.key] || {};
-            var subj = model.subjectivity_by_year || {};
-            var color = modelColor(m.key);
-            var s = {
-                name: m.label,
-                type: 'line',
-                smooth: true,
-                symbol: 'circle',
-                symbolSize: 4,
-                lineStyle: { width: 2 },
-                emphasis: { focus: 'series' },
-                data: subj.mean || []
-            };
-            if (color) {
-                s.lineStyle.color = color;
-                s.itemStyle = { color: color };
-            }
-            return s;
-        });
-
-        var dataZoom = C._dataZoom(years.length);
-        var useZoom = dataZoom.length > 0;
-        return {
-            grid: C._grid({ left: 64, bottom: useZoom ? 64 : 40 }),
-            legend: C._legend(),
-            tooltip: {
-                trigger: 'axis',
-                formatter: function (params) {
-                    if (!params || !params.length) return '';
-                    var lines = ['<strong>' + P.escapeHtml(params[0].axisValue) + '</strong>'];
-                    params.forEach(function (p) {
-                        var m = MODELS[p.seriesIndex] || {};
-                        var subj = ((data.models[m.key] || {}).subjectivity_by_year) || {};
-                        var n = (subj.n || [])[p.dataIndex] || 0;
-                        var value = (p.value == null)
-                            ? '—'
-                            : P.t('sentiment.subj_tooltip', {
-                                value: P.formatNumber(p.value),
-                                count: n
-                            });
-                        lines.push(p.marker + ' ' + P.escapeHtml(p.seriesName) + ': ' + value);
-                    });
-                    return lines.join('<br>');
-                }
-            },
-            xAxis: {
-                type: 'category',
-                data: years,
-                name: P.t('Year'),
-                nameLocation: 'middle',
-                nameGap: useZoom ? 34 : 26
-            },
-            yAxis: Object.assign(
-                { type: 'value', min: 1, max: 5 },
-                C._valueAxisName(P.t('Subjectivity'))
-            ),
-            dataZoom: dataZoom,
-            series: series
-        };
     }
 
     /**
@@ -612,7 +549,7 @@
         var centralityPanel = widePanel('sentiment.centrality_year_title',
             descWithAiNote('sentiment.centrality_year_desc'), 'centrality-by-year');
         var subjectivityPanel = widePanel('sentiment.subjectivity_title',
-            descWithAiNote('sentiment.subjectivity_desc'), 'subjectivity');
+            descWithAiNote('sentiment.subjectivity_desc', { min: S.trendMinimum(data) }), 'subjectivity');
 
         // Dynamic "Non applicable" caption under the polarity timeline.
         var naNote = captionLine(polarityPanel, true);
@@ -744,8 +681,12 @@
         }
         var dissentPanel = null;
         if (data.consensus) {
+            // The split example follows the panel's size (issue #56).
+            var splitNote = S.dissentSplitNote(MODELS.length);
             dissentPanel = widePanel('sentiment.dissent_title',
-                descWithAiNote('sentiment.dissent_desc'), 'model-dissent');
+                P.t('sentiment.dissent_desc') + (splitNote ? ' ' + splitNote : '')
+                    + ' ' + P.t('sentiment.dissent_coverage') + ' ' + P.t('sentiment.ai_note'),
+                'model-dissent');
             dissentPanel.cards = P.el('div', 'iwac-vis-pair-cards');
             dissentPanel.panel.insertBefore(dissentPanel.cards, dissentPanel.chart);
             compareGrid.appendChild(dissentPanel.panel);
@@ -811,7 +752,7 @@
         var firstPair = pairsOf(dims[0] || 'polarity')[0] || {};
         var metrics = S.PAIR_METRICS.filter(function (k) { return firstPair[k] != null; });
         var targets = S.trendTargets(data);
-        var trendDefault = String((data.trends || {}).min_count || 5);
+        var trendDefault = String(S.trendMinimum(data));
         var trendMins = S.TREND_MINIMUMS.indexOf(trendDefault) >= 0
             ? S.TREND_MINIMUMS : [trendDefault].concat(S.TREND_MINIMUMS);
         var state = {
@@ -1068,7 +1009,7 @@
 
         // -- Subjectivity trend (all models at once) ---------------
         ns.registerChart(h.subjectivityPanel.chart, function (el, chart) {
-            chart.setOption(buildSubjectivityOption(data), true);
+            chart.setOption(S.subjectivityOption(data, MODELS, modelColor), true);
         });
 
         // -- Cross-model trend (all models at once) ----------------

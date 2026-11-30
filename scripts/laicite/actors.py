@@ -6,13 +6,12 @@ entity with an o:id rather than a string that happened to be capitalised.
 from __future__ import annotations
 
 from collections import Counter
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any, Dict, Optional, Tuple
 
 from iwac_utils import (
+    build_entity_index,
     generate_timestamp,
-    normalize_location_name,
-    parse_coordinates,
-    parse_pipe_separated,
+    resolve_linked_pairs,
 )
 
 
@@ -25,46 +24,36 @@ class ActorsMixin:
     def _decade(year: Optional[int]) -> Optional[str]:
         return f"{year // 10 * 10}s" if year else None
 
-    def _authority_index(self) -> Tuple[Dict[str, Dict[str, Any]], int]:
-        """``normalized name → authority record`` over EVERY index type.
+    def _authority_index(
+        self,
+    ) -> Tuple[Dict[str, Dict[str, Any]], Dict[int, Dict[str, Any]], Dict[int, Tuple[float, float]], int]:
+        """The shared index join (``iwac_utils.build_entity_index``) over
+        EVERY index type, memoised for the actors and places views.
 
         Every type is indexed, not only the ones a caller wants, so that a
-        subject string resolving to a ``Sujets`` record counts as resolved
-        rather than landing in the unresolved list. Otherwise "unresolved"
-        would be dominated by *Laïcité*, *Paix*, *Politique* — the research
-        vocabulary, which is catalogued and simply is not an actor.
+        subject resolving to a ``Sujets`` record counts as resolved rather
+        than landing in the unresolved list. Otherwise "unresolved" would be
+        dominated by *Laïcité*, *Paix*, *Politique* — the research
+        vocabulary, which is catalogued and simply is not an actor. The
+        ``Notices d'autorité`` placeholders are skipped, as everywhere else.
+
+        Returns ``(name lookup, id lookup, Lieux coordinates, records
+        joined)``; the first two feed ``iwac_utils.resolve_linked_pairs``.
         """
+        cached = getattr(self, "_authority_cache", None)
+        if cached is not None:
+            return cached
         df = self._index_records()
         if df is None:
-            return {}, 0
-        by_name: Dict[str, Dict[str, Any]] = {}
-        count = 0
-        aliases: List[Tuple[str, Dict[str, Any]]] = []
-        for _, row in df.iterrows():
-            title = str(row.get("Titre") or "").strip()
-            if not title:
-                continue
+            result: Tuple[Any, Any, Any, int] = ({}, {}, {}, 0)
+        else:
             try:
-                o_id = int(row["o:id"])
-            except (TypeError, ValueError, KeyError):
-                continue
-            record = {
-                "o_id": o_id,
-                "name": title,
-                "type": str(row.get("Type") or "").strip(),
-                "coords": parse_coordinates(row.get("Coordonnées")),
-            }
-            count += 1
-            by_name[normalize_location_name(title)] = record
-            for alt in parse_pipe_separated(row.get("Titre alternatif")):
-                key = normalize_location_name(alt)
-                if key:
-                    aliases.append((key, record))
-        # Aliases are applied after every canonical title, so an alternative
-        # title can never shadow another record's real one.
-        for key, record in aliases:
-            by_name.setdefault(key, record)
-        return by_name, count
+                lookup, by_id, coords = build_entity_index(df)
+            except RuntimeError:
+                lookup, by_id, coords = {}, {}, {}
+            result = (lookup, by_id, coords, len(by_id))
+        self._authority_cache = result
+        return result
 
     def build_actors(self) -> Dict[str, Any]:
         """Who is speaking laïcité, and when (issue #14, view 7).
@@ -80,7 +69,7 @@ class ActorsMixin:
         article is one item's worth of evidence, not three.
         """
         scans = self.scan_all()
-        by_name, indexed = self._authority_index()
+        lookup, by_id, _, indexed = self._authority_index()
         actor_types = {"Personnes", "Organisations", "Événements"}
 
         stats: Dict[int, Dict[str, Any]] = {}
@@ -88,8 +77,10 @@ class ActorsMixin:
         for s in scans:
             decade = self._decade(s.year)
             matched: Dict[int, Dict[str, Any]] = {}
-            for raw in s.subjects:
-                record = by_name.get(normalize_location_name(raw))
+            # subject_ids first, the title only on an item without ids.
+            for raw, record in resolve_linked_pairs(
+                s.subjects, s.subject_ids, lookup, by_id,
+            ):
                 if record is None:
                     unresolved[raw] += 1
                     continue
@@ -100,7 +91,7 @@ class ActorsMixin:
                 if st is None:
                     st = stats[o_id] = {
                         "o_id": o_id,
-                        "name": record["name"],
+                        "name": record["title"],
                         "type": record["type"],
                         "items": 0,
                         "tagged": 0,

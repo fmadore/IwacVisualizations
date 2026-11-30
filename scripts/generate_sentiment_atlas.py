@@ -142,9 +142,9 @@ from iwac_utils import (
     iter_records,
     lda_topic_id,
     load_dataset_safe,
-    normalize_location_name,
     parse_pipe_separated,
     present_sentiment_models,
+    resolve_linked_pairs,
     resolve_sentiment_columns,
     save_json,
     subjectivite_ordinal,
@@ -402,22 +402,25 @@ def _reliability(
     }
 
 
-def _place_index(index_df: Any) -> Dict[str, Dict[str, Any]]:
-    """Normalised place name → geocoded ``Lieux`` record (titles before
-    aliases, through the shared join), so a spatial tag resolves the way it
-    does on every other map in the module."""
-    lookup, _, coords = build_entity_index(index_df, types=["Lieux"])
-    out: Dict[str, Dict[str, Any]] = {}
-    for key, info in lookup.items():
-        o_id = info["o_id"]
+def _place_index(index_df: Any) -> Tuple[Dict[str, Any], Dict[int, Any], Dict[int, Dict[str, Any]]]:
+    """The ``Lieux`` join and its geocoded records.
+
+    Returns ``(name lookup, id lookup, o_id → {o_id, name, lat, lng})``:
+    the first two feed ``iwac_utils.resolve_linked_pairs`` (``spatial_ids``
+    first, the title only on a row without ids), so a spatial tag resolves
+    the way it does on every other map in the module; the third keeps only
+    the places with coordinates."""
+    lookup, by_id, coords = build_entity_index(index_df, types=["Lieux"])
+    records: Dict[int, Dict[str, Any]] = {}
+    for o_id, info in by_id.items():
         if o_id in coords:
-            out[key] = {
+            records[o_id] = {
                 "o_id": int(o_id),
                 "name": info["title"],
                 "lat": coords[o_id][0],
                 "lng": coords[o_id][1],
             }
-    return out
+    return lookup, by_id, records
 
 
 # ---------------------------------------------------------------------------
@@ -438,10 +441,12 @@ def build_sentiment_atlas(
 
     # The map's geocoding. A failed index load costs the map, not the atlas.
     index_df = load_dataset_safe("index", repo_id=repo_id, token=token)
-    place_by_name: Dict[str, Dict[str, Any]] = {}
+    place_lookup: Dict[str, Any] = {}
+    place_by_id: Dict[int, Any] = {}
+    place_geo: Dict[int, Dict[str, Any]] = {}
     if index_df is not None and not index_df.empty:
-        place_by_name = _place_index(index_df)
-        logger.info("  %d geocoded place names", len(place_by_name))
+        place_lookup, place_by_id, place_geo = _place_index(index_df)
+        logger.info("  %d geocoded places", len(place_geo))
     else:
         logger.warning("  index subset unavailable — the places map will be empty")
 
@@ -588,9 +593,11 @@ def build_sentiment_atlas(
         # Places tagged on the article, each counted once however often it
         # is tagged (pipe-split membership, never a substring).
         place_ids: set = set()
-        if place_by_name:
-            for raw in parse_pipe_separated(row.get("spatial")):
-                place = place_by_name.get(normalize_location_name(raw))
+        if place_geo:
+            for raw, info in resolve_linked_pairs(
+                row.get("spatial"), row.get("spatial_ids"), place_lookup, place_by_id,
+            ):
+                place = place_geo.get(info["o_id"]) if info is not None else None
                 if place is None:
                     unresolved_places[raw] += 1
                     continue

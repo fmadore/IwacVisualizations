@@ -42,6 +42,7 @@ import pandas as pd
 from iwac_embeddings import coerce_embedding
 from iwac_utils import (
     add_standard_args,
+    clean_str,
     generate_timestamp,
     is_public_flag,
     load_dataset_safe,
@@ -136,7 +137,10 @@ def sentiment_metrics(df: pd.DataFrame, n: int) -> List[Dict[str, Any]]:
 
 def subset_health(name: str, repo_id: str) -> Optional[Dict[str, Any]]:
     logger = logging.getLogger(__name__)
-    df = load_dataset_safe(name, repo_id=repo_id)
+    # raw: this page measures the mirror's coverage (how many rows carry a
+    # thumbnail, a spatial tag, a lemma), so it counts private cells too. It
+    # publishes counts only, never a value.
+    df = load_dataset_safe(name, repo_id=repo_id, raw=True)
     if df is None:
         logger.warning(f"Skipping '{name}' — failed to load")
         return None
@@ -222,9 +226,9 @@ def subset_health(name: str, repo_id: str) -> Optional[Dict[str, Any]]:
                 "deposited": "Source — deposited media",
             }
             for population in sorted(
-                {str(v).strip() for v in df["source_type"] if str(v).strip()}
+                {clean_str(v) for v in df["source_type"] if clean_str(v)}
             ):
-                covered = int((df["source_type"].astype(str).str.strip() == population).sum())
+                covered = int((df["source_type"].map(clean_str) == population).sum())
                 metrics.append(metric(
                     population_labels.get(population, f"Source — {population}"),
                     covered, n,

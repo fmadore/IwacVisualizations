@@ -1243,9 +1243,11 @@ class FrameStoreTests(unittest.TestCase):
         iwac_utils.load_dataset_safe("articles", columns=["o:id"])
         iwac_utils.load_dataset_safe("articles", columns=["title"])
         iwac_utils.load_dataset_safe("articles", columns=["o:id", "title"])
+        # The door adds the visibility columns to every projection (#55).
+        vis = tuple(iwac_utils.VISIBILITY_COLUMNS)
         self.assertEqual(self.calls, [
-            ("articles", ("o:id",)),
-            ("articles", ("o:id", "title")),
+            ("articles", ("o:id",) + vis),
+            ("articles", ("o:id",) + vis + ("title",)),
         ])
         self.assertEqual(self.store.stats()["widenings"], 1)
 
@@ -1295,9 +1297,10 @@ class FrameStoreTests(unittest.TestCase):
                 iwac_utils.load_dataset_safe("articles", columns=["o:id", "ocr"]))
         again = iwac_utils.load_dataset_safe("articles", columns=["title"])
         self.assertEqual(list(again["title"]), ["A", "B"])
+        vis = tuple(iwac_utils.VISIBILITY_COLUMNS)
         self.assertEqual(self.calls, [
-            ("articles", ("o:id", "title")),
-            ("articles", ("o:id", "title", "ocr")),
+            ("articles", ("o:id", "title") + vis),
+            ("articles", ("o:id", "title") + vis + ("ocr",)),
         ])
 
     def test_strict_mode_makes_every_failed_load_fatal(self) -> None:

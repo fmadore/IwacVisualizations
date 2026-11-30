@@ -294,16 +294,20 @@
     }
 
     /**
-     * One model's topics as a horizontal bar of reference counts. The
-     * tooltip lists the topic's most representative references (highest
-     * `lda_topic_prob`) — the payload ships five per topic, which is what
-     * makes an LDA label like "soufisme confrérie tidjaniyya" checkable
-     * against actual titles instead of taken on faith.
+     * One model's topics as a horizontal bar of their share of the model's
+     * topic mass (`share`, from each reference's top three topics, not
+     * renormalised — so the bars sum to under 100 %). The tooltip adds how
+     * many references carry the topic and how many it leads, then lists
+     * its most representative references (highest share of that topic) —
+     * the payload ships five per topic, which is what makes an LDA label
+     * like "soufisme confrérie tidjaniyya" checkable against actual titles
+     * instead of taken on faith.
      */
     function topicOption(topics) {
         var list = topics || [];
+        function pct(t) { return Math.round((t.share || 0) * 1000) / 10; }
         return {
-            grid: C._grid ? C._grid({ left: 8, top: 8, bottom: 8, right: 40 }) : undefined,
+            grid: C._grid ? C._grid({ left: 8, top: 8, bottom: 8, right: 48 }) : undefined,
             // The theme's <body> tooltip: this panel has no fullscreen control.
             tooltip: {
                 trigger: 'item',
@@ -311,8 +315,9 @@
                     var topic = list[p.dataIndex] || {};
                     var lines = ['<strong>' + P.escapeHtml(topic.label || '') + '</strong>'];
                     lines.push(P.t('references_topic_tooltip', {
-                        count: topic.count || 0,
-                        pct:   Math.round((topic.share || 0) * 100)
+                        pct:      P.formatPercent(pct(topic), 1),
+                        docs:     topic.docs || 0,
+                        dominant: topic.dominant_count || 0
                     }));
                     (topic.items || []).slice(0, 5).forEach(function (item) {
                         lines.push('&middot; ' + P.escapeHtml(item.title || ''));
@@ -332,10 +337,14 @@
             },
             series: [{
                 type: 'bar',
-                data: list.map(function (t) { return t.count; }),
+                data: list.map(pct),
                 barMaxWidth: 22,
                 itemStyle: { borderRadius: 0 },
-                label: { show: true, position: 'right' }
+                label: {
+                    show: true,
+                    position: 'right',
+                    formatter: function (p) { return P.formatPercent(p.value, 1); }
+                }
             }]
         };
     }

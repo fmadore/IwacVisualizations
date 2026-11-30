@@ -95,7 +95,6 @@
         'Layer':                     'Couche',
         'Field':                     'Champ',
         'Facet by': 'Regrouper par',
-        'Newspaper':                 'Journal',
         'All newspapers':            'Tous les journaux',
         'View mode':                 'Mode d\u2019affichage',
         'top_n_keywords':            '{count} mots-cl\u00e9s',

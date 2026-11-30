@@ -1,10 +1,12 @@
 /**
  * IWAC Visualizations — Person + Entity Dashboards: AI sentiment panel
  *
- * Shows the polarité + centralité distribution of articles mentioning
- * this entity, faceted by AI model (GPT-5.6 Luna / Mistral Small 4 /
- * DeepSeek V4 Flash). The model picker is a P.buildFacetButtons group
- * inside the panel; the polarité and centralité bars update in place.
+ * Shows the polarité, centralité and subjectivité distributions of the
+ * articles mentioning this entity, faceted by AI model (the payload's own
+ * list). The model picker is a P.buildFacetButtons group inside the panel;
+ * each measure's bar, and the caption over it that counts the articles the
+ * model rated on that measure, update in place. A measure the model left
+ * unrated for this entity is hidden rather than drawn empty.
  *
  * Only the articles subset carries sentiment fields; publications and
  * references are silently dropped at the precompute level.
@@ -79,6 +81,29 @@
         };
     }
 
+    /**
+     * The three measures the panel draws, in stacking order: the payload
+     * key, the axis label's msgid, and the chart host's modifier class.
+     */
+    var MEASURES = [
+        { key: 'polarite', label: 'Polarity', cls: '' },
+        { key: 'centralite', label: 'Centrality', cls: ' iwac-vis-sentiment__chart--cen' },
+        { key: 'subjectivite', label: 'Subjectivity', cls: ' iwac-vis-sentiment__chart--sub' }
+    ];
+
+    /**
+     * How many articles a model rated on one measure: the sum of its
+     * segments. Each measure has its own denominator — a model can rate an
+     * article's polarity and leave its subjectivity empty — so the one
+     * `rated_articles` figure the panel used to print under all three bars
+     * was the polarity count, not theirs (issue #56).
+     */
+    function ratedOn(model, key) {
+        var n = 0;
+        ((model && model[key]) || []).forEach(function (seg) { n += (seg && seg.count) || 0; });
+        return n;
+    }
+
     function render(panelEl, data, facet) {
         var byRole = (data && data.sentiment && data.sentiment.by_role) || {};
 
@@ -102,13 +127,19 @@
         function currentModel() {
             return (currentSlice().by_model || {})[activeModel];
         }
+        // Gated per measure (issue #56): the panel used to test polarity
+        // alone, so a model with partial coverage left an empty centrality
+        // or subjectivity host on screen. A measure with no rated article
+        // is hidden; the panel is empty only when all three are.
+        function hasMeasure(key) {
+            return ratedOn(currentModel(), key) > 0;
+        }
         function hasData() {
-            var m = currentModel();
-            return m && m.polarite && m.polarite.length > 0;
+            return MEASURES.some(function (def) { return hasMeasure(def.key); });
         }
 
-        // Mount: replace the chart container with [model picker] +
-        // [caption] + [polarité chart] + [centralité chart] + [empty]
+        // Mount: replace the chart container with [model picker] + one
+        // [caption + chart] pair per measure + [empty]
         var host = panelEl.chart;
         host.innerHTML = '';
         host.classList.add('iwac-vis-sentiment');
@@ -116,17 +147,17 @@
         var pickerHost = P.el('div', 'iwac-vis-sentiment__picker');
         host.appendChild(pickerHost);
 
-        var caption = P.el('div', 'iwac-vis-sentiment__caption');
-        host.appendChild(caption);
-
-        var polEl = P.el('div', 'iwac-vis-sentiment__chart');
-        host.appendChild(polEl);
-
-        var cenEl = P.el('div', 'iwac-vis-sentiment__chart iwac-vis-sentiment__chart--cen');
-        host.appendChild(cenEl);
-
-        var subEl = P.el('div', 'iwac-vis-sentiment__chart iwac-vis-sentiment__chart--sub');
-        host.appendChild(subEl);
+        // Each measure's caption sits over its own bar and states its own
+        // denominator.
+        var parts = MEASURES.map(function (def) {
+            var caption = P.el('div', 'iwac-vis-sentiment__caption');
+            caption.dataset.measure = def.key;
+            host.appendChild(caption);
+            var el = P.el('div', 'iwac-vis-sentiment__chart' + def.cls);
+            el.dataset.measure = def.key;
+            host.appendChild(el);
+            return { def: def, caption: caption, el: el, chart: null };
+        });
 
         var emptyEl = P.buildEmptyState();
         emptyEl.style.display = 'none';
@@ -151,20 +182,12 @@
             }
         }
 
-        var polChart = ns.registerChart(polEl, function (el, instance) {
-            var m = currentModel();
-            if (!m) { instance.clear(); return; }
-            paint(instance, m.polarite, readPalettes().polarite, P.t('Polarity'));
-        });
-        var cenChart = ns.registerChart(cenEl, function (el, instance) {
-            var m = currentModel();
-            if (!m) { instance.clear(); return; }
-            paint(instance, m.centralite, readPalettes().centralite, P.t('Centrality'));
-        });
-        var subChart = ns.registerChart(subEl, function (el, instance) {
-            var m = currentModel();
-            if (!m) { instance.clear(); return; }
-            paint(instance, m.subjectivite, readPalettes().subjectivite, P.t('Subjectivity'));
+        parts.forEach(function (part) {
+            part.chart = ns.registerChart(part.el, function (el, instance) {
+                var m = currentModel();
+                if (!m) { instance.clear(); return; }
+                paint(instance, m[part.def.key], readPalettes()[part.def.key], P.t(part.def.label));
+            });
         });
 
         function refresh() {
@@ -172,35 +195,28 @@
             // The table reads the role and model, not the bars: a slice
             // with no data repaints nothing, so say the rows changed.
             if (P.panelRowsChanged && panelEl.panel) P.panelRowsChanged(panelEl.panel);
-            if (!hasData()) {
-                emptyEl.style.display = '';
-                polEl.style.display = 'none';
-                cenEl.style.display = 'none';
-                subEl.style.display = 'none';
-                caption.textContent = '';
-                return;
-            }
-            emptyEl.style.display = 'none';
-            polEl.style.display = '';
-            cenEl.style.display = '';
-            subEl.style.display = '';
+            var any = hasData();
+            emptyEl.style.display = any ? 'none' : '';
 
             var palettes = readPalettes();
-            if (polChart && !polChart.isDisposed()) {
-                paint(polChart, m.polarite, palettes.polarite, P.t('Polarity'));
-            }
-            if (cenChart && !cenChart.isDisposed()) {
-                paint(cenChart, m.centralite, palettes.centralite, P.t('Centrality'));
-            }
-            if (subChart && !subChart.isDisposed()) {
-                paint(subChart, m.subjectivite, palettes.subjectivite, P.t('Subjectivity'));
-            }
-
-            // Caption: rated articles only. The subjectivity distribution
-            // is now visible in the dedicated bar below, so the glanceable
-            // summary would just duplicate what the viewer can already see.
-            var rated = m.rated_articles || 0;
-            caption.textContent = P.t('articles_count', { count: rated });
+            parts.forEach(function (part) {
+                var key = part.def.key;
+                var n = any ? ratedOn(m, key) : 0;
+                var shown = n > 0;
+                var wasHidden = part.el.style.display === 'none';
+                part.el.style.display = shown ? '' : 'none';
+                part.caption.style.display = shown ? '' : 'none';
+                part.caption.textContent = shown
+                    ? P.t('sentiment_measure_rated', { measure: P.t(part.def.label), count: n })
+                    : '';
+                var live = ns.getLiveChart ? ns.getLiveChart(part.el) : part.chart;
+                if (shown && live && !live.isDisposed()) {
+                    // A host that was hidden for the previous model or role
+                    // has a stale (zero) size until it is measured again.
+                    if (wasHidden && typeof live.resize === 'function') live.resize();
+                    paint(live, m[key], palettes[key], P.t(part.def.label));
+                }
+            });
         }
 
         // A single model needs no picker, and zero means the payload
@@ -230,12 +246,11 @@
                 if (!hasData()) return null;
                 var m = currentModel();
                 var rows = [];
-                [['polarite', 'Polarity'], ['centralite', 'Centrality'], ['subjectivite', 'Subjectivity']]
-                    .forEach(function (pair) {
-                        (m[pair[0]] || []).forEach(function (seg) {
-                            rows.push([P.t(pair[1]), P.t(seg.name), seg.count || 0]);
-                        });
+                MEASURES.forEach(function (def) {
+                    (m[def.key] || []).forEach(function (seg) {
+                        rows.push([P.t(def.label), P.t(seg.name), seg.count || 0]);
                     });
+                });
                 return rows.length ? {
                     columns: [
                         { label: P.t('Measure'), numeric: false },

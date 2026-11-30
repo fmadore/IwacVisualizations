@@ -113,8 +113,15 @@ The `index` subset is **pre-aggregated** — each row already has:
   **Treat `*_subjectivite_score` as weak evidence.** Inter-model agreement on this axis is near chance for some pairs and the models do not reproduce their own answers reliably; polarité and centralité are much stronger. The Mistral family is also a systematic outlier on centralité, so a two-of-three "consensus" there is really the other two outvoting it — say so rather than calling it agreement.
 - **Semantic embeddings** `embedding_OCR` → 2D projection (UMAP/t-SNE precomputed offline) for "article landscape" scatter
 
-### Subject tags (all content types)
-`subject` field is pipe-separated. **These strings are likely references to `index.Titre`** — the index acts as a controlled vocabulary. Needs confirmation but if true, we can build entity-to-article join by string match.
+### Linked fields and the authority join (all content types)
+`subject`, `spatial`, `author`, `creator`, `editor`, `publisher` and `newspaper` are pipe-separated **labels**; each has an id companion (`subject_ids`, `spatial_ids`, `author_ids`, …, a string column) holding the Omeka ids of the linked items. **Join on the ids, against `index.o:id`** — `iwac_utils.resolve_linked` / `resolve_linked_pairs` (with `linked_cells` to pair the two columns), which every generator's tag, byline and place join goes through since issue #54. The label goes through `index.Titre` (`build_entity_index`, titles before `Titre alternatif`) only on a row whose id column is empty: an all-literal row, or a frame too old to carry the companion. A generator that projects its columns must ask for the `*_ids` too, or it silently falls back to the label join.
+
+What the mirror showed on 2026-11-25, which the helper is built on:
+
+- **Labels and ids align positionally** whenever the two lists have the same length (every subset, every field): the upload writes both from the same values, and **no label differed from its record's current title**, so "stale labels" are not a live problem.
+- **The ids list is shorter only where a row mixes links with free-text literals** (≈150 rows, mostly `references.subject` keywords like *trade*, *governance*); the literals are dropped and the order kept. None of those literals spells an index title. A handful of rows also repeat a label whose id appears once.
+- **≈2,850 linked ids are not in the `index` subset** — classless authority stubs (no resource class, so outside every exported subset). The id join leaves them unlinked. About 430 of those links (215 stub/record pairs) carry a label equal to a classed record's title (*A. B.*, *Moussouloumi Boukari*, *Grande mosquée de Lomé*, *Dakar*…): the label join used to hand them to that record, which reads like a stub that should be merged into it. That is a curation list, not something to paper over here.
+- **13 titles are shared by two to four records** (*Ahmadiyya* the subject and the organisation, *Borgou* the place and the subject, *Mamadou Bamba* ×4, *Peul*, *Mamadou Traoré* …); the label join gave every link to the first record. `newspaper_ids` point to periodical items outside `index` too, so the outlet stays a label everywhere.
 
 ## Visualization candidates (rough brainstorm)
 

@@ -26,6 +26,7 @@ from typing import Any, Dict, List
 
 from iwac_utils import (
     canonical_country,
+    clean_str,
     add_standard_args,
     generate_timestamp,
     is_unknown,
@@ -48,7 +49,7 @@ def build_map(repo_id: str) -> Dict[str, Any]:
         country_of = place_country_resolver(index_df)
         lieux = index_df[index_df["Type"] == "Lieux"]
         for idx in range(len(lieux)):
-            title = str(lieux["Titre"].iat[idx] or "").strip() if "Titre" in lieux.columns else ""
+            title = clean_str(lieux["Titre"].iat[idx]) if "Titre" in lieux.columns else ""
             if not title:
                 continue
             coord_raw = None
