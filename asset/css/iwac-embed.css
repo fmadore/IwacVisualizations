@@ -13,6 +13,16 @@
  * =================================================================== */
 
         html, body { margin: 0; padding: 0; background: transparent; }
+        /* What the theme's base sheet gives every page and this route lacked
+           (issue #58). The theme's one box-sizing strategy, so a
+           `width: 100%` control with padding stays inside the iframe; it was
+           set on the block alone. And `color-scheme` on the root, where the
+           page's scrollbars and native controls read it: a `?theme=dark`
+           embed kept light scrollbars, selects and date inputs. The layout
+           and the 404 page stamp data-theme on <html> as well as <body>. */
+        *, *::before, *::after { box-sizing: border-box; }
+        html { color-scheme: light; }
+        html[data-theme="dark"] { color-scheme: dark; }
         /* The theme's compiled CSS (which normally sets the body font) isn't
            loaded on this bare route, so an unstyled <body> falls back to the
            UA default "Times New Roman". iwac-theme.js reads document.body's

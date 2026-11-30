@@ -95,7 +95,7 @@
 			>{content.title}</svelte:element
 		>
 		{#if drawn && !reduced}
-			<button type="button" class="iwac-vis-intro__replay" onclick={replay}>{content.replay}</button>
+			<button type="button" class="iwac-vis-btn iwac-vis-intro__replay" onclick={replay}>{content.replay}</button>
 		{/if}
 	</div>
 	<p class="iwac-vis-intro__lede">{content.lede}</p>

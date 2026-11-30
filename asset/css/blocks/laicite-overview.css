@@ -217,18 +217,22 @@ a.iwac-vis-laicite-doc-title:hover {
     margin-top: var(--space-2, 0.5rem);
 }
 
-/*  AI-generated text gets explicit visual treatment so readers can tell
- *  computational artefacts from human-authored archival metadata. */
+/*  AI-generated text is marked as the theme marks it on a record: a quiet
+ *  label and the EU "AI GENERATED" mark (`.iwac-vis-ai-mark`), under a
+ *  hairline. It was a sunken box with a text badge, one of four AI
+ *  treatments in the module before issue #58; a box made the machine's
+ *  words the loudest thing in the entry. */
 .iwac-vis-laicite-doc-ai {
     margin-top: var(--space-3, 0.75rem);
-    padding: var(--space-3, 0.75rem);
-    background: var(--surface-sunken, #f4f1ef);
-    border-radius: var(--radius-sm, 0);
+    padding-top: var(--space-2, 0.5rem);
+    border-top: 1px solid var(--border-light, #e2e5e8);
+}
+
+.iwac-vis-laicite-doc-ai > .iwac-vis-ai-head {
+    margin-bottom: var(--space-1, 0.25rem);
 }
 
 .iwac-vis-laicite-ai-badge {
-    display: inline-block;
-    margin-bottom: var(--space-1, 0.25rem);
     font-size: var(--text-2xs, 0.6875rem);
     font-weight: 600;
     color: var(--muted, #66696e);

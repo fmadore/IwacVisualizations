@@ -582,7 +582,7 @@ test.describe('Edition v2, the lead', () => {
         // English: the lead shows its English summary, marked.
         await openEdition(page, '&multi=1');
         await expect(lead(page).locator('.iwac-vis-otd-lead__lede')).toHaveText('Summary 1986.');
-        await expect(lead(page).locator('.iwac-vis-otd-ai')).toHaveText('AI-generated summary');
+        await expect(lead(page).locator('.iwac-vis-otd-ai')).toHaveText('Summary');
         await lead(page).getByRole('button', { name: 'Next item from 1986' }).click();
         // Only a French summary: shown, marked, and tagged French.
         await expect.poll(() => leadItem(page)).toBe('7001');

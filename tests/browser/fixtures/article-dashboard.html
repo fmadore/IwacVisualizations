@@ -169,7 +169,13 @@
 
             const section = el('section', 'iwac-vis-panel iwac-vis-panel--wide iwac-vis-article__sentiment', block);
             section.dataset.iwacNoPanelToolbar = '1';
-            el('h3', null, section, translate('AI sentiment'));
+            const heading = el('h3', 'iwac-vis-ai-head', section, translate('Sentiment'));
+            // The EU "AI GENERATED" mark, as article.phtml prints it (issue #58).
+            const mark = el('span', 'iwac-vis-ai-mark', heading);
+            const caveat = translate('AI-generated content — verify against the original source.');
+            mark.setAttribute('role', 'img');
+            mark.setAttribute('aria-label', caveat);
+            mark.title = caveat;
             el('p', 'iwac-vis-panel-desc', section, translate('AI assessments produced independently by %s. Polarity describes the tone towards Islam and Muslims; centrality describes their prominence in the article; subjectivity describes factual or opinion-based language. These ratings need checking against the text. Subjectivity is particularly uncertain, and agreement between models does not establish accuracy.')
                 .replace('%s', rated.map(function (m) { return modelInfo[m].name; }).join(', ')));
             const sent = el('div', 'iwac-vis-sent', section);

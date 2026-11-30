@@ -121,11 +121,15 @@ class EmbedController extends AbstractActionController
             ->addHeaderLine('Cache-Control', 'private, max-age=300');
     }
 
-    /** The bare 404 page an unknown block, choice or resource gets. */
+    /**
+     * The bare 404 page an unknown block, choice or resource gets. It honours
+     * `?theme=dark` as a frame does: a dark embed whose address went stale
+     * flashed a light page into the host's dark article (issue #58).
+     */
     private function notFound(): ViewModel
     {
         $this->getResponse()->setStatusCode(404);
-        $view = new ViewModel();
+        $view = new ViewModel(['embedTheme' => $this->colourMode()]);
         $view->setTerminal(true);
         $view->setTemplate('iwac-visualizations/embed/not-found');
         return $view;
@@ -149,10 +153,7 @@ class EmbedController extends AbstractActionController
         // preference is a poor proxy for it (a dark-OS viewer on a light host
         // would otherwise get a dark widget on a light page). ?theme=dark opts
         // into dark; the layout treats anything but 'dark' as light.
-        $theme = strtolower($this->queryString('theme'));
-        if ($theme !== 'light' && $theme !== 'dark') {
-            $theme = '';
-        }
+        $theme = $this->colourMode();
 
         // Brand accent override: a bare or #-prefixed 3/6/8-digit hex, by the
         // one rule the layout derives the accent with; anything else is ''.
@@ -168,6 +169,13 @@ class EmbedController extends AbstractActionController
         $this->layout()->setVariable('embedTitle', $title);
         $this->layout()->setVariable('embedPanel', $panel);
         $this->cacheable();
+    }
+
+    /** `?theme=`, as 'light', 'dark' or '' (anything else). */
+    private function colourMode(): string
+    {
+        $theme = strtolower($this->queryString('theme'));
+        return ($theme === 'light' || $theme === 'dark') ? $theme : '';
     }
 
     /**

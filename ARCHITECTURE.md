@@ -44,13 +44,14 @@ IwacVisualizations/
 │   │   └── scary-terms-events.json
 │   ├── geo/                             # 8 files — static map geometry, the only committed data
 │   ├── img/
-│   │   └── ai-logos/
-│   │       ├── ChatGPT_logo.svg
-│   │       ├── Claude_logo.svg
-│   │       ├── DeepSeek_logo.svg
-│   │       ├── Gemma_logo.png
-│   │       ├── Mistral_AI_logo.svg
-│   │       └── Qwen_logo.png
+│   │   ├── ai-logos/
+│   │   │   ├── ChatGPT_logo.svg
+│   │   │   ├── Claude_logo.svg
+│   │   │   ├── DeepSeek_logo.svg
+│   │   │   ├── Gemma_logo.png
+│   │   │   ├── Mistral_AI_logo.svg
+│   │   │   └── Qwen_logo.png
+│   │   └── ai-generated-eu.svg
 │   └── js/
 │       ├── charts/
 │       │   ├── albani-sermons/          # 10 files — panel modules
@@ -159,11 +160,13 @@ IwacVisualizations/
 │   │   ├── rhetoric.py
 │   │   ├── stopwords.json
 │   │   └── transcript.py
+│   ├── geo/                             # 7 files — full-resolution admin boundaries the generators count on; build:geo simplifies them into asset/geo/
 │   ├── laicite/                         # 25 files — one module per bundle, mirroring asset/js/charts/laicite/
 │   ├── lib/                             # 7 files — file walk, bundle manifest, failure report, the shared Svelte runtime, the version sites
 │   ├── audit_laicite.py
 │   ├── build-css.js
 │   ├── build-embed-tokens.js
+│   ├── build-geo.js
 │   ├── build-js.js                      # esbuild bundler driven by asset/js/bundles.json
 │   ├── build-mo.js
 │   ├── build-model-registry.js

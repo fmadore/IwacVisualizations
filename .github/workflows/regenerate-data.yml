@@ -43,6 +43,8 @@ on:
       - "asset/data/scary-terms-events.json"
       - "asset/data/laicite-events.json"
       - "asset/geo/**"
+      # The full-resolution admin boundaries the country focus is counted on (#61).
+      - "scripts/geo/**"
       - "scripts/requirements.txt"
       - "scripts/requirements.lock"
       - "scripts/python-lock.js"
@@ -156,7 +158,8 @@ jobs:
         # against what is on disk; a Python test now does.
         #
         # Defaults already match the committed output shapes/minify. Static
-        # geojson is read from asset/geo/ (present from checkout), as are the
+        # geojson is read from asset/geo/ and scripts/geo/ (present from
+        # checkout), as are the
         # hand-curated scary-terms-events.json (issue #2) and
         # laicite-events.json (issue #14), which ship in the archive from the
         # checkout rather than being generated. No --continue-on-error: the

@@ -118,13 +118,6 @@
         'arrow-left': ['m12 19-7-7 7-7', 'M19 12H5'],
         // On This Day's "Read the item →".
         'arrow-right': ['M5 12h14', 'm12 5 7 7-7 7'],
-        // The marker for AI-generated content.
-        sparkles: [
-            'M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z',
-            'M20 2v4',
-            'M22 4h-4',
-            'M2 20a2 2 0 1 0 4 0a2 2 0 1 0-4 0'
-        ],
         // The map's choropleth toggle: fill the regions.
         'paint-bucket': [
             'M11 7 6 2',
@@ -178,5 +171,21 @@
         if (svg) el.appendChild(svg);
         if (text) el.appendChild(P.el('span', null, text));
         return el;
+    };
+
+    /**
+     * The EU "AI GENERATED" provenance mark (`.iwac-vis-ai-mark`), the
+     * theme's own. Unlike `P.icon` it is not decorative: the caveat is its
+     * accessible name, so a screen reader hears it wherever the mark stands.
+     *
+     * @returns {HTMLSpanElement}
+     */
+    P.aiMark = function () {
+        var caveat = P.t('AI-generated content — verify against the original source.');
+        var mark = P.el('span', 'iwac-vis-ai-mark');
+        mark.setAttribute('role', 'img');
+        mark.setAttribute('aria-label', caveat);
+        mark.title = caveat;
+        return mark;
     };
 })();

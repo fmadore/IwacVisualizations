@@ -102,7 +102,7 @@ for (const theme of ['light', 'dark']) {
         // The section opens on the block's h2; every panel under it is an h3.
         await expect(page.locator('.iwac-vis-block > h2')).toHaveText('Visualisations');
         await expect(page.locator('.iwac-vis-panel > h3')).toHaveText([
-            'AI sentiment',
+            'Sentiment',
             'This article’s catalogue connections',
             'Further reading',
             'Places associated with this article',
@@ -111,6 +111,11 @@ for (const theme of ['light', 'dark']) {
         // The server-rendered sentiment panel survives the boot beside the
         // dashboard: three axes, a lane per rating model, and the verdicts.
         const sentiment = page.locator('.iwac-vis-article__sentiment');
+        // The theme's EU AI mark beside the heading, its caveat the name, and
+        // drawn: a mask that failed to load would leave a 0-area or bare box.
+        const mark = sentiment.getByRole('img', { name: 'AI-generated content — verify against the original source.' });
+        await expect(mark).toBeVisible();
+        expect((await mark.boundingBox()).width).toBeGreaterThan(60);
         await expect(sentiment.locator('.iwac-vis-sent-axis')).toHaveCount(3);
         await expect(sentiment.locator('.iwac-vis-sent-lane')).toHaveCount(9);
         await expect(sentiment.locator('.iwac-vis-sent-axis__verdict'))
@@ -213,7 +218,7 @@ test.describe('in French', () => {
         await ready(page, '?lang=fr');
 
         await expect(page.locator('.iwac-vis-panel > h3')).toHaveText([
-            'Sentiment IA',
+            'Sentiment',
             'Liens de cet article dans le catalogue',
             'Pour aller plus loin',
             'Lieux associés à cet article',

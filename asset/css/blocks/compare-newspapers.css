@@ -290,10 +290,13 @@
     gap: var(--space-2, 0.5rem);
 }
 
+/*  No tracking of its own: a panel title is a UI label, and iwac-core.css
+ *  sets every other one at `letter-spacing: normal`. `--tracking-tight` is
+ *  a display value, and this was the one panel title still squeezed by it
+ *  (issue #58). */
 .iwac-vis-compare-grid .iwac-vis-panel h4 {
     margin: 0;
     font-size: var(--text-base, 1.0625rem);
-    letter-spacing: var(--tracking-tight, -0.02em);
     color: var(--ink, #13161c);
 }
 

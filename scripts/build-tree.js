@@ -51,6 +51,7 @@ const SUMMARIZE = {
     'asset/js/dist/': 'built by scripts/build-js.js from bundles.json; committed',
     'asset/js/svelte/': 'Svelte components, compiled into their block bundle by build-js.js (runtime: shared-svelte)',
     'asset/geo/': 'static map geometry, the only committed data',
+    'scripts/geo/': 'full-resolution admin boundaries the generators count on; build:geo simplifies them into asset/geo/',
     'language/': 'template.pot + fr.po + the compiled fr.mo',
     'tests/js/': 'node:test units',
     'tests/browser/': 'Playwright specs',

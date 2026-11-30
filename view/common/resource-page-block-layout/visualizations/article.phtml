@@ -149,7 +149,16 @@ if ($hasSentiment) {
 ?>
     <section class="iwac-vis-panel iwac-vis-panel--wide iwac-vis-article__sentiment"
              data-iwac-no-panel-toolbar="1">
-        <h3><?= $escapeHtml($translate('AI sentiment')) ?></h3>
+        <?php // "Sentiment" and the theme's EU "AI GENERATED" mark, as on the
+              // AI summary directly above this block (issue #58). The mark
+              // says AI, so the words don't repeat it. Its caveat is the
+              // accessible name; `title` keeps the pointer tooltip. ?>
+        <h3 class="iwac-vis-ai-head">
+            <?= $escapeHtml($translate('Sentiment')) ?>
+            <span class="iwac-vis-ai-mark" role="img"
+                  aria-label="<?= $escapeAttr($translate('AI-generated content — verify against the original source.')) ?>"
+                  title="<?= $escapeAttr($translate('AI-generated content — verify against the original source.')) ?>"></span>
+        </h3>
         <p class="iwac-vis-panel-desc">
             <?= $escapeHtml(sprintf(
                 $translate('AI assessments produced independently by %s. Polarity describes the tone towards Islam and Muslims; centrality describes their prominence in the article; subjectivity describes factual or opinion-based language. These ratings need checking against the text. Subjectivity is particularly uncertain, and agreement between models does not establish accuracy.'),

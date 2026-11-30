@@ -98,7 +98,7 @@
 			>{content.title}</svelte:element
 		>
 		{#if !reduced}
-			<button type="button" class="iwac-vis-pipeline__replay" onclick={() => (runs += 1)}
+			<button type="button" class="iwac-vis-btn iwac-vis-pipeline__replay" onclick={() => (runs += 1)}
 				>{content.replay}</button
 			>
 		{/if}

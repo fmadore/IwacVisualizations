@@ -109,12 +109,15 @@
         if (flags.childNodes.length) li.appendChild(flags);
 
         if (doc.description) {
-            // AI-generated text gets explicit visual treatment so readers can
-            // tell computational artefacts from human-authored archival
-            // metadata — the theme's `.property--ai` pattern.
+            // AI-generated text carries the theme's EU "AI GENERATED" mark
+            // beside its label, so readers can tell a computational artefact
+            // from human-authored archival metadata (issue #58).
             var ai = P.el('div', 'iwac-vis-laicite-doc-ai');
-            ai.appendChild(P.el('span', 'iwac-vis-laicite-ai-badge',
+            var aiHead = P.el('div', 'iwac-vis-ai-head');
+            aiHead.appendChild(P.el('span', 'iwac-vis-laicite-ai-badge',
                 P.t('laicite.doc_ai_description')));
+            aiHead.appendChild(P.aiMark());
+            ai.appendChild(aiHead);
             ai.appendChild(P.el('p', 'iwac-vis-laicite-doc-desc', doc.description));
             li.appendChild(ai);
         }

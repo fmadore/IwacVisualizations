@@ -605,13 +605,18 @@
                 textStyle: { color: tokens.ink, fontWeight: 600, fontSize: ns.CHART_FONT_TITLE },
                 subtextStyle: { color: tokens.muted, fontSize: ns.CHART_FONT }
             },
+            // Every condensed text style below says `fontWeight: 500`. The
+            // theme loads Fira Sans Condensed at 500 and 600 only; without a
+            // weight ECharts asks for 400 and the browser substitutes the
+            // nearest face, which happened to be 500. Now it is a decision,
+            // and the token guard's weight rule can see it (issue #58).
             legend: {
                 // Square keys, as a printed chart's are. ECharts' default is
                 // a rounded rectangle for every series; the theme rounds no
                 // corner (2.33). A line chart's 14 × 3 key (C._legend) becomes
                 // a plain stroke.
                 icon: 'rect',
-                textStyle: { color: tokens.inkLight, fontFamily: tokens.fontCondensed, fontSize: ns.CHART_FONT },
+                textStyle: { color: tokens.inkLight, fontFamily: tokens.fontCondensed, fontWeight: 500, fontSize: ns.CHART_FONT },
                 // --muted, not --border: a switched-off entry is still a
                 // label someone reads to switch it back on, and --border sat
                 // at 1.49:1 on the panel. --muted clears 4.5:1 in both themes
@@ -631,7 +636,7 @@
                 borderColor: tokens.inkLight,
                 borderWidth: 1,
                 padding: [6, 10],
-                textStyle: { color: tokens.ink, fontFamily: tokens.fontCondensed, fontSize: ns.CHART_FONT },
+                textStyle: { color: tokens.ink, fontFamily: tokens.fontCondensed, fontWeight: 500, fontSize: ns.CHART_FONT },
                 // Tabular figures: the tooltip is HTML, so the value column
                 // can line its digits up the way a table's does.
                 extraCssText: 'box-shadow: none; border-radius: 0; font-variant-numeric: tabular-nums;',
@@ -669,33 +674,33 @@
             // to be --border, which on the ruled sections read paler than the
             // section rule above the chart.
             categoryAxis: {
-                nameTextStyle: { fontFamily: tokens.fontCondensed, fontSize: ns.CHART_FONT },
+                nameTextStyle: { fontFamily: tokens.fontCondensed, fontWeight: 500, fontSize: ns.CHART_FONT },
                 axisLine:  { show: true,  lineStyle: { color: tokens.ink, width: 1 } },
                 axisTick:  { show: true,  lineStyle: { color: tokens.ink, width: 1 } },
-                axisLabel: { show: true,  color: tokens.inkLight, fontFamily: tokens.fontCondensed, fontSize: ns.CHART_FONT },
+                axisLabel: { show: true,  color: tokens.inkLight, fontFamily: tokens.fontCondensed, fontWeight: 500, fontSize: ns.CHART_FONT },
                 splitLine: { show: false, lineStyle: { color: [tokens.borderLight] } },
                 splitArea: { show: false }
             },
             valueAxis: {
-                nameTextStyle: { fontFamily: tokens.fontCondensed, fontSize: ns.CHART_FONT },
+                nameTextStyle: { fontFamily: tokens.fontCondensed, fontWeight: 500, fontSize: ns.CHART_FONT },
                 axisLine:  { show: false },
                 axisTick:  { show: false },
-                axisLabel: { show: true,  color: tokens.inkLight, fontFamily: tokens.fontCondensed, formatter: axisNumber, fontSize: ns.CHART_FONT },
+                axisLabel: { show: true,  color: tokens.inkLight, fontFamily: tokens.fontCondensed, fontWeight: 500, formatter: axisNumber, fontSize: ns.CHART_FONT },
                 splitLine: { show: true,  lineStyle: { color: [tokens.borderLight] } },
                 splitArea: { show: false }
             },
             logAxis: {
-                nameTextStyle: { fontFamily: tokens.fontCondensed, fontSize: ns.CHART_FONT },
+                nameTextStyle: { fontFamily: tokens.fontCondensed, fontWeight: 500, fontSize: ns.CHART_FONT },
                 axisLine:  { show: false },
                 axisTick:  { show: false },
-                axisLabel: { show: true,  color: tokens.inkLight, fontFamily: tokens.fontCondensed, formatter: axisNumber, fontSize: ns.CHART_FONT },
+                axisLabel: { show: true,  color: tokens.inkLight, fontFamily: tokens.fontCondensed, fontWeight: 500, formatter: axisNumber, fontSize: ns.CHART_FONT },
                 splitLine: { show: true,  lineStyle: { color: [tokens.borderLight] } }
             },
             timeAxis: {
-                nameTextStyle: { fontFamily: tokens.fontCondensed, fontSize: ns.CHART_FONT },
+                nameTextStyle: { fontFamily: tokens.fontCondensed, fontWeight: 500, fontSize: ns.CHART_FONT },
                 axisLine:  { show: true, lineStyle: { color: tokens.ink, width: 1 } },
                 axisTick:  { show: true, lineStyle: { color: tokens.ink, width: 1 } },
-                axisLabel: { show: true, color: tokens.inkLight, fontFamily: tokens.fontCondensed, fontSize: ns.CHART_FONT },
+                axisLabel: { show: true, color: tokens.inkLight, fontFamily: tokens.fontCondensed, fontWeight: 500, fontSize: ns.CHART_FONT },
                 splitLine: { show: true, lineStyle: { color: [tokens.borderLight] } }
             },
             toolbox: {

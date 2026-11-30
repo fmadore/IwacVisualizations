@@ -172,6 +172,7 @@
 .iwac-vis-timeline__menu-item:focus-visible { outline-offset: -2px; }
 
 .iwac-vis-timeline__menu-date {
+    font-family: var(--font-condensed, "Fira Sans Condensed", "Public Sans", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif);
     font-size: var(--text-xs, 0.8125rem);
     font-weight: 600;
     text-transform: uppercase;
@@ -230,7 +231,7 @@
 .iwac-vis-timeline__copy { min-width: 0; }
 .iwac-vis-timeline__dateline {
     margin: 0 0 var(--space-3, 0.75rem);
-    font-family: var(--font-body, "Public Sans", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif);
+    font-family: var(--font-condensed, "Fira Sans Condensed", "Public Sans", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif);
     font-size: var(--text-xs, 0.8125rem);
     font-weight: 600;
     text-transform: uppercase;
@@ -315,6 +316,7 @@
     margin: 0 0 var(--space-3, 0.75rem);
     padding-top: var(--space-2, 0.5rem);
     border-top: 1px solid var(--border, #ced1d6);
+    font-family: var(--font-condensed, "Fira Sans Condensed", "Public Sans", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif);
     font-size: var(--text-xs, 0.8125rem);
     font-weight: 600;
     text-transform: uppercase;
@@ -378,6 +380,7 @@
 
 .iwac-vis-timeline__collage-date {
     overflow: hidden;
+    font-family: var(--font-condensed, "Fira Sans Condensed", "Public Sans", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif);
     font-size: var(--text-2xs, 0.6875rem);
     font-weight: 600;
     line-height: var(--line-height-tight, 1.25);

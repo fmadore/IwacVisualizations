@@ -269,16 +269,12 @@
     /** The explicit "this is model output" block. */
     function buildAiNotice(bundle, data, model) {
         var box = P.el('div', 'iwac-vis-laicite-ai');
-        var head = P.el('div', 'iwac-vis-laicite-ai-head');
-        // `-glyph`, not `-badge`: the archival dossier's quiet "AI-generated
-        // description" label is `.iwac-vis-laicite-ai-badge`, and with both
-        // on one class the context sheet (loaded last) blew that label up
-        // to this sparkle's size and accent.
-        var glyph = P.setIcon(P.el('span', 'iwac-vis-laicite-ai-glyph'), 'sparkles');
-        glyph.setAttribute('aria-hidden', 'true');
-        head.appendChild(glyph);
+        // The words, then the EU "AI GENERATED" mark: the theme's record
+        // row, and the one provenance mark across the module (issue #58).
+        var head = P.el('div', 'iwac-vis-ai-head');
         head.appendChild(P.el('span', 'iwac-vis-laicite-ai-title',
             P.t('laicite.ai_title')));
+        head.appendChild(P.aiMark());
         box.appendChild(head);
         box.appendChild(P.el('p', 'iwac-vis-laicite-ai-body',
             P.t('laicite.ai_note')));

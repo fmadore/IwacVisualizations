@@ -692,6 +692,10 @@
             'Places map':                'Carte des lieux',
             'Click for details':         'Cliquer pour les d\u00e9tails',
             'items':                     'documents',
+            // The EU AI mark's accessible name (shared/icons.js P.aiMark),
+            // worded as the theme words it on a record.
+            'AI-generated content \u2014 verify against the original source.':
+                'Contenu g\u00e9n\u00e9r\u00e9 par IA \u2014 \u00e0 v\u00e9rifier avec la source originale.',
         }
     };
 

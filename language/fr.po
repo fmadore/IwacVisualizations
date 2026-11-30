@@ -157,11 +157,15 @@ msgid "Loading spatial exploration"
 msgstr "Chargement de l’exploration spatiale"
 
 # Article dashboard — sentiment panel (server-rendered from Omeka item
-# metadata via SentimentExtractor). Strings originate from the retired
-# IwacSentiment module so existing installations' translation memory
-# keeps working.
-msgid "AI sentiment"
-msgstr "Sentiment IA"
+# metadata via SentimentExtractor). Its heading is the word alone: the EU
+# "AI GENERATED" mark beside it says AI (issue #58).
+msgid "Sentiment"
+msgstr "Sentiment"
+
+# The EU "AI GENERATED" mark's accessible name, worded as the theme words
+# it on a record (issue #58).
+msgid "AI-generated content — verify against the original source."
+msgstr "Contenu généré par IA — à vérifier avec la source originale."
 
 msgid "Polarity"
 msgstr "Polarité"

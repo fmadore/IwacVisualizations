@@ -3,19 +3,30 @@
  * Embed 404 — shown when an unknown block slug is requested.
  *
  * @var \Laminas\View\Renderer\PhpRenderer $this
+ * @var string|null $embedTheme  'light' | 'dark' | '' (default: light)
  */
 $escapeHtml = $this->plugin('escapeHtml');
 $escapeAttr = $this->plugin('escapeHtmlAttr');
 // The page speaks the site's language, as the embed layout does; it was
 // stamped lang="en" over a French title and message.
 $locale = \IwacVisualizations\Site\Locale::code($this->siteSetting('locale'), $this->setting('locale'));
+// `?theme=dark` and the theme's webfonts, as layout/embed.phtml has them: the
+// page used to be light-only and in the system stack (issue #58).
+$mode = (isset($embedTheme) && $embedTheme === 'dark') ? 'dark' : 'light';
+$site = $this->currentSite();
+$themeFonts = \IwacVisualizations\Site\EmbedBrand::themeFontsAsset(
+    $site && defined('OMEKA_PATH') ? OMEKA_PATH . '/themes/' . $site->theme() : null
+);
 ?>
 <!doctype html>
-<html lang="<?= $escapeAttr($locale) ?>">
+<html lang="<?= $escapeAttr($locale) ?>" data-theme="<?= $escapeAttr($mode) ?>">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><?= $escapeHtml($this->translate('Visualisation not found')) ?></title>
+    <?php if ($themeFonts !== null): ?>
+    <link rel="stylesheet" href="<?= $escapeAttr($this->assetUrl($themeFonts)) ?>">
+    <?php endif; ?>
     <?php
     // The theme's tokens as generated literals, as layout/embed.phtml loads
     // them: without the sheet every var() below painted its fallback.
@@ -27,7 +38,7 @@ $locale = \IwacVisualizations\Site\Locale::code($this->siteSetting('locale'), $t
     ?>
     <link rel="stylesheet" href="<?= $escapeAttr($this->assetUrl('css/iwac-embed.min.css', 'IwacVisualizations')) ?>">
 </head>
-<body class="iwac-embed-404-body">
+<body class="iwac-embed-404-body" data-theme="<?= $escapeAttr($mode) ?>">
     <div class="iwac-embed-404">
         <h1><?= $escapeHtml($this->translate('Visualisation not found')) ?></h1>
         <p><?= $escapeHtml($this->translate('No embeddable visualisation matches this address.')) ?></p>

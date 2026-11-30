@@ -664,19 +664,14 @@
     var CTA = { v: 'otd.ed_cta_v', i: 'otd.ed_cta_i' };
 
     /**
-     * The AI provenance mark: the module's own (the laïcité dossier's) — a
-     * sparkle and a quiet --ink-light label in words, never a colour alone.
-     * The theme's EU "AI GENERATED" plate is a theme asset the module cannot
-     * address from the embed route, so it is not borrowed here.
+     * The AI provenance mark: the words, then the theme's EU "AI GENERATED"
+     * mark (`P.aiMark`, a copy of the theme's asset so the embed route has
+     * it too) — the one treatment across the module since issue #58.
      */
     function aiLabel(cls) {
         var label = P.el('p', 'iwac-vis-otd-ai ' + cls);
-        var glyph = P.icon && P.icon('sparkles');
-        if (glyph) {
-            glyph.setAttribute('aria-hidden', 'true');
-            label.appendChild(glyph);
-        }
         label.appendChild(P.el('span', null, P.t('otd.ai_summary')));
+        label.appendChild(P.aiMark());
         return label;
     }
 

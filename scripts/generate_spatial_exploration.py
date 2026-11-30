@@ -406,9 +406,12 @@ def main() -> None:
     payload = build_locations_and_pickers(index_df)
     country_counts = build_country_counts(args.repo)
     country_bounds = build_country_bounds(module_root / "asset/geo/iwac-countries.geojson")
+    # The full-resolution boundaries, not the simplified copies the browser
+    # draws (asset/geo/admin-boundaries, written by `npm run build:geo`): a
+    # place near a border must fall in the unit the survey puts it in (#61).
     country_focus = build_country_focus(
         payload["locations"],
-        module_root / "asset/geo/admin-boundaries",
+        module_root / "scripts/geo/admin-boundaries",
     )
 
     result = {

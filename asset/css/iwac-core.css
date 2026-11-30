@@ -464,6 +464,44 @@ body {
     border: 0;
 }
 
+/*  AI provenance: the EU "AI GENERATED" mark, the one the theme sets beside
+ *  an AI-written value on a record (`.property__ai-eu`). The module used to
+ *  have four treatments of its own (a sparkle and words, a sunken box with a
+ *  text badge, a ruled block, and on the article page nothing at all) beside
+ *  the theme's one; issue #58 folded them into this. The SVG is the theme's
+ *  asset, copied (embeds render without the theme), and drawn as a mask so
+ *  it is inked with --ink-light in both themes. `color`, not
+ *  `background-color`, after the mask: the forced-colours rule below has to
+ *  win, or the mark vanishes in a contrast theme. Its caveat is the
+ *  accessible name (role="img" + aria-label), set by `P.aiMark()` or the
+ *  template. */
+.iwac-vis-ai-mark {
+    display: inline-block;
+    flex: none;
+    height: 1.15rem;
+    aspect-ratio: 1401 / 283;
+    vertical-align: middle;
+    background-color: currentColor;
+    color: var(--ink-light, #3f4349);
+    -webkit-mask: url("../img/ai-generated-eu.svg") no-repeat center / contain;
+    mask: url("../img/ai-generated-eu.svg") no-repeat center / contain;
+}
+
+@media (forced-colors: active) {
+    .iwac-vis-ai-mark {
+        background-color: CanvasText;
+    }
+}
+
+/*  A heading or label carrying the mark: the words, then the mark, on one
+ *  line — the theme's `<dt>` row. */
+.iwac-vis-ai-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2, 0.5rem);
+}
+
 /* =================================================================== */
 /*  Loading / empty / error states                                       */
 /* =================================================================== */
@@ -2622,8 +2660,12 @@ select.iwac-vis-control:hover {
     color: var(--ink-light, #3f4349);
 }
 
-/*  An eyebrow over a card or a column. */
+/*  An eyebrow over a card or a column. Tracked uppercase is the dateline
+ *  voice, and the theme sets that voice in --font-condensed (Fira Sans
+ *  Condensed, 500/600); so does every module dateline and eyebrow since
+ *  issue #58 — they were Public Sans beside the theme's condensed ones. */
 .iwac-vis-eyebrow {
+    font-family: var(--font-condensed, "Fira Sans Condensed", "Public Sans", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif);
     font-size: var(--text-xs, 0.8125rem);
     text-transform: uppercase;
     letter-spacing: var(--tracking-wider, 0.08em);

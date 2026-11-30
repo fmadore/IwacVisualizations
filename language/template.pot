@@ -1547,7 +1547,7 @@ msgstr ""
 msgid "Item Set Dashboard"
 msgstr ""
 
-#: src/Site/ResourcePageBlockLayout/Visualizations.php:165 src/Site/ResourcePageBlockLayout/Visualizations.php:188 view/common/resource-page-block-layout/item-set-dashboard.phtml:37 view/common/resource-page-block-layout/visualizations/article.phtml:288
+#: src/Site/ResourcePageBlockLayout/Visualizations.php:165 src/Site/ResourcePageBlockLayout/Visualizations.php:188 view/common/resource-page-block-layout/item-set-dashboard.phtml:37 view/common/resource-page-block-layout/visualizations/article.phtml:297
 msgid "Loading dashboard"
 msgstr ""
 
@@ -1607,15 +1607,19 @@ msgstr ""
 msgid "Models disagree"
 msgstr ""
 
-#: view/common/resource-page-block-layout/visualizations/article.phtml:152
-msgid "AI sentiment"
+#: view/common/resource-page-block-layout/visualizations/article.phtml:157
+msgid "Sentiment"
 msgstr ""
 
-#: view/common/resource-page-block-layout/visualizations/article.phtml:155
+#: view/common/resource-page-block-layout/visualizations/article.phtml:159 view/common/resource-page-block-layout/visualizations/article.phtml:160
+msgid "AI-generated content — verify against the original source."
+msgstr ""
+
+#: view/common/resource-page-block-layout/visualizations/article.phtml:164
 msgid "AI assessments produced independently by %s. Polarity describes the tone towards Islam and Muslims; centrality describes their prominence in the article; subjectivity describes factual or opinion-based language. These ratings need checking against the text. Subjectivity is particularly uncertain, and agreement between models does not establish accuracy."
 msgstr ""
 
-#: view/common/resource-page-block-layout/visualizations/article.phtml:235
+#: view/common/resource-page-block-layout/visualizations/article.phtml:244
 msgid "Show reasoning"
 msgstr ""
 
@@ -1751,11 +1755,11 @@ msgstr ""
 msgid "Tip: embeds render in light mode by default; append %1$s for dark mode, or %2$s to override the accent colour."
 msgstr ""
 
-#: view/iwac-visualizations/embed/not-found.phtml:18 view/iwac-visualizations/embed/not-found.phtml:32
+#: view/iwac-visualizations/embed/not-found.phtml:26 view/iwac-visualizations/embed/not-found.phtml:43
 msgid "Visualisation not found"
 msgstr ""
 
-#: view/iwac-visualizations/embed/not-found.phtml:33
+#: view/iwac-visualizations/embed/not-found.phtml:44
 msgid "No embeddable visualisation matches this address."
 msgstr ""
 

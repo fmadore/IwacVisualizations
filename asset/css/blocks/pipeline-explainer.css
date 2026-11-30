@@ -69,16 +69,12 @@
     line-height: var(--line-height-relaxed, 1.7);
 }
 
+/*  The control itself is `.iwac-vis-btn` (size, border, hover, focus):
+ *  with only this class it was a default grey browser button on the embed
+ *  route, which renders without the theme (issue #58). */
 .iwac-vis-pipeline__replay {
     flex: none;
-    min-height: var(--size-control-sm, 2.25rem);
-    padding: 0 var(--space-3, 0.75rem);
     font-size: var(--text-xs, 0.8125rem);
-}
-
-.iwac-vis-pipeline__replay:focus-visible {
-    outline: var(--focus-outline, 2px solid #18298d);
-    outline-offset: 2px;
 }
 
 .iwac-vis-pipeline__routes {

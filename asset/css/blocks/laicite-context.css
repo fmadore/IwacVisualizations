@@ -83,28 +83,15 @@
 }
 
 /*  Machine-written text is marked the way the theme marks it on a record
- *  (`.property--ai`): rules, not a box — a 2px ink rule opens the block and
- *  the label is a quiet --ink-light eyebrow. No primary wash: the accent is
- *  for interaction, not for provenance. */
+ *  (`.property--ai`): the EU "AI GENERATED" mark beside a quiet --ink-light
+ *  label (`.iwac-vis-ai-mark`, iwac-core.css), between hairlines. No 2px
+ *  rule — the theme dropped its own from the AI row because a 2px rule
+ *  opens a section and this is not one — and no primary wash: the accent
+ *  is for interaction, not for provenance. */
 .iwac-vis-laicite-ai {
     margin-bottom: var(--space-4, 1rem);
     padding-block: var(--space-3, 0.75rem);
-    border-block-start: var(--accent-line-sm, 2px) solid var(--ink-strong, #05070c);
-    border-block-end: 1px solid var(--border, #ced1d6);
-}
-
-.iwac-vis-laicite-ai-head {
-    display: flex;
-    align-items: center;
-    gap: var(--space-2, 0.5rem);
-}
-
-/*  The sparkle. `-glyph`, not `-badge`: `.iwac-vis-laicite-ai-badge` is
- *  the archival dossier's quiet label (overview sheet), and sharing the
- *  class let this sheet, loaded last, restyle it. */
-.iwac-vis-laicite-ai-glyph {
-    display: inline-flex;
-    color: var(--ink-light, #3f4349);
+    border-block: 1px solid var(--border, #ced1d6);
 }
 
 .iwac-vis-laicite-ai-title {
