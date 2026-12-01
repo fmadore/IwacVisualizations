@@ -104,6 +104,33 @@
             // page needs none).
             if (!fixtureParams.get('nopages')) block.dataset.pages = JSON.stringify(pages);
         }
+        // The reference ledger the server appends when this view shows the
+        // references (AlbaniSermons::shows): every section, the section
+        // ticked, or the references chapter of a landing page. The markup
+        // is view/common/albani-references.phtml's.
+        (function () {
+            const sections = (fixtureParams.get('sections') || '').split(',').filter(Boolean);
+            const chapter = fixtureParams.get('albani.chapter');
+            const shown = !sections.length || sections.includes('references')
+                || (sections.includes('overview') && chapter === 'references');
+            if (!shown || fixtureParams.get('norefs')) return;
+            document.querySelector('.iwac-vis-albani').insertAdjacentHTML('beforeend', `
+    <section class="iwac-vis-albani__references" data-albani-references aria-labelledby="albani-1-references">
+        <h2 id="albani-1-references">Scientific references</h2>
+        <ol class="iwac-vis-albani__reflist">
+            <li class="iwac-vis-albani__ref">
+                <p class="iwac-vis-albani__ref-byline"><span class="iwac-vis-albani__ref-authors">Alexander Thurston</span><span class="iwac-vis-albani__ref-date">2016</span></p>
+                <p class="iwac-vis-albani__ref-title"><a href="/s/iwac/item/1">Salafism in Nigeria: Islam, Preaching, and Politics</a></p>
+                <p class="iwac-vis-albani__ref-publisher">Cambridge University Press</p>
+            </li>
+            <li class="iwac-vis-albani__ref">
+                <p class="iwac-vis-albani__ref-byline"><span class="iwac-vis-albani__ref-authors">Abdoulaye Sounaye</span><span class="iwac-vis-albani__ref-date">2021</span></p>
+                <p class="iwac-vis-albani__ref-title" lang="fr"><a href="/s/iwac/item/2">Révolution salafiste en Afrique de l'Ouest</a></p>
+                <p class="iwac-vis-albani__ref-publisher">Politique africaine</p>
+            </li>
+        </ol>
+    </section>`);
+        })();
     </script>
     <!-- ECharts from the test-only npm copy, then d3's UMD modules (they share one global, so d3-force comes
          last), then the bundles in Site\AssetPlan::bundles() order for

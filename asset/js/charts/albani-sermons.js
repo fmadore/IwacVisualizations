@@ -100,8 +100,35 @@
         { key: 'rhetoric', heading: 'albani_rhetoric_heading', intro: 'albani_rhetoric_intro', needs: [],
             build: function (s, b, store, fetch, ctx) { A.renderRhetoric(s, b, store, fetch, ctx); } },
         { key: 'method', heading: 'albani_method', intro: 'albani_method_lead', needs: [],
-            build: function (s, b) { A.renderMethod(s, b.metadata); } }
+            build: function (s, b) { A.renderMethod(s, b.metadata); } },
+        { key: 'references', heading: 'albani_references_heading', intro: 'albani_references_intro', needs: [],
+            build: function (s, b, store, fetch, ctx) { renderReferences(s, ctx); } }
     ];
+
+    /**
+     * The scholarship on Albani Zaria: the ledger the server rendered under
+     * the block (view/common/albani-references.phtml), whose list moves into
+     * this section; the server's own heading goes with its wrapper. Taken
+     * out of the block before render() empties it (`ctx.albaniReferences`).
+     * The embed route renders none, and a list whose items are all private
+     * is none: the section then points to the collection's references.
+     */
+    /** Whether any of these sections counts words: the reference list does not. */
+    function readsControls(sections) {
+        return sections.some(function (def) { return def.key !== 'references'; });
+    }
+
+    // A list, not a panel: nothing in it is embeddable on its own.
+    A.claimPanels('references', {});
+
+    function renderReferences(section, ctx) {
+        var list = ctx.albaniReferences && ctx.albaniReferences.querySelector('ol');
+        if (list) {
+            section.appendChild(list);
+            return;
+        }
+        section.appendChild(A.note(P.t('albani_references_none')));
+    }
 
     /** The section a single-panel embed needs, or null for the whole block. */
     function onlySection(ctx) {
@@ -139,7 +166,7 @@
 
 
     /**
-     * The landing page's chapters: the exhibition in six readings, each a
+     * The landing page's chapters: the exhibition in seven readings, each a
      * view of the same block at its own address (`?albani.chapter=themes`).
      * The landing page lists them as cards; a chapter shows its sections
      * alone, with a way back and previous/next links. No Omeka page has to
@@ -152,7 +179,8 @@
         { key: 'entities',   title: 'albani_chapter_entities',   sections: ['entities'] },
         { key: 'themes',     title: 'albani_chapter_themes',     sections: ['youth', 'politics', 'overlap'] },
         { key: 'rhetoric',   title: 'albani_chapter_rhetoric',   sections: ['rhetoric'] },
-        { key: 'method',     title: 'albani_chapter_method',     sections: ['method'] }
+        { key: 'method',     title: 'albani_chapter_method',     sections: ['method'] },
+        { key: 'references', title: 'albani_chapter_references', sections: ['references'] }
     ];
 
     /** The address parameter naming the open chapter. */
@@ -236,7 +264,8 @@
         entities: 'albani_lede_entities',
         themes: 'albani_lede_themes',
         rhetoric: 'albani_lede_rhetoric',
-        method: 'albani_lede_method'
+        method: 'albani_lede_method',
+        references: 'albani_lede_references'
     };
 
     /** The transcription status of a recording, as a class and a label. */
@@ -341,7 +370,7 @@
             }
             var more = link('iwac-vis-albani__card-more', P.t('albani_card_more'), chapterHref(chapter));
             // The title already names the chapter; this link repeats it for
-            // a screen reader rather than reading "Read the chapter" six times.
+            // a screen reader rather than reading "Read the chapter" seven times.
             more.setAttribute('aria-label', P.t('albani_card_more_label', { chapter: P.t(chapter.title) }));
             card.appendChild(more);
             list.appendChild(card);
@@ -646,6 +675,11 @@
         A.labelGlosses = store.get('glosses') !== 'off';
         store.subscribe(function () { A.labelGlosses = store.get('glosses') !== 'off'; }, { keys: ['glosses'] });
 
+        // The server-rendered reference ledger outlives the emptying below:
+        // the references section moves its list into place.
+        var refs = container.querySelector('[data-albani-references]');
+        if (refs) ctx.albaniReferences = refs.parentNode.removeChild(refs);
+
         container.innerHTML = '';
         var root = P.el('div', 'iwac-vis-albani__root');
         container.appendChild(root);
@@ -684,7 +718,7 @@
         header(root, metadata, store, {
             intro: local.indexOf('corpus') !== -1,
             toc: true,
-            controls: local.length > 0
+            controls: readsControls(shown)
         });
         shown.forEach(section);
 
@@ -742,7 +776,7 @@
         header(root, metadata, store, {
             intro: !view.chapter,
             toc: false,
-            controls: view.shown.length > 0
+            controls: readsControls(view.shown)
         });
         if (!view.chapter) {
             collectionGlance(root, metadata);

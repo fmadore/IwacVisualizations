@@ -3,7 +3,7 @@
 /* =================================================================== */
 /*                                                                       */
 /*  An exhibition: header (title, lead, provenance badges, summary      */
-/*  cards, transcript status, counting scope) → six sections, each a    */
+/*  cards, transcript status, counting scope) → the sections, each a    */
 /*  heading, a curatorial lead and its panels → a method note.          */
 /*                                                                       */
 /*  Depends on iwac-core.css for tokens, panel, summary cards, segmented */
@@ -1056,6 +1056,88 @@ a.iwac-vis-albani__ledger-name:hover {
 
 .iwac-vis-albani__ledger--names .iwac-vis-albani__ledger-count {
     font-size: var(--text-base, 1.0625rem);
+}
+
+/* =================================================================== */
+/*  The scientific references                                            */
+/* =================================================================== */
+
+/*  A bibliography in the ledger's rules: a dateline (authors · year),
+ *  the title in the serif, the journal or publisher under it. The server
+ *  renders it under the block (view/common/albani-references.phtml); the
+ *  references section moves the list in and drops the wrapper, whose
+ *  heading only a reader without scripting sees. */
+.iwac-vis-albani__references > h2 {
+    margin: 0 0 var(--space-4, 1rem);
+    font-size: var(--text-xl, 1.5rem);
+}
+
+.iwac-vis-albani__reflist {
+    max-width: var(--measure-base, 52.5rem);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.iwac-vis-albani__ref {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1, 0.25rem);
+    padding: var(--space-3, 0.75rem) 0;
+    border-bottom: 1px solid var(--border-light, #e2e5e8);
+}
+
+.iwac-vis-albani__ref:first-child {
+    border-top: 1px solid var(--border, #ced1d6);
+}
+
+.iwac-vis-albani__ref p {
+    margin: 0;
+}
+
+.iwac-vis-albani__ref-byline {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: var(--space-2, 0.5rem);
+    font-family: var(--font-condensed, "Fira Sans Condensed", "Public Sans", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif);
+    font-size: var(--text-xs, 0.8125rem);
+    font-weight: 600;
+    letter-spacing: var(--tracking-wide, 0.04em);
+    text-transform: uppercase;
+    color: var(--ink-light, #3f4349);
+}
+
+.iwac-vis-albani__ref-date {
+    font-variant-numeric: lining-nums;
+}
+
+.iwac-vis-albani__ref-authors + .iwac-vis-albani__ref-date::before {
+    content: "· ";
+}
+
+.iwac-vis-albani__ref-title {
+    font-family: var(--font-serif-text, "Source Serif 4", "Source Serif Pro", Georgia, "Times New Roman", serif);
+    font-size: var(--text-lg, 1.1875rem);
+    line-height: 1.35;
+    text-wrap: pretty;
+}
+
+.iwac-vis-albani__ref-title a {
+    color: var(--ink-strong, #05070c);
+    text-decoration: underline;
+    text-decoration-color: var(--border-strong, #aeb1b7);
+    text-underline-offset: 0.15em;
+}
+
+.iwac-vis-albani__ref-title a:hover {
+    color: var(--primary, #18298d);
+    text-decoration-color: currentColor;
+}
+
+.iwac-vis-albani__ref-publisher {
+    font-size: var(--text-sm, 0.9375rem);
+    font-style: italic;
+    color: var(--muted, #66696e);
 }
 
 @media (max-width: 767px) { /* < md */

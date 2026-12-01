@@ -1,0 +1,37 @@
+<?php
+/**
+ * The scholarship on Albani Zaria, as a ledger: author(s), year, linked
+ * title, journal or publisher. Rendered by the server under the Albani
+ * block, so it reads with scripting off; the block's `references` section
+ * moves the list (`[data-albani-references]`'s `<ol>`) under its own
+ * heading and drops this wrapper.
+ *
+ * @var \Laminas\View\Renderer\PhpRenderer $this
+ * @var array[] $references Timeline\Sources::referenceCards()
+ * @var string  $instance   unique per block, for the heading id
+ */
+$escape = $this->plugin('escapeHtml');
+$attr = $this->plugin('escapeHtmlAttr');
+$headingId = $instance . '-references';
+?>
+<section class="iwac-vis-albani__references" data-albani-references aria-labelledby="<?= $attr($headingId) ?>">
+    <h2 id="<?= $attr($headingId) ?>"><?= $escape($this->translate('Scientific references')) ?></h2>
+    <ol class="iwac-vis-albani__reflist">
+    <?php foreach ($references as $ref):
+        $lang = $ref['lang'] !== '' ? ' lang="' . $attr($ref['lang']) . '"' : '';
+    ?>
+        <li class="iwac-vis-albani__ref">
+            <?php if ($ref['creators'] || $ref['date'] !== ''): ?>
+            <p class="iwac-vis-albani__ref-byline">
+                <?php if ($ref['creators']): ?><span class="iwac-vis-albani__ref-authors"><?= $escape(implode('; ', $ref['creators'])) ?></span><?php endif; ?>
+                <?php if ($ref['date'] !== ''): ?><span class="iwac-vis-albani__ref-date"><?= $escape($ref['date']) ?></span><?php endif; ?>
+            </p>
+            <?php endif; ?>
+            <p class="iwac-vis-albani__ref-title"<?= $lang ?>><a href="<?= $attr($ref['url']) ?>"><?= $escape($ref['title']) ?></a></p>
+            <?php if ($ref['publisher'] !== ''): ?>
+            <p class="iwac-vis-albani__ref-publisher"><?= $escape($ref['publisher']) ?></p>
+            <?php endif; ?>
+        </li>
+    <?php endforeach; ?>
+    </ol>
+</section>

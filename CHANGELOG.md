@@ -15,6 +15,7 @@ link to the historical documents preserved in Git.
 
 ### Unreleased
 
+- **Albani Zaria sermons: a "Scientific references" chapter**, the seventh card on the landing page (and a section of the whole exhibition and of the Sections setting). The ledger lists the studies of Albani in IWAC (`AlbaniSermons::REFERENCES`): author, year, linked title, journal or publisher. The server renders it, so it reads without scripting and a private item drops out through the API; the block moves the list under its own heading. **The Pipeline Explainer now shows on the landing page only**: placed beside an Albani landing block, it renders nothing while a chapter is open (`?albani.chapter=…`).
 - **d3-force 3.0.1, d3-dispatch, d3-quadtree and d3-timer 3.0.2** (from 3.0.0 and 3.0.1), the first d3 releases since 2021 and maintenance-only: no API change, and the UMD `dist/*.min.js` builds the item-page networks load still attach to the shared `d3` global. New SRI hashes for the four jsDelivr files; the test devDependencies move with them, so the browser suite runs the same builds. Checked on a live article page with the new files swapped in: all four load under SRI and the article's network lays out as before, with no errors.
 
 ### v2.16.0 — MapLibre 6.20.0 (2026-12-01)

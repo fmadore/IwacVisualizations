@@ -80,6 +80,13 @@ class PipelineExplainer extends AbstractIwacBlockLayout implements ConfiguredEmb
     public function render(PhpRenderer $view, SitePageBlockRepresentation $block,
         $templateViewScript = null)
     {
+        // Beside an Albani landing block, the explainer belongs to the
+        // landing page itself: a chapter opened on the same page
+        // (`?albani.chapter=…`) reads without it.
+        $page = $block->page();
+        if (is_object($page) && AlbaniSermons::chapterOpenOn($page, AlbaniSermons::query($view))) {
+            return '';
+        }
         $content = PipelinePresets::content(
             (string) $block->dataValue('preset', ''),
             (string) $block->dataValue('heading_level', ''),

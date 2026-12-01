@@ -19,6 +19,9 @@
  * @var \Omeka\Api\Representation\SitePageBlockRepresentation|null $block
  * @var string[]|null $sections
  * @var array<int, array<string, mixed>>|null $pages
+ * @var array<int, array<string, mixed>>|null $references the reference
+ *   ledger's entries (AlbaniSermons::REFERENCES the reader may see), when
+ *   this view shows the references; none on the embed route
  */
 
 $data = [];
@@ -48,4 +51,10 @@ echo $this->partial('common/iwac-block-shell', [
     'embedSlug'  => 'albani-sermons',
     'loading'    => $this->translate('Loading the Albani Zaria sermons'),
     'data'       => $data,
+    // The scholarship, server-rendered so it reads without scripting; the
+    // references section moves its list into place.
+    'append'     => empty($references) ? '' : $this->partial('common/albani-references', [
+        'references' => $references,
+        'instance'   => 'albani-' . (isset($block) && $block ? $block->id() : 'embed'),
+    ]),
 ]);

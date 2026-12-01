@@ -32,7 +32,7 @@ function target(href) {
 async function ready(page, query = '') {
     await page.goto(`${FIXTURE}?eager=1${query}`);
     await expect(page.locator('.iwac-vis-albani__loading')).toHaveCount(0);
-    await expect(page.locator('.iwac-vis-albani__section')).toHaveCount(9);
+    await expect(page.locator('.iwac-vis-albani__section')).toHaveCount(10);
     await expect(page.locator('[data-iwac-section="politics"] .iwac-vis-kwic-row').first()).toBeVisible();
 }
 
@@ -41,7 +41,7 @@ test('every section renders from its own bundle, without a console problem', asy
     await ready(page);
     const sections = await page.locator('.iwac-vis-albani__section').evaluateAll(
         (els) => els.map((el) => el.getAttribute('data-iwac-section')));
-    expect(sections).toEqual(['corpus', 'vocabulary', 'entities', 'youth', 'politics', 'overlap', 'keyness', 'rhetoric', 'method']);
+    expect(sections).toEqual(['corpus', 'vocabulary', 'entities', 'youth', 'politics', 'overlap', 'keyness', 'rhetoric', 'method', 'references']);
     const fetched = await page.evaluate(() => window.__fetched.map((u) => u.split('/').pop()).sort());
     expect(fetched).toEqual([
         'collocates.json', 'concordance-politics.json', 'concordance-youth.json', 'entities.json', 'keyness.json',
@@ -132,6 +132,7 @@ test('the landing page sums up every chapter, with no other page to make', async
             sections: ['themes#albani-youth', 'themes#albani-politics', 'themes#albani-overlap'] },
         { title: 'Style and rhetoric', href: 'rhetoric', texts: true, sections: [] },
         { title: 'How this was made', href: 'method', texts: true, sections: [] },
+        { title: 'Scientific references', href: 'references', texts: true, sections: [] },
     ]);
     // Each card has its number, its sentence and a way in naming the chapter.
     await expect(page.locator('.iwac-vis-albani__card-number').first()).toHaveText('01');
@@ -178,7 +179,7 @@ test('the glance bars keep their fills in forced colours (issue #57)', async ({ 
 test('a chapter opens on the same page, alone, and leads to its neighbours and back', async ({ page }) => {
     const problems = watch(page);
     await page.goto(`${FIXTURE}?eager=1&sections=overview&nopages=1`);
-    await expect(page.locator('.iwac-vis-albani__card')).toHaveCount(6);
+    await expect(page.locator('.iwac-vis-albani__card')).toHaveCount(7);
     // Following a card keeps the reader's choices but never an old chapter.
     await page.evaluate(() => history.replaceState(null, '', location.href + '&albani.scope=monologue&albani.chapter=method'));
     await Promise.all([
@@ -216,7 +217,33 @@ test('a chapter opens on the same page, alone, and leads to its neighbours and b
     await expect(page.locator('.iwac-vis-albani__pager-link--prev')).toHaveCount(0);
     await expect(page.locator('.iwac-vis-albani__section')).toHaveCount(1);
     await page.goto(`${FIXTURE}?eager=1&sections=overview&nopages=1&albani.chapter=nonsense`);
-    await expect(page.locator('.iwac-vis-albani__card')).toHaveCount(6);
+    await expect(page.locator('.iwac-vis-albani__card')).toHaveCount(7);
+});
+
+test('the references chapter takes in the ledger the server rendered', async ({ page }) => {
+    const problems = watch(page);
+    await page.goto(`${FIXTURE}?eager=1&sections=overview&nopages=1&albani.chapter=references`);
+    await expect(page.locator('.iwac-vis-albani__loading')).toHaveCount(0);
+    const section = page.locator('[data-iwac-section="references"]');
+    await expect(section.locator('.iwac-vis-section-heading')).toHaveText('Scientific references');
+    // The list moved under the section's heading; the server's wrapper and
+    // its own heading are gone, so the heading is not said twice.
+    await expect(section.locator('.iwac-vis-albani__reflist > .iwac-vis-albani__ref')).toHaveCount(2);
+    await expect(page.locator('[data-albani-references]')).toHaveCount(0);
+    await expect(section.locator('.iwac-vis-albani__ref-title a').first()).toHaveAttribute('href', '/s/iwac/item/1');
+    await expect(section.locator('.iwac-vis-albani__ref-title').nth(1)).toHaveAttribute('lang', 'fr');
+    // Nothing here counts words, so no counting or translation switches.
+    await expect(page.locator('.iwac-vis-albani__scope')).toHaveCount(0);
+    // The last chapter: a previous one, no next.
+    expect(target(await page.locator('.iwac-vis-albani__pager-link--prev').getAttribute('href'))).toBe('method');
+    await expect(page.locator('.iwac-vis-albani__pager-link--next')).toHaveCount(0);
+    expect(problems).toEqual([]);
+
+    // No list from the server (the embed route, or every item private): a
+    // note, not an empty section.
+    await page.goto(`${FIXTURE}?eager=1&sections=overview&nopages=1&albani.chapter=references&norefs=1`);
+    await expect(page.locator('[data-iwac-section="references"] .iwac-vis-albani__note')).toBeVisible();
+    await expect(page.locator('.iwac-vis-albani__ref')).toHaveCount(0);
 });
 
 test('a link into a section of a chapter lands on it once drawn', async ({ page }) => {
@@ -371,7 +398,7 @@ test('one switch shows or hides the translations, and the address remembers it',
     await expect(page).toHaveURL(/albani\.glosses=off/);
     await expect.poll(async () => (await labels()).some((l) => l.includes(' · '))).toBe(false);
     // The contents link every section by a stable anchor.
-    await expect(page.locator('.iwac-vis-albani__toc-link')).toHaveCount(9);
+    await expect(page.locator('.iwac-vis-albani__toc-link')).toHaveCount(10);
     await expect(page.locator('.iwac-vis-albani__toc-link').first()).toHaveAttribute('href', '#albani-corpus');
     // Vocabulary frequency table glosses follow the same switch.
     const vocabGlosses = page.locator('[data-iwac-panel="albani-vocab-list"] .iwac-vis-albani__vocab-gloss');
@@ -653,7 +680,7 @@ test('a framed panel tells its host one height, the panel’s', async ({ page })
 test('a panel key no section claims frames the whole exhibition', async ({ page }) => {
     await page.goto(`${FIXTURE}?embed=albani-no-such-panel`);
     await expect(page.locator('body')).toHaveClass(/iwac-embed-ready/);
-    await expect(page.locator('.iwac-vis-albani__section')).toHaveCount(9);
+    await expect(page.locator('.iwac-vis-albani__section')).toHaveCount(10);
     await expect(page.locator('.iwac-vis-albani__header')).toBeVisible();
     await expect(page.locator('[data-iwac-panel-active]')).toHaveCount(0);
 });

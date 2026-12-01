@@ -333,6 +333,7 @@ IwacVisualizations/
 │   │   │   │   ├── article.phtml
 │   │   │   │   └── minimal-item.phtml
 │   │   │   └── item-set-dashboard.phtml
+│   │   ├── albani-references.phtml
 │   │   ├── iwac-assets.phtml            # Shared asset-loader partial — declare needs here
 │   │   ├── iwac-block-shell.phtml       # Shared block wrapper + loading scaffold
 │   │   ├── timeline-reading.phtml

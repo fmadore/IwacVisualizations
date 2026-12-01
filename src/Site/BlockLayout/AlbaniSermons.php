@@ -3,6 +3,8 @@ declare(strict_types=1);
 
 namespace IwacVisualizations\Site\BlockLayout;
 
+use IwacVisualizations\Site\Locale;
+use IwacVisualizations\Timeline\Sources;
 use Laminas\Form\Element\MultiCheckbox;
 use Laminas\View\Renderer\PhpRenderer;
 use Omeka\Api\Representation\SitePageBlockRepresentation;
@@ -24,7 +26,7 @@ use Omeka\Api\Representation\SiteRepresentation;
  * was made" link and the previous/next links at the foot use it, so an
  * editor only places blocks and never types a link. Ticking "Landing
  * page" (`overview`) needs no other page at all: the block holds the
- * whole exhibition as a summary and six chapters, one at a time. The embed
+ * whole exhibition as a summary and seven chapters, one at a time. The embed
  * route has no block and renders every section.
  */
 class AlbaniSermons extends AbstractIwacBlockLayout
@@ -46,6 +48,36 @@ class AlbaniSermons extends AbstractIwacBlockLayout
         'keyness'    => 'What sets a recording apart', // @translate
         'rhetoric'   => 'Style and rhetoric', // @translate
         'method'     => 'How this exhibition was made', // @translate
+        'references' => 'Scientific references', // @translate
+    ];
+
+    /**
+     * The landing page's chapters, by their address key
+     * (`?albani.chapter=<key>`). Must match `CHAPTERS` in
+     * asset/js/charts/albani-sermons.js (tests/php/run.php checks it): the
+     * server reads the key to render the reference list and to keep the
+     * Pipeline Explainer to the landing page itself.
+     */
+    const CHAPTERS = ['recordings', 'vocabulary', 'entities', 'themes', 'rhetoric', 'method', 'references'];
+
+    /**
+     * The scholarship on Albani Zaria the exhibition recommends: IWAC
+     * reference items, rendered as a ledger by the `references` section
+     * (newest last, by the item's own date). Read through the API, so a
+     * private or deleted item simply drops out. Like a timeline's
+     * `references` in config/timelines.json, edit the list here.
+     */
+    const REFERENCES = [
+        231105, // Thurston 2016, Salafism in Nigeria: the main study
+        231106, // Thurston 2015, "Nigeria's Mainstream Salafis between Boko Haram and the State"
+        231108, // Sounaye 2021, "Révolution salafiste en Afrique de l'Ouest"
+        230958, // Sounaye 2026, "Salafi Revolution in West Africa"
+        231100, // Thurston 2017, Boko Haram: The History of an African Jihadist Movement
+        231102, // Renne 2018, Veils, Turbans, and Islamic Reform in Northern Nigeria
+        231111, // Thurston 2020, "Sectarian Triangles"
+        231110, // Thurston 2021, "Salafism and Violence in the African Sahel and Northern Nigeria"
+        5345,   // Sounaye 2020, "Cross-Border Preaching between Northern Nigeria and Niger"
+        231103, // Ben Amara 2020, The Izala Movement in Nigeria
     ];
 
     /**
@@ -195,13 +227,112 @@ class AlbaniSermons extends AbstractIwacBlockLayout
         return self::pageMap($found);
     }
 
+    /**
+     * The chapter `?albani.chapter=` opens, or '' for none or an unknown
+     * key (the JS then shows the landing page too). PHP turns the dot of a
+     * query name into an underscore, so both spellings are read.
+     *
+     * @param array<string, mixed> $query the request's query parameters
+     */
+    public static function chapterIn(array $query): string
+    {
+        foreach (['albani.chapter', 'albani_chapter'] as $name) {
+            $key = $query[$name] ?? null;
+            if (is_string($key) && in_array($key, self::CHAPTERS, true)) {
+                return $key;
+            }
+        }
+        return '';
+    }
+
+    /**
+     * The request's query parameters, through Omeka's `params` view helper
+     * (none when a renderer lacks it, as tests/integration's does).
+     *
+     * @return array<string, mixed>
+     */
+    public static function query(PhpRenderer $view): array
+    {
+        try {
+            $params = $view->plugin('params');
+        } catch (\Throwable $e) {
+            return [];
+        }
+        return method_exists($params, 'fromQuery') ? (array) $params->fromQuery() : [];
+    }
+
+    /**
+     * Whether this block shows the one-section chapter `$key` (the
+     * references): every section when nothing is ticked, the ticked ones
+     * otherwise — and on a landing page, the chapter the address opens.
+     *
+     * @param string[] $sections what `sectionsOf()` returns
+     */
+    public static function shows(array $sections, string $key, string $chapter): bool
+    {
+        if ($sections === []) {
+            return true;
+        }
+        if (in_array($key, $sections, true)) {
+            return true;
+        }
+        // The references chapter holds the references section alone.
+        return in_array(self::OVERVIEW, $sections, true) && $chapter === $key;
+    }
+
+    /**
+     * Whether a page holds an Albani landing block with one of its chapters
+     * open: the page then reads as that chapter, and the Pipeline Explainer
+     * placed on it stays on the landing page itself.
+     *
+     * @param object $page the block's page (SitePageRepresentation)
+     * @param array<string, mixed> $query the request's query parameters
+     */
+    public static function chapterOpenOn(object $page, array $query): bool
+    {
+        if (self::chapterIn($query) === '' || !method_exists($page, 'blocks')) {
+            return false;
+        }
+        foreach ($page->blocks() as $other) {
+            if (in_array($other->layout(), self::LAYOUTS, true)
+                && in_array(self::OVERVIEW, self::sectionsOf($other), true)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     public function render(PhpRenderer $view, SitePageBlockRepresentation $block,
         $templateViewScript = null)
     {
+        $sections = self::sectionsOf($block);
+        $chapter = self::chapterIn(self::query($view));
         return $view->partial($templateViewScript ?: $this->templateViewScript(), [
-            'block'    => $block,
-            'sections' => self::sectionsOf($block),
-            'pages'    => $this->sitePages($view, $block),
+            'block'      => $block,
+            'sections'   => $sections,
+            'pages'      => $this->sitePages($view, $block),
+            'references' => self::shows($sections, 'references', $chapter)
+                ? $this->referenceCards($view)
+                : [],
         ]);
+    }
+
+    /**
+     * The `REFERENCES` items the reader may see, in the timeline's card
+     * shape (Timeline\Sources), for the ledger the template prints.
+     *
+     * @return array<int, array<string, mixed>>
+     */
+    private function referenceCards(PhpRenderer $view): array
+    {
+        $helpers = $view->getHelperPluginManager();
+        $language = $helpers->has('ResourceLanguage') ? $helpers->get('ResourceLanguage') : null;
+        try {
+            return Sources::referenceCards(['references' => self::REFERENCES], $view->api(),
+                Locale::language($helpers->get('siteSetting')('locale'), $helpers->get('setting')('locale')),
+                $language);
+        } catch (\Throwable $e) {
+            return [];
+        }
     }
 }

@@ -599,6 +599,46 @@ namespace {
         'albani: the landing page opens the exhibition');
     check(\IwacVisualizations\Site\BlockLayout\AlbaniSermons::LAYOUTS === ['iwac-albaniSermons', 'albaniSermons'],
         'albani: both stored layout names are matched (v2.7.0 matched only the alias)');
+    // The chapters the server reads from the address are the JS's, and the
+    // reference ledger and the Pipeline Explainer follow the open chapter.
+    $albani = \IwacVisualizations\Site\BlockLayout\AlbaniSermons::class;
+    preg_match_all("/\{ key: '([a-z]+)',\s+title: 'albani_chapter_/", $albaniJs, $albaniChapters);
+    check($albaniChapters[1] === $albani::CHAPTERS,
+        'AlbaniSermons::CHAPTERS and CHAPTERS in albani-sermons.js disagree: ' . implode(',', $albaniChapters[1]));
+    check($albani::chapterIn(['albani_chapter' => 'references']) === 'references'
+        && $albani::chapterIn(['albani.chapter' => 'themes']) === 'themes'
+        && $albani::chapterIn(['albani_chapter' => 'nope']) === ''
+        && $albani::chapterIn(['albani_chapter' => ['references']]) === ''
+        && $albani::chapterIn([]) === '',
+        'albani: the open chapter is a known key, under either spelling of the parameter');
+    check($albani::shows([], 'references', '') && $albani::shows(['method', 'references'], 'references', '')
+        && !$albani::shows(['method'], 'references', 'references')
+        && !$albani::shows(['overview'], 'references', '')
+        && !$albani::shows(['overview'], 'references', 'method')
+        && $albani::shows(['overview'], 'references', 'references'),
+        'albani: the references render with every section, when ticked, or in their chapter of a landing page');
+    $albaniPage = static function (array $blocks): object {
+        return new class ($blocks) {
+            public function __construct(private array $blocks) {}
+            public function blocks(): array { return $this->blocks; }
+        };
+    };
+    $albaniLayoutBlock = static function (string $layout, mixed $sections): object {
+        return new class ($layout, $sections) {
+            public function __construct(private string $layout, private mixed $sections) {}
+            public function layout(): string { return $this->layout; }
+            public function dataValue(string $key, mixed $default = null): mixed { return $key === 'sections' ? $this->sections : $default; }
+        };
+    };
+    $landingPage = $albaniPage([$albaniLayoutBlock('pipelineExplainer', []), $albaniLayoutBlock('iwac-albaniSermons', ['overview'])]);
+    check($albani::chapterOpenOn($landingPage, ['albani_chapter' => 'vocabulary'])
+        && !$albani::chapterOpenOn($landingPage, [])
+        && !$albani::chapterOpenOn($landingPage, ['albani_chapter' => 'nope'])
+        && !$albani::chapterOpenOn($albaniPage([$albaniLayoutBlock('iwac-albaniSermons', ['corpus'])]), ['albani_chapter' => 'vocabulary'])
+        && !$albani::chapterOpenOn($albaniPage([$albaniLayoutBlock('pipelineExplainer', [])]), ['albani_chapter' => 'vocabulary']),
+        'albani: a chapter is open only beside a landing block, under a known key');
+    check($albani::REFERENCES === array_values(array_unique(array_filter($albani::REFERENCES, 'is_int'))),
+        'albani: REFERENCES are distinct item ids');
     $albaniConfig = (string) file_get_contents($root . '/config/module.config.php');
     check(strpos($albaniConfig, "'albaniSermons' => Site\BlockLayout\AlbaniSermons::class") !== false
         && strpos($albaniConfig, "\$name = 'iwac-' . \$legacy;") !== false,
