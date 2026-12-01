@@ -23,6 +23,8 @@ link to the historical documents preserved in Git.
 - **Copy buttons say "Copied" only when the copy worked.** When the browser refused both ways of writing to the clipboard, the embed-code, "Copy link to this view", timeline-event and embed-gallery buttons still confirmed the copy, and pasting gave whatever the clipboard held before. They now open the browser's own prompt with the link or embed code selected, so it can be copied by hand (« La copie n’a pas fonctionné. Copiez vous-même le texte ci-dessous : »).
 - **Compare Newspapers cancels a stalled request.** When a corpus file did not answer in time, the panel gave up but the request kept running, still holding one of the browser's connections to the site. The timeout and a newer pick now both cancel the request itself.
 - **Data build: Lexical Metrics reads only the six columns it uses** instead of all 128 article columns, full texts and embeddings included, which takes most of the time and memory out of that step.
+- **"Pull latest data" names the missing file when a download is not found.** The error sent operators looking for `iwac-data.zip` on the `data` release, which only ever holds the `latest.json` pointer. It now says whether the pointer is missing or which release's archive or checksum is.
+- **README: installing from a release.** The installation guide still opened with "Not yet released"; it now explains installing and upgrading from the release zip, then pulling the data, ahead of the development setup.
 
 ### v2.17.0 — Albani references chapter (2026-12-01)
 

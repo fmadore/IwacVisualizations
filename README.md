@@ -339,7 +339,7 @@ the new archive format; unsigned or manifest-free archives are rejected.
 
 New data lives under `files/iwac-visualizations/generations/<manifest-sha256>/`.
 Page markup records its generation so subsequent sidecar requests use the same
-snapshot. Previous and recent generations remain available for at least 30 days;
+snapshot. The previous generation, and any that stopped serving within the last 30 days, remain available;
 the old legacy tree is preserved during migration. Very old open tabs should be
 reloaded after that retention window. Never delete `sync.lock` to clear a stuck
 job: use the explicit recovery checkbox in the admin screen, which checks the
@@ -351,7 +351,17 @@ same registry directly. Existing saved layout names remain supported as aliases.
 
 ## Installation
 
-Not yet released. For local development:
+From a release:
+
+1. Download `IwacVisualizations-<version>.zip` from the [latest release](https://github.com/fmadore/IwacVisualizations/releases/latest), and check it against the `.sha256` file beside it.
+2. Unzip it into your Omeka S `modules/` folder; it unpacks as `modules/IwacVisualizations/`. To upgrade, replace that folder with the new one.
+3. Activate (or, after an upgrade, upgrade) the module in **Admin → Modules**.
+4. Under **Admin → IWAC Visualizations**, run **Pull latest data** to install the precomputed data the blocks read. The archive comes from the repository's data releases, not from the module zip.
+5. Add the blocks to pages and resource templates as in step 5 below.
+
+The release zip carries the built bundles, stylesheets and compiled translations; it needs neither Node nor Python.
+
+For local development:
 
 1. Place this directory (or a clone of the repo) under your Omeka S `modules/` folder.
 2. If you plan to regenerate the minified JS bundles or the precomputed data:

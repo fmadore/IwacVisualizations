@@ -1089,6 +1089,14 @@ namespace {
         }
     }
 
+    // A 404 names what was missing: the pointer lives on `data`, the archive
+    // and its checksum on the immutable release.
+    $pointerHint = SyncData::notFoundHint(SyncData::RELEASE_BASE . 'data/latest.json');
+    check(strpos($pointerHint, 'latest.json pointer') !== false, 'a missing pointer is not named as the pointer');
+    $archiveHint = SyncData::notFoundHint(SyncData::releaseUrlForTag('data-build-123-1'));
+    check(strpos($archiveHint, 'data-build-123-1/iwac-data.zip') !== false, 'a missing archive is not named with its release');
+    check(strpos($archiveHint, '`data` release') === false, 'a missing archive still points at the `data` release');
+
     // The data contract: the generators write one number into manifest.json
     // and the module reads another; if they drift, every sync of the next
     // data release is refused (or, worse, a wrong one accepted).

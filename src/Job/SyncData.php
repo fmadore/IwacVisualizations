@@ -429,6 +429,24 @@ class SyncData extends AbstractJob
     }
 
     /**
+     * What a 404 means, by the file that was missing. The moving `data`
+     * release holds only the `latest.json` pointer; the archive and its
+     * checksum live on the immutable release the pointer (or the admin's
+     * tag) names. The message used to send operators looking for
+     * `iwac-data.zip` on the `data` release, where it never is.
+     */
+    public static function notFoundHint(string $url): string
+    {
+        if ($url === self::RELEASE_BASE . 'data/latest.json') {
+            return ' — the `data` release has no latest.json pointer. Run the regenerate-data'
+                . ' workflow to publish a build and its pointer, then retry.';
+        }
+        $file = substr($url, strlen(self::RELEASE_BASE));
+        return ' — ' . $file . ' was not found. Check that the release exists and carries'
+            . ' that file, or leave the tag blank to pull the build latest.json names.';
+    }
+
+    /**
      * The immutable `data-build-<run>-<attempt>` tag a `data/latest.json`
      * pointer names, or a RuntimeException for anything else — malformed
      * JSON, a missing key, or a tag outside the pattern the workflow writes.
@@ -576,10 +594,7 @@ class SyncData extends AbstractJob
             // than the cryptic "curl 22" that CURLOPT_FAILONERROR produces.
             if ($status >= 400) {
                 @unlink($dest);
-                $hint = $status === 404
-                    ? ' — release asset not found. Run the regenerate-data workflow to'
-                      . ' publish iwac-data.zip to the `data` release, then retry.'
-                    : '';
+                $hint = $status === 404 ? self::notFoundHint($url) : '';
                 throw new \RuntimeException('Download failed: HTTP ' . $status . $hint);
             }
             if ($ok === false || $errNo !== 0) {
