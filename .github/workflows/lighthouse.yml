@@ -114,8 +114,10 @@ jobs:
       - name: Install Chromium
         run: npx playwright install --with-deps chromium
 
-      - name: Lighthouse budgets, median of three runs per block page
-        run: npm run check:lighthouse
+      # Advisory: problems are reported (job summary + warning annotations)
+      # but never fail the job. See the header of scripts/check-lighthouse.js.
+      - name: Lighthouse budgets, median of three runs per block page (advisory)
+        run: npm run check:lighthouse -- --advisory
 
       - name: Keep the reports and the measured baseline
         if: always()

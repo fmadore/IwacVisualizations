@@ -321,10 +321,12 @@ Two things worth knowing before reading anything else:
 
 **Block pages carry Lighthouse budgets.** `npm run check:lighthouse` (the
 `Lighthouse budgets` workflow, on every push and pull request) loads each
-block's browser fixture three times in Lighthouse 13 and fails when the median
+block's browser fixture three times in Lighthouse 13 and reports when the median
 run ships more than 10% more script, stylesheet, image or font bytes or
 requests than `tests/lighthouse/baseline.json` records, loses any
-accessibility or best-practices points, or falls below its performance floor.
+accessibility or best-practices points, or falls below its performance floor. In CI the report is advisory — a table
+in the job summary and a warning per problem, never a failed check; run it
+locally without `--advisory` to have a breach fail.
 `npm run check:lighthouse -- --update` re-baselines a deliberate change; see
 [ARCHITECTURE.md](ARCHITECTURE.md#lighthouse-budgets) for what is measured,
 the tolerances and why SEO is left out.

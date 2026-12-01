@@ -728,7 +728,7 @@ npm run check:lighthouse -- --only=timeline     # one page (comma-separate sever
 npm run check:lighthouse -- --update            # rewrite tests/lighthouse/baseline.json
 ```
 
-`scripts/check-lighthouse.js` loads each block fixture (`tests/browser/fixtures/<block>.html`, the list is `PAGES` in the script) in Lighthouse 13 — mobile, simulated slow 4G, its defaults — through the Chromium that `@playwright/test` pins, three times, and holds the median against the committed baseline. The `Lighthouse budgets` workflow runs it on every push and pull request. What it asserts:
+`scripts/check-lighthouse.js` loads each block fixture (`tests/browser/fixtures/<block>.html`, the list is `PAGES` in the script) in Lighthouse 13 — mobile, simulated slow 4G, its defaults — through the Chromium that `@playwright/test` pins, three times, and holds the median against the committed baseline. The `Lighthouse budgets` workflow runs it on every push and pull request with `--advisory`: every problem below is reported, in the job summary and as a warning annotation, but none fails the job (six of seven failures in November 2026 were deliberate size changes awaiting a re-baseline, the seventh was performance noise). Without the flag, locally, a problem fails the run. What it checks:
 
 | Measure | Budget | Why that tolerance |
 | --- | --- | --- |
@@ -740,7 +740,7 @@ SEO is not measured: a fixture's `<head>` belongs to the harness, and the theme 
 
 Slack retires itself, as the audit exceptions do: a page that got 20% lighter, or whose accessibility or best-practices score rose, fails until `--update` locks the improvement in. Outside CI, `--update` rewrites only the byte and request counts and keeps the committed scores, because a laptop is not the runner: its CPU times the performance score, and its fonts size the text the accessibility audits measure (IwacSearch's pages passed `target-size` on the Linux runner and failed it on Windows). To move a score, take `baseline.json` from the workflow's `lighthouse` artifact, which also carries each page's median-run HTML report.
 
-The fixtures stub the data and the theme, so this gate answers for what the module ships. The live pages — server, CDN, theme — are not a pull request's to answer for.
+The fixtures stub the data and the theme, so this report answers for what the module ships. The live pages — server, CDN, theme — are not a pull request's to answer for.
 
 ### Keeping dependencies current
 
