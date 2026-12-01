@@ -13,6 +13,10 @@ for how it is put together, and the [consolidated roadmap](https://github.com/fm
 for current maintenance status and decisions. Audit references in older entries
 link to the historical documents preserved in Git.
 
+### Unreleased
+
+- **d3-force 3.0.1, d3-dispatch, d3-quadtree and d3-timer 3.0.2** (from 3.0.0 and 3.0.1), the first d3 releases since 2021 and maintenance-only: no API change, and the UMD `dist/*.min.js` builds the item-page networks load still attach to the shared `d3` global. New SRI hashes for the four jsDelivr files; the test devDependencies move with them, so the browser suite runs the same builds. Checked on a live article page with the new files swapped in: all four load under SRI and the article's network lays out as before, with no errors.
+
 ### v2.16.0 — MapLibre 6.20.0 (2026-12-01)
 
 - **MapLibre GL 6.20.0** (from 6.16.0). The jsDelivr entry file carries a new SRI hash; the stylesheet and the `maplibre-gl-shared.mjs` chunk are byte-identical to 6.16.0's (the chunk has been an empty file since 6.16.0, its code inlined into the entry). Checked on the live site with 6.20.0 swapped in: the Places and Collection Overview maps render in light and dark mode, load every MapLibre file under SRI, open their popups, and log no errors. IwacSearch still pins 6.16.0, so until it moves too a visitor downloads MapLibre once per module.
