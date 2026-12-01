@@ -13,6 +13,10 @@ for how it is put together, and the [consolidated roadmap](https://github.com/fm
 for current maintenance status and decisions. Audit references in older entries
 link to the historical documents preserved in Git.
 
+### Unreleased
+
+- **The data build refuses a subset whose visibility it cannot read.** If a dataset subset arrives without `item_is_public` or `private_fields`, the publication run now stops before any generator runs, naming the subset and the missing column. Until now such a subset was passed through unfiltered with a warning, and its privacy evidence came out empty, so an upstream schema change could have carried private values into a published data archive. No published archive was affected.
+
 ### v2.17.0 — Albani references chapter (2026-12-01)
 
 - **Albani Zaria sermons: a "Scientific references" chapter**, the seventh card on the landing page (and a section of the whole exhibition and of the Sections setting). The ledger lists the studies of Albani in IWAC (`AlbaniSermons::REFERENCES`): author, year, linked title, journal or publisher. The server renders it, so it reads without scripting and a private item drops out through the API; the block moves the list under its own heading. **The Pipeline Explainer now shows on the landing page only**: placed beside an Albani landing block, it renders nothing while a chapter is open (`?albani.chapter=…`).

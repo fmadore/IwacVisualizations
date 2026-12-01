@@ -120,6 +120,24 @@ def module_name(name: str) -> str:
     return f"generate_{name}"
 
 
+def require_visibility_columns(subset: str, frame) -> None:
+    """Refuse to publish a subset whose visibility cannot be determined.
+
+    The loader returns a frame without ``item_is_public`` / ``private_fields``
+    unfiltered, with a warning (old subsets and test fixtures carry neither).
+    For a publication run that would mean empty privacy evidence over rows
+    nobody classified, so an upstream schema change could carry private
+    values into a public archive. Either column missing stops the build here,
+    before any generator runs.
+    """
+    missing = [c for c in iwac_utils.VISIBILITY_COLUMNS if c not in frame.columns]
+    if missing:
+        raise RuntimeError(
+            f"Subset '{subset}' has no {', '.join(missing)}: what may be published "
+            "cannot be determined, so the build stops before any generator runs."
+        )
+
+
 def privacy_evidence() -> dict:
     """What the public projection withholds, for validate_data's manifest pass.
 
@@ -133,6 +151,7 @@ def privacy_evidence() -> dict:
     for subset in iwac_utils.SUBSETS:
         frame = iwac_utils.load_dataset_safe(
             subset, columns=["o:id", *iwac_utils.VISIBILITY_COLUMNS], required=True, raw=True)
+        require_visibility_columns(subset, frame)
         named = set()
         if "private_fields" in frame:
             for cell in frame["private_fields"]:

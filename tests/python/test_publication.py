@@ -128,3 +128,21 @@ class PublicationTests(unittest.TestCase):
                                          'sources': {}, 'revisions': {}, 'configuration': {}}))
             with self.assertRaisesRegex(ValueError, 'missing='):
                 validation.write_manifest(directory, proof)
+
+    def test_publication_requires_both_visibility_columns(self):
+        """A subset that lost either visibility column must stop the build:
+        the loader passes such a frame through unfiltered, and the privacy
+        evidence would then be empty over rows nobody classified."""
+        import pandas as pd
+        import run_all
+        full = {'o:id': ['1'], 'item_is_public': [True], 'private_fields': [None]}
+        for absent in iwac_utils.VISIBILITY_COLUMNS:
+            frame = pd.DataFrame({k: v for k, v in full.items() if k != absent})
+            with self.subTest(absent=absent), \
+                    patch.object(iwac_utils, 'load_dataset_safe', return_value=frame):
+                with self.assertRaisesRegex(RuntimeError, rf"'{iwac_utils.SUBSETS[0]}' has no {absent}"):
+                    run_all.privacy_evidence()
+        both = pd.DataFrame({'o:id': ['1']})
+        with patch.object(iwac_utils, 'load_dataset_safe', return_value=both):
+            with self.assertRaisesRegex(RuntimeError, 'item_is_public, private_fields'):
+                run_all.privacy_evidence()
