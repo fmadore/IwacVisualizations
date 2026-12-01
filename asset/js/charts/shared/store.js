@@ -416,11 +416,16 @@
                     btn.classList.remove('iwac-vis-copy-link--copied');
                 }, 1800);
             };
+            // "Link copied" only when it was: a refused write hands the
+            // reader the link to copy themselves.
+            var failed = function () {
+                if (ns.embed && ns.embed.offerManualCopy) ns.embed.offerManualCopy(text);
+            };
             var copy = ns.embed && ns.embed.copyToClipboard;
             if (copy) {
-                copy(text).then(done, done);
+                copy(text).then(done, failed);
             } else if (navigator.clipboard && navigator.clipboard.writeText) {
-                navigator.clipboard.writeText(text).then(done, done);
+                navigator.clipboard.writeText(text).then(done, failed);
             }
         });
         return btn;

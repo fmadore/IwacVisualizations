@@ -76,6 +76,26 @@
     /** Client-side twin of generate_term_trends.py::shard_key. NFD puts
      *  the base letter first, so the accent-folded initial is simply the
      *  first char of the decomposition — no combining-mark stripping. */
+    /**
+     * The picker's suggestions for an accent-folded query: prefix matches
+     * first, then substring matches, each most-frequent-first (the index is
+     * frequency-sorted). The scan stops once `limit` prefixes are found,
+     * never on substring matches: it used to stop at 3 × `limit` matches of
+     * either kind, so `aire` — 55 frequent words contain it — never reached
+     * `aire` itself, its only prefix match.
+     */
+    function matchTerms(terms, foldedTerms, query, limit) {
+        var prefix = [];
+        var infix = [];
+        for (var i = 0; i < terms.length && prefix.length < limit; i++) {
+            var pos = foldedTerms[i].indexOf(query);
+            if (pos === 0) prefix.push(terms[i]);
+            else if (pos > 0 && infix.length < limit) infix.push(terms[i]);
+        }
+        return prefix.concat(infix).slice(0, limit);
+    }
+    ns.termTrends = { matchTerms: matchTerms };
+
     function shardKey(term) {
         if (!term) return '0';
         var c = term.charAt(0).normalize('NFD').charAt(0).toLowerCase();
@@ -152,18 +172,7 @@
                         return P.foldAccents(pair[0]);
                     });
                 }
-                // Prefix matches first, then substring matches; the index
-                // is frequency-sorted so both groups come out
-                // most-frequent-first.
-                var prefix = [];
-                var infix = [];
-                for (var i = 0; i < terms.length
-                        && prefix.length + infix.length < SUGGESTION_LIMIT * 3; i++) {
-                    var pos = foldedTerms[i].indexOf(query);
-                    if (pos === 0) prefix.push(terms[i]);
-                    else if (pos > 0) infix.push(terms[i]);
-                }
-                return prefix.concat(infix).slice(0, SUGGESTION_LIMIT)
+                return matchTerms(terms, foldedTerms, query, SUGGESTION_LIMIT)
                     .map(function (pair) {
                         return {
                             label: pair[0],

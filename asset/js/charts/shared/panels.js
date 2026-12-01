@@ -280,8 +280,22 @@
         // holding one of the browser's per-origin slots while the rest of the
         // page is still loading. `settled` makes the promise answer once, so a
         // late resolution after the timeout is dropped.
+        //
+        // `fetch` always gets this controller's signal. A caller's own signal
+        // (Compare Newspapers cancels a superseded pick) is forwarded to it,
+        // never handed to `fetch` in its place: that used to leave the timer
+        // aborting a controller no request listened to.
         var controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
-        if (controller && !init.signal) init.signal = controller.signal;
+        if (controller) {
+            var external = init.signal;
+            if (external) {
+                if (external.aborted) controller.abort();
+                else if (external.addEventListener) {
+                    external.addEventListener('abort', function () { controller.abort(); }, { once: true });
+                }
+            }
+            init.signal = controller.signal;
+        }
         return new Promise(function (resolve, reject) {
             var settled = false;
             var timer = setTimeout(function () {

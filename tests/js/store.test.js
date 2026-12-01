@@ -333,3 +333,18 @@ test('the copy-link button copies the current href and reports it', async () => 
     assert.equal(btn.textContent, 'Link copied');
     assert.equal(btn.icon, 'check');
 });
+
+test('a refused copy offers the link by hand and never says "Link copied"', async () => {
+    const { P, win } = load();
+    const offered = [];
+    win.IWACVis.embed = {
+        copyToClipboard: () => Promise.reject(new Error('denied')),
+        offerManualCopy: (text) => offered.push(text),
+    };
+    const btn = P.buildCopyLinkButton({ href: 'https://x.test/p?v=1' });
+    btn.onclick();
+    await tick();
+    assert.equal(btn.textContent, 'Copy link to this view');
+    assert.equal(btn.icon, 'link');
+    assert.deepEqual(offered, ['https://x.test/p?v=1']);
+});

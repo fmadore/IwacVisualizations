@@ -322,6 +322,7 @@
             'Copied!': 'Copi\u00e9\u00a0!',
             'Copy link to this view': 'Copier le lien vers cette vue',
             'Link copied': 'Lien copi\u00e9',
+            'Copying did not work. Copy the text below yourself:': 'La copie n\u2019a pas fonctionn\u00e9. Copiez vous-m\u00eame le texte ci-dessous\u00a0:',
             'View as table': 'Afficher en tableau',
             'Hide table': 'Masquer le tableau',
             'Download CSV': 'T\u00e9l\u00e9charger en CSV',

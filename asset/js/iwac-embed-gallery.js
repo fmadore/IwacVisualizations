@@ -32,11 +32,12 @@
 
         function wireCopy(btn, getText) {
             btn.addEventListener('click', function () {
-                E.copyToClipboard(getText()).then(function () {
+                var text = getText();
+                E.copyToClipboard(text).then(function () {
                     btn.textContent = doneLabel;
                     btn.classList.add('copied');
                     setTimeout(function () { btn.textContent = copyLabel; btn.classList.remove('copied'); }, 1600);
-                });
+                }, function () { E.offerManualCopy(text); });
             });
         }
 

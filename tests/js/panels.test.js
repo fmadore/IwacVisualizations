@@ -43,6 +43,7 @@ function loadPanels(options = {}) {
         fetch: options.fetch || (() => Promise.reject(new Error('unexpected fetch'))),
         setTimeout,
         clearTimeout,
+        AbortController: options.AbortController,
         window: {
             IWACVis: {
                 assetVersion: options.assetVersion || '',
@@ -174,6 +175,33 @@ test('fetchJSON is bounded by default and rejects a request that never answers',
     });
     P.FETCH_TIMEOUT_MS = 20;
     await assert.rejects(P.fetchJSON('/files/never.json'), /timed out after 20 ms/);
+});
+
+test('fetchJSON aborts the request fetch received, with or without a caller signal', async () => {
+    const seen = [];
+    const { P } = loadPanels({
+        AbortController,
+        fetch: (url, options) => { seen.push(options.signal); return new Promise(() => {}); },
+    });
+    P.FETCH_TIMEOUT_MS = 20;
+
+    // Timeout, caller signal present (Compare Newspapers' corpus picker).
+    const caller = new AbortController();
+    await assert.rejects(P.fetchJSON('/files/a.json', { signal: caller.signal }), /timed out after 20 ms/);
+    assert.equal(seen[0].aborted, true, 'the timeout aborted the signal fetch was given');
+    assert.equal(caller.signal.aborted, false, "the caller's own signal is left alone");
+
+    // Caller cancellation reaches the request too.
+    const superseded = new AbortController();
+    P.fetchJSON('/files/b.json', { signal: superseded.signal, timeoutMs: 50 }).catch(() => {});
+    superseded.abort();
+    assert.equal(seen[1].aborted, true, "the caller's abort reached the request");
+
+    // An already-aborted caller signal aborts at once.
+    const gone = new AbortController();
+    gone.abort();
+    P.fetchJSON('/files/c.json', { signal: gone.signal, timeoutMs: 50 }).catch(() => {});
+    assert.equal(seen[2].aborted, true);
 });
 
 test('fetchJSON timeoutMs: 0 opts out of the bound', async () => {

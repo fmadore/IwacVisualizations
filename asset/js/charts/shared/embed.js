@@ -153,17 +153,39 @@
         ta.style.left = '-9999px';
         document.body.appendChild(ta);
         ta.select();
-        try { document.execCommand('copy'); } catch (e) { /* best-effort */ }
+        var ok;
+        try { ok = document.execCommand('copy') === true; } catch (e) { ok = false; }
         document.body.removeChild(ta);
+        return ok;
     }
 
-    /** Copy text; resolves whether via the async clipboard API or the fallback. */
+    /**
+     * Copy text. Resolves only when the text reached the clipboard, through
+     * the async clipboard API or the execCommand fallback; rejects when both
+     * refused. It used to resolve either way, so a control said "Copied"
+     * and the reader pasted whatever the clipboard held before.
+     */
     E.copyToClipboard = function (text) {
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-            return navigator.clipboard.writeText(text)['catch'](function () { fallbackCopy(text); });
+        function viaFallback() {
+            return fallbackCopy(text) ? undefined : Promise.reject(new Error('Clipboard write refused'));
         }
-        fallbackCopy(text);
-        return Promise.resolve();
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            return navigator.clipboard.writeText(text).then(undefined, viaFallback);
+        }
+        // Synchronously, inside the click: execCommand needs the gesture.
+        return Promise.resolve(viaFallback());
+    };
+
+    /**
+     * When copying failed: hand the reader the text to copy themselves, in
+     * the browser's own prompt, with the text already selected. A sandboxed
+     * frame without `allow-modals` ignores the prompt, which still beats
+     * claiming a copy that did not happen.
+     */
+    E.offerManualCopy = function (text) {
+        try {
+            window.prompt(t('Copying did not work. Copy the text below yourself:'), text);
+        } catch (e) { /* no dialogs here */ }
     };
 
     /** Translate shim — iwac-i18n may be absent on the bare gallery page. */
@@ -239,7 +261,8 @@
             e.preventDefault();
             e.stopPropagation();
             var src = typeof opts.src === 'function' ? opts.src() : opts.src;
-            E.copyToClipboard(E.snippet(src, opts.snippetTitle || opts.title, opts.height))
+            var snippet = E.snippet(src, opts.snippetTitle || opts.title, opts.height);
+            E.copyToClipboard(snippet)
                 .then(function () {
                     btn.classList.add('iwac-vis-embed-btn--copied');
                     renderBtn(btn, 'check', labelTxt ? t('Copied!') : '');
@@ -248,7 +271,7 @@
                         btn.classList.remove('iwac-vis-embed-btn--copied');
                         renderBtn(btn, 'code', labelTxt);
                     }, 1600);
-                });
+                }, function () { E.offerManualCopy(snippet); });
         });
         return btn;
     };

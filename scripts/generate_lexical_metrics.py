@@ -138,7 +138,12 @@ def build_lexical_metrics(
     logger = logging.getLogger(__name__)
     logger.info("Loading IWAC articles subset from %s", repo_id)
 
-    df = load_dataset_safe(SUBSET, repo_id=repo_id, token=token)
+    # Six of the subset's ~128 columns: the three groupings and the metric
+    # sources. The loader adds the visibility columns itself. Without the
+    # projection every row became a 128-key dict, OCR and embeddings included.
+    columns = ["pub_date", "country", "newspaper",
+               *(column for column, _decimals in METRICS.values())]
+    df = load_dataset_safe(SUBSET, repo_id=repo_id, token=token, columns=columns)
     if df is None or df.empty:
         raise RuntimeError("Failed to load articles subset — aborting")
 

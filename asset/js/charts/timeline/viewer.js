@@ -209,8 +209,9 @@
                     copyLink.classList.remove('is-copied');
                 }, 1800);
             };
-            // embed.js (shared core) falls back to execCommand off HTTPS.
-            ns.embed.copyToClipboard(url).then(done, done);
+            // embed.js (shared core) falls back to execCommand off HTTPS, and
+            // rejects when both refuse: then the reader copies it by hand.
+            ns.embed.copyToClipboard(url).then(done, function () { ns.embed.offerManualCopy(url); });
         }
 
         function followHash() {
