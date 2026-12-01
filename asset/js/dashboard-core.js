@@ -392,6 +392,51 @@
     }
 
     /**
+     * Close every open chart tooltip when the page scrolls or a touch lands
+     * outside the chart that owns it.
+     *
+     * The theme appends tooltips to <body> (`appendTo: 'body'`, iwac-theme.js)
+     * and ECharts hides one only on its own chart's `globalout` — a mouse
+     * leaving the canvas. A finger never leaves: a tap on a phone opened the
+     * tooltip and it stayed, floating over whatever scrolled under it (the
+     * newspaper card over the world map on the overview page) until the
+     * reader tapped inside that same chart again. One listener pair for the
+     * page; a scroll burst hides each chart's tooltip once, at its start, so a
+     * long fling dispatches nothing per frame.
+     */
+    function hideChartTips(except) {
+        for (var i = 0; i < ns._charts.length; i++) {
+            var entry = ns._charts[i];
+            if (!entry || entry.kind !== 'echarts' || !entry.instance) continue;
+            if (except && entry.el && entry.el.contains(except)) continue;
+            try {
+                if (!entry.instance.isDisposed()) entry.instance.dispatchAction({ type: 'hideTip' });
+            } catch (e) { /* an instance torn down mid-loop */ }
+        }
+    }
+    ns.hideChartTips = hideChartTips;
+
+    (function bindTooltipDismissal() {
+        if (typeof window === 'undefined' || typeof document === 'undefined') return;
+        var scrolling = false;
+        var settle = debounce(function () { scrolling = false; }, 200);
+        // Capture: a scroll inside a scrolling panel does not bubble.
+        window.addEventListener('scroll', function () {
+            if (!scrolling) {
+                scrolling = true;
+                hideChartTips(null);
+            }
+            settle();
+        }, { capture: true, passive: true });
+        // `pointerdown` for touch and pen only: a mouse is already handled by
+        // ECharts' `globalout`, and a click elsewhere must not race it.
+        document.addEventListener('pointerdown', function (event) {
+            if (event.pointerType === 'mouse') return;
+            hideChartTips(event.target);
+        }, { capture: true, passive: true });
+    })();
+
+    /**
      * Create an ECharts instance with the current IWAC theme applied.
      * Returns the ECharts instance. Caller is responsible for setOption().
      * Not normally called directly — prefer `ns.registerChart()`.
