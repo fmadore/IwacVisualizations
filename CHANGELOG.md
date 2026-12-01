@@ -13,7 +13,7 @@ for how it is put together, and the [consolidated roadmap](https://github.com/fm
 for current maintenance status and decisions. Audit references in older entries
 link to the historical documents preserved in Git.
 
-### Unreleased
+### v2.17.1 — audit fixes: privacy preflight, collaboration counts, data retention, release tags (2026-12-01)
 
 - **The data build refuses a subset whose visibility it cannot read.** If a dataset subset arrives without `item_is_public` or `private_fields`, the publication run now stops before any generator runs, naming the subset and the missing column. Until now such a subset was passed through unfiltered with a warning, and its privacy evidence came out empty, so an upstream schema change could have carried private values into a published data archive. No published archive was affected.
 - **References overview: the collaboration graph counts each reference once.** A person who is both an author and the editor of one reference was credited with two references, and a pair who are co-authors and author/editor on the same reference with two shared references. On the current bibliography that inflated 19 of the 224 people shown and 8 of the 471 links, and so their circle size, rank and tooltip figure. Each reference now counts once per person and once per pair, and a pair linked in both roles is still drawn as "both". The corrected figures appear after the next data build.
