@@ -13,6 +13,11 @@ for how it is put together, and the [consolidated roadmap](https://github.com/fm
 for current maintenance status and decisions. Audit references in older entries
 link to the historical documents preserved in Git.
 
+### Unreleased
+
+- **Chart tooltips close when you scroll or tap elsewhere on a phone.** A tap on a chart opened its tooltip and nothing but another tap inside that same chart closed it, so the box stayed on screen and floated over the content scrolled beneath it (on the overview page, a newspaper's card covered the world map). Scrolling the page, or touching anywhere outside the chart, now closes it. Mouse hover is unchanged.
+- **The Lighthouse check no longer fails pull requests.** It still runs on every push and pull request and posts its table, with a warning for each page over a size budget or below its score floor, but the check stays green. Most of its failures were deliberate changes waiting for a re-baseline, and the rest were run-to-run noise in the performance score. `npm run check:lighthouse` without `--advisory` still fails locally.
+
 ### v2.17.1 — audit fixes: privacy preflight, collaboration counts, data retention, release tags (2026-12-01)
 
 - **The data build refuses a subset whose visibility it cannot read.** If a dataset subset arrives without `item_is_public` or `private_fields`, the publication run now stops before any generator runs, naming the subset and the missing column. Until now such a subset was passed through unfiltered with a warning, and its privacy evidence came out empty, so an upstream schema change could have carried private values into a published data archive. No published archive was affected.

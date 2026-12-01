@@ -5,6 +5,14 @@
  *     node scripts/check-lighthouse.js              # measure, compare, fail on a breach
  *     node scripts/check-lighthouse.js --update     # measure, then rewrite the baseline
  *     node scripts/check-lighthouse.js --only=albani-sermons,timeline --runs=5
+ *     node scripts/check-lighthouse.js --advisory   # report problems, exit 0 (CI)
+ *
+ * CI runs it with --advisory: the table goes to the job summary and every
+ * problem becomes a warning annotation, but the job never fails. Seven of 30
+ * runs failed in November 2026 — six on a size budget that a deliberate change
+ * had moved and that needed a re-baseline, one on the performance score's
+ * run-to-run noise — and a red check on every such PR cost more than it
+ * caught. Run it locally without the flag to have a breach fail.
  *
  * Every block fixture in PAGES is loaded by Lighthouse (mobile, simulated slow
  * 4G — its defaults) through the Chromium @playwright/test pins, RUNS times,
@@ -107,9 +115,10 @@ const BYTES_STALE = 0.80;
 const PERFORMANCE_MARGIN = 0.05;
 
 function parseArgs(argv) {
-    const args = { update: false, runs: 3, only: null };
+    const args = { update: false, advisory: false, runs: 3, only: null };
     for (const arg of argv) {
         if (arg === '--update') args.update = true;
+        else if (arg === '--advisory') args.advisory = true;
         else if (arg.startsWith('--runs=')) args.runs = Number(arg.slice(7));
         else if (arg.startsWith('--only=')) args.only = arg.slice(7).split(',').filter(Boolean);
         else throw new Error(`unknown argument: ${arg}`);
@@ -324,10 +333,18 @@ async function main() {
             `|${head.map(() => ' --- ').join('|')}|`,
             ...pages.map((page) => `| ${page} | ${CATEGORIES.map((id) => measured[page][id]).join(' | ')} | ${BYTE_TYPES.map((t) => kb(measured[page][t])).join(' | ')} | ${measured[page].requests} |`),
         ];
-        const verdict = problems.length ? `**${problems.length} budget problem(s):**\n\n${problems.map((p) => `- ${p}`).join('\n')}` : 'Every page within budget.';
+        const verdict = problems.length ? `**${problems.length} budget problem(s)${args.advisory ? ' (advisory — the job does not fail)' : ''}:**\n\n${problems.map((p) => `- ${p}`).join('\n')}` : 'Every page within budget.';
         appendFileSync(process.env.GITHUB_STEP_SUMMARY, `## Lighthouse (median of ${args.runs})\n\n${table.join('\n')}\n\n${verdict}\n`);
     }
 
+    if (problems.length && args.advisory) {
+        for (const problem of problems) {
+            if (process.env.GITHUB_ACTIONS) console.log(`::warning title=Lighthouse budget::${problem}`);
+            else console.log(`  ! ${problem}`);
+        }
+        console.log(`⚠ lighthouse: ${problems.length} budget problem(s) over ${pages.length} page(s) — advisory, not failing`);
+        return 0;
+    }
     if (problems.length) {
         printFailure(
             `lighthouse: ${problems.length} budget problem(s) over ${pages.length} page(s)`,
