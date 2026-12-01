@@ -1573,6 +1573,28 @@ class ReferencesNetworkTests(unittest.TestCase):
         self.assertEqual(out["edges"], [])
 
 
+    def test_one_reference_counts_once_per_person_and_pair(self) -> None:
+        # Alpha is both an author and the editor: one reference for Alpha,
+        # one shared reference for Alpha–Beta, and the edge is still "both".
+        out = generate_references_overview.compute_author_collaborations(
+            self.rows([{"author": "Alpha|Beta", "editor": "Alpha", "o:id": 1, "title": "T"}]),
+            min_degree=1)
+        self.assertEqual({n["id"]: n["value"] for n in out["nodes"]}, {"Alpha": 1, "Beta": 1})
+        self.assertEqual(out["edges"], [
+            {"source": "Alpha", "target": "Beta", "weight": 1, "type": "both"}])
+
+    def test_pair_weight_sums_references_across_roles(self) -> None:
+        records = [
+            {"author": "A|B", "o:id": 1, "title": "T1"},
+            {"author": "A", "editor": "B", "o:id": 2, "title": "T2"},
+        ]
+        out = generate_references_overview.compute_author_collaborations(
+            self.rows(records), min_degree=1)
+        self.assertEqual(out["edges"], [
+            {"source": "A", "target": "B", "weight": 2, "type": "both"}])
+        self.assertEqual({n["id"]: n["value"] for n in out["nodes"]}, {"A": 2, "B": 2})
+
+
 class ReferencesPanelDataTests(unittest.TestCase):
     """The references overview's period, venue and author aggregates."""
 

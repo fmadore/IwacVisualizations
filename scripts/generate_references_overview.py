@@ -1265,16 +1265,17 @@ def compute_author_collaborations(
         authors = clean_values(parse_pipe_separated(row.get("author")))
         editors = clean_values(parse_pipe_separated(row.get("editor")))
 
-        for a in authors:
-            node_records[a] += 1
-        for e in editors:
-            node_records[e] += 1
+        # One reference counts once per person and once per pair: a person
+        # who is both author and editor of a row, or a pair who are both
+        # co-authors and author/editor on it, would otherwise be counted
+        # twice, and the chart sizes, ranks and labels by these counts.
+        for person in set(authors) | set(editors):
+            node_records[person] += 1
 
+        row_types: Dict[Tuple[str, str], set] = defaultdict(set)
         # Co-author pairs (i < j to keep edges undirected).
         for a, b in combinations(sorted(set(authors)), 2):
-            key = (a, b)
-            edge_weights[key] += 1
-            edge_types[key].add("coauthor")
+            row_types[(a, b)].add("coauthor")
 
         # Author-editor pairs — every author × every editor on the same row.
         # Skip self-loops where the same person is both author and editor.
@@ -1282,9 +1283,11 @@ def compute_author_collaborations(
             for e in set(editors):
                 if a == e:
                     continue
-                key = tuple(sorted((a, e)))
-                edge_weights[key] += 1
-                edge_types[key].add("author_editor")
+                row_types[tuple(sorted((a, e)))].add("author_editor")
+
+        for key, types in row_types.items():
+            edge_weights[key] += 1
+            edge_types[key] |= types
 
     # Degree-based pruning — drop low-connectivity nodes after edges are
     # built so we don't accidentally orphan their collaborators.
