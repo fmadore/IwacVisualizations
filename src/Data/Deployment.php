@@ -216,7 +216,31 @@ class Deployment
         }
     }
 
-    /** Retain old readers for at least 30 days and always retain the previous generation. */
+    /**
+     * Stamp a generation that has just stopped serving pages with the time it
+     * stopped, so prune()'s 30 days run from its retirement.
+     *
+     * A generation's directory mtime is set when it is published (promote()
+     * touches it), so a generation that served for 40 days looked 40 days
+     * expired the moment it was replaced: the switch kept it as the
+     * "previous" generation, and the next pull, seconds later, deleted it
+     * under any tab still lazy-loading its chart data.
+     */
+    public function retire(string $generation, int $now): void
+    {
+        if (!self::isGeneration($generation)) {
+            return;
+        }
+        $directory = $this->live . '/generations/' . $generation;
+        if (is_dir($directory) && !is_link($directory)) {
+            @touch($directory, $now);
+        }
+    }
+
+    /**
+     * Retain old readers for at least 30 days after they stopped serving
+     * (retire() stamps that time) and always retain the previous generation.
+     */
     public function prune(array $keep, int $now): void
     {
         foreach (glob($this->live . '/generations/*', GLOB_ONLYDIR) ?: [] as $directory) {

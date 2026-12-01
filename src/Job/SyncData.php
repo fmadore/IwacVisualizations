@@ -286,6 +286,12 @@ class SyncData extends AbstractJob
                 'bytes' => $bytes,
                 'tag'   => $tag,
             ]);
+            // The outgoing generation stops serving now: retention counts
+            // from here, not from when it was published.
+            $outgoing = (string) ($previous['generation'] ?? '');
+            if ($outgoing !== '' && $outgoing !== $generation) {
+                $deployment->retire($outgoing, time());
+            }
 
             // 7. Refresh the root collection-overview.json the IWAC theme's
             // homepage banner reads — a cross-repo contract, see

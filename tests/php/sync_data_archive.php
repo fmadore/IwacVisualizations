@@ -746,6 +746,23 @@ check(is_dir($generationRoot . $previous) && is_dir($generationRoot . $recent), 
 file_put_contents($generationRoot . $first . '/collection-overview.json', '{"tampered":true}');
 check(syncRun($s['job']) !== '', 'repeat import accepted corrupted immutable data');
 
+// Retention runs from when a generation stopped serving, not from when it was
+// published: A served for 40 days, B replaced it, and a second pull of B
+// seconds later must not delete A under a tab opened just before the switch.
+$s = syncScenario('retire', ['collection-overview.json' => '{"generation":"A"}']);
+$syncRoots[] = $s['root'];
+check(syncRun($s['job']) === '', 'retire: importing A failed');
+$dirA = syncGenerationDir($s);
+touch($dirA, time() - 40 * 86400);
+syncMakeZip($s['fixture'], ['collection-overview.json' => '{"generation":"B"}'], true, true);
+check(syncRun($s['job']) === '', 'retire: switching to B failed');
+check(syncGenerationDir($s) !== $dirA, 'retire: B did not replace A');
+check(syncRun($s['job']) === '', 'retire: pulling B again failed');
+check(is_dir($dirA), 'a generation retired seconds ago was deleted as if it had expired');
+check(is_dir($dirA) && filemtime($dirA) >= time() - 60, 'the outgoing generation was not stamped with its retirement time');
+(new Deployment($s['liveDir']))->prune([], time() + 31 * 86400);
+check(!is_dir($dirA), 'a generation retired over 30 days ago survived retention');
+
 // The root snapshot is published after activation, so its failure must not
 // undo or fail the sync: the generation is live, only the banner is stale.
 class RefusingSnapshotDeployment extends Deployment
