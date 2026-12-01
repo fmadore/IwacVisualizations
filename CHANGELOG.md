@@ -13,6 +13,11 @@ for how it is put together, and the [consolidated roadmap](https://github.com/fm
 for current maintenance status and decisions. Audit references in older entries
 link to the historical documents preserved in Git.
 
+### v2.15.2 — scrollbars clear of the text, cross-spawn advisory (2026-12-01)
+
+- **Scrollbars no longer cover the text.** On every map, a popup long enough to scroll drew its scrollbar over the ends of the article titles, and the Entity Networks co-occurrence list and the entity search results sat a few pixels from theirs. They now keep 0.75rem clear on that side. (This is v2.15.1's fix; that version was never published, because its release gate refused the advisory below.)
+- **Security: build tooling.** ESLint's `cross-spawn` goes from 7.0.6 to 7.1.2, clearing GHSA-ghv9-86vm-4v8m (command injection on Windows when spawning batch files). It is a development dependency and is not in the release zip.
+
 ### v2.15.1 — scrollbars clear of the text (2026-12-01)
 
 - **Scrollbars no longer cover the text.** On every map, a popup long enough to scroll drew its scrollbar over the ends of the article titles, and the Entity Networks co-occurrence list and the entity search results sat a few pixels from theirs. They now keep 0.75rem clear on that side.
