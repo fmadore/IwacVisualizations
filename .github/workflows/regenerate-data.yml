@@ -278,11 +278,14 @@ jobs:
               exit 1
             fi
           fi
-          gh release create "$RUN_TAG" iwac-data.zip iwac-data.zip.sha256 \
+          # --target: the tag must name the commit that generated the data.
+          # Without it gh tags the default branch's head at publish time,
+          # which a push during the build has moved past the generator code.
+          gh release create "$RUN_TAG" iwac-data.zip iwac-data.zip.sha256 --target "$GITHUB_SHA" \
             --title "Precomputed data $RUN_TAG" --notes "Generated from $GITHUB_SHA" --latest=false
           # A versioned override is immutable too: existing tags fail, never clobber.
           if [ -n "$REQUESTED_TAG" ]; then
-            gh release create "$REQUESTED_TAG" iwac-data.zip iwac-data.zip.sha256 \
+            gh release create "$REQUESTED_TAG" iwac-data.zip iwac-data.zip.sha256 --target "$GITHUB_SHA" \
               --title "Precomputed data $REQUESTED_TAG" --notes "Generated from $GITHUB_SHA" --latest=false
           else
             gh release view data >/dev/null 2>&1 || gh release create data \
