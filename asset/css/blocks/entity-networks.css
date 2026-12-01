@@ -146,7 +146,9 @@
 .iwac-vis-networks-details__list {
     list-style: none;
     margin: 0;
-    padding: 0;
+    /*  Room for the scrollbar: an overlay one is drawn over the content,
+     *  and the counts are right-aligned against this edge. */
+    padding: 0 var(--space-3, 0.75rem) 0 0;
     display: flex;
     flex-direction: column;
     gap: 0.15rem;

@@ -13,6 +13,10 @@ for how it is put together, and the [consolidated roadmap](https://github.com/fm
 for current maintenance status and decisions. Audit references in older entries
 link to the historical documents preserved in Git.
 
+### v2.15.1 — scrollbars clear of the text (2026-12-01)
+
+- **Scrollbars no longer cover the text.** On every map, a popup long enough to scroll drew its scrollbar over the ends of the article titles, and the Entity Networks co-occurrence list and the entity search results sat a few pixels from theirs. They now keep 0.75rem clear on that side.
+
 ### v2.15.0 — one AI mark, condensed datelines, embed fixes, lighter boundary maps (2026-11-30)
 
 - **One AI mark, the theme's.** AI-written content in the module now carries the EU “AI GENERATED” mark the IWAC theme puts beside an AI value on a record, inked in the secondary ink so it suits light and dark. It replaces four treatments of the module's own: On This Day's sparkle, the Laïcité sentiment notice's sparkle and 2px rule, and the Laïcité document list's grey box. The article page's sentiment panel, which had no mark at all under the theme's marked AI summary, now carries it too. Since the mark says AI, the labels beside it no longer do: “Summary”, “Description” and “Sentiment” (« Résumé », « Description », « Sentiment ») instead of “AI-generated summary”, “AI sentiment” and the like. Screen readers hear the mark as “AI-generated content — verify against the original source.” (issue #58).

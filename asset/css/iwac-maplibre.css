@@ -199,6 +199,13 @@
      *  text. */
     scrollbar-width: thin;
     scrollbar-color: var(--border-strong, #aeb1b7) transparent;
+    /*  The scrollbar is drawn inside this box, against its right edge, and
+     *  the popup content's 2.5rem right padding sits OUTSIDE it (it keeps
+     *  the text clear of the close button). With no padding of its own an
+     *  overlay scrollbar ran over the ends of the titles. border-box keeps
+     *  the width caps below exact. */
+    box-sizing: border-box;
+    padding-inline-end: var(--space-3, 0.75rem);
 }
 
 @container iwac-map (min-width: 0px) {

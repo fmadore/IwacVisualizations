@@ -3415,7 +3415,9 @@ select.iwac-vis-control:hover {
     flex-direction: column;
     gap: 0.1rem;
     max-height: 18rem;
-    padding: var(--space-1, 0.25rem);
+    /*  The wider end leaves room for the scrollbar: an overlay one is drawn
+     *  over the content, and the counts are right-aligned against it. */
+    padding: var(--space-1, 0.25rem) var(--space-3, 0.75rem) var(--space-1, 0.25rem) var(--space-1, 0.25rem);
     overflow-y: auto;
     /*  Stop the scroll chaining to the page behind (C2). Inside an embed
      *  that page is the HOST's, so reaching the end of a list used to
