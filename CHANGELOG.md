@@ -13,6 +13,11 @@ for how it is put together, and the [consolidated roadmap](https://github.com/fm
 for current maintenance status and decisions. Audit references in older entries
 link to the historical documents preserved in Git.
 
+### Unreleased
+
+- **MapLibre GL 6.20.0** (from 6.16.0). The jsDelivr entry file carries a new SRI hash; the stylesheet and the `maplibre-gl-shared.mjs` chunk are byte-identical to 6.16.0's (the chunk has been an empty file since 6.16.0, its code inlined into the entry). Checked on the live site with 6.20.0 swapped in: the Places and Collection Overview maps render in light and dark mode, load every MapLibre file under SRI, open their popups, and log no errors. IwacSearch still pins 6.16.0, so until it moves too a visitor downloads MapLibre once per module.
+- **Lighthouse baseline re-measured.** v2.15.0's AI mark and condensed-face styles took the Albani page's stylesheet and the article page's image weight past their budgets, so the Lighthouse workflow failed from that release on. The byte and request counts are rewritten for all eleven pages; the scores are unchanged.
+
 ### v2.15.2 — scrollbars clear of the text, cross-spawn advisory (2026-12-01)
 
 - **Scrollbars no longer cover the text.** On every map, a popup long enough to scroll drew its scrollbar over the ends of the article titles, and the Entity Networks co-occurrence list and the entity search results sat a few pixels from theirs. They now keep 0.75rem clear on that side. (This is v2.15.1's fix; that version was never published, because its release gate refused the advisory below.)
