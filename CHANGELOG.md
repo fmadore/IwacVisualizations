@@ -13,6 +13,10 @@ for how it is put together, and the [consolidated roadmap](https://github.com/fm
 for current maintenance status and decisions. Audit references in older entries
 link to the historical documents preserved in Git.
 
+### Unreleased — development tooling advisories cleared
+
+- **Two high advisories in the development tooling are cleared.** `minimatch` moves to 11.0.10 (the `overrides` floor rises with it; GHSA-cf2h-pxjq-68xw, quadratic compile time for long wildcard patterns), and both copies of `ws` under Lighthouse move within range, to 8.23.1 and 7.5.14 (GHSA-37g9-w4hg-h9qr, memory exhaustion through automatic pong replies). Neither ships in the module. The theme contract (`tokens.json`) follows theme 2.40.2.
+
 ### v2.17.2 — chart tooltips close on scroll and touch, advisory Lighthouse (2026-12-01)
 
 - **Chart tooltips close when you scroll or tap elsewhere on a phone.** A tap on a chart opened its tooltip and nothing but another tap inside that same chart closed it, so the box stayed on screen and floated over the content scrolled beneath it (on the overview page, a newspaper's card covered the world map). Scrolling the page, or touching anywhere outside the chart, now closes it. Mouse hover is unchanged.
