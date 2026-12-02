@@ -13,7 +13,7 @@ for how it is put together, and the [consolidated roadmap](https://github.com/fm
 for current maintenance status and decisions. Audit references in older entries
 link to the historical documents preserved in Git.
 
-### Unreleased — development tooling advisories cleared
+### v2.17.3 — development tooling advisories cleared (2026-12-02)
 
 - **Two high advisories in the development tooling are cleared.** `minimatch` moves to 11.0.10 (the `overrides` floor rises with it; GHSA-cf2h-pxjq-68xw, quadratic compile time for long wildcard patterns), and both copies of `ws` under Lighthouse move within range, to 8.23.1 and 7.5.14 (GHSA-37g9-w4hg-h9qr, memory exhaustion through automatic pong replies). Neither ships in the module. The theme contract (`tokens.json`) follows theme 2.40.2.
 
