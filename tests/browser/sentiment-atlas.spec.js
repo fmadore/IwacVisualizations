@@ -622,3 +622,21 @@ test('the dissent caption names no fixed five-model split', async ({ page }) => 
     await expect(desc).not.toContainText('names no dissenter');
     await expect(desc).toContainText('One model rated fewer articles');
 });
+
+test('the keyword panel names every bar, at a phone width too', async ({ page }) => {
+    // 25 bars used to share a fixed-height host, so ECharts' 'auto' interval
+    // drew a name beside one bar in two or three (live, 2026-12-02).
+    for (const width of [1280, 360]) {
+        await page.setViewportSize({ width, height: 900 });
+        await ready(page, '?sentiment.category=polarity_very_negative');
+        const seen = await page.evaluate(() => {
+            const el = document.querySelector('[data-iwac-panel="extremes"] .iwac-vis-chart');
+            const chart = window.echarts.getInstanceByDom(el);
+            const axis = chart.getModel().getComponent('yAxis').axis;
+            return { rows: axis.scale.count(), labels: axis.getViewLabels().length, height: el.clientHeight };
+        });
+        expect(seen.rows).toBeGreaterThan(0);
+        expect(seen.labels).toBe(seen.rows);
+        expect(seen.height).toBeGreaterThanOrEqual(22 * seen.rows);
+    }
+});

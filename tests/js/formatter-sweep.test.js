@@ -192,7 +192,7 @@ test('every shared builder\'s tooltips escape a hostile label', () => {
 // Public chartOptions functions that return something other than a chart
 // option: tooltip pieces (itemTooltip has its own test), palettes, sizes and
 // the word-cloud layout primitives.
-const NOT_BUILDERS = ['centralityPalette', 'foldTopicTail', 'ganttHeight', 'itemTooltip', 'maskThinPoints', 'polarityCssVars', 'polarityPalette', 'readableInks',
+const NOT_BUILDERS = ['barRowsHeight', 'centralityPalette', 'foldTopicTail', 'ganttHeight', 'itemTooltip', 'maskThinPoints', 'polarityCssVars', 'polarityPalette', 'readableInks',
     'sortedAxisTooltip', 'subjectivityPalette', 'tooltipDot', 'typeColors', 'wordcloudInks', 'wordcloudLayout'];
 
 test('a new shared builder cannot skip the sweep', () => {
@@ -210,4 +210,16 @@ test('the sweep notices a raw label', () => {
     const [[, formatter, trigger]] = tooltipFormatters(option);
     const html = formatter((trigger === 'axis' ? axisParams(option) : itemParams(option))[0]);
     assert.ok(html.includes(RAW));
+});
+
+test('labelEveryRow names every bar, and barRowsHeight gives each row room', () => {
+    // The sentiment atlas's keyword panel drew 25 bars in a fixed-height host,
+    // and ECharts' 'auto' interval left most of them without a name.
+    const C = load();
+    const base = (o) => o.baseOption || o;
+    const rows = Array.from({ length: 25 }, (_, i) => ({ name: 'k' + i, count: 25 - i }));
+    assert.equal(base(C.horizontalBar(rows, { labelEveryRow: true })).yAxis.axisLabel.interval, 0);
+    assert.equal(base(C.horizontalBar(rows)).yAxis.axisLabel.interval, undefined);
+    assert.ok(C.barRowsHeight(25) >= 22 * 25);
+    assert.equal(C.barRowsHeight(3), 320);
 });

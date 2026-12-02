@@ -421,18 +421,26 @@
      * model. ``pairs`` come in as [[keyword, count], …] (Counter.most_common
      * output); horizontalBar wants {name, count} objects.
      */
-    function buildExtremes(data, modelKey, category, type) {
+    function extremesPairs(data, modelKey, category, type) {
         var model = data.models[modelKey] || {};
         var bucket = (model.extremes || {})[category] || {};
-        var pairs = bucket[type] || [];
-        var entries = pairs.map(function (p) { return { name: p[0], count: p[1] }; });
+        return bucket[type] || [];
+    }
+
+    function buildExtremes(data, modelKey, category, type) {
+        var entries = extremesPairs(data, modelKey, category, type)
+            .map(function (p) { return { name: p[0], count: p[1] }; });
         if (entries.length === 0) {
             return { series: [] };
         }
+        // Every keyword is named: an unlabelled bar is a count of nothing
+        // the reader can identify. The host grows with the rows instead
+        // (renderExtremes → C.barRowsHeight).
         return C.horizontalBar(entries, {
             nameKey: 'name',
             valueKey: 'count',
-            filterUnknown: false
+            filterUnknown: false,
+            labelEveryRow: true
         });
     }
 
@@ -874,7 +882,15 @@
         updateSpearman();
 
         function renderExtremes() {
-            repaint(h.extremesPanel.chart,
+            var host = h.extremesPanel.chart;
+            var rows = extremesPairs(data, state.model, state.exCategory, state.exType).length;
+            var height = C.barRowsHeight(rows) + 'px';
+            if (host.style.height !== height) {
+                host.style.height = height;
+                var live = ns.getLiveChart ? ns.getLiveChart(host) : null;
+                if (live) live.resize();
+            }
+            repaint(host,
                 buildExtremes(data, state.model, state.exCategory, state.exType));
             var bucket = ((data.models[state.model] || {}).extremes || {})[state.exCategory] || {};
             h.extremesNote.textContent = P.t('sentiment.extremes_n', {

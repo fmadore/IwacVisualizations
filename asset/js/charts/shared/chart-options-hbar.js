@@ -104,6 +104,8 @@
      *   category labels (C._truncate), for names whose ends both matter.
      * @param {boolean} [opts.clickable=false] Pointer cursor on the bars.
      * @param {Object} [opts.grid] Overrides merged into the grid.
+     * @param {boolean} [opts.labelEveryRow=false] Name every bar instead of
+     *   letting ECharts thin the labels; size the host with C.barRowsHeight.
      */
     C.horizontalBar = function (entries, opts) {
         opts = opts || {};
@@ -130,6 +132,11 @@
             Object.keys(opts.grid).forEach(function (key) { gridOpts[key] = opts.grid[key]; });
         }
         var axisLabel = { width: 180, overflow: 'truncate' };
+        // `interval: 0` labels EVERY bar. ECharts' default ('auto') drops
+        // labels it thinks would collide, so a panel too short for its rows
+        // showed one name per two or three bars and left the rest unnamed.
+        // Pass it only with a host sized to the row count (C.barRowsHeight).
+        if (opts.labelEveryRow) axisLabel.interval = 0;
         if (opts.maxLabelLength) {
             axisLabel.width = 220;
             axisLabel.formatter = function (v) { return C._truncate(v, opts.maxLabelLength); };
@@ -187,6 +194,15 @@
         return R && R.withMedia
             ? R.withMedia(base, R.labelMedia({ smWidth: 110 }), R.gridMedia)
             : base;
+    };
+
+    /**
+     * Pixel height a horizontal bar chart needs to give each of `rows` bars
+     * a readable, labelled row (22px — the dot-plot ranking's row), plus
+     * room for the value axis. Never below `min` (default 320).
+     */
+    C.barRowsHeight = function (rows, min) {
+        return Math.max(min || 320, 22 * (rows || 0) + 50);
     };
 
     /* ----------------------------------------------------------------- */

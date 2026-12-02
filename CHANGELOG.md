@@ -13,6 +13,10 @@ for how it is put together, and the [consolidated roadmap](https://github.com/fm
 for current maintenance status and decisions. Audit references in older entries
 link to the historical documents preserved in Git.
 
+### v2.17.4 — every keyword named in the sentiment atlas (2026-12-02)
+
+- **The sentiment atlas's "Keywords in articles with high or low ratings" panel now names every bar.** It drew 25 bars in a fixed-height chart, so the chart library dropped every label it judged would collide and most keywords appeared as an unnamed bar with a count. The panel now grows with the number of keywords (22px a row, about 600px for 25) and labels each one, at phone widths too. The shared horizontal bar chart gains the option (`labelEveryRow`) and a height helper (`C.barRowsHeight`) for any other ranking that needs it.
+
 ### v2.17.3 — development tooling advisories cleared (2026-12-02)
 
 - **Two high advisories in the development tooling are cleared.** `minimatch` moves to 11.0.10 (the `overrides` floor rises with it; GHSA-cf2h-pxjq-68xw, quadratic compile time for long wildcard patterns), and both copies of `ws` under Lighthouse move within range, to 8.23.1 and 7.5.14 (GHSA-37g9-w4hg-h9qr, memory exhaustion through automatic pong replies). Neither ships in the module. The theme contract (`tokens.json`) follows theme 2.40.2.
