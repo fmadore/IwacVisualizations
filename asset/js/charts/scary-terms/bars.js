@@ -60,6 +60,8 @@
      * @param {boolean}             [cfg.race]      Enable realtimeSort
      * @param {number}              [cfg.visibleBars] Rows shown in race mode
      * @param {number}              [cfg.tickMs]    Frame interval, for the timings
+     * @param {number}              [cfg.labelMax]  Largest value a later frame
+     *   will label; sizes the value-label gutter for the whole race
      */
     /**
      * `[[term, count], ...]` → the series items, carrying each term's stable
@@ -107,8 +109,16 @@
             xAxis.max = 'dataMax';
         }
 
+        // Room for the widest value label past its bar (see C._valueLabelGutter).
+        // A race merges later frames into this option, so it names the
+        // largest figure it will reach (cfg.labelMax).
+        var labelTexts = values.map(function (v) {
+            return v.value == null ? '' : fmt(v.value);
+        });
+        if (cfg.labelMax != null) labelTexts.push(fmt(cfg.labelMax));
+        var right = Math.max(56, C._valueLabelGutter(labelTexts));
         var base = {
-            grid: C._grid({ left: 8, right: 56, top: 8, bottom: 8 }),
+            grid: C._grid({ left: 8, right: right, top: 8, bottom: 8 }),
             tooltip: {
                 trigger: 'item',
                 formatter: function (p) {
@@ -158,7 +168,7 @@
         }
 
         return R && R.withMedia
-            ? R.withMedia(base, R.labelMedia({ smWidth: 120, smFontSize: 11 }), R.gridMedia)
+            ? R.withMedia(base, R.labelMedia({ smWidth: 120, smFontSize: 11 }), R.barGridMedia(right))
             : base;
     };
 })();

@@ -287,3 +287,28 @@ for (const width of [360, 900, 1800]) {
         expect(rect.bottom - rect.top).toBeGreaterThan(230);
     });
 }
+
+// A bar's value label sits past the end of the bar, outside the room
+// `containLabel` reserves, so the grid's right gutter has to hold the widest
+// one. A fixed 24px (12px on phones, from R.gridMedia) printed the longest
+// country's "9 656" as "9 6" on the collection overview.
+const NNBSP = String.fromCharCode(0x202F); // the locale's digit-group space
+for (const width of [360, 520, 900]) {
+    test(`at ${width}px every bar's value label stays on the canvas`, async ({ page }) => {
+        await page.setViewportSize({ width, height: 800 });
+        await page.goto('/tests/browser/fixtures/chart-layout.html');
+        await page.evaluate(() => window.drawChart('country', 0));
+        const { labels, canvasRight } = await page.evaluate(() => ({
+            labels: window.chartLayout().labels,
+            canvasRight: document.querySelector('#host svg').getBoundingClientRect().right
+        }));
+        for (const figure of ['9' + NNBSP + '656', '4' + NNBSP + '807', '45']) {
+            const label = labels.find((l) => l.text === figure);
+            expect(label, `the label ${figure} is drawn`).toBeTruthy();
+            expect(label.x + label.width, `${figure} ends inside the canvas`).toBeLessThanOrEqual(canvasRight);
+        }
+        // The value axis' last tick, centred on the grid's right edge, too.
+        const ticks = labels.filter((l) => /^\d[\d\s]*$/.test(l.text));
+        for (const tick of ticks) expect(tick.x + tick.width).toBeLessThanOrEqual(canvasRight);
+    });
+}

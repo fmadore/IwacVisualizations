@@ -102,6 +102,46 @@
         return result;
     };
 
+    /**
+     * Right-hand grid gutter, in px, that holds an outside-bar value label
+     * (`label.position: 'right'`) for the widest of `texts`.
+     *
+     * `containLabel` reserves room for AXIS labels only; a series label past
+     * the end of the longest bar is drawn beyond the grid, and the canvas
+     * clips it. A fixed 24px gutter (12px on phones) cut "9 656" to "9 6".
+     * Measured in the series label face (body font, CHART_FONT), plus
+     * ECharts' 5px label distance, the 2px halo on both sides and a margin.
+     *
+     * @param {Array<string>} texts  The labels as they will be printed.
+     * @param {number} [fontSize]    Defaults to ns.CHART_FONT.
+     * @returns {number}
+     */
+    var _gutterContext = null;
+    C._valueLabelGutter = function (texts, fontSize) {
+        var size = fontSize || ns.CHART_FONT || 13;
+        var tokens = (ns.getChartTokens && ns.getChartTokens()) || {};
+        var widest = 0;
+        (texts || []).forEach(function (text) {
+            var s = text == null ? '' : String(text);
+            var w = 0;
+            try {
+                if (_gutterContext === null) {
+                    var canvas = typeof document !== 'undefined' && document.createElement
+                        ? document.createElement('canvas') : null;
+                    _gutterContext = (canvas && canvas.getContext && canvas.getContext('2d')) || false;
+                }
+                if (_gutterContext) {
+                    _gutterContext.font = size + 'px ' + (tokens.fontFamily || 'sans-serif');
+                    w = _gutterContext.measureText(s).width;
+                }
+            } catch (e) { w = 0; }
+            // No canvas (jsdom): a digit is ~0.62em in the body face.
+            if (!w) w = s.length * size * 0.62;
+            if (w > widest) widest = w;
+        });
+        return Math.ceil(widest) + 5 + 4 + 6;
+    };
+
     C._dataZoom = function (count, opts) {
         opts = opts || {};
         var threshold = opts.threshold || 20;

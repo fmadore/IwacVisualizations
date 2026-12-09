@@ -383,6 +383,9 @@
                     entries: raceEntries,
                     termColors: termColors,
                     race: true,
+                    labelMax: race.frames.reduce(function (max, f) {
+                        return (f || []).reduce(function (m, v) { return Math.max(m, v || 0); }, max);
+                    }, 0),
                     visibleBars: TOP_N,
                     tickMs: RACE_TICK_MS
                 });

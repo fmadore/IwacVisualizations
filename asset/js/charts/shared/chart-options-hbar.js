@@ -146,6 +146,13 @@
         var halo = C._labelHalo();
 
         var valueFormat = opts.valueFormatter || fmt;
+        // The value label sits past the end of the bar, outside what
+        // containLabel reserves: give the grid room for the widest one, or
+        // the longest bar's figure is clipped at the canvas edge.
+        var gutter = C._valueLabelGutter(values.map(function (item) {
+            return item.value == null ? '' : valueFormat(item.value);
+        }));
+        gridOpts.right = Math.max(gridOpts.right || 0, gutter);
         var base = {
             grid: C._grid(gridOpts),
             tooltip: {
@@ -192,7 +199,7 @@
         if (opts.clickable) base.series[0].cursor = 'pointer';
 
         return R && R.withMedia
-            ? R.withMedia(base, R.labelMedia({ smWidth: 110 }), R.gridMedia)
+            ? R.withMedia(base, R.labelMedia({ smWidth: 110 }), R.barGridMedia(gridOpts.right))
             : base;
     };
 

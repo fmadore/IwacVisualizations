@@ -51,6 +51,19 @@
         }
     ];
 
+    /* R.gridMedia for a horizontal bar chart with outside value labels: the
+     * same phone grid, but keeping the right gutter the labels need
+     * (C._valueLabelGutter). gridMedia's `right: 12` clipped the longest
+     * bar's figure exactly where the canvas is narrowest. */
+    R.barGridMedia = function (right) {
+        return R.gridMedia.map(function (rule) {
+            var grid = {};
+            Object.keys(rule.option.grid).forEach(function (key) { grid[key] = rule.option.grid[key]; });
+            grid.right = right;
+            return { query: rule.query, option: { grid: grid } };
+        });
+    };
+
     R.labelMedia = function (opts) {
         opts = opts || {};
         var smWidth = opts.smWidth || 100;

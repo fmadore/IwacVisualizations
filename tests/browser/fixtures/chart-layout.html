@@ -76,6 +76,14 @@
                     monthly_additions: counts,
                     cumulative_total: counts.map(function (v, i) { return v * (i + 1); })
                 });
+            } else if (kind === 'country') {
+                // "Content by country" as the collection overview draws it:
+                // the longest bar's figure is the widest label on the chart.
+                option = C.horizontalBar([
+                    { name: 'Burkina Faso', count: 9656 }, { name: "Côte d'Ivoire", count: 4807 },
+                    { name: 'Togo', count: 2256 }, { name: 'Bénin', count: 2240 },
+                    { name: 'Niger', count: 1076 }, { name: 'Nigeria', count: 45 }
+                ], { useCountryColors: true });
             } else if (kind === 'stacked') {
                 var colors = C.polarityPalette();
                 var keys = Object.keys(colors);
@@ -103,7 +111,7 @@
                     var r = node.getBoundingClientRect();
                     return { text: node.textContent, x: r.x, y: r.y, width: r.width, height: r.height };
                 }),
-                zoom: option.dataZoom.map(function (zoom) { return { bottom: zoom.bottom, height: zoom.height }; })
+                zoom: (option.dataZoom || []).map(function (zoom) { return { bottom: zoom.bottom, height: zoom.height }; })
             };
         };
         var preview = new URLSearchParams(location.search).get('preview');
