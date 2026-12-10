@@ -13,7 +13,7 @@ for how it is put together, and the [consolidated roadmap](https://github.com/fm
 for current maintenance status and decisions. Audit references in older entries
 link to the historical documents preserved in Git.
 
-### Unreleased
+### v2.18.0 — embeds follow the site's theme (2026-12-10)
 
 - **Embeds always follow the site's theme.** An embed takes its colours from the site's theme settings only. The `?primary=` URL parameter, which could recolour a single embed, is gone, and the embed gallery no longer offers it; an embed link that still carries it shows the site's own colours. `?theme=dark` still selects dark mode (IWAC-theme issue #27).
 
