@@ -4,7 +4,6 @@ declare(strict_types=1);
 namespace IwacVisualizations\Controller\Site;
 
 use IwacVisualizations\Site\BlockRegistry;
-use IwacVisualizations\Site\EmbedBrand;
 use IwacVisualizations\Site\ResourcePageBlockLayout\ItemSetDashboard;
 use IwacVisualizations\Site\ResourcePageBlockLayout\Visualizations;
 use Laminas\Mvc\Controller\AbstractActionController;
@@ -37,9 +36,6 @@ use Omeka\Api\Exception\PermissionDeniedException;
  *
  * Query params honoured by blockAction and resourceAction (all optional):
  *   ?theme=light|dark   force the colour mode (default: light)
- *   ?primary=RRGGBB     a brand SEED to derive the accent from, as the theme
- *                       derives its own (EmbedBrand); the theme's stock seed
- *                       overrides nothing
  *   ?<embedParam>=…     a configured block's choice (`?preset=ocr`), required
  *   ?<prefix>.<key>=…   a block's view state, read by the block's own script
  *                       (`?laicite.view=trends`) — the server ignores it
@@ -154,18 +150,12 @@ class EmbedController extends AbstractActionController
         // would otherwise get a dark widget on a light page). ?theme=dark opts
         // into dark; the layout treats anything but 'dark' as light.
         $theme = $this->colourMode();
-
-        // Brand accent override: a bare or #-prefixed 3/6/8-digit hex, by the
-        // one rule the layout derives the accent with; anything else is ''.
-        $primary = EmbedBrand::normalize($this->queryString('primary'));
-
         if ($panel !== '') {
             $title .= ' — ' . $panel;
         }
 
         $this->layout()->setTemplate('iwac-visualizations/layout/embed');
         $this->layout()->setVariable('embedTheme', $theme);
-        $this->layout()->setVariable('embedPrimary', $primary);
         $this->layout()->setVariable('embedTitle', $title);
         $this->layout()->setVariable('embedPanel', $panel);
         $this->cacheable();

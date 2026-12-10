@@ -221,7 +221,7 @@ $embedController = $controllers->get('IwacVisualizations\Controller\Site\Embed')
  * `dispatch()` and not a direct `blockAction()` call, because the request
  * and the response the controller reads are its OWN properties - set only
  * by dispatch - not the ones on the event. Calling the action directly
- * would hand it a blank request, and every ?theme / ?primary assertion
+ * would hand it a blank request, and every ?theme assertion
  * below would pass by reading nothing. A fresh Response per call keeps a
  * 404 from one case leaking into the next.
  */
@@ -250,7 +250,7 @@ $dispatchEmbed = function (array $routeParams, array $queryParams) use ($embedCo
     // it is asked for and never looks again (`Plugin\Layout::getEvent()`),
     // and the application's ControllerPluginManager is shared - so reusing
     // it would write every later dispatch's layout variables onto the FIRST
-    // dispatch's view model, and every ?theme / ?primary assertion here
+    // dispatch's view model, and every ?theme assertion here
     // would read null and look like a controller bug. `blockAction` needs
     // `layout()` and `params()`, which a bare PluginManager registers itself,
     // and `translate()` for the tab title (1.76.0), which only Omeka's own
@@ -299,10 +299,6 @@ checkIntegration(
 checkIntegration(
     ($got['layout']['embedTheme'] ?? null) === '',
     'no ?theme still set a colour mode'
-);
-checkIntegration(
-    ($got['layout']['embedPrimary'] ?? null) === '',
-    'no ?primary still set an accent'
 );
 checkIntegration(
     strpos((string) $got['headers']->get('Cache-Control')->getFieldValue(), 'max-age=300') !== false,
@@ -372,31 +368,13 @@ foreach ($themeCases as $given => $expected) {
     );
 }
 
-// 4. ?primary: a bare or #-prefixed 3/6/8-digit hex, normalised by the one
-// rule the layout derives the accent with (EmbedBrand::normalize): one
-// leading `#`, lower case, the short form expanded. Everything else is
-// dropped - the value reaches a `style` attribute, so a passthrough here
-// would be an injection.
-$primaryCases = [
-    'ce4115'    => '#ce4115',
-    '#ce4115'   => '#ce4115',
-    'abc'       => '#aabbcc',
-    '#abc'      => '#aabbcc',
-    'ce4115ff'  => '#ce4115ff',
-    'CE4115'    => '#ce4115',
-    'ce41'      => '',           // 4 digits is not a CSS hex colour
-    'ce411'     => '',
-    'ce4115fff' => '',
-    'red'       => '',
-    ''          => '',
-    'ce4115; background: url(x)' => '',
-    '</style><script>alert(1)</script>' => '',
-];
-foreach ($primaryCases as $given => $expected) {
+// 4. ?primary is not read: an embed takes its colours from the site's theme
+// settings only (theme issue #27). Not even a valid hex reaches the layout.
+foreach (['ce4115', '#abc', '</style><script>alert(1)</script>'] as $given) {
     $got = $dispatchEmbed(['block' => $firstEmbeddable], ['primary' => $given]);
     checkIntegration(
-        ($got['layout']['embedPrimary'] ?? null) === $expected,
-        "?primary={$given} became '" . ($got['layout']['embedPrimary'] ?? 'NULL') . "', expected '{$expected}'"
+        ($got['layout']['embedPrimary'] ?? null) === null,
+        "?primary={$given} still reached the layout"
     );
 }
 

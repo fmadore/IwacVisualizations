@@ -111,51 +111,55 @@ msgstr ""
 msgid "Very subjective"
 msgstr ""
 
-#: src/Site/BlockLayout/AlbaniSermons.php:40 src/Site/PipelinePresets.php:203
+#: src/Site/BlockLayout/AlbaniSermons.php:42 src/Site/PipelinePresets.php:203
 msgid "The recordings"
 msgstr ""
 
-#: src/Site/BlockLayout/AlbaniSermons.php:41 src/Site/PipelinePresets.php:209
+#: src/Site/BlockLayout/AlbaniSermons.php:43 src/Site/PipelinePresets.php:209
 msgid "Vocabulary"
 msgstr ""
 
-#: src/Site/BlockLayout/AlbaniSermons.php:42 src/Site/PipelinePresets.php:215
+#: src/Site/BlockLayout/AlbaniSermons.php:44 src/Site/PipelinePresets.php:215
 msgid "People and places"
 msgstr ""
 
-#: src/Site/BlockLayout/AlbaniSermons.php:43
+#: src/Site/BlockLayout/AlbaniSermons.php:45
 msgid "Youth"
 msgstr ""
 
-#: src/Site/BlockLayout/AlbaniSermons.php:44
+#: src/Site/BlockLayout/AlbaniSermons.php:46
 msgid "Democracy and politics"
 msgstr ""
 
-#: src/Site/BlockLayout/AlbaniSermons.php:45
+#: src/Site/BlockLayout/AlbaniSermons.php:47
 msgid "Where youth meets politics"
 msgstr ""
 
-#: src/Site/BlockLayout/AlbaniSermons.php:46
+#: src/Site/BlockLayout/AlbaniSermons.php:48
 msgid "What sets a recording apart"
 msgstr ""
 
-#: src/Site/BlockLayout/AlbaniSermons.php:47
+#: src/Site/BlockLayout/AlbaniSermons.php:49
 msgid "Style and rhetoric"
 msgstr ""
 
-#: src/Site/BlockLayout/AlbaniSermons.php:48
+#: src/Site/BlockLayout/AlbaniSermons.php:50
 msgid "How this exhibition was made"
 msgstr ""
 
-#: src/Site/BlockLayout/AlbaniSermons.php:70 src/Site/BlockLayout/AlbaniSermons.php:70
+#: src/Site/BlockLayout/AlbaniSermons.php:51 view/common/albani-references.phtml:18 view/common/block-layout/iwac-timeline.phtml:27
+msgid "Scientific references"
+msgstr ""
+
+#: src/Site/BlockLayout/AlbaniSermons.php:102 src/Site/BlockLayout/AlbaniSermons.php:102
 msgid "Landing page: a summary, with each chapter one click away"
 msgstr ""
 
-#: src/Site/BlockLayout/AlbaniSermons.php:76 src/Site/PipelinePresets.php:133
+#: src/Site/BlockLayout/AlbaniSermons.php:108 src/Site/PipelinePresets.php:133
 msgid "Sections"
 msgstr ""
 
-#: src/Site/BlockLayout/AlbaniSermons.php:82
+#: src/Site/BlockLayout/AlbaniSermons.php:114
 msgid "Which sections this block shows. Leave all unticked to show the whole exhibition. To spread it over sub-pages, add this block to each page with the sections that page should show: the contents and the links between pages follow by themselves. Or tick \"Landing page\" alone: the block shows the introduction, the figures and a card for each chapter, and opens the chapter a reader picks on the same page, with no other page to create."
 msgstr ""
 
@@ -1559,7 +1563,7 @@ msgstr ""
 msgid "Visualisations"
 msgstr ""
 
-#: view/common/block-layout/albani-sermons.phtml:49
+#: view/common/block-layout/albani-sermons.phtml:52
 msgid "Loading the Albani Zaria sermons"
 msgstr ""
 
@@ -1569,10 +1573,6 @@ msgstr ""
 
 #: view/common/block-layout/iwac-timeline.phtml:4
 msgid "This timeline is temporarily unavailable."
-msgstr ""
-
-#: view/common/block-layout/iwac-timeline.phtml:27
-msgid "Scientific references"
 msgstr ""
 
 #: view/common/block-layout/on-this-day.phtml:53
@@ -1679,7 +1679,7 @@ msgstr ""
 msgid "Archive size"
 msgstr ""
 
-#: view/iwac-visualizations/admin/data/index.phtml:53 view/iwac-visualizations/layout/embed.phtml:50
+#: view/iwac-visualizations/admin/data/index.phtml:53 view/iwac-visualizations/layout/embed.phtml:48
 msgid "Source"
 msgstr ""
 
@@ -1752,7 +1752,7 @@ msgid "Item dashboards can be embedded too: use the embed button on a panel of a
 msgstr ""
 
 #: view/iwac-visualizations/embed/index.phtml:126
-msgid "Tip: embeds render in light mode by default; append %1$s for dark mode, or %2$s to override the accent colour."
+msgid "Tip: embeds render in light mode by default; append %s for dark mode. Their colours follow the site’s theme."
 msgstr ""
 
 #: view/iwac-visualizations/embed/not-found.phtml:26 view/iwac-visualizations/embed/not-found.phtml:43

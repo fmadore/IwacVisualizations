@@ -10,7 +10,7 @@
  * asset/css/iwac-embed-tokens.css, generated from tokens.json, is the fix;
  * these tests hold the three things it has to guarantee: the panel sits on the
  * theme's own ground in each mode, the chart tokens and the CSS agree about the
- * ground, and the per-request brand accent still wins over the sheet.
+ * ground, and a site's own brand seed still wins over the sheet.
  */
 
 const { test, expect } = require('@playwright/test');
@@ -81,8 +81,8 @@ async function resolved(page, expression) {
     }, expression);
 }
 
-test('a per-request brand seed is derived like the theme’s, in both modes', async ({ page }) => {
-    await page.goto(`${FIXTURE}?theme=light&primary=%23123456`);
+test('a site’s brand seed is derived like the theme’s, in both modes', async ({ page }) => {
+    await page.goto(`${FIXTURE}?theme=light&seed=%23123456`);
     const light = await resolved(page, 'var(--primary)');
     expect(light).toBe(await resolved(page, 'color-mix(in oklab, #123456, black 8%)'));
     expect(light).not.toBe(await resolved(page, '#123456'));
@@ -90,7 +90,7 @@ test('a per-request brand seed is derived like the theme’s, in both modes', as
     expect(await resolved(page, 'var(--focus-color)')).toBe(light);
     expect(await resolved(page, 'var(--type-article)')).toBe(light);
 
-    await page.goto(`${FIXTURE}?theme=dark&primary=%23123456`);
+    await page.goto(`${FIXTURE}?theme=dark&seed=%23123456`);
     const dark = await resolved(page, 'var(--primary)');
     expect(dark).toBe(await resolved(page, 'color-mix(in oklab, #123456 10%, oklab(78% none none))'));
     // Re-lit, not tinted: a deep seed mixed 12 % toward white (the old

@@ -13,6 +13,10 @@ for how it is put together, and the [consolidated roadmap](https://github.com/fm
 for current maintenance status and decisions. Audit references in older entries
 link to the historical documents preserved in Git.
 
+### Unreleased
+
+- **Embeds always follow the site's theme.** An embed takes its colours from the site's theme settings only. The `?primary=` URL parameter, which could recolour a single embed, is gone, and the embed gallery no longer offers it; an embed link that still carries it shows the site's own colours. `?theme=dark` still selects dark mode (IWAC-theme issue #27).
+
 ### v2.17.5 — bar chart figures no longer cut off (2026-12-09)
 
 - **Bar charts no longer cut off the figure on their longest bar.** On a narrow panel or a phone, the count printed past the end of the longest bar ran off the edge of the chart ("9 656" showed as "9 6" in "Content by country"), and so could the last number on the value axis. The space to the right of the bars is now sized to the widest figure, on phones too, in every chart built on the shared horizontal bar (country, language, newspaper and entity rankings, among others) and in the "Scary terms" bars and race.

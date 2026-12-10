@@ -15,7 +15,6 @@
  * @var \Laminas\View\Renderer\PhpRenderer $this
  * @var string $content
  * @var string|null $embedTheme    'light' | 'dark' | '' (default: light)
- * @var string|null $embedPrimary  '#rrggbb' accent override, or ''
  * @var string|null $embedTitle    Block label, for <title>
  * @var string|null $embedPanel    Panel slug for a single-panel embed, or ''
  * @var bool|null   $isGallery      True on the snippet-gallery page
@@ -31,7 +30,6 @@ $escapeHtml = $this->plugin('escapeHtml');
 $locale = Locale::code($this->siteSetting('locale'), $this->setting('locale'));
 
 $embedTheme   = isset($embedTheme)   ? (string) $embedTheme : '';
-$embedPrimary = isset($embedPrimary) ? (string) $embedPrimary : '';
 $embedTitle   = isset($embedTitle)   ? (string) $embedTitle : 'IWAC Visualizations';
 $embedPanel   = isset($embedPanel)   ? (string) $embedPanel : '';
 $isGallery    = !empty($isGallery);
@@ -49,15 +47,14 @@ $site        = $this->currentSite();
 $sourceUrl   = $site ? $site->siteUrl(null, true) : rtrim((string) $this->serverUrl(false), '/');
 $sourceLabel = $this->translate('Source') . ': ' . ($site ? $site->title() : 'Islam West Africa Collection');
 
-// The brand SEEDS this embed overrides. `?primary=` (already validated
-// upstream) wins over the IWAC theme's admin-set `primary_color`; both are
-// seeds, like the theme's own settings, and iwac-embed.css derives --primary
-// and its family from them with the theme's mixes. A value equal to the
+// The brand SEEDS this embed overrides: the IWAC theme's admin-set
+// `primary_color` / `secondary_color`, and nothing else, so an embed follows
+// the site it comes from. iwac-embed.css derives --primary and its family
+// from them with the theme's mixes. A value equal to the
 // theme's stock seed overrides nothing: the embed token sheet already carries
 // the theme's derivation of it. Handing the raw seed to --primary is what
 // painted every live embed #e64a19 beside a canonical #ce4115 (EmbedBrand).
 $accents   = EmbedBrand::accents(
-    $embedPrimary,
     (string) $this->themeSetting('primary_color', ''),
     (string) $this->themeSetting('secondary_color', '')
 );
@@ -78,7 +75,7 @@ $themeFonts = EmbedBrand::themeFontsAsset(
 // selector — live in asset/css/iwac-embed.css.
 //
 // Both values are already strictly validated to `#` + 3/6/8 hex digits
-// (EmbedController, and EmbedBrand::accents() above), so escapeHtmlAttr is safe
+// (EmbedBrand::accents() above), so escapeHtmlAttr is safe
 // here in a way it is NOT inside a `<style>`: there it rewrote the leading
 // `#` to `&#x23;`, whose embedded `;` truncated the declaration and left
 // every series rendering black.

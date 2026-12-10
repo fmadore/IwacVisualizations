@@ -15,8 +15,8 @@
             const params = new URLSearchParams(location.search);
             const mode = params.get('theme') === 'dark' ? 'dark' : 'light';
             document.documentElement.setAttribute('data-theme', mode);
-            const primary = params.get('primary');
-            if (primary) document.documentElement.setAttribute('style', '--iwac-vis-embed-primary: ' + primary + ';');
+            const seed = params.get('seed'); // the site's primary_color setting, as the layout prints it
+            if (seed) document.documentElement.setAttribute('style', '--iwac-vis-embed-primary: ' + seed + ';');
             window.__embedMode = mode;
         })();
     </script>

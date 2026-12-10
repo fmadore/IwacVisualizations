@@ -81,9 +81,8 @@
  * ===================================================================
  *
  *  `--iwac-vis-embed-primary` / `--iwac-vis-embed-secondary` are set by a
- *  `style` attribute on <html> when the request carries a brand SEED that
- *  differs from the theme's stock one (?primary=, or the theme's own
- *  setting — EmbedBrand::accents()). Absent, these rules resolve to nothing
+ *  `style` attribute on <html> when the site's theme settings hold a brand
+ *  SEED that differs from the theme's stock one (EmbedBrand::accents()). Absent, these rules resolve to nothing
  *  and the token sheet's literals (iwac-embed-tokens.css), which are the
  *  theme's derivation of its stock seeds, stand.
  *

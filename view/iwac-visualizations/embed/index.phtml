@@ -124,6 +124,6 @@ $siteBase = $this->basePath() . '/s/' . $siteSlug;
         'Item dashboards can be embedded too: use the embed button on a panel of an item’s Visualisations section, or %1$s for the whole dashboard (%2$s for an item set).'
     )), $code('/iwac-embed/item/<id>'), $code('/iwac-embed/item-set/<id>')) ?></p>
     <p class="iwac-embed-note"><?= sprintf($escapeHtml($this->translate(
-        'Tip: embeds render in light mode by default; append %1$s for dark mode, or %2$s to override the accent colour.'
-    )), $code('?theme=dark'), $code('?primary=2b6cb0')) ?></p>
+        'Tip: embeds render in light mode by default; append %s for dark mode. Their colours follow the site’s theme.'
+    )), $code('?theme=dark')) ?></p>
 </div>

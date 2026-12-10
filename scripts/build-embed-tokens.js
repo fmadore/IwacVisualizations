@@ -28,7 +28,7 @@
  *                         --white, --black — inherits the light constant)
  *
  * The brand-accent override in iwac-embed.css outranks both blocks on
- * specificity, so `?primary=` and the theme's admin-set colour still win.
+ * specificity, so the theme's admin-set colour still wins.
  *
  * The theme-token guard skips this file (it is all literals by construction);
  * the --check mode here is what asserts it instead.

@@ -15,17 +15,20 @@ namespace IwacVisualizations\Site;
  * orange at 3.82:1 on the surface) beside the canonical primary its series,
  * type and focus tokens still carried.
  *
- * So a setting (or `?primary=`) that equals the theme's seed overrides
- * nothing, and any other value is treated as a SEED too: `iwac-embed.css`
- * derives `--primary` and its family from it with the theme's own mixes.
+ * So a setting that equals the theme's seed overrides nothing, and any other
+ * value is treated as a SEED too: `iwac-embed.css` derives `--primary` and its
+ * family from it with the theme's own mixes.
  *
  * The theme's settings carry one more rule, mirrored here: the defaults of
  * the releases before the press-blue redesign (`#e64a19` burnt orange,
  * `#394f68` slate) are what any settings save before 2.33 stored, chosen or
  * not, so IWAC-theme's `BrandSeeds` helper reads those exact values as
  * "unset". An embed that still overrode with them would paint the old orange
- * inside a blue site. The rule covers the stored settings only; an explicit
- * `?primary=` is a choice made for that one embed and is honoured.
+ * inside a blue site.
+ *
+ * The theme's settings are the ONLY source: an embed follows the site it
+ * comes from. Through v2.17 a `?primary=` URL parameter could recolour one
+ * embed; it went with theme issue #27, and the controller no longer reads it.
  */
 final class EmbedBrand
 {
@@ -86,22 +89,19 @@ final class EmbedBrand
     }
 
     /**
-     * The seeds this embed must override: `?primary=` wins over the theme
-     * setting, and a value equal to the theme's own seed is dropped, as is a
-     * setting still holding one of the theme's legacy defaults.
+     * The seeds this embed must override, from the theme's settings: a value
+     * equal to the theme's own seed is dropped, as is a setting still holding
+     * one of the theme's legacy defaults.
      *
      * @param array{primary?: string, secondary?: string}|null $seeds
      * @return array{primary: string, secondary: string}
      */
-    public static function accents(string $requested, string $themePrimary, string $themeSecondary, ?array $seeds = null): array
+    public static function accents(string $themePrimary, string $themeSecondary, ?array $seeds = null): array
     {
         $seeds = $seeds ?? self::seeds();
-        $primary = self::normalize($requested);
-        if ($primary === '') {
-            $primary = self::normalize($themePrimary);
-            if (in_array($primary, self::LEGACY_PRIMARY, true)) {
-                $primary = '';
-            }
+        $primary = self::normalize($themePrimary);
+        if (in_array($primary, self::LEGACY_PRIMARY, true)) {
+            $primary = '';
         }
         $secondary = self::normalize($themeSecondary);
         if (in_array($secondary, self::LEGACY_SECONDARY, true)) {
