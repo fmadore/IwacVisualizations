@@ -19,9 +19,11 @@ the run, by instruction: counting markup as Hausa is worse than no bundle.
 
 Two segment-level facts decide what the statistics may count:
 
-* **Language.** The English-only recording (15884) and the ``Haoussa|Anglais``
-  ones stay in the listing, but an English segment is kept out of the Hausa
-  statistics — segment by segment, by its share of English function words.
+* **Language.** The ``Haoussa|Anglais`` recordings stay in the listing, but an
+  English segment is kept out of the Hausa statistics — segment by segment, by
+  its share of English function words. A recording catalogued ``Anglais`` alone
+  is English throughout, whatever its text; the generator warns when the text
+  disagrees (15884 did, until its catalogue entry was corrected to Haoussa).
 * **Mode.** Speaker labels are local to a segment, so they cannot attribute
   words to Albani across a recording; what they can show is where the
   monologue gives way to an exchange (questions and answers, a phone-in, a
