@@ -372,3 +372,47 @@ test('a theme swap turns the render\'s first setOption into a not-merge, once (i
     instance.setOption({ series: [] }, false, true);
     assert.deepEqual(JSON.parse(JSON.stringify(instance.calls[instance.calls.length - 1][1])), { notMerge: true, lazyUpdate: true });
 });
+
+test('an x-axis name at the axis end gets a right gutter wide enough to print', () => {
+    const { ns } = loadCore();
+    // No canvas here: "Year" measures 4 × 13 × 0.6 → 32px, + nameGap 15 + 6.
+    const option = {
+        baseOption: {
+            grid: { left: 48, right: 24, containLabel: true },
+            xAxis: { type: 'category', name: 'Year' },
+            series: [{ data: [1] }],
+        },
+        media: [
+            { query: { maxWidth: 639 }, option: { grid: { right: 12 } } },
+            { query: { maxWidth: 1023 }, option: { grid: { top: 20 } } },
+        ],
+    };
+    ns.registerChart(element(), (host, chart) => { chart.setOption(option, true); });
+    assert.equal(option.baseOption.grid.right, 53);
+    assert.equal(option.media[0].option.grid.right, 53);
+    assert.equal(option.media[1].option.grid.right, undefined);
+
+    // Left alone: a name placed elsewhere, a gutter already wide enough, a
+    // percent gutter, and an inverted axis (whose end is on the left).
+    const untouched = [
+        { grid: { right: 24 }, xAxis: { name: 'Year', nameLocation: 'middle' } },
+        { grid: { right: 80 }, xAxis: { name: 'Year' } },
+        { grid: { right: '10%' }, xAxis: { name: 'Year' } },
+        { grid: { right: 24 }, xAxis: { name: 'Year', inverse: true } },
+        { grid: { right: 24 }, xAxis: { type: 'value' } },
+    ];
+    untouched.forEach((opt) => {
+        const before = opt.grid.right;
+        ns.reserveAxisNameRoom(opt);
+        assert.equal(opt.grid.right, before);
+    });
+
+    // A second grid is sized by its own axis.
+    const two = {
+        grid: [{ right: 24 }, { right: 24 }],
+        xAxis: [{ gridIndex: 0 }, { gridIndex: 1, name: 'Year', nameGap: 8 }],
+    };
+    ns.reserveAxisNameRoom(two);
+    assert.equal(two.grid[0].right, 24);
+    assert.equal(two.grid[1].right, 46);
+});

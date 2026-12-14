@@ -263,6 +263,111 @@
         return out;
     }
 
+    /**
+     * Width in px of `text` in the axis-name face (condensed, 500).
+     * No canvas (jsdom): ~0.6em a character.
+     */
+    var _nameContext = null;
+    function axisNameWidth(text, size) {
+        var w = 0;
+        try {
+            if (_nameContext === null) {
+                var canvas = typeof document !== 'undefined' && document.createElement
+                    ? document.createElement('canvas') : null;
+                _nameContext = (canvas && canvas.getContext && canvas.getContext('2d')) || false;
+            }
+            if (_nameContext) {
+                var tokens = (ns.getChartTokens && ns.getChartTokens()) || {};
+                _nameContext.font = '500 ' + size + 'px ' + (tokens.fontCondensed || 'sans-serif');
+                w = _nameContext.measureText(text).width;
+            }
+        } catch (e) { w = 0; }
+        return Math.ceil(w || text.length * size * 0.6);
+    }
+
+    /** ECharts' own default `nameGap`. */
+    var DEFAULT_NAME_GAP = 15;
+
+    /** True when `axis` prints its name past the right end of the grid. */
+    function namedAtRightEnd(axis) {
+        if (!axis || typeof axis !== 'object' || axis.show === false || axis.inverse) return false;
+        if (axis.name == null || String(axis.name) === '') return false;
+        if (axis.nameRotate) return false;
+        var loc = axis.nameLocation;
+        return loc === undefined || loc === 'end' || loc === 'max';
+    }
+
+    /** Copy of `base` with `over`'s own keys on top (shallow). */
+    function overlay(base, over) {
+        var out = {};
+        var k;
+        for (k in base) if (Object.prototype.hasOwnProperty.call(base, k)) out[k] = base[k];
+        if (over && typeof over === 'object') {
+            for (k in over) if (Object.prototype.hasOwnProperty.call(over, k)) out[k] = over[k];
+        }
+        return out;
+    }
+
+    /**
+     * Widen the right grid gutter for every x axis whose name sits at the
+     * axis END (ECharts' default `nameLocation`), so the name is not cut at
+     * the canvas edge.
+     *
+     * `grid.containLabel` reserves room for axis LABELS only, never for the
+     * axis name: a "Year" printed after the last tick of a time axis drew
+     * nameGap + its own width past `grid.right`, and a 24px gutter (12px on
+     * phones, where `R.gridMedia` tightens it) cut it to "Ye". Every builder
+     * left the name where ECharts puts it, so the fix is here, once, for
+     * every chart and every media rule: a numeric `grid.right` smaller than
+     * the name needs is raised to it. Percent or unset gutters are left to
+     * the builder. Mutates `option` in place, like the aria block does.
+     *
+     * @param {Object} option  a flat option or an `R.withMedia` wrapper
+     */
+    ns.reserveAxisNameRoom = function (option) {
+        if (!option || typeof option !== 'object') return;
+        var base = option.baseOption || option;
+        var baseAxes = toArray(base.xAxis);
+        var baseGrids = toArray(base.grid);
+        if (!baseAxes.length) return;
+
+        function fit(axes, grids, gridOwners) {
+            axes.forEach(function (axis) {
+                if (!namedAtRightEnd(axis)) return;
+                var idx = axis.gridIndex || 0;
+                var grid = grids[idx];
+                if (!grid || typeof grid !== 'object' || typeof grid.right !== 'number') return;
+                var style = axis.nameTextStyle || {};
+                var size = typeof style.fontSize === 'number' ? style.fontSize : (ns.CHART_FONT || 13);
+                var gap = typeof axis.nameGap === 'number' ? axis.nameGap : DEFAULT_NAME_GAP;
+                var need = gap + axisNameWidth(String(axis.name), size) + 6;
+                if (grid.right < need && gridOwners[idx]) gridOwners[idx].right = need;
+            });
+        }
+
+        fit(baseAxes, baseGrids, baseGrids);
+
+        // A media rule merges over the base: its axis keys over the base
+        // axis, and its grid over the base grid. Raise only a gutter the rule
+        // sets itself; one it leaves alone keeps the base's, raised above.
+        toArray(option.media).forEach(function (rule) {
+            var opt = rule && rule.option;
+            if (!opt || typeof opt !== 'object') return;
+            var ruleGrids = toArray(opt.grid);
+            if (!ruleGrids.length) return;
+            var ruleAxes = toArray(opt.xAxis);
+            var axes = baseAxes.map(function (axis, i) { return overlay(axis, ruleAxes[i]); });
+            var grids = baseGrids.length
+                ? baseGrids.map(function (g, i) { return overlay(g, ruleGrids[i]); })
+                : ruleGrids.map(function (g) { return overlay({}, g); });
+            var owners = grids.map(function (_g, i) {
+                var own = ruleGrids[i];
+                return own && typeof own === 'object' && typeof own.right === 'number' ? own : null;
+            });
+            fit(axes, grids, owners);
+        });
+    };
+
     function trackOptionChanges(instance, el) {
         if (!instance || instance._iwacAriaPatched) return;
         instance._iwacAriaPatched = true;
@@ -289,6 +394,8 @@
                     + ' set beside baseOption is ignored by ECharts; set it on option.baseOption');
             }
             if (option && typeof option === 'object') {
+                try { ns.reserveAxisNameRoom(option); }
+                catch (e) { /* layout nudge only — never let it break a render */ }
                 try {
                     var base = option.baseOption || option;
                     var notMerge = arg === true
