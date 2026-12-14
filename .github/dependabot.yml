@@ -33,6 +33,8 @@ version: 2
 updates:
   - package-ecosystem: github-actions
     directory: "/"
+    assignees:
+      - fmadore
     schedule:
       interval: monthly
     # Let a release age before it is proposed: a compromised or broken
@@ -52,6 +54,8 @@ updates:
 
   - package-ecosystem: npm
     directory: "/"
+    assignees:
+      - fmadore
     schedule:
       interval: monthly
     cooldown:
