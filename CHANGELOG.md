@@ -13,6 +13,10 @@ for how it is put together, and the [consolidated roadmap](https://github.com/fm
 for current maintenance status and decisions. Audit references in older entries
 link to the historical documents preserved in Git.
 
+### Unreleased
+
+- **The Collection Introduction's entry links are large enough to tap.** The rows that list a chapter's newspapers, people and places were 23.2px apart, under the 24px WCAG 2.2 asks for between two links, and the theme's live Lighthouse check failed `target-size` on the collection overview page. They are now 25.2px apart, and the block's browser test scans for WCAG 2.2 AA too.
+
 ### v2.18.0 — embeds follow the site's theme (2026-12-10)
 
 - **Embeds always follow the site's theme.** An embed takes its colours from the site's theme settings only. The `?primary=` URL parameter, which could recolour a single embed, is gone, and the embed gallery no longer offers it; an embed link that still carries it shows the site's own colours. `?theme=dark` still selects dark mode (IWAC-theme issue #27).

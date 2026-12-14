@@ -490,12 +490,16 @@
     list-style: none;
 }
 
+/*  The row padding is a target-size decision (WCAG 2.2 SC 2.5.8): each row
+ *  holds a link one line high (18.2px at this size), so the row pitch is all
+ *  the spacing two links get. At 2px a side it was 23.2px and the live
+ *  Lighthouse run failed `target-size`; 3px makes it 25.2px. */
 .iwac-vis-intro__entry {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
     align-items: baseline;
     gap: var(--space-2, 0.5rem);
-    padding: 0.125rem 0;
+    padding: 0.1875rem 0;
     border-bottom: 1px solid var(--border, #ced1d6);
     font-size: var(--text-xs, 0.8125rem);
     line-height: var(--line-height-snug, 1.4);

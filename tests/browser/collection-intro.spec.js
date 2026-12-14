@@ -266,7 +266,7 @@ for (const theme of ['light', 'dark']) {
         const report = (results) => results.violations
             .map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).join(', ')}`);
         const wcag = await new AxeBuilder({ page }).include('.iwac-vis-intro')
-            .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
+            .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze();
         expect(report(wcag)).toEqual([]);
         // h1 (page) → h2 (block) → h3 (chapters).
         const outline = await new AxeBuilder({ page }).withRules(['heading-order']).analyze();
