@@ -13,7 +13,7 @@ for how it is put together, and the [consolidated roadmap](https://github.com/fm
 for current maintenance status and decisions. Audit references in older entries
 link to the historical documents preserved in Git.
 
-### Unreleased
+### v2.18.2 — chart axis names and topic cards (2026-12-14)
 
 - **Axis names at the end of a chart's x axis are no longer cut off.** ECharts reserves room for axis labels but not for the axis name, so a "Year" / « Année » printed after the last tick ran past the right edge — the topic river showed "Ye", on phones too. Every chart now widens its right margin to fit an end-placed x-axis name, media rules included.
 - **The Topic Explorer's cards read top-down again.** Each card is a button, and the theme's button style centred its contents, so the "Topic N" line sat wherever the number of tags left it and long tags ran past the card's border. The heading now sits at the top, the years at the foot (aligned across a row), and a long tag wraps inside its card.
