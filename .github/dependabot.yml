@@ -43,6 +43,11 @@ updates:
       default-days: 5
     # One grouped PR rather than one per action.
     groups:
+      # Advisory fixes arrive as one PR per run, apart from the routine group.
+      actions-security:
+        applies-to: security-updates
+        patterns:
+          - "*"
       actions:
         patterns:
           - "*"
@@ -63,6 +68,11 @@ updates:
     # Security updates arrive as they are published regardless of this
     # schedule; the monthly group is the routine refresh, one PR.
     groups:
+      # Advisory fixes arrive as one PR per run, apart from the routine group.
+      npm-security:
+        applies-to: security-updates
+        patterns:
+          - "*"
       development-tooling:
         patterns:
           - "*"
