@@ -15,7 +15,12 @@ link to the historical documents preserved in Git.
 
 ### Unreleased
 
+- **Axis names at the end of a chart's x axis are no longer cut off.** ECharts reserves room for axis labels but not for the axis name, so a "Year" / « Année » printed after the last tick ran past the right edge — the topic river showed "Ye", on phones too. Every chart now widens its right margin to fit an end-placed x-axis name, media rules included.
+
+### v2.18.1 — collection introduction links large enough to tap (2026-12-14)
+
 - **The Collection Introduction's entry links are large enough to tap.** The rows that list a chapter's newspapers, people and places were 23.2px apart, under the 24px WCAG 2.2 asks for between two links, and the theme's live Lighthouse check failed `target-size` on the collection overview page. They are now 25.2px apart, and the block's browser test scans for WCAG 2.2 AA too.
+- The build toolchain moved to its December releases (#77), and the shared Svelte runtime the Pipeline explainer and Collection Introduction load was rebuilt with it.
 
 ### v2.18.0 — embeds follow the site's theme (2026-12-10)
 
