@@ -213,26 +213,20 @@
     /* ----------------------------------------------------------------- */
 
     /**
-     * Topic display name: the shared derivation plus one local step. LDA
-     * terms arrive as underscore-joined n-grams
-     * (`conseil_supérieur_imam_cosim`), which is how they are keyed
-     * upstream and not how anyone reads them. The spaces are restored
-     * here, on the axis, rather than in `P.topicShortLabel` — its other
-     * consumers (semantic landscape, references overview, periodicals)
-     * draw the same strings into graph node labels and legends, where the
-     * unbreakable underscore form is doing real layout work.
+     * Topic display name: the shared derivation, with the n-grams'
+     * underscores turned back into spaces (`P.topicTerm`). Done here, on
+     * the axis, rather than in `P.topicShortLabel` — its other consumers
+     * (semantic landscape, references overview, periodicals) draw the
+     * same strings into graph node labels, where the unbreakable
+     * underscore form keeps a node's label on one line.
      */
     function topicShortLabel(label, id) {
-        return unscore(P.topicShortLabel(label, id));
-    }
-
-    function unscore(str) {
-        return String(str || '').replace(/_/g, ' ');
+        return P.topicTerm(P.topicShortLabel(label, id));
     }
 
     /** The topic's full term list, for the tooltip header. */
     function topicFullLabel(label, id) {
-        var full = unscore(String(label || '').split(' - ').join(' · ')).trim();
+        var full = P.topicTerm(String(label || '').split(' - ').join(' · '));
         return full || (P.t('Topic') + ' ' + id);
     }
 

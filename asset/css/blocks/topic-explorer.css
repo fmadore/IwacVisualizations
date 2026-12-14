@@ -55,7 +55,15 @@
 .iwac-vis-topic-card {
     display: flex;
     flex-direction: column;
+    /*  The card is a <button>, and the theme's button base centres its
+     *  content on both axes. In a column that floated the "Thème N" row to
+     *  wherever the tag count left it, and shrank every row to its content
+     *  width, so a long tag ran past the border. A card reads top-down. */
+    align-items: stretch;
+    justify-content: flex-start;
     gap: var(--space-2, 0.5rem);
+    min-width: 0;
+    font-weight: 400;
     padding: var(--space-3, 0.75rem);
     background: transparent;
     border: 1px solid var(--border, #ced1d6);
@@ -107,7 +115,9 @@
 .iwac-vis-topic-card__words {
     display: flex;
     flex-wrap: wrap;
+    align-items: flex-start;
     gap: var(--space-1, 0.25rem) 0.4rem;
+    min-width: 0;
 }
 
 .iwac-vis-topic-card__word {
@@ -122,10 +132,16 @@
     line-height: var(--line-height-snug, 1.4);
     text-transform: lowercase;
     letter-spacing: var(--tracking-normal, 0);
-    white-space: nowrap;
+    /*  A long collocation ("administrateur service financier classe")
+     *  wraps inside its tag rather than past the card. */
+    max-width: 100%;
+    overflow-wrap: anywhere;
 }
 
 .iwac-vis-topic-card__years {
+    /*  Pinned to the foot, so the dates line up across a row whatever
+     *  the number of tag lines above them. */
+    margin-top: auto;
     font-size: var(--text-xs, 0.8125rem);
     color: var(--muted, #66696e);
     font-variant-numeric: tabular-nums;
@@ -194,7 +210,8 @@
     color: var(--ink-light, #3f4349);
     text-transform: lowercase;
     letter-spacing: var(--tracking-normal, 0);
-    white-space: nowrap;
+    max-width: 100%;
+    overflow-wrap: anywhere;
 }
 
 .iwac-vis-topic-detail__meta {

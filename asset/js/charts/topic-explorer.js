@@ -281,7 +281,7 @@
             children: (data.topics || []).map(function (t) {
                 // Top two words make a readable cell label; the full
                 // word list still appears in the tooltip via name.
-                var nameBits = (t.top_words || []).slice(0, 2);
+                var nameBits = (t.top_words || []).slice(0, 2).map(P.topicTerm);
                 var displayName = nameBits.length
                     ? nameBits.join(' · ')
                     : (t.label || (P.t('Topic') + ' ' + t.id));
@@ -352,7 +352,7 @@
     // Renormalising would make a partial measurement look complete.
 
     function topicSeriesName(topic) {
-        var bits = (topic.top_words || []).slice(0, 2);
+        var bits = (topic.top_words || []).slice(0, 2).map(P.topicTerm);
         if (bits.length) return bits.join(' · ');
         return topic.label || (P.t('Topic') + ' ' + topic.id);
     }
@@ -537,7 +537,7 @@
 
         var words = P.el('div', 'iwac-vis-topic-card__words');
         (topic.top_words || []).slice(0, 5).forEach(function (w) {
-            words.appendChild(P.el('span', 'iwac-vis-topic-card__word', w));
+            words.appendChild(P.el('span', 'iwac-vis-topic-card__word', P.topicTerm(w)));
         });
         if (!words.childNodes.length && topic.label) {
             // Fallback if top_words is empty for some reason — show the
@@ -668,7 +668,7 @@
         if (topic.top_words && topic.top_words.length) {
             var words = P.el('div', 'iwac-vis-topic-detail__words');
             topic.top_words.forEach(function (w) {
-                words.appendChild(P.el('span', 'iwac-vis-topic-detail__word', w));
+                words.appendChild(P.el('span', 'iwac-vis-topic-detail__word', P.topicTerm(w)));
             });
             header.appendChild(words);
         }

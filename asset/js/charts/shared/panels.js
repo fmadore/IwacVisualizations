@@ -594,6 +594,17 @@
      * to "Topic <id>" when the label is empty and an id is supplied, else
      * to '' so callers can skip unlabeled topics.
      */
+    /**
+     * An LDA term as a reader writes it. The model keys collocations as
+     * underscore-joined n-grams (`mois_ramadan`, `conseil_supérieur_imam`);
+     * that is a tokeniser artefact, not a spelling, so every term a reader
+     * sees as a word — a tag, a legend entry, an axis label — gets its
+     * spaces back. The data, URLs and exports keep the upstream key.
+     */
+    P.topicTerm = function (term) {
+        return String(term == null ? '' : term).replace(/_+/g, ' ').trim();
+    };
+
     P.topicShortLabel = function (label, id) {
         var name = String(label || '').split(' - ').slice(0, 2).join(' · ').trim();
         if (name) return name;
