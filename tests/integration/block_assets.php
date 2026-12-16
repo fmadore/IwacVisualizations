@@ -37,6 +37,22 @@ $helpers->setService('currentSite', new class extends \Laminas\View\Helper\Abstr
 });
 $helpers->get('basePath')->setBasePath('');
 
+/**
+ * Point the `url` helper at a router holding Omeka's own `site` route — the
+ * shell asks the router for the site root rather than writing `/s/<slug>` —
+ * or, with a route given, at that one (IWAC-SEO#8 replaces it).
+ */
+$routeSites = static function (?array $siteRoute = null) use ($helpers): void {
+    $omekaRoutes = require rtrim((string) getenv('OMEKA_PATH'), '/\\') . '/application/config/routes.config.php';
+    $site = $siteRoute ?? $omekaRoutes['router']['routes']['site'];
+    unset($site['child_routes']);
+    $helpers->get('url')->setRouter(\Laminas\Router\Http\TreeRouteStack::factory([
+        'route_plugins' => new \Laminas\Router\RoutePluginManager(new \Laminas\ServiceManager\ServiceManager()),
+        'routes' => ['site' => $site],
+    ]));
+};
+$routeSites();
+
 /** The lazy-loader payload emitted immediately before the block wrapper. */
 function blockManifest(string $html, string $label): array
 {
@@ -242,6 +258,27 @@ $onPage = $view->partial('common/resource-page-block-layout/item-set-dashboard',
 if (strpos($onPage, '<h2 class="block--self-ruled">Visualisations</h2>') === false || strpos($onPage, 'data-embed-slug="item-set&#x2F;4321"') === false) {
     throw new \RuntimeException('The item-set dashboard lost its heading or its embed slug on the page');
 }
+
+// The site root the JS builds item links and embed URLs from is the router's,
+// so it follows IWAC-SEO's site routes (no `/s/`, IWAC-SEO#8) when they are on.
+$siteBases = static function () use ($view): array {
+    $html = html_entity_decode($view->partial('common/iwac-block-shell', [
+        'assets' => ['bundle' => array_key_first(AssetPlan::manifest()['blocks'])], 'embedSlug' => 'collection-overview',
+    ]), ENT_QUOTES | ENT_HTML5, 'UTF-8');
+    preg_match('~data-site-base="([^"]*)"~', $html, $site);
+    preg_match('~data-embed-base="([^"]*)"~', $html, $embed);
+    return [$site[1] ?? null, $embed[1] ?? null];
+};
+if ($siteBases() !== ['/s/test', '/s/test']) {
+    throw new \RuntimeException('Core site route: the shell printed ' . json_encode($siteBases()));
+}
+$routeSites(['type' => \Laminas\Router\Http\Segment::class, 'options' => [
+    'route' => '/:site-slug[/]', 'constraints' => ['site-slug' => '[a-zA-Z0-9_-]+'],
+]]);
+if ($siteBases() !== ['/test', '/test']) {
+    throw new \RuntimeException('A site route without /s/: the shell printed ' . json_encode($siteBases()));
+}
+$routeSites();
 
 echo "Real Laminas templates: {$count} block manifests, {$rendered} registered blocks and overview passed.\n";
 echo "Embeds: routes, configured-block variables and dashboard frames passed.\n";

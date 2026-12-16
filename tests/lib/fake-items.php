@@ -54,7 +54,11 @@ final class FakeItem
     }
 }
 
-/** The `api` view helper: search('items', ['id' => […]]) over a fixed set, as an anonymous visitor sees it. */
+/**
+ * The `api` view helper: search('items', ['id' => […]]) or an `eq` property
+ * search (['property' => [...]]) over a fixed set, as an anonymous visitor
+ * sees it.
+ */
 final class FakeApi
 {
     /** @var FakeItem[] */
@@ -71,10 +75,34 @@ final class FakeApi
     public function search($resource, $data = [])
     {
         $this->queries[] = [$resource, $data];
+        if (isset($data['property'])) {
+            // Rows joined by `or` with type `eq`, as Sources builds them; MySQL
+            // compares the text without case.
+            $wanted = [];
+            foreach ($data['property'] as $row) {
+                $wanted[$row['property']][] = strtolower($row['text']);
+            }
+            $found = array_values(array_filter($this->items, static function (FakeItem $item) use ($wanted) {
+                foreach ($wanted as $term => $texts) {
+                    foreach ((array) $item->value($term, ['all' => true]) as $value) {
+                        if (in_array(strtolower((string) $value->value()), $texts, true)) {
+                            return true;
+                        }
+                    }
+                }
+                return false;
+            }));
+            return $this->result($found);
+        }
         $ids = array_map('intval', (array) ($data['id'] ?? []));
         $found = array_values(array_filter($this->items, static function (FakeItem $item) use ($ids) {
             return in_array($item->id(), $ids, true);
         }));
+        return $this->result($found);
+    }
+
+    private function result(array $found)
+    {
         return new class($found) {
             private $content;
             public function __construct(array $content) { $this->content = $content; }

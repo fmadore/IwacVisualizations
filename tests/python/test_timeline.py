@@ -9,7 +9,7 @@ import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts"))
 from generate_timeline import generate
-from iwac_timeline import clean_html, parse_csv, parse_date, safe_url
+from iwac_timeline import clean_html, parse_csv, parse_date, related_resources, safe_url
 from validate_data import check_timelines
 
 
@@ -57,6 +57,20 @@ class TimelineTests(unittest.TestCase):
         self.assertNotIn("<script", event["textHtml"])
         self.assertIn("https://islam.zmo.de/s/westafrica/item/42", event["textHtml"])
         self.assertEqual(event["relatedResources"], [{"type": "item", "id": 42}])
+        # IWAC-SEO#8: links without `/s/`, and identifier links, are the same resources.
+        self.assertEqual(related_resources(
+            '<a href="https://islam.zmo.de/s/westafrica/item/42">a</a>'
+            '<a href="https://islam.zmo.de/afrique_ouest/item/42/">same</a>'
+            '<a href="https://islam.zmo.de/westafrica/item/7">b</a>'
+            '<a href="https://islam.zmo.de/afrique_ouest/item/iwac-article-0000123">c</a>'
+            '<a href="https://islam.zmo.de/s/westafrica/item-set/iwac-collection-0000012">d</a>'
+            '<a href="https://islam.zmo.de/admin/item/9">admin</a>'
+            '<a href="https://islam.zmo.de/westafrica/item/search">search</a>'
+            '<a href="https://example.org/westafrica/item/5">elsewhere</a>'), [
+            {"type": "item", "id": 7}, {"type": "item", "id": 42},
+            {"type": "item", "identifier": "iwac-article-0000123"},
+            {"type": "item-set", "identifier": "iwac-collection-0000012"},
+        ])
         with self.assertRaises(ValueError):
             clean_html('<blockquote>one<blockquote>two', [], "text")
 

@@ -13,6 +13,11 @@ for how it is put together, and the [consolidated roadmap](https://github.com/fm
 for current maintenance status and decisions. Audit references in older entries
 link to the historical documents preserved in Git.
 
+### v2.19.0 — site paths from the router, timeline links by identifier (2026-12-16)
+
+- **Links and embed snippets follow the site's URLs, whatever their shape.** Every block, dashboard and embed gallery card now takes its site root from Omeka's router instead of writing `/s/<site>` itself, so item links and copied embed URLs follow IWAC-SEO's clean site routes (no `/s/` prefix, fmadore/IWAC-SEO#8) when they are switched on, and stay as they were when they are not. Item links built from the precomputed data still name the numeric id, which IWAC-SEO redirects to the item's identifier URL. The admin page now prints each site's real embed gallery path.
+- **Timeline sources accept the new link forms.** A caption that cites its document with a link without `/s/`, or by the item's identifier (`…/item/iwac-article-0000123`), still produces a source card: identifiers are resolved through the API on `dcterms:identifier`, in one search for the whole timeline, and one that names no readable item drops out like a private item. The timeline importer's `relatedResources` reads the same forms, an identifier link as `{"type", "identifier"}`.
+
 ### v2.18.2 — chart axis names and topic cards (2026-12-14)
 
 - **Axis names at the end of a chart's x axis are no longer cut off.** ECharts reserves room for axis labels but not for the axis name, so a "Year" / « Année » printed after the last tick ran past the right edge — the topic river showed "Ye", on phones too. Every chart now widens its right margin to fit an end-placed x-axis name, media rules included.

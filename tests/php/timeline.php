@@ -95,6 +95,54 @@ $dateless = Sources::cards(['events' => [$image('a', 'u', '<a href="https://isla
     $image('b', 'u', '<a href="https://islam.zmo.de/s/w/item/6738">y</a>')]], $api, 'en');
 check(array_column($dateless, 'id') === [6738, 277] && $dateless[0]['date'] === 'April 1962',
     'a dateless source must come last');
+// IWAC-SEO#8: a caption may link the site without `/s/`, and the item by its
+// identifier. {with /s/, without} x {numeric, identifier, unknown identifier}.
+$matrix = ['events' => [
+    $image('s-num', 'u', '<a href="https://islam.zmo.de/s/westafrica/item/6738">a</a>'),
+    $image('bare-num', 'u', '<a href="https://islam.zmo.de/afrique_ouest/item/8377/">b</a>'),
+    $image('s-ident', 'u', '<a href="https://islam.zmo.de/s/westafrica/item/iwac-article-0000123">c</a>'),
+    $image('bare-ident', 'u', '<a href="https://islam.zmo.de/westafrica/item/IWAC-ARTICLE-0000456">d</a>'),
+    $image('s-unknown', 'u', '<a href="https://islam.zmo.de/s/westafrica/item/iwac-article-9999999">e</a>'),
+    $image('bare-unknown', 'u', '<a href="https://islam.zmo.de/westafrica/item/iwac-article-8888888/">f</a>'),
+    // The same item by number, after its identifier: one card, both events.
+    $image('again', 'u', '<a href="https://islam.zmo.de/westafrica/item/123">g</a>'),
+    $image('not-pages', 'u', '<a href="https://islam.zmo.de/admin/item/5">h</a> <a href="https://islam.zmo.de/westafrica/item-set/iwac-collection-0000012">i</a>'
+        . ' <a href="https://example.org/westafrica/item/5">j</a> <a href="https://islam.zmo.de/westafrica/item/search">k</a>'
+        . ' <a href="https://islam.zmo.de/s/westafrica/item/Q12345">l</a>'),
+]];
+check(Sources::itemIds($matrix) === [6738 => ['s-num'], 8377 => ['bare-num'], 123 => ['again']],
+    'numeric links must be read with and without /s/ — and never the admin, an item set, another host or a non-IWAC key: '
+    . json_encode(Sources::itemIds($matrix)));
+check(Sources::identifiers($matrix) === ['iwac-article-0000123' => ['s-ident'], 'IWAC-ARTICLE-0000456' => ['bare-ident'],
+    'iwac-article-9999999' => ['s-unknown'], 'iwac-article-8888888' => ['bare-unknown']],
+    'identifier links must be read with and without /s/: ' . json_encode(Sources::identifiers($matrix)));
+$identified = static fn (string $identifier) => ['dcterms:identifier' => [new FakeValue($identifier)]];
+$matrixApi = new FakeApi([
+    new FakeItem(6738, 'Départ des Pélerins', ['dcterms:date' => [new FakeValue('1962-04')]]),
+    new FakeItem(8377, 'Ces Burkinabè oubliés', ['dcterms:date' => [new FakeValue('2001-02-20')]]),
+    new FakeItem(123, 'Identified', ['dcterms:date' => [new FakeValue('1980')]] + $identified('iwac-article-0000123')),
+    new FakeItem(456, 'Upper-cased link', ['dcterms:date' => [new FakeValue('1990')]] + $identified('iwac-article-0000456')),
+]);
+$matrixCards = Sources::cards($matrix, $matrixApi, 'en');
+check(array_column($matrixCards, 'id') === [6738, 123, 456, 8377],
+    'every resolvable form must make a card, and an unknown identifier must drop out: ' . json_encode(array_column($matrixCards, 'id')));
+check($matrixCards[1]['events'] === ['s-ident', 'again'],
+    'an item cited by identifier and by number must be one card carrying both events');
+check(count($matrixApi->queries) === 2 && array_column($matrixApi->queries[0][1]['property'], 'text')
+        === ['iwac-article-0000123', 'IWAC-ARTICLE-0000456', 'iwac-article-9999999', 'iwac-article-8888888']
+    && array_column($matrixApi->queries[0][1]['property'], 'property') === array_fill(0, 4, 'dcterms:identifier')
+    && array_slice(array_column($matrixApi->queries[0][1]['property'], 'joiner'), 1) === ['or', 'or', 'or'],
+    'the identifiers must be resolved in one dcterms:identifier search: ' . json_encode($matrixApi->queries));
+check($matrixApi->queries[1] === ['items', ['id' => [6738, 8377]]],
+    'an item the identifier search returned must not be read again: ' . json_encode($matrixApi->queries[1]));
+$identOnly = new FakeApi([new FakeItem(123, 'Identified', $identified('iwac-article-0000123'))]);
+check(array_column(Sources::cards(['events' => [$matrix['events'][2]]], $identOnly, 'en'), 'id') === [123]
+    && count($identOnly->queries) === 1, 'captions citing only identifiers need the identifier search alone');
+// A reference a caption cites by identifier is listed with the sources only.
+$identRefApi = new FakeApi([new FakeItem(123, 'Identified', $identified('iwac-article-0000123')), new FakeItem(77, 'Other')]);
+$identRefs = Sources::lists(['events' => [$matrix['events'][2]], 'references' => [123, 77]], $identRefApi, 'en');
+check(array_column($identRefs['sources'], 'id') === [123] && array_column($identRefs['references'], 'id') === [77],
+    'a reference cited by identifier must not be listed twice: ' . json_encode($identRefs));
 // Scientific references: authored item ids, minus any a caption already cites.
 $referenceTimeline = $sourceTimeline + ['references' => [5037, 8377, 'x', 0, -2, 5037, 4983, 999, 1234]];
 check(Sources::referenceIds($referenceTimeline) === [5037, 4983, 1234],

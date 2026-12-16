@@ -14,10 +14,27 @@ use IwacVisualizations\Site\ItemValue;
  * so the caption is where an event names its source. Links in the prose are
  * not sources: they point at index entries (places, people, organisations).
  * Resolving them needs neither the data generation nor a sheet column.
+ *
+ * A link may name the site with or without the `/s/` prefix, and the item by
+ * its numeric id or by its `dcterms:identifier` (`/item/iwac-article-0000123`):
+ * IWAC-SEO#8 makes both the public URL shapes, behind switches, so all four
+ * forms are read as the same citation. An identifier is resolved through the
+ * API, in one search for all of them; one that names no readable item drops
+ * out, like a private one.
  */
 final class Sources
 {
-    private const ITEM_LINK = '~href="https?://islam\.zmo\.de/s/[^/"]+/item/(\d+)/?"~';
+    /**
+     * An IWAC item page: `/s/<site>/item/<key>` or `/<site>/item/<key>`, never
+     * the admin's or the API's own paths, which share the second shape.
+     * Group 1 is the key: digits, or an IWAC accession number in any case
+     * (`iwac-<kind>-<7 digits>`, the shape IWAC-SEO's routes accept; records
+     * carry other identifiers too, Wikidata or ORCID, never in a page URL).
+     */
+    private const ITEM_LINK = '~href="https?://islam\.zmo\.de/(?:s/)?(?!(?:admin|api)/)[^/"?#]+/item/([0-9]+|(?i:iwac-[a-z]+-[0-9]{7}))/?"~';
+
+    /** The property an identifier link is resolved on. */
+    public const IDENTIFIER_TERM = 'dcterms:identifier';
 
     /**
      * IWAC-theme's masonry: MiniMasonry and the script that packs every
@@ -57,18 +74,125 @@ final class Sources
     public static function itemIds(array $timeline): array
     {
         $cited = [];
+        foreach (self::citations($timeline) as [$key, $event]) {
+            if (is_int($key)) {
+                $cited[$key][] = $event;
+            }
+        }
+        return self::distinct($cited);
+    }
+
+    /**
+     * Identifier => the ids of the events whose caption cites the item by its
+     * identifier rather than its number, in the order given.
+     *
+     * @param array{events?: array[]} $timeline
+     * @return array<string, string[]>
+     */
+    public static function identifiers(array $timeline): array
+    {
+        $cited = [];
+        foreach (self::citations($timeline) as [$key, $event]) {
+            if (is_string($key)) {
+                $cited[$key][] = $event;
+            }
+        }
+        return self::distinct($cited);
+    }
+
+    /**
+     * Every item link in the captions, in order: [key, event id], the key an
+     * int for a numeric link and a string for an identifier link.
+     *
+     * @param array{events?: array[]} $timeline
+     * @return list<array{0: int|string, 1: string}>
+     */
+    private static function citations(array $timeline): array
+    {
+        $citations = [];
         foreach ($timeline['events'] ?? [] as $event) {
             $caption = (string) ($event['media']['captionHtml'] ?? '');
             if ($caption === '' || !preg_match_all(self::ITEM_LINK, $caption, $match)) {
                 continue;
             }
-            foreach ($match[1] as $id) {
-                $cited[(int) $id][] = (string) $event['id'];
+            foreach ($match[1] as $key) {
+                $citations[] = [ctype_digit($key) ? (int) $key : $key, (string) $event['id']];
             }
         }
+        return $citations;
+    }
+
+    /**
+     * @template K of array-key
+     * @param array<K, string[]> $cited
+     * @return array<K, string[]>
+     */
+    private static function distinct(array $cited): array
+    {
         return array_map(static function (array $events) {
             return array_values(array_unique($events));
         }, $cited);
+    }
+
+    /**
+     * The cited items by id, in first-citation order, identifier links
+     * resolved: [item id => citing event ids, the items the identifier search
+     * already returned, by id]. An identifier no readable item carries drops
+     * out; one that resolves to an item also cited by number merges with it.
+     *
+     * @param array{events?: array[]} $timeline
+     * @return array{0: array<int, string[]>, 1: array<int, object>}
+     */
+    private static function resolve(array $timeline, object $api): array
+    {
+        $identifiers = array_keys(self::identifiers($timeline));
+        if (!$identifiers) {
+            return [self::itemIds($timeline), []];
+        }
+        $byIdentifier = self::lookup($identifiers, $api);
+        $cited = [];
+        $items = [];
+        foreach (self::citations($timeline) as [$key, $event]) {
+            if (is_string($key)) {
+                $item = $byIdentifier[strtolower($key)] ?? null;
+                if ($item === null) {
+                    continue;
+                }
+                $key = (int) $item->id();
+                $items[$key] = $item;
+            }
+            $cited[$key][] = $event;
+        }
+        return [self::distinct($cited), $items];
+    }
+
+    /**
+     * The readable items carrying any of `$identifiers` as a
+     * `dcterms:identifier` value, keyed by that value lower-cased (MySQL
+     * compares them without case), from ONE search: the rows are joined by
+     * `or`, so Omeka reuses a single values join for them.
+     *
+     * @param string[] $identifiers
+     * @return array<string, object>
+     */
+    private static function lookup(array $identifiers, object $api): array
+    {
+        $property = [];
+        foreach (array_values($identifiers) as $index => $identifier) {
+            $property[] = ['joiner' => $index === 0 ? 'and' : 'or', 'property' => self::IDENTIFIER_TERM,
+                'type' => 'eq', 'text' => $identifier];
+        }
+        $wanted = array_flip(array_map('strtolower', $identifiers));
+        $found = [];
+        foreach ($api->search('items', ['property' => $property])->getContent() as $item) {
+            foreach ((array) $item->value(self::IDENTIFIER_TERM, ['all' => true]) as $value) {
+                $text = strtolower(ItemValue::text($value));
+                if (isset($wanted[$text]) && !isset($found[$text])) {
+                    $found[$text] = $item;
+                }
+            }
+        }
+        return $found;
     }
 
     /**
@@ -78,9 +202,12 @@ final class Sources
      * is listed with the sources.
      *
      * @param array{events?: array[], references?: mixed} $timeline
+     * @param array<int, string[]>|null $cited the captions' citations by id,
+     *     identifier links resolved (`resolve()`); the numeric links alone
+     *     when null
      * @return int[]
      */
-    public static function referenceIds(array $timeline): array
+    public static function referenceIds(array $timeline, ?array $cited = null): array
     {
         $ids = [];
         foreach (is_array($timeline['references'] ?? null) ? $timeline['references'] : [] as $id) {
@@ -88,7 +215,7 @@ final class Sources
                 $ids[$id] = true;
             }
         }
-        return array_keys(array_diff_key($ids, self::itemIds($timeline)));
+        return array_keys(array_diff_key($ids, $cited ?? self::itemIds($timeline)));
     }
 
     /**
@@ -105,8 +232,8 @@ final class Sources
      */
     public static function cards(array $timeline, object $api, string $locale, ?callable $language = null): array
     {
-        $cited = self::itemIds($timeline);
-        return self::build($cited, self::fetch(array_keys($cited), $api), $locale, $language);
+        [$cited, $known] = self::resolve($timeline, $api);
+        return self::build($cited, self::fetch(array_keys($cited), $api, $known), $locale, $language);
     }
 
     /**
@@ -120,23 +247,25 @@ final class Sources
      */
     public static function referenceCards(array $timeline, object $api, string $locale, ?callable $language = null): array
     {
-        $referenced = array_fill_keys(self::referenceIds($timeline), []);
-        return self::build($referenced, self::fetch(array_keys($referenced), $api), $locale, $language);
+        [$cited, $known] = self::resolve($timeline, $api);
+        $referenced = array_fill_keys(self::referenceIds($timeline, $cited), []);
+        return self::build($referenced, self::fetch(array_keys($referenced), $api, $known), $locale, $language);
     }
 
     /**
-     * Both lists — `cards()` and `referenceCards()` — from ONE API search:
-     * the two id sets are disjoint (a cited reference is listed with the
-     * sources), so a single read of their union serves both.
+     * Both lists — `cards()` and `referenceCards()` — from ONE API search
+     * (two when a caption cites an item by identifier): the two id sets are
+     * disjoint (a cited reference is listed with the sources), so a single
+     * read of their union serves both.
      *
      * @param array{events?: array[], references?: mixed} $timeline
      * @return array{sources: array<int, array>, references: array<int, array>}
      */
     public static function lists(array $timeline, object $api, string $locale, ?callable $language = null): array
     {
-        $cited = self::itemIds($timeline);
-        $referenced = array_fill_keys(self::referenceIds($timeline), []);
-        $items = self::fetch(array_merge(array_keys($cited), array_keys($referenced)), $api);
+        [$cited, $known] = self::resolve($timeline, $api);
+        $referenced = array_fill_keys(self::referenceIds($timeline, $cited), []);
+        $items = self::fetch(array_merge(array_keys($cited), array_keys($referenced)), $api, $known);
         return [
             'sources' => self::build($cited, $items, $locale, $language),
             'references' => self::build($referenced, $items, $locale, $language),
@@ -145,18 +274,21 @@ final class Sources
 
     /**
      * The readable items among `$ids`, by id, in one search — none when
-     * there is nothing to ask for. A private or deleted item is absent.
+     * there is nothing to ask for. A private or deleted item is absent. An
+     * item in `$known` (the identifier search returned it) is not read again.
      *
      * @param int[] $ids
+     * @param array<int, object> $known
      * @return array<int, object>
      */
-    private static function fetch(array $ids, object $api): array
+    private static function fetch(array $ids, object $api, array $known = []): array
     {
-        if (!$ids) {
-            return [];
+        $items = array_intersect_key($known, array_flip($ids));
+        $missing = array_values(array_diff($ids, array_keys($items)));
+        if (!$missing) {
+            return $items;
         }
-        $items = [];
-        foreach ($api->search('items', ['id' => $ids])->getContent() as $item) {
+        foreach ($api->search('items', ['id' => $missing])->getContent() as $item) {
             $items[(int) $item->id()] = $item;
         }
         return $items;

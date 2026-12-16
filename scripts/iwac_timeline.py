@@ -62,15 +62,32 @@ def safe_url(value: str) -> str:
     return value
 
 
+# An IWAC resource page, with or without the `/s/` site prefix (IWAC-SEO#8
+# drops it, and answers the old form with a redirect), by numeric id or by the
+# record's IWAC accession number (`/item/iwac-article-0000123`, also
+# IWAC-SEO#8; matched in any case, as IWAC-SEO's routes accept it). Never
+# the admin or the API, whose paths take the same shape without the prefix.
+RESOURCE_PATH = re.compile(
+    r"/(?:s/)?(?!(?:admin|api)/)[^/]+/(item|item-set)/([0-9]+|(?i:iwac-[a-z]+-[0-9]{7}))/?")
+
+
 def related_resources(*fragments: str) -> list[dict]:
+    """IWAC items and item sets linked from the fragments, each once.
+
+    A numeric link gives ``{"type", "id"}`` as it always has; an identifier
+    link gives ``{"type", "identifier"}``, since only Omeka can resolve it.
+    """
     resources = set()
     for fragment in fragments:
         for link in Fragment(fragment).links:
             parsed = urlsplit(link)
-            match = re.fullmatch(r"/s/[^/]+/(item|item-set)/(\d+)/?", parsed.path)
+            match = RESOURCE_PATH.fullmatch(parsed.path)
             if parsed.hostname == "islam.zmo.de" and match:
-                resources.add((match[1], int(match[2])))
-    return [{"type": kind, "id": number} for kind, number in sorted(resources)]
+                key = match[2]
+                resources.add((match[1], int(key) if key.isdigit() else key))
+    ordered = sorted(resources, key=lambda r: (r[0], isinstance(r[1], str), r[1]))
+    return [{"type": kind, "id": key} if isinstance(key, int) else {"type": kind, "identifier": key}
+            for kind, key in ordered]
 
 
 def clean_html(value: str, warnings: list[str], label: str) -> str:

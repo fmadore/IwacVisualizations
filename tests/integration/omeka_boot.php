@@ -183,6 +183,13 @@ if (count($seededBlocks) === 1) {
         strpos($renderedBlock, 'data-embed-slug="collection-overview"') !== false,
         'seeded collection overview did not render its embed contract'
     );
+    // Item links and embed URLs are built from the router's site root.
+    checkIntegration(
+        substr(rtrim((string) $site->siteUrl(), '/'), -7) === '/s/test'
+            && strpos($decodedBlock, 'data-site-base="' . rtrim((string) $site->siteUrl(), '/') . '"') !== false
+            && strpos($decodedBlock, 'data-embed-base="' . rtrim((string) $site->siteUrl(), '/') . '"') !== false,
+        'seeded collection overview did not print the router-built site root'
+    );
     $settings = $services->get('Omeka\\Settings');
     $previousSync = $settings->get('iwacvis_last_sync');
     try {
@@ -516,6 +523,10 @@ try {
     }
     checkIntegration(strpos($galleryHtml, 'data-query="preset=ocr"') !== false,
         'the embed gallery cards do not carry their configured choice');
+    // The cards' site root is the one Omeka's router assembles for the site
+    // (IWAC-SEO#8 may replace that route), not a hand-built `/s/<slug>`.
+    checkIntegration(strpos($galleryHtml, 'data-site-base="' . rtrim((string) $site->siteUrl(), '/') . '"') !== false,
+        'the embed gallery cards do not carry the router-built site root');
     // Attribute values are entity-escaped (`/` as `&#x2F;`); compare decoded.
     $galleryScripts = html_entity_decode(
         (string) $renderer->plugin('headScript')->toString(),

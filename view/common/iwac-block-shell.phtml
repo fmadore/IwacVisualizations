@@ -111,11 +111,16 @@ $embedQuery   = isset($embedQuery)   ? (string) $embedQuery : '';
 $embedWhole   = !empty($embedWhole);
 
 $basePath = $this->basePath();
-$siteSlug = $this->currentSite()->slug();
+// The site's root as Omeka's router assembles it (base path included), never
+// a hand-built `/s/<slug>`: IWAC-SEO can replace the site routes (no `/s/`
+// prefix, IWAC-SEO#8), and every item link and embed URL the JS builds from
+// this base must follow whatever shape is live. No trailing slash, since the
+// JS appends `/item/<id>` and `/iwac-embed/…`.
+$siteBase = rtrim((string) $this->url('site', ['site-slug' => $this->currentSite()->slug()]), '/');
 
 // Standard data-* hooks, in a stable order. Block-specific attributes
 // (item-id, template-id, subset, …) follow base-path / site-base.
-$attrs = ['base-path' => $basePath, 'site-base' => $basePath . '/s/' . $siteSlug];
+$attrs = ['base-path' => $basePath, 'site-base' => $siteBase];
 // Data cache-buster (issue #7): the Sync Data job refreshes files/ WITHOUT a
 // module version bump, so stamp the last-sync time here. dashboard-core folds
 // it into the data-fetch ?v= so a fresh pull busts stale data caches. Absent
@@ -134,7 +139,7 @@ if ($this->getHelperPluginManager()->has('setting')) {
 // built from. It repeats data-site-base, and both stay: the JS reads each.
 if ($embedSlug !== '') {
     $attrs['embed-slug'] = $embedSlug;
-    $attrs['embed-base'] = $basePath . '/s/' . $siteSlug;
+    $attrs['embed-base'] = $siteBase;
     if ($embedQuery !== '') {
         $attrs['embed-query'] = $embedQuery;
     }

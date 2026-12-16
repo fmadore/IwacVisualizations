@@ -95,7 +95,8 @@ page view reads it instead of purifying every event again; a miss purifies as
 before, and the cache goes with its generation when that is pruned. The known trailing
 `<blockquote>` typo is repaired when its meaning is unambiguous; ambiguous
 unbalanced quotations fail for an author to correct. `relatedResources`
-extracts IWAC item/item-set IDs from the preserved links for future cross-links;
+extracts IWAC item/item-set IDs from the preserved links for future cross-links
+(with or without `/s/`; an identifier link as `{"type", "identifier"}`);
 the importer does not read or join the Hugging Face dataset. The source list
 under the block does not use it (see below): it needs the caption's links
 only, not the prose's, which point at index entries.
@@ -184,7 +185,12 @@ title, then author, newspaper and date. The sheet stores no item IDs, but each
 image's **Media Caption** cites its document with a link to the IWAC item
 (`https://islam.zmo.de/s/…/item/8397`); `Sources::itemIds()` collects those,
 and `Sources::cards()` reads the items through Omeka's API in one search, so a
-private or deleted item drops out. Cards are ordered by the item's own
+private or deleted item drops out. The link may also omit `/s/`
+(`…/westafrica/item/8397`) or name the item by its identifier
+(`…/item/iwac-article-0000123`), the URL shapes IWAC-SEO#8 introduces:
+`Sources::identifiers()` collects the latter, and they are resolved on
+`dcterms:identifier` in one more search; an identifier no readable item
+carries drops out. Cards are ordered by the item's own
 `dcterms:date`, a dateless one last. Titles carry the record's language through
 IWAC-theme's `ResourceLanguage` helper when the site runs that theme.
 

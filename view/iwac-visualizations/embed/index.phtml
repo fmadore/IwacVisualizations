@@ -4,7 +4,7 @@
  *
  * A self-contained helper page that lists every embeddable IWAC page
  * block with a live preview and a copy-paste `<iframe>` + auto-resize
- * snippet. Authors visit /s/<site>/iwac-embed to grab the code for any
+ * snippet. Authors visit <site>/iwac-embed to grab the code for any
  * block and drop it into a third-party site.
  *
  * Styling consumes the IWAC theme's design tokens (with the canonical
@@ -61,9 +61,11 @@ $this->headScript()->appendFile(
     ['defer' => true]
 );
 
-// Site root the embed URLs are built from; the absolute origin is added
-// client-side (window.location.origin) so a copied snippet works off-site.
-$siteBase = $this->basePath() . '/s/' . $siteSlug;
+// Site root the embed URLs are built from, as the router assembles it (so it
+// follows IWAC-SEO's site routes when they are on, IWAC-SEO#8); the absolute
+// origin is added client-side (window.location.origin) so a copied snippet
+// works off-site.
+$siteBase = rtrim((string) $this->url('site', ['site-slug' => $siteSlug]), '/');
 ?>
 
 <div class="iwac-embed-wrap"

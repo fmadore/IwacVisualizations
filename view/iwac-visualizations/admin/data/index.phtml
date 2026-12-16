@@ -142,7 +142,7 @@ $health = isset($health) ? $health : null;
         <?php $embedUrl = $this->url('site/iwac-embed', ['site-slug' => $site->slug()]); ?>
         <li>
             <strong><?= $escape($site->title()) ?></strong>
-            <code>/s/<?= $escape($site->slug()) ?>/iwac-embed</code>
+            <code><?= $escape($embedUrl) ?></code>
             <a class="button" href="<?= $escapeAttr($embedUrl) ?>" target="_blank" rel="noopener">
                 <?= $escape($translate('Open embed gallery')) ?>
             </a>
