@@ -13,6 +13,10 @@ for how it is put together, and the [consolidated roadmap](https://github.com/fm
 for current maintenance status and decisions. Audit references in older entries
 link to the historical documents preserved in Git.
 
+### v2.19.1 — intro collage no longer stretches the timeline (2026-12-21)
+
+- **Timeline events no longer sit above a screenful of blank space.** On screens 768px and wider, every slide was sized to the tallest one so the page below would stay still, and the tallest was the introduction with its collage of documents. On the hajj timeline that left 500–800px of empty page under an ordinary event. The introduction no longer counts once you leave it, so events are now sized to the longest event. The page moves once, between the introduction and the first event, and still holds still from one event to the next.
+
 ### v2.19.0 — site paths from the router, timeline links by identifier (2026-12-16)
 
 - **Links and embed snippets follow the site's URLs, whatever their shape.** Every block, dashboard and embed gallery card now takes its site root from Omeka's router instead of writing `/s/<site>` itself, so item links and copied embed URLs follow IWAC-SEO's clean site routes (no `/s/` prefix, fmadore/IWAC-SEO#8) when they are switched on, and stay as they were when they are not. Item links built from the precomputed data still name the numeric id, which IWAC-SEO redirects to the item's identifier URL. The admin page now prints each site's real embed gallery path.

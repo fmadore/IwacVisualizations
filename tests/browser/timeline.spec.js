@@ -64,9 +64,14 @@ test('stable stage, event picker, fullscreen and new-tab links', async ({ page }
     const root = await ready(page);
     const stage = root.locator('.iwac-vis-timeline__events');
     const toolbar = root.locator('.iwac-vis-timeline__controls');
+    // The introduction's collage is left out of the shared cell once the
+    // reader moves on, so it cannot size every event to its own height.
+    const intro = root.locator('.iwac-vis-timeline__event').first();
+    await toolbar.getByRole('button', { name: 'Next event', exact: true }).click();
+    await expect(intro).toHaveCSS('display', 'none');
     const heights = [];
     const tops = [];
-    for (let i = 0; i < 4; i++) {
+    for (let i = 0; i < 3; i++) {
         heights.push(await stage.evaluate(node => node.getBoundingClientRect().height));
         tops.push(await root.locator('.iwac-vis-timeline__axis').evaluate(node => node.getBoundingClientRect().top));
         await toolbar.getByRole('button', { name: 'Next event', exact: true }).click();

@@ -202,6 +202,11 @@
  *  longest event runs to several screens and would leave the short ones
  *  above a screenful of blank paper — and there the toolbar above the
  *  stage is what has to stay put.
+ *  The introduction is left out of that cell while another slide is
+ *  current: its document collage runs to twice the height of a typical
+ *  event, and sizing every event to it left a screenful of blank paper
+ *  under each one. Leaving the cover for the first event moves the page
+ *  once; stepping between events still does not.
  * ------------------------------------------------------------------- */
 
 .iwac-vis-timeline__events { outline-offset: 2px; touch-action: pan-y pinch-zoom; }
@@ -211,6 +216,8 @@
     .iwac-vis-timeline[data-view="narrative"] .iwac-vis-timeline__events { display: grid; }
     .iwac-vis-timeline[data-view="narrative"] .iwac-vis-timeline__event { grid-area: 1 / 1; }
     .iwac-vis-timeline[data-view="narrative"] .iwac-vis-timeline__event:not(.is-current) { display: grid; visibility: hidden; opacity: 0; }
+    /* :where() keeps the specificity of the rule above, so print's later override still shows it. */
+    .iwac-vis-timeline[data-view="narrative"] .iwac-vis-timeline__event:not(.is-current):where(:has(> .iwac-vis-timeline__collage)) { display: none; }
 }
 
 .iwac-vis-timeline[data-view="narrative"] .iwac-vis-timeline__event.is-current {
