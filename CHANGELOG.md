@@ -31,8 +31,19 @@ link to the historical documents preserved in Git.
 - **Years without items stay on the axis.** Charts by year or month closed the gap, so distant years looked adjacent. Topic and term shares are left blank for years with fewer than five articles, where one article could draw a peak.
 - **On This Day counts years from the last time the day came round,** in both calendars.
 
+- Compare Newspapers' difference map gives its figures in points, not as a percentage.
+
+**Charts**
+
+- **Every bar is named,** and a chart grows to fit its rows; names are no longer cut at the left edge. Matrices name their columns, and event names on annotated timelines no longer overlap.
+- Networks and maps say they are being drawn, a network stays in view while it settles, and clicking a pinned node no longer unpins it. If country shapes fail to load, the map keeps its bubbles and says so.
+- A filter that finds nothing says there is no data instead of leaving a blank chart.
+- Tables and CSV files keep entries with the same name apart, print years without a thousands separator, and guard against spreadsheet formulas.
+- A slow connection no longer loads the chart library twice.
+
 **On a phone**
 
+- Donut charts list their shares in the legend, and axis names no longer overlap the figures.
 - An article's further reading is a compact list; articles without a scan no longer show an empty picture box.
 - Compare Newspapers, Laïcité, the organisations matrix and the toolbars fit the screen. Charts that had collapsed to half their height are back to full size.
 

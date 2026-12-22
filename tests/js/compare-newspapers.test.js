@@ -69,6 +69,7 @@ test('with an older bundle, the panel speaks of the top lists', () => {
 
 test('the subjects chart draws no zero it does not know', () => {
     const { ns, charts } = loadBlock(PARTS);
+    ns.chartOptions = { barRowsHeight: (rows) => 22 * rows };
     const a = corpus({ name: 'A', subjects: [{ name: 'Hadj', count: 90 }] });
     const b = corpus({ name: 'B', subjects: [{ name: 'Islam', count: 70 }] });
     ns.compareNewspapers.buildTopSubjects(a, b);

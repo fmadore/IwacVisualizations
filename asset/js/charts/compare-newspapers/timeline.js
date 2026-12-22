@@ -63,7 +63,7 @@
                     nameLocation: 'middle',
                     nameGap: 28
                 },
-                yAxis: { type: 'value', name: P.t('Count') },
+                yAxis: { type: 'value', name: P.t('Count'), minInterval: 1 },
                 dataZoom: C._dataZoom(years.length, { threshold: 30 }),
                 series: [
                     {

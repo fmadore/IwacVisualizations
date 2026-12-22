@@ -307,6 +307,7 @@
         var list = topics || [];
         function pct(t) { return Math.round((t.share || 0) * 1000) / 10; }
         return {
+            iwacMinHeight: C.barRowsHeight(list.length),
             grid: C._grid ? C._grid({ left: 8, top: 8, bottom: 8, right: 48 }) : undefined,
             // The theme's <body> tooltip: this panel has no fullscreen control.
             tooltip: {

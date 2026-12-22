@@ -58,6 +58,7 @@
                 : P.t('keyness_only_here');
         }
         return {
+            iwacMinHeight: C.barRowsHeight(terms.length) + 24,
             grid: C._grid({ left: 8, top: 8, bottom: 40, right: C._valueLabelGutter(terms.map(figure)) }),
             // The theme's <body> tooltip: this panel has no fullscreen control.
             tooltip: {

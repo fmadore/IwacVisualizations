@@ -532,7 +532,7 @@
             // the instance re-reads its size before the option is laid out.
             var option = build(built);
             chart.resize();
-            if (!option) { chart.clear(); return; }
+            if (!option) { chart.setOption(P.emptyChartOption(), true); return; }
             // Every chart here sits in a panel with a full-screen control, and
             // a <body> tooltip renders behind the full-screen layer. The shared
             // bar and word-cloud builders leave theirs in <body>, so the panel

@@ -46,6 +46,8 @@
             colorA = cc.a;
             colorB = cc.b;
             instance.setOption({
+                // Two bars and a name to a row, under the legend.
+                iwacMinHeight: ns.chartOptions.barRowsHeight(top.length) + 28,
                 grid: { left: 8, right: 48, top: 36, bottom: 8, containLabel: true },
                 tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } },
                 legend: { top: 4, itemWidth: 14, itemHeight: 10 },
