@@ -78,10 +78,10 @@
             }
             tag.appendChild(P.el('strong', null, item.name));
             if (kind === 'shared') {
-                tag.appendChild(P.el('span', null, ' \u00b7 '
+                tag.appendChild(P.el('span', null, ' \u00b7\u00a0'
                     + P.formatNumber(item.countA) + ' / ' + P.formatNumber(item.countB)));
             } else {
-                tag.appendChild(P.el('span', null, ' \u00b7 ' + P.formatNumber(item.count)));
+                tag.appendChild(P.el('span', null, ' \u00b7\u00a0' + P.formatNumber(item.count)));
             }
             if (tag.tagName.toLowerCase() === 'a') {
                 var li = P.el('li');
@@ -113,7 +113,7 @@
             col.dataset.kind = kind;
             var title = P.el('div', 'iwac-vis-eyebrow iwac-vis-compare-overlap__title', titleText);
             title.appendChild(P.el('span', 'iwac-vis-compare-overlap__count',
-                ' \u00b7 ' + P.formatNumber(total)));
+                ' \u00b7\u00a0' + P.formatNumber(total)));
             col.appendChild(title);
             if (items.length === 0) {
                 col.appendChild(P.el('div', 'iwac-vis-compare-overlap__empty',

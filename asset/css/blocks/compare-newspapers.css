@@ -367,9 +367,9 @@
 }
 
 .iwac-vis-compare-overlap__tag {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-1, 0.25rem);
+    /*  Not a flex row: a long organisation name wraps, and its count follows
+     *  the last word instead of standing in a column of its own. */
+    display: inline-block;
     padding: 0.2rem 0.6rem;
     border-radius: 0;
     border: 1px solid var(--border, #ced1d6);
