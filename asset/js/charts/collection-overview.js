@@ -160,8 +160,16 @@
     function wireInlinePanels(h, data, linked) {
         // Timeline (existing C.timeline, year × country)
         if (data.timeline && (data.timeline.years || []).length > 0) {
+            // The bundle lists the years that hold an item; the axis carries
+            // the empty ones too, so 1912 and 1941 are not neighbours.
+            var byYear = P.fillYears(data.timeline.years, data.timeline.series || {});
+            var timeline = {
+                years: byYear.periods,
+                countries: data.timeline.countries,
+                series: byYear.columns
+            };
             ns.registerChart(h.timeline.chart, function (el, instance) {
-                instance.setOption(C.timeline(data.timeline));
+                instance.setOption(C.timeline(timeline));
             });
         } else {
             h.timeline.chart.appendChild(P.buildEmptyState());

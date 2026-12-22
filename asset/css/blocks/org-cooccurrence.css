@@ -28,6 +28,9 @@
  *  section rule (which, straight under the block's own 2px opener, read as
  *  a second section with nothing in it). */
 .iwac-vis-orgcooc-controls {
+    /*  The aside shell's `align-self: start` would size the strip to its
+     *  content, and one long organisation name then sets the page's width. */
+    align-self: stretch;
     display: flex;
     flex-wrap: wrap;
     gap: var(--space-4, 1rem);
@@ -38,6 +41,10 @@
 
 .iwac-vis-orgcooc-select-group {
     display: inline-flex;
+    /*  A percentage max-width on the select resolves against this box, which
+     *  sizes itself to the select's longest option unless it is capped too. */
+    max-width: 100%;
+    min-width: 0;
     align-items: center;
     gap: var(--space-2, 0.5rem);
 }
@@ -52,6 +59,7 @@
  *  names run long — cap the select so it wraps the row on phones
  *  instead of overflowing. */
 .iwac-vis-orgcooc-select {
+    min-width: 0;
     max-width: min(100%, 34rem);
     cursor: pointer;
 }

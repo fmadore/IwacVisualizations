@@ -709,6 +709,10 @@ namespace {
             && str_replace("\r\n", "\n", $fresh) === str_replace("\r\n", "\n", (string) file_get_contents($fixture)),
             "pipeline-explainer.$locale.html is stale — php tests/browser/render-pipeline-explainer.php $locale > tests/browser/fixtures/pipeline-explainer.$locale.html");
     }
+    $fresh = shell_exec(escapeshellarg(PHP_BINARY) . ' ' . escapeshellarg($root . '/tests/browser/render-block-smoke.php'));
+    check(is_string($fresh) && json_decode($fresh, true) !== null
+        && json_decode($fresh, true) === json_decode((string) @file_get_contents($root . '/tests/browser/fixtures/block-smoke.json'), true),
+        'block-smoke.json is stale — php tests/browser/render-block-smoke.php > tests/browser/fixtures/block-smoke.json');
     // Collection Introduction: every string reaches the translator, each
     // chapter names a figure the component draws, the heading level is
     // whitelisted, and the block embeds whole without a parameter.

@@ -32,7 +32,7 @@
 
             var stamp = P.el('div', 'iwac-vis-otd-register__stamp');
             stamp.appendChild(P.el('span', 'iwac-vis-otd-year', String(it.year)));
-            var ago = S.agoLabel(it.year);
+            var ago = S.agoLabel(it, mode);
             if (ago) stamp.appendChild(P.el('span', 'iwac-vis-otd-register__ago', ago));
             link.appendChild(stamp);
 

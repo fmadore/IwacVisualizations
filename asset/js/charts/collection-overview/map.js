@@ -217,7 +217,8 @@
         var map = P.createIwacMap(mapContainer, {
             center: P.WEST_AFRICA_VIEW.center,
             zoom: P.WEST_AFRICA_VIEW.zoom,
-            title: P.t('Where the collection was gathered'),
+            // Names both views: the map opens on the places the items mention.
+            title: P.t('collection.map_name'),
             onStyleReady: onStyleReady
         });
 
@@ -251,7 +252,7 @@
                     countryCounts:      countryCountsFor(ALL_KEY),
                     bubbleLayers:       ['location-circles'],
                     basePath:           basePath || '',
-                    labelKey:           'mentions',
+                    labelKey:           'items',
                     hideDefaultControl: true,
                     hoverInfo:          true
                 });

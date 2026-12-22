@@ -51,14 +51,15 @@
 
         var tbl = P.buildTable({
             columns: [
-                { key: 'thumbnail',   label: '',                       render: 'thumbnail', width: '72px' },
+                // Every column is named: an empty <th> is announced as nothing (axe).
+                { key: 'thumbnail',   label: P.t('Image'),             render: 'thumbnail', width: '72px' },
                 { key: 'title',       label: P.t('Title'),             render: 'link', linkKey: 'url' },
                 // 'Source', not the panel's plural 'Sources': this cell names
                 // one channel. And 'Duration', not 'av.runtime' ("Total
                 // runtime") — the cell carries one recording's length, so the
                 // aggregate label would state the wrong quantity.
                 { key: 'channel',     label: P.t('Source') },
-                { key: 'source_type', label: '',                       render: 'badge', i18nPrefix: 'av.source_' },
+                { key: 'source_type', label: P.t('av.origin'),         render: 'badge', i18nPrefix: 'av.source_' },
                 { key: 'duration',    label: P.t('Duration'),          width: '90px' },
                 { key: 'date',        label: P.t('Date'),              render: 'date', width: '130px' }
             ],

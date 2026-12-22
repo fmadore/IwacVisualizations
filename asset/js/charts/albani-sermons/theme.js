@@ -174,8 +174,8 @@
                         var v = p.value || [];
                         var d = p.data || {};
                         return '<strong>' + P.escapeHtml(A.recordingLabel(rows[v[1]])) + '</strong><br>'
-                            + P.escapeHtml(labels[v[0]] || '') + ': '
-                            + P.escapeHtml(P.formatDecimal(v[2], 1) + ' ' + P.t('albani_per_10k')) + '<br>'
+                            + P.escapeHtml(P.labelled(labels[v[0]],
+                                P.formatDecimal(v[2], 1) + ' ' + P.t('albani_per_10k'))) + '<br>'
                             + P.escapeHtml(P.t('albani_intensity_tooltip', {
                                 count: d.n || 0, words: P.formatNumber(d.w || 0) }));
                     }
@@ -316,8 +316,8 @@
                     var gloss = glossOf(node.data || {});
                     if (gloss) rows.push(P.el('em', null, gloss));
                     rows.push(P.el('div', null, (categories[node.category] || {}).name || ''));
-                    rows.push(P.el('div', null, P.t('albani_network_occurrences') + ': '
-                        + P.formatNumber((node.data || {}).n || 0)));
+                    rows.push(P.el('div', null, P.labelled(P.t('albani_network_occurrences'),
+                        P.formatNumber((node.data || {}).n || 0))));
                 } else if (link) {
                     rows.push(P.el('strong', null, link.source.name + ' ↔ ' + link.target.name));
                     if (link.name) rows.push(P.el('div', null, link.name));

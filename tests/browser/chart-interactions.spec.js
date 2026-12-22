@@ -158,3 +158,46 @@ test('Scary Terms: leaving the Map view gives Table, CSV and Download back to th
     await expect(table.getByRole('link', { name: 'Lomé' })).toBeVisible();
     expect(await target()).toBe('map');
 });
+
+test('Scary Terms: the race opens on its finish, and the link carries the map filter', async ({ page }) => {
+    await ready(page, 'scary-terms');
+    // The first year of a race is one bar of one occurrence; the last is the
+    // standings. Play rewinds from there by itself.
+    await expect(page.locator('.iwac-vis-scary-year-label')).toHaveText('2020');
+
+    await page.getByRole('button', { name: 'Map', exact: true }).click();
+    await page.getByLabel('Term family').selectOption('radical');
+    await expect(page).toHaveURL(/scary\.view=map&scary\.family=radical/);
+
+    // The address alone brings the filter back.
+    await page.goto(page.url());
+    await expect(page.getByLabel('Term family')).toHaveValue('radical');
+});
+
+test('Term Trends: chips say what they do, keep the focus, and a ninth term is refused aloud', async ({ page }) => {
+    const problems = watch(page);
+    await ready(page, 'term-trends', '&ngram.terms=musulman,maire,marabout,marché,médersa,ministre,mission,mariage');
+    await expect(page.getByRole('heading', { level: 2, name: 'Term trends' })).toBeVisible();
+    const chips = page.locator('.iwac-vis-ngram-chips .iwac-vis-chip');
+    await expect(chips).toHaveCount(8);
+
+    const search = page.locator('.iwac-vis-ngram-search input');
+    await search.fill('mosq');
+    await page.getByRole('option', { name: /mosquée/ }).click();
+    await expect(page.locator('.iwac-vis-ngram-notice')).toHaveText(/up to 8 terms.*mosquée/);
+    await expect(chips).toHaveCount(8);
+
+    // Removing a chip hands the focus to the one that takes its place.
+    await page.getByRole('button', { name: 'Remove maire' }).press('Enter');
+    await expect(chips).toHaveCount(7);
+    await expect(page.getByRole('button', { name: 'Remove marabout' })).toBeFocused();
+    await expect(page.locator('.iwac-vis-ngram-notice')).toHaveText('');
+
+    // 1964 and 1965 hold three and two articles: gaps in shares, not in counts.
+    const first = () => page.evaluate(() => window.echarts
+        .getInstanceByDom(document.querySelector('.iwac-vis-ngram-chart')).getOption().series[0].data.slice(0, 3));
+    expect((await first()).slice(0, 2)).toEqual([null, null]);
+    await page.getByRole('button', { name: 'Article count' }).click();
+    await expect.poll(async () => (await first())[0]).toBe(2);
+    expect(problems).toEqual([]);
+});

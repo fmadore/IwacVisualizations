@@ -294,11 +294,13 @@
         try {
             stored = window.localStorage.getItem(STORE_KEY);
         } catch (e) { /* private mode — fall through to the block setting */ }
-        var candidates = [stored, container.dataset.layout, DEFAULT_LAYOUT];
-        for (var i = 0; i < candidates.length; i++) {
-            if (candidates[i] && layoutFor(candidates[i])) return candidates[i];
-        }
-        return DEFAULT_LAYOUT;
+        return stored && layoutFor(stored) ? stored : editorLayout(container);
+    }
+
+    /** The layout the block was configured with. */
+    function editorLayout(container) {
+        var layout = container.dataset.layout;
+        return layout && layoutFor(layout) ? layout : DEFAULT_LAYOUT;
     }
 
     /**
@@ -554,7 +556,11 @@
                 { key: 'day', 'default': todayKey, validate: S.validDayKey },
                 { key: 'calendar', param: 'cal', 'default': 'g',
                     validate: function (v) { return v === 'g' || (v === 'h' && !!hasHijri); } },
-                { key: 'layout', 'default': DEFAULT_LAYOUT,
+                // The default is the editor's, the one a recipient without a
+                // choice of their own opens on: measured against the block's
+                // built-in one, a reader who switched an Edition page to the
+                // Register copied an address that did not say so.
+                { key: 'layout', 'default': editorLayout(container),
                     values: LAYOUTS.map(function (l) { return l.key; }) },
                 { key: 'year', 'default': 0,
                     validate: function (v) { return v === 0 || (v >= 1900 && v <= 2100 && v % 1 === 0); } },

@@ -124,6 +124,36 @@
         return { terms: terms, frames: frames };
     }
 
+    /** Families a frame needs before it reads as a ranking. */
+    var RACE_MIN_BARS = 3;
+
+    /**
+     * Where the race starts: the first year with a podium. The 1960s hold a
+     * handful of articles, and the race spent its first nine seconds on one
+     * bar. The slider still reaches those years.
+     *
+     * @param {Array<Array<number>>} frames  cumulative totals per year
+     * @returns {number}
+     */
+    function raceStartIndex(frames) {
+        for (var i = 0; i < frames.length; i++) {
+            if (frames[i].filter(function (v) { return v > 0; }).length >= RACE_MIN_BARS) return i;
+        }
+        return 0;
+    }
+
+    /**
+     * Whether the deployed data still counts the bare adjectives. The code
+     * ships as a release and the data by a separate pull, so the sentence
+     * explaining that "extrême" is left out waits for data that leaves it out.
+     */
+    function countsPlainAdjectives(metadata) {
+        var forms = ((metadata || {}).term_definitions || {})['extrémisme'] || [];
+        return !forms.length || forms.indexOf('extrême') !== -1;
+    }
+
+    S.raceStartIndex = raceStartIndex;
+    S.countsPlainAdjectives = countsPlainAdjectives;
     S.buildCumulativeSnapshots = buildCumulativeSnapshots;
     S.buildRaceFrames = buildRaceFrames;
 })();

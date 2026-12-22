@@ -129,6 +129,10 @@
                 var option = paint(state);
                 var live = ns.getLiveChart && ns.getLiveChart(chartEl);
                 if (!option) return;
+                // What the render callback paints on a theme swap: without
+                // this, a light/dark toggle brought back the actors of the
+                // first filter under the list of the current one.
+                pending = option;
                 if (live) {
                     // `notMerge: false` so the heatmap keeps its axes and
                     // animates the cells rather than snapping.
@@ -137,7 +141,6 @@
                 }
                 // No live instance: the first paint had nothing to draw, so
                 // nothing was registered. Register now.
-                pending = option;
                 ns.registerChart(chartEl, function (el, instance) {
                     instance.setOption(pending, { notMerge: true });
                 });
@@ -162,6 +165,7 @@
         if (rows.length < 2) return null;
         var C = ns.chartOptions;
 
+        var xLabels = decades.map(P.decadeLabel);
         var yLabels = rows.map(function (a) { return a.name; });
         var cells = [];
         rows.forEach(function (actor, y) {
@@ -175,14 +179,14 @@
         });
 
         return C.heatmapMatrix(
-            { xLabels: decades, yLabels: yLabels, cells: cells },
+            { xLabels: xLabels, yLabels: yLabels, cells: cells },
             {
                 visualMax: 100,
                 cellLabels: false,
                 cellBorder: true,
                 tooltipFormatter: function (p) {
                     return P.escapeHtml(yLabels[p.value[1]]) + '<br>'
-                        + P.escapeHtml(P.labelColon(decades[p.value[0]])) + ' <strong>'
+                        + P.escapeHtml(P.labelColon(xLabels[p.value[0]])) + ' <strong>'
                         + P.formatNumber(p.value[3]) + '</strong> ('
                         + P.formatPercent(p.value[2], 1) + ')';
                 }

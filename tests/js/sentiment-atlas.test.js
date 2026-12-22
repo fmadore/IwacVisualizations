@@ -32,9 +32,20 @@ function realChartOptions() {
     return window.IWACVis.chartOptions;
 }
 
+/** shared/panels.js itself, for its pure helpers (labels, year filling). */
+function realPanels() {
+    const window = { IWACVis: { t: (k) => k, formatNumber: String, locale: 'en' } };
+    vm.runInNewContext(readFileSync(join(ROOT, 'asset', 'js', 'charts', 'shared', 'panels.js'), 'utf8'),
+        { window, document: {}, console, setTimeout, clearTimeout });
+    return window.IWACVis.panels;
+}
+
 function load() {
+    const { labelled, fillYears } = realPanels();
     const ns = {
         panels: {
+            labelled,
+            fillYears,
             t: (key, params) => (params ? `${key}:${JSON.stringify(params)}` : key),
             formatNumber: (n) => String(n),
             escapeHtml: (s) => String(s),
@@ -241,6 +252,37 @@ test('subjectivity by year draws straight segments and leaves thin years as gaps
     const table = plain(option.iwacRows());
     assert.deepEqual(table.rows[1], ['2001', 3.9, 3]);
     assert.deepEqual(table.rows[3], ['2003', '', 0]);
+});
+
+test('a silent year keeps its place on every yearly series, and moves the heatmap with it', () => {
+    const S = load();
+    const data = S.withEveryYear({
+        years: [1998, 2000],
+        models: {
+            a: {
+                polarity_by_year: { Positif: [3, 5] },
+                centrality_by_year: { Central: [1, 2] },
+                subjectivity_by_year: { mean: [2.5, 3], n: [9, 8] },
+                centrality_heatmap: [[0, 0, 4, 9], [1, 1, 2, 8]],
+            },
+        },
+        trends: {
+            min_count: 5,
+            common: { negative: { n: [9, 8], k: { a: [3, 4] } } },
+            available: { negative: { n: { a: [9, 8] }, k: { a: [3, 4] } } },
+        },
+    });
+    assert.deepEqual(plain(data.years), [1998, 1999, 2000]);
+    const a = plain(data.models.a);
+    assert.deepEqual(a.polarity_by_year.Positif, [3, 0, 5]);
+    assert.deepEqual(a.centrality_by_year.Central, [1, 0, 2]);
+    assert.deepEqual(a.subjectivity_by_year, { mean: [2.5, null, 3], n: [9, 0, 8] });
+    assert.deepEqual(a.centrality_heatmap, [[0, 0, 4, 9], [1, 2, 2, 8]]);
+    assert.deepEqual(plain(data.trends.common.negative), { n: [9, 0, 8], k: { a: [3, 0, 4] } });
+    assert.deepEqual(plain(data.trends.available.negative), { n: { a: [9, 0, 8] }, k: { a: [3, 0, 4] } });
+
+    const whole = { years: [1998, 1999], models: {} };
+    assert.equal(S.withEveryYear(whole), whole, 'nothing to fill, nothing copied');
 });
 
 test('the kappa matrix labels zero, and runs below it only when a pair is negative', () => {

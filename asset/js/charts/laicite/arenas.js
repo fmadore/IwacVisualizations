@@ -206,7 +206,7 @@
             xAxes.push({
                 type: 'category',
                 gridIndex: i,
-                data: decades,
+                data: decades.map(P.decadeLabel),
                 axisLabel: { fontSize: P.AXIS_FONT_SM, interval: 0, rotate: decades.length > 5 ? 40 : 0 },
                 axisTick: { show: false }
             });

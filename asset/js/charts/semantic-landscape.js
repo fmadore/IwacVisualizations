@@ -95,14 +95,14 @@
         } else if (facet === 'decade') {
             for (i = 0; i < n; i++) {
                 var y = pts.year[i];
-                push(y ? (Math.floor(y / 10) * 10) + 's' : P.t('Unknown year'), i);
+                push(y ? P.decadeLabel(Math.floor(y / 10) * 10) : P.t('Unknown year'), i);
             }
             order.sort();
         } else { // topic
             var topics = data.topics || [];
             for (i = 0; i < n; i++) {
                 var t = pts.topic[i];
-                push(t >= 0 ? topics[t].label : P.t('Other'), i);
+                push(t >= 0 ? P.topicTerm(topics[t].label) : P.t('Other'), i);
             }
             // Keep generator order (by topic size), "Other" last.
             order.sort(function (a, b) {

@@ -118,7 +118,11 @@
             var query = P.foldAccents((searchInput.value || '').trim());
             var selected = state.get().selected;
             var pool = currentAllKeywords();
-            var matches = pool.filter(function (item) {
+            var matches = pool.map(function (item, i) {
+                return { keyword: item.keyword, total: item.total, id: i };
+            }).filter(function (item) {
+                // Only what the chart can draw under these filters.
+                if (!state.canChart(item.keyword)) return false;
                 if (!query) return true;
                 return P.foldAccents(item.keyword).indexOf(query) !== -1;
             }).slice(0, 100);
@@ -127,6 +131,7 @@
                 var row = P.el('label', 'iwac-vis-keywords-compare__item');
                 var cb = P.el('input');
                 cb.type = 'checkbox';
+                cb.setAttribute('data-iwac-control', 'kw-check:' + item.id);
                 cb.checked = selected.indexOf(item.keyword) !== -1;
                 var disabled = !cb.checked && selected.length >= state.MAX_SELECTED;
                 cb.disabled = disabled;
@@ -143,20 +148,33 @@
             });
         }
 
+        var removedAt = null;
         function renderBadges() {
+            var hadFocus = selectedBadges.contains(document.activeElement);
             selectedBadges.innerHTML = '';
             var selected = state.get().selected;
             if (selected.length === 0) {
                 selectedBadges.appendChild(P.el('em', 'iwac-vis-muted', P.t('No keywords selected')));
+                if (hadFocus) searchInput.focus();
                 return;
             }
-            selected.forEach(function (kw) {
+            selected.forEach(function (kw, i) {
                 var badge = P.el('button', 'iwac-vis-chip', kw + ' \u00d7');
                 badge.type = 'button';
-                badge.setAttribute('aria-label', kw);
-                badge.addEventListener('click', function () { state.toggleKeyword(kw, false); });
+                badge.setAttribute('aria-label', P.t('index.remove_keyword', { keyword: kw }));
+                badge.addEventListener('click', function () {
+                    removedAt = i;
+                    state.toggleKeyword(kw, false);
+                    removedAt = null;
+                });
                 selectedBadges.appendChild(badge);
             });
+            // The badge just pressed is gone: focus goes to the one that took
+            // its place, not back to the top of the page.
+            if (hadFocus) {
+                var badges = selectedBadges.children;
+                badges[Math.min(removedAt || 0, badges.length - 1)].focus();
+            }
         }
 
         searchInput.addEventListener('input', P.debounce(renderChecklist, 120));
@@ -177,7 +195,7 @@
             compareWrap.style.display   = snap.view === 'compare'    ? '' : 'none';
 
             renderBadges();
-            renderChecklist();
+            P.withFocusRestored(checklist, renderChecklist);
         }
 
         state.subscribe(applyStateToUI);

@@ -77,19 +77,22 @@
         var grid = P.buildChartsGrid();
         root.appendChild(grid);
 
+        // No title of its own on the page, so its panels sit at <h2> (as Collection
+        // Overview's do): an <h4> under the page's <h1> skips two levels.
+        var PANEL = { heading: 'h2' };
         var panels = {
             channels:  P.buildPanel('iwac-vis-panel iwac-vis-panel--wide',
-                                    P.t('av.channels_title'), P.t('av.channels_desc')),
+                                    P.t('av.channels_title'), P.t('av.channels_desc'), PANEL),
             durations: P.buildPanel('iwac-vis-panel',
-                                    P.t('av.durations_title'), P.t('av.durations_desc')),
+                                    P.t('av.durations_title'), P.t('av.durations_desc'), PANEL),
             countries: P.buildPanel('iwac-vis-panel',
-                                    P.t('av.countries_title'), P.t('av.countries_desc')),
+                                    P.t('av.countries_title'), P.t('av.countries_desc'), PANEL),
             timeline:  P.buildPanel('iwac-vis-panel iwac-vis-panel--wide',
-                                    P.t('av.timeline_title'), P.t('av.timeline_desc')),
+                                    P.t('av.timeline_title'), P.t('av.timeline_desc'), PANEL),
             coverage:  P.buildPanel('iwac-vis-panel',
-                                    P.t('av.coverage_title'), P.t('av.coverage_desc')),
+                                    P.t('av.coverage_title'), P.t('av.coverage_desc'), PANEL),
             recent:    P.buildPanel('iwac-vis-panel iwac-vis-panel--wide',
-                                    P.t('av.recent_title'), P.t('av.recent_desc'))
+                                    P.t('av.recent_title'), P.t('av.recent_desc'), PANEL)
         };
 
         [
@@ -128,7 +131,9 @@
     /** Publication year × source. */
     function renderTimeline(panelEl, data) {
         var t = (data && data.timeline) || {};
-        var years = t.years || [];
+        // Every year between the first and the last, empty ones at 0.
+        var byYear = P.fillYears(t.years || [], t.series || {});
+        var years = byYear.periods;
         if (!years.length) {
             panelEl.chart.appendChild(P.buildEmptyState());
             return;
@@ -138,7 +143,7 @@
             chart.setOption(C.stackedBar({
                 categories: years,
                 stackKeys:  t.channels || [],
-                series:     t.series || {}
+                series:     byYear.columns
             }, {
                 labelFor: function (key) {
                     return key === '__other__' ? P.t('av.timeline_other') : key;
@@ -167,6 +172,11 @@
         }
     }
 
+    /** 1.6 %, but 83 % and 100 %: a decimal only where it says something. */
+    function sharePercent(value) {
+        return P.formatPercent(value, value > 0 && value < 10 ? 1 : 0);
+    }
+
     /** Field completeness. */
     function renderCoverage(panelEl, data) {
         var rows = (data && data.coverage) || [];
@@ -180,17 +190,20 @@
                 name:    P.t('av.coverage_' + r.key),
                 present: r.present,
                 total:   r.total,
-                percent: r.total > 0 ? Math.round((r.present / r.total) * 100) : 0
+                percent: r.total > 0 ? (r.present / r.total) * 100 : 0
             };
-        }).sort(function (a, b) { return b.present - a.present; });
+        }).sort(function (a, b) { return b.percent - a.percent; });
 
         var byName = {};
         entries.forEach(function (e) { byName[e.name] = e; });
 
         ns.registerChart(panelEl.chart, function (el, chart) {
-            chart.setOption(C.horizontalBar(entries, {
+            // The share the description promises, not the count behind it:
+            // the tooltip and the table give both.
+            var option = C.horizontalBar(entries, {
                 nameKey: 'name',
-                valueKey: 'present',
+                valueKey: 'percent',
+                valueFormatter: sharePercent,
                 tooltipFormatter: function (p) {
                     var e = byName[p.name];
                     if (!e) return '';
@@ -198,10 +211,26 @@
                         P.escapeHtml(P.t('av.coverage_tip', {
                             present: P.formatNumber(e.present),
                             total:   P.formatNumber(e.total),
-                            percent: e.percent
+                            percent: sharePercent(e.percent)
                         }));
                 }
-            }), true);
+            });
+            var base = option.baseOption || option;
+            base.xAxis.max = 100;
+            base.xAxis.axisLabel = C._percentAxisLabel();
+            base.iwacRows = function () {
+                return {
+                    columns: [
+                        { label: P.t('av.coverage_field'), numeric: false },
+                        { label: P.t('av.measure_items'), numeric: true },
+                        { label: P.t('av.coverage_share'), numeric: true }
+                    ],
+                    rows: entries.map(function (e) {
+                        return [e.name, e.present, Math.round(e.percent * 10) / 10];
+                    })
+                };
+            };
+            chart.setOption(option, true);
         });
     }
 

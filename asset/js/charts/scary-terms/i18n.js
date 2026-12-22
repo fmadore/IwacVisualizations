@@ -17,6 +17,7 @@
         ns.addTranslations('en', {
             'scary.title':                      'Radicalism and extremism vocabulary in the press',
             'scary.description':                'Occurrences of selected French terms associated with radicalism and extremism in the collection’s newspaper articles. Related forms are grouped into families, so “terrorisme” and “terroriste” count together. These counts describe vocabulary use; they do not classify the people or organisations discussed. Differences can reflect the amount of material collected and text-recognition errors.',
+            'scary.adjective_rule':             'Everyday adjectives are left out: “extrême” alone, as in “extrême pauvreté”, is not counted, and “radical” counts only when the words around it give it a religious or militant sense, as in “islam radical”.',
             'scary.cross_laicite':              'These counts are anonymous totals. To see which individual articles pair this vocabulary with laïcité, go to the Laïcité dossier →',
             'scary.view_mode':                  'View',
             'scary.bar_race':                   'Animated ranking',
@@ -73,6 +74,7 @@
         ns.addTranslations('fr', {
             'scary.title':                      'Vocabulaire du radicalisme et de l’extrémisme dans la presse',
             'scary.description':                'Occurrences de termes français sélectionnés, associés au radicalisme et à l’extrémisme, dans les articles de presse de la collection. Les formes apparentées sont regroupées en familles\u00a0: «\u00a0terrorisme\u00a0» et «\u00a0terroriste\u00a0» sont ainsi comptés ensemble. Ces nombres décrivent l’usage du vocabulaire sans classer les personnes ou organisations évoquées. Les écarts peuvent refléter le volume de documents collectés et les erreurs de reconnaissance du texte.',
+            'scary.adjective_rule':             'Les adjectifs courants sont écartés\u00a0: «\u00a0extrême\u00a0» seul, comme dans «\u00a0extrême pauvreté\u00a0», n’est pas compté, et «\u00a0radical\u00a0» ne l’est que si les mots qui l’entourent lui donnent un sens religieux ou militant, comme dans «\u00a0islam radical\u00a0».',
             'scary.cross_laicite':              'Ces d\u00e9comptes sont des totaux anonymes. Pour savoir quels articles associent ce vocabulaire \u00e0 la la\u00efcit\u00e9, consulter le dossier La\u00efcit\u00e9 \u2192',
             'scary.view_mode':                  'Vue',
             'scary.bar_race':                   'Classement animé',

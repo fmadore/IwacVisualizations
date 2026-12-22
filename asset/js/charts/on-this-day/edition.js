@@ -146,15 +146,6 @@
     /*  Lead selection                                                    */
     /* ----------------------------------------------------------------- */
 
-    /** Years since the item, in the calendar on show (lunar years in Hijri mode). */
-    function yearsAgo(it, mode) {
-        if (mode.calendar === 'h') {
-            var now = S.hijriYearNow();
-            return now && it.hYear ? now - it.hYear : null;
-        }
-        return new Date().getFullYear() - it.year;
-    }
-
     /**
      * The day's lead, chosen without randomness so the page is the same for
      * every visitor all day long, and testable:
@@ -195,7 +186,7 @@
     }
 
     function leadKey(it, mode, index) {
-        var ago = yearsAgo(it, mode);
+        var ago = S.yearsAgo(it, mode);
         var round = ANNIVERSARIES.indexOf(ago);
         return [-quality(it), round >= 0 ? round : ANNIVERSARIES.length, it.year, index];
     }
@@ -654,12 +645,6 @@
         return meta;
     }
 
-    function agoText(it, mode) {
-        var ago = yearsAgo(it, mode);
-        if (!(ago > 0)) return '';
-        return P.t(mode.calendar === 'h' ? 'otd.ed_ago_h' : 'otd.ago', { count: ago });
-    }
-
     /** "Read the item" / "Watch the recording" / "See the image", by type. */
     var CTA = { v: 'otd.ed_cta_v', i: 'otd.ed_cta_i' };
 
@@ -776,12 +761,14 @@
         var kicker = P.el('p', 'iwac-vis-otd-lead__kicker');
         kicker.appendChild(P.el('span', 'iwac-vis-otd-year iwac-vis-otd-lead__year', String(it.year)));
         // A round anniversary is said in words ("Exactly 20 years ago") and
-        // set in the primary: the colour is never the only signal.
-        var years = yearsAgo(it, mode);
-        var exact = ANNIVERSARIES.indexOf(years) >= 0;
+        // set in the primary: the colour is never the only signal. Only on
+        // the day itself; browsing 15 November in December, forty years
+        // have passed, but not exactly.
+        var years = S.yearsAgo(it, mode);
+        var exact = mode.isToday && ANNIVERSARIES.indexOf(years) >= 0;
         var ago = exact
             ? P.t(mode.calendar === 'h' ? 'otd.ed_exact_h' : 'otd.ed_exact', { count: years })
-            : agoText(it, mode);
+            : S.agoLabel(it, mode);
         if (ago) {
             kicker.appendChild(P.el('span',
                 'iwac-vis-otd-lead__ago' + (exact ? ' iwac-vis-otd-lead__ago--exact' : ''), ago));
@@ -847,7 +834,7 @@
 
         var head = P.el('p', 'iwac-vis-otd-brief__stamp');
         head.appendChild(P.el('span', 'iwac-vis-otd-year iwac-vis-otd-brief__year', String(it.year)));
-        var ago = agoText(it, mode);
+        var ago = S.agoLabel(it, mode);
         if (ago) head.appendChild(P.el('span', 'iwac-vis-otd-brief__ago', ago));
         brief.appendChild(head);
 

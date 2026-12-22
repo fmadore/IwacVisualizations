@@ -64,9 +64,12 @@
      * @param {Object} opts {metricLabel, valueName, min}
      */
     function trendLineOption(byYear, metricKey, opts) {
-        var years = byYear.years || [];
-        var values = byYear[metricKey] || [];
-        var counts = byYear.count || [];
+        // The bundle lists the years that hold an article; the axis carries
+        // every year between them, an absent one as a gap.
+        var counted = P.fillYears(byYear.years || [], [byYear.count || []]);
+        var years = counted.periods;
+        var counts = counted.columns[0];
+        var values = P.fillYears(byYear.years || [], [byYear[metricKey] || []], null).columns[0];
         var min = opts.min || MIN_ARTICLES_PER_YEAR;
         var dataZoom = C._dataZoom(years.length);
         var useZoom = dataZoom.length > 0;
@@ -83,10 +86,10 @@
                     if (p.value == null && values[i] != null) {
                         lines.push(P.t('lexical.too_few', { count: counts[i] || 0, min: min }));
                     } else {
-                        lines.push(opts.metricLabel + ': '
-                            + (p.value == null ? '—' : P.formatNumber(p.value)));
+                        lines.push(P.labelled(opts.metricLabel,
+                            p.value == null ? '—' : P.formatNumber(p.value)));
                         if (counts[i] != null) {
-                            lines.push(P.t('Articles') + ': ' + P.formatNumber(counts[i]));
+                            lines.push(P.labelled(P.t('Articles'), P.formatNumber(counts[i])));
                         }
                     }
                     return lines.join('<br>');
@@ -209,9 +212,12 @@
                 valueName: P.t('Words')
             }
         ];
+        // No title of its own on the page, so its panels sit at <h2> (as Collection
+        // Overview's do): an <h4> under the page's <h1> skips two levels.
+        var PANEL = { heading: 'h2' };
         trends.forEach(function (def) {
             var panel = P.buildPanel(def.cls, P.t(def.title),
-                P.t(def.desc) + ' ' + P.t('lexical.gap_note', { min: minPerYear }));
+                P.t(def.desc) + ' ' + P.t('lexical.gap_note', { min: minPerYear }), PANEL);
             h.grid.appendChild(panel.panel);
             if (!byYear.years || !byYear.years.length) {
                 panel.chart.appendChild(
@@ -244,7 +250,7 @@
             var entries = rankNewspapers(data.newspapers, def.metric);
             if (!entries.length) return;
             var panel = P.buildPanel('iwac-vis-panel',
-                P.t(def.title), P.t(def.desc, rankParams));
+                P.t(def.title), P.t(def.desc, rankParams), PANEL);
             h.grid.appendChild(panel.panel);
             ns.registerChart(panel.chart, function (el, chart) {
                 chart.setOption(C.horizontalBar(entries, {

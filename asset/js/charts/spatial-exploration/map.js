@@ -97,16 +97,28 @@
                 raw.push(quantile(values, i / bucketCount));
             }
         }
-        return uniqueSorted(raw);
+        // A break at the top value opens a class above every unit: with
+        // most units tied at the maximum, the legend's last line read "31–30".
+        return uniqueSorted(raw).filter(function (v) { return v < max; });
+    }
+
+    /**
+     * The shade of the i-th class, for the fill and the legend alike. A map
+     * with one class takes the middle of the ramp: the first shade is all
+     * but the panel's own colour, and alone it would read as "no data".
+     */
+    function classColor(ramp, thresholds, i) {
+        var at = thresholds.length ? i : Math.floor(ramp.length / 2);
+        return ramp[Math.min(at, ramp.length - 1)];
     }
 
     function buildAdminFillExpression(counts, scaleType) {
         var ramp = resolveAdminRamp();
         var zero = resolveSurface();
         var thresholds = adminThresholds(counts, scaleType, ramp.length);
-        var expr = ['step', ['get', '_iwac_count'], zero, 1, ramp[0]];
+        var expr = ['step', ['get', '_iwac_count'], zero, 1, classColor(ramp, thresholds, 0)];
         for (var i = 0; i < thresholds.length; i++) {
-            expr.push(thresholds[i] + 1, ramp[Math.min(i + 1, ramp.length - 1)]);
+            expr.push(thresholds[i] + 1, classColor(ramp, thresholds, i + 1));
         }
         return expr;
     }
@@ -123,16 +135,15 @@
         var min = values[0];
         var max = values[values.length - 1];
         var thresholds = adminThresholds(counts, scaleType, ramp.length);
-        if (!thresholds.length) {
-            return [{ color: ramp[Math.min(2, ramp.length - 1)], label: P.formatNumber(max) }];
-        }
         var items = [];
         var start = min;
         for (var i = 0; i <= thresholds.length; i++) {
             var end = i < thresholds.length ? thresholds[i] : max;
             items.push({
-                color: ramp[Math.min(i, ramp.length - 1)],
-                label: P.formatNumber(start) + '–' + P.formatNumber(end)
+                color: classColor(ramp, thresholds, i),
+                label: start === end
+                    ? P.formatNumber(start)
+                    : P.formatNumber(start) + '–' + P.formatNumber(end)
             });
             start = end + 1;
         }
@@ -226,6 +237,11 @@
         var status = P.el('span', 'iwac-vis-spatial-toolbar__status');
         toolbar.appendChild(status);
         panelEl.panel.insertBefore(toolbar, panelEl.chart);
+
+        // What the administrative map leaves out, under its controls.
+        var adminNote = P.el('p', 'iwac-vis-muted iwac-vis-spatial-note');
+        adminNote.hidden = true;
+        panelEl.panel.insertBefore(adminNote, panelEl.chart);
 
         var mapContainer = P.el('div', 'iwac-vis-map');
         panelEl.chart.appendChild(mapContainer);
@@ -400,7 +416,7 @@
                     .setLngLat(e.lngLat)
                     .setDOMContent(P.buildMapPopup({
                         title: p.name || '',
-                        subtitleLines: [P.formatNumber(count) + ' ' + P.t('items')]
+                        subtitleLines: [P.t('place_mentions_count', { count: count })]
                     }))
                     .addTo(mapInstance);
             });
@@ -419,7 +435,7 @@
                         title: p.name || '',
                         subtitleLines: [
                             levelLabel + ' · ' + country,
-                            P.formatNumber(count) + ' ' + P.t('items')
+                            P.t('place_mentions_count', { count: count })
                         ]
                     }))
                     .addTo(mapInstance);
@@ -755,7 +771,21 @@
         }
 
         // --- State reactions -----------------------------------------------
+        function updateAdminNote() {
+            var bits = [];
+            if (mode === 'admin') {
+                // Absent from a bundle built before the generator kept the
+                // country's own tag apart; its counts then include it.
+                var whole = (state.data.country_level || {})[currentAdminCountry()];
+                if (whole) bits.push(P.t('spatial_country_level', { count: whole }));
+                if (state.selection) bits.push(P.t('spatial_admin_collection'));
+            }
+            adminNote.textContent = bits.join(' ');
+            adminNote.hidden = !bits.length;
+        }
+
         function updateStatus() {
+            updateAdminNote();
             if (mode === 'admin') {
                 var levelData = currentAdminLevelData();
                 var counts = currentAdminCounts();
@@ -771,7 +801,7 @@
                         country,
                         P.t(adminLevel === 'prefectures' ? 'Prefectures' : 'Regions'),
                         P.t('admin_units_count', { count: units }),
-                        P.t('items_count', { count: total })
+                        P.t('place_mentions_count', { count: total })
                     ].join(' · ')
                     : P.t('No administrative data');
                 return;
@@ -906,5 +936,5 @@
     }
 
     ns.spatialExploration = ns.spatialExploration || {};
-    ns.spatialExploration.map = { render: render };
+    ns.spatialExploration.map = { render: render, buildLegendItems: buildLegendItems };
 })();

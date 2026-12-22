@@ -134,7 +134,7 @@
                     P.escapeHtml(P.t('albani_kwic_window', {
                         part: cell.p, window: A.windowLabel(cell.s, cell.e)
                     })),
-                    P.escapeHtml(measureTitle + ': ' + P.formatNumber(n)),
+                    P.escapeHtml(P.labelled(measureTitle, P.formatNumber(n))),
                     P.escapeHtml(P.t('albani_score_words', { words: P.formatNumber(cell.w || 0) }))
                 ];
                 if (measureKey === 'code_switch' && (cell.ar || cell.en)) {
@@ -243,8 +243,8 @@
                 var v = p.value || [];
                 var d = p.data || {};
                 return '<strong>' + P.escapeHtml(A.recordingLabel(rows[v[1]])) + '</strong><br>'
-                    + P.escapeHtml(labels[v[0]] || '') + ': '
-                    + P.escapeHtml(P.formatDecimal(v[2], 1) + ' ' + P.t('albani_per_10k')) + '<br>'
+                    + P.escapeHtml(P.labelled(labels[v[0]],
+                        P.formatDecimal(v[2], 1) + ' ' + P.t('albani_per_10k'))) + '<br>'
                     + P.escapeHtml(P.t('albani_intensity_tooltip', {
                         count: d.n || 0, words: P.formatNumber(d.w || 0)
                     }));
@@ -283,8 +283,8 @@
                 formatter: function (p) {
                     var d = p.data || {};
                     return '<strong>' + P.escapeHtml(d.genreName || p.seriesName) + '</strong><br>'
-                        + P.escapeHtml(p.name) + ': '
-                        + P.escapeHtml(P.formatDecimal(d.value || 0, 1) + ' ' + P.t('albani_per_10k')) + '<br>'
+                        + P.escapeHtml(P.labelled(p.name,
+                            P.formatDecimal(d.value || 0, 1) + ' ' + P.t('albani_per_10k'))) + '<br>'
                         + P.escapeHtml(P.t('albani_intensity_tooltip', {
                             count: d.n || 0, words: P.formatNumber(d.words || 0)
                         }));

@@ -652,7 +652,11 @@ body {
     min-width: 0;
 }
 
-.iwac-vis-panel > .iwac-vis-chart {
+/*  `:where()`, so this floor weighs one class and a block's own
+ *  `.iwac-vis-<block>-chart { min-height }`, loaded later, wins. At two
+ *  classes it beat every one of them: the organisations matrix asked for
+ *  680px and got 320. */
+:where(.iwac-vis-panel) > .iwac-vis-chart {
     width: 100%;
     min-width: 0;
     min-height: 320px;
@@ -2760,7 +2764,7 @@ select.iwac-vis-control:hover {
     .iwac-vis-panel {
         padding: var(--space-3, 0.75rem) 0 0;
     }
-    .iwac-vis-panel > .iwac-vis-chart {
+    :where(.iwac-vis-panel) > .iwac-vis-chart {
         min-height: 280px;
     }
     .iwac-vis-summary-card {

@@ -334,6 +334,12 @@
 
         'laicite.sentiment_title': 'AI assessments of tone and subjectivity',
         'laicite.sentiment_desc': 'Compare AI ratings for dossier articles with ratings for the full newspaper-article collection, which includes the dossier. Polarity assesses tone towards Islam and Muslims across the article, not its position for or against laïcité. Subjectivity describes the model’s assessment of factual or opinion-based language.',
+        'laicite.sentiment_n': '{count} rated articles',
+        'laicite.sentiment_n_one': '{count} rated article',
+        'laicite.sentiment_n_other': '{count} rated articles',
+        'laicite.sentiment_too_few': '{count} rated articles, too few to show as shares',
+        'laicite.sentiment_too_few_one': '{count} rated article, too few to show as shares',
+        'laicite.sentiment_too_few_other': '{count} rated articles, too few to show as shares',
         'laicite.sentiment_coverage': '{model} rated {rated} of {items} dossier articles, and {corpus} articles across the whole corpus.',
         'laicite.ai_title': 'Sentiment',
 
@@ -699,6 +705,12 @@
 
         'laicite.sentiment_title': 'Évaluations du ton et de la subjectivité par IA',
         'laicite.sentiment_desc': 'Comparez les évaluations par IA des articles du dossier à celles de l’ensemble des articles de presse, qui inclut le dossier. La polarité évalue le ton envers l’islam et les musulmans dans l’article entier, et non sa position pour ou contre la laïcité. La subjectivité décrit l’appréciation par le modèle d’un langage factuel ou fondé sur des opinions.',
+        'laicite.sentiment_n': '{count} articles évalués',
+        'laicite.sentiment_n_one': '{count} article évalué',
+        'laicite.sentiment_n_other': '{count} articles évalués',
+        'laicite.sentiment_too_few': '{count} articles évalués, trop peu pour afficher des parts',
+        'laicite.sentiment_too_few_one': '{count} article évalué, trop peu pour afficher des parts',
+        'laicite.sentiment_too_few_other': '{count} articles évalués, trop peu pour afficher des parts',
         'laicite.sentiment_coverage': '{model} a \u00e9valu\u00e9 {rated} des {items} articles du dossier, et {corpus} articles sur l\u2019ensemble du corpus.',
         'laicite.ai_title': 'Sentiment',
 

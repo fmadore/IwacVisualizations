@@ -97,9 +97,22 @@
         return P.sentimentModelLabel(key);
     }
 
-    /** Panel description + the mandatory AI-provenance caveat. */
+    /**
+     * What the ratings are, and that a model made them. Stated once, under
+     * the summary: it used to close all sixteen descriptions, so every panel
+     * opened on the same fifty words. A single-panel embed shows one panel
+     * and nothing above it, so there the panel says it itself.
+     */
+    function buildAiNote() {
+        var note = P.el('p', 'iwac-vis-panel-desc', P.t('sentiment.ai_note') + ' ');
+        note.appendChild(P.aiMark());
+        return note;
+    }
+    function withAiNote(description) {
+        return P.embedPanel() ? description + ' ' + P.t('sentiment.ai_note') : description;
+    }
     function descWithAiNote(key, params) {
-        return P.t(key, params) + ' ' + P.t('sentiment.ai_note');
+        return withAiNote(P.t(key, params));
     }
 
     /* ----------------------------------------------------------------- */
@@ -531,6 +544,7 @@
 
         var subtitle = P.buildPeriodSubtitle(summary.year_min, summary.year_max);
         if (subtitle) root.appendChild(subtitle);
+        root.appendChild(buildAiNote());
 
         // Global model lens for every single-model panel below.
         // A row, so "Copy link to this view" sits at the far end of the
@@ -615,8 +629,7 @@
         var newspaperSortHost = null;
         if ((data.newspapers || []).length) {
             newspaperPanel = widePanel('sentiment.polarity_newspaper_title',
-                P.t('sentiment.polarity_newspaper_desc', { min: data.newspaper_min || 50 })
-                    + ' ' + P.t('sentiment.ai_note'),
+                descWithAiNote('sentiment.polarity_newspaper_desc', { min: data.newspaper_min || 50 }),
                 'polarity-by-newspaper');
             newspaperPanel.chart.classList.add('iwac-vis-chart--likert');
             newspaperSortHost = controlsHost(newspaperPanel);
@@ -686,11 +699,13 @@
             // The split example follows the panel's size (issue #56).
             var splitNote = S.dissentSplitNote(MODELS.length);
             dissentPanel = widePanel('sentiment.dissent_title',
-                P.t('sentiment.dissent_desc') + (splitNote ? ' ' + splitNote : '')
-                    + ' ' + P.t('sentiment.dissent_coverage') + ' ' + P.t('sentiment.ai_note'),
+                withAiNote(P.t('sentiment.dissent_desc') + (splitNote ? ' ' + splitNote : '')
+                    + ' ' + P.t('sentiment.dissent_coverage')),
                 'model-dissent');
             dissentPanel.cards = P.el('div', 'iwac-vis-pair-cards');
             dissentPanel.panel.insertBefore(dissentPanel.cards, dissentPanel.chart);
+            dissentPanel.empty = P.buildEmptyState();
+            dissentPanel.panel.appendChild(dissentPanel.empty);
             compareGrid.appendChild(dissentPanel.panel);
         }
 
@@ -735,6 +750,8 @@
             container.appendChild(P.buildEmptyState());
             return;
         }
+
+        data = S.withEveryYear(data);
 
         // Must run before buildLayout and every option builder below —
         // they all read the module-level MODELS.
@@ -1163,6 +1180,11 @@
             if (!h.dissentPanel) return;
             h.dissentPanel.cards.innerHTML = '';
             h.dissentPanel.cards.appendChild(S.consensusCards(data, state.dimension));
+            // A dimension no article was rated on by every model has nothing
+            // to draw: say so, rather than leave a blank chart without a name.
+            var drawn = !!S.dissentOption(data, state.dimension, MODELS);
+            h.dissentPanel.chart.hidden = !drawn;
+            h.dissentPanel.empty.hidden = drawn;
         }
         if (h.dissentPanel) {
             renderConsensusCards();

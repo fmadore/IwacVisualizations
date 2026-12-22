@@ -75,6 +75,23 @@ test('the calendar switch is outlined chips, never pills, and the only switch in
     await expect(page.locator('.iwac-vis-otd-head button')).toHaveCount(2);
 });
 
+test('leaving the editor’s layout is written in the address, and going back to it is not', async ({ page }) => {
+    // The block configured to open on the Edition: a copied link must say
+    // when the reader has moved off it, or the recipient gets the Edition.
+    await page.route('**/on-this-day.html*', async (route) => {
+        const response = await route.fetch();
+        const body = (await response.text()).replace('data-layout="register"', 'data-layout="edition"');
+        await route.fulfill({ response, body });
+    });
+    await page.goto(FIXTURE);
+    const layout = page.getByLabel('Layout');
+    await expect(layout).toHaveValue('edition');
+    await layout.selectOption('register');
+    await expect.poll(() => new URL(page.url()).searchParams.get('otd.layout')).toBe('register');
+    await layout.selectOption('edition');
+    await expect.poll(() => new URL(page.url()).searchParams.get('otd.layout')).toBe(null);
+});
+
 test('the layout switch is a labelled select in the footer row, and it remembers', async ({ page }) => {
     await page.goto(FIXTURE);
     const layout = page.getByLabel('Layout');
@@ -411,6 +428,15 @@ test.describe('Edition v2', () => {
         await expect(ago).toHaveClass(/iwac-vis-otd-lead__ago--exact/);
         await page.locator('.iwac-vis-otd-tick[data-year="1989"]').click();
         await expect(page.locator('.iwac-vis-otd-lead:not(.is-leaving) .iwac-vis-otd-lead__ago')).toHaveText('37 years ago');
+    });
+
+    test('on another day the anniversary is not exact', async ({ page }) => {
+        await openEdition(page);
+        await page.getByRole('button', { name: /^Previous day/ }).click();
+        await expect.poll(() => new URL(page.url()).searchParams.get('otd.day')).toBe('11-14');
+        const ago = page.locator('.iwac-vis-otd-lead:not(.is-leaving) .iwac-vis-otd-lead__ago');
+        await expect(ago).toHaveText(/^\d+ years? ago$/);
+        await expect(ago).not.toHaveClass(/iwac-vis-otd-lead__ago--exact/);
     });
 
     test('dots are coloured by type and stacked by type; the legend names only the types present', async ({ page }) => {

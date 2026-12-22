@@ -82,9 +82,13 @@
         if (ns.disposeWithin) ns.disposeWithin(root);
     }
 
-    function renderResults(resultsRoot, dataA, dataB, ctx) {
+    function renderResults(resultsRoot, bundleA, bundleB, ctx) {
         disposeCharts(resultsRoot);
         resultsRoot.innerHTML = '';
+
+        var named = CN.distinctNames(bundleA, bundleB);
+        var dataA = named[0];
+        var dataB = named[1];
 
         resultsRoot.appendChild(buildMetrics(dataA, dataB));
 
@@ -93,9 +97,9 @@
 
         grid.appendChild(buildTimeline(dataA, dataB));
         grid.appendChild(buildOverlapPanel('Subject overlap',
-            dataA.subjects, dataB.subjects, dataA, dataB, ctx));
+            'subjects', dataA, dataB, ctx));
         grid.appendChild(buildOverlapPanel('Spatial coverage overlap',
-            dataA.spatial, dataB.spatial, dataA, dataB, ctx));
+            'spatial', dataA, dataB, ctx));
 
         var mapPanel = buildMap(dataA, dataB, ctx);
         if (mapPanel) grid.appendChild(mapPanel);
@@ -185,7 +189,37 @@
                 };
             })
         }) : null;
-        var state = { A: null, B: null };
+        // One status per side — { status: 'loading' | 'ready' | 'error' |
+        // 'none', data, error } — and the results area drawn from both. It
+        // used to be drawn by whichever response landed last, so a corpus
+        // that failed to load was announced and then, when the other side
+        // arrived, replaced by "Choose two corpora to compare" under two
+        // pickers that each named one.
+        var state = { A: { status: 'none' }, B: { status: 'none' } };
+
+        function paintResults() {
+            var both = SIDES.map(function (side) { return state[side]; });
+            var failed = both.filter(function (s) { return s.status === 'error'; })[0];
+            var is = function (status) {
+                return both.some(function (s) { return s.status === status; });
+            };
+            if (!failed && !is('loading') && !is('none')) {
+                resultsRoot.style.minHeight = '';
+                renderResults(resultsRoot, state.A.data, state.B.data, ctx);
+                return;
+            }
+            // Keep the height while a new pick loads, so the page does not
+            // jump up under the picker and back.
+            var height = resultsRoot.offsetHeight;
+            resultsRoot.style.minHeight = !failed && is('loading') && height ? height + 'px' : '';
+            disposeCharts(resultsRoot);
+            resultsRoot.innerHTML = '';
+            var banner = failed ? P.buildFetchErrorState(failed.error)
+                : is('loading') ? P.buildLoadingState('compare.loading')
+                    : P.buildEmptyState('Choose two corpora to compare');
+            if (!failed) banner.classList.add('iwac-vis-compare-empty');
+            resultsRoot.appendChild(banner);
+        }
         var pickers = {};
 
         // Latest-wins per side. Every picker change fetched its corpus and
@@ -200,8 +234,6 @@
 
         function onPickerChange(side) {
             return function (pickerState) {
-                var url = corpusUrl(ctx.basePath,
-                    pickerState.type, pickerState.scope, pickerState.slug);
                 if (inflight[side]) {
                     try { inflight[side].abort(); } catch (e) { /* already settled */ }
                 }
@@ -209,34 +241,31 @@
                     ? new AbortController() : null;
                 inflight[side] = controller;
                 var mine = ++seq[side];
+                if (!pickerState.slug) {
+                    state[side] = { status: 'none' };
+                    paintResults();
+                    return;
+                }
+                state[side] = { status: 'loading' };
+                paintResults();
+                var url = corpusUrl(ctx.basePath,
+                    pickerState.type, pickerState.scope, pickerState.slug);
                 var opts = controller ? { signal: controller.signal } : undefined;
 
                 P.fetchJSON(url, opts).then(function (data) {
                     if (mine !== seq[side]) return;   // superseded by a newer pick
                     inflight[side] = null;
-                    state[side] = data;
-                    if (state.A && state.B) {
-                        renderResults(resultsRoot, state.A, state.B, ctx);
-                    } else {
-                        resultsRoot.innerHTML = '';
-                        // The shared banner, so a screen reader is told the
-                        // results area changed — `iwac-vis-compare-empty`
-                        // carried no role=status.
-                        var pickTwo = P.buildEmptyState('Choose two corpora to compare');
-                        pickTwo.classList.add('iwac-vis-compare-empty');
-                        resultsRoot.appendChild(pickTwo);
-                    }
+                    state[side] = { status: 'ready', data: data };
+                    paintResults();
                 }).catch(function (err) {
                     if (mine !== seq[side]) return;   // our own abort, or superseded
                     inflight[side] = null;
                     // The picker now names a corpus that did not load: keep
                     // the previous one and the next pick on the other side
                     // would compare against it under the wrong name.
-                    state[side] = null;
+                    state[side] = { status: 'error', error: err };
                     console.error('IWACVis compare-newspapers:', err);
-                    disposeCharts(resultsRoot);
-                    resultsRoot.innerHTML = '';
-                    resultsRoot.appendChild(P.buildFetchErrorState(err));
+                    paintResults();
                 });
             };
         }
