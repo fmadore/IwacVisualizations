@@ -170,8 +170,14 @@
             series: series
         };
 
+        // A few named categories (countries) are all named on a phone too,
+        // slanted; level, ECharts drops every second one.
+        var named = categories.length <= 12 && categories.some(function (c) { return !/^\d+$/.test(String(c)); });
         return R && R.withMedia
-            ? R.withMedia(base, R.valueChartMedia({ hasZoom: useZoom }))
+            ? R.withMedia(base, R.valueChartMedia({ hasZoom: useZoom }), named ? [{
+                query: { maxWidth: R.below('sm') },
+                option: { xAxis: { axisLabel: { interval: 0, rotate: 35 } } }
+            }] : [])
             : base;
     };
 })();
