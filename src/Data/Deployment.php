@@ -29,6 +29,17 @@ class Deployment
     /** The work-root directory holding the per-generation timeline caches. */
     const TIMELINE_CACHE = 'timeline-cache';
 
+    /**
+     * How many generations stay on disk beside the active one and the one
+     * before it, however recent the others are. One is ~27k files and
+     * ~800 MB, so days with many pulls would otherwise fill the disk long
+     * before the 30-day limit removed any.
+     */
+    const SPARE_GENERATIONS = 2;
+
+    /** Work-root name of a damaged generation while its replacement moves in. */
+    private const DAMAGED_PREFIX = 'damaged-';
+
     /** @var string */
     private $live;
 
@@ -128,10 +139,26 @@ class Deployment
             ? '/generations/' . $generation : '';
     }
 
-    /** Recover old releases interrupted between the legacy two-rename swap. */
+    /**
+     * Finish what an interrupted run left between two renames: a repair of a
+     * damaged generation (replaceDamaged()), or the swap releases before
+     * generations/ made.
+     */
     public function recover(): void
     {
         $live = $this->live;
+        foreach (glob($this->workDir() . '/' . self::DAMAGED_PREFIX . '*', GLOB_ONLYDIR) ?: [] as $aside) {
+            $generation = substr(basename($aside), strlen(self::DAMAGED_PREFIX));
+            if (!self::isGeneration($generation)) {
+                continue;
+            }
+            $target = $live . '/generations/' . $generation;
+            // Killed before the replacement moved in: a damaged generation
+            // still serves most of its files, an absent one serves none.
+            if (is_dir($target) || !$this->move($aside, $target)) {
+                self::removeTree($aside);
+            }
+        }
         if (is_file($live . '/' . self::ROOT_SNAPSHOT) || is_dir($live . '/generations')) {
             return;
         }
@@ -148,8 +175,19 @@ class Deployment
         }
     }
 
-    /** Publish without moving or deleting the active generation or legacy tree. */
-    public function promote(string $stage, string $generation): string
+    /**
+     * Publish a verified staging tree as its generation, without moving or
+     * deleting any other generation or the legacy tree.
+     *
+     * A generation already on disk is kept as it is when its files still
+     * match its manifest. When they do not (a deleted file, a disk error, a
+     * stray file from a backup tool), the staged copy replaces it: pulling
+     * again is how an admin repairs an installation, and it used to be
+     * refused every time, with no way out but deleting the directory by hand.
+     *
+     * @param callable|null $onRepair given what was wrong with the copy on disk
+     */
+    public function promote(string $stage, string $generation, ?callable $onRepair = null): string
     {
         if (!self::isGeneration($generation)) {
             throw new \RuntimeException('Invalid generation digest.');
@@ -160,10 +198,14 @@ class Deployment
         }
         $target = $root . '/' . $generation;
         if (is_dir($target)) {
-            if (hash_file('sha256', $target . '/manifest.json') !== $generation) {
-                throw new \RuntimeException('Existing generation manifest differs from its digest.');
+            try {
+                self::assertIntact($target, $generation);
+            } catch (\Throwable $e) {
+                $this->replaceDamaged($stage, $target, $generation);
+                if ($onRepair) {
+                    $onRepair($e->getMessage());
+                }
             }
-            Manifest::validate($target);
             touch($target);
             return $target; // Same verified archive: immutable and idempotent.
         }
@@ -172,6 +214,40 @@ class Deployment
         }
         touch($target);
         return $target;
+    }
+
+    /** Throws unless a directory holds exactly what its generation's manifest lists. */
+    private static function assertIntact(string $directory, string $generation): void
+    {
+        if (@hash_file('sha256', $directory . '/manifest.json') !== $generation) {
+            throw new \RuntimeException('The generation\'s manifest is missing or differs from its digest.');
+        }
+        Manifest::validate($directory);
+    }
+
+    /**
+     * Swap a damaged generation for the staged copy of the same one.
+     *
+     * The damaged tree may be the one pages are reading, so nothing touches
+     * it before the staged copy has been verified, and it comes back if the
+     * copy cannot be moved in. recover() covers a kill between the renames.
+     */
+    private function replaceDamaged(string $stage, string $target, string $generation): void
+    {
+        self::assertIntact($stage, $generation);
+        $aside = $this->workDir() . '/' . self::DAMAGED_PREFIX . $generation;
+        self::removeTree($aside);
+        if (!$this->move($target, $aside)) {
+            throw new \RuntimeException('Could not set the damaged generation aside; active data is unchanged.');
+        }
+        if (!$this->move($stage, $target)) {
+            throw new \RuntimeException($this->move($aside, $target)
+                ? 'Could not replace the damaged generation; active data is unchanged.'
+                : 'Recovery required; preserved data at ' . $aside);
+        }
+        self::removeTree($aside);
+        // Purified from the damaged files, perhaps.
+        self::removeTree($this->timelineCacheDir($generation));
     }
 
     /**
@@ -238,19 +314,26 @@ class Deployment
     }
 
     /**
-     * Retain old readers for at least 30 days after they stopped serving
-     * (retire() stamps that time) and always retain the previous generation.
+     * Delete the generations nothing needs. Those in `$keep` (the active one
+     * and the one before it) always stay. Of the others, the
+     * SPARE_GENERATIONS retired last stay for 30 days after they stopped
+     * serving (retire() stamps that time), for tabs still open on them.
      */
     public function prune(array $keep, int $now): void
     {
+        $spare = [];
         foreach (glob($this->live . '/generations/*', GLOB_ONLYDIR) ?: [] as $directory) {
             $name = basename($directory);
-            if (!self::isGeneration($name) || is_link($directory)
-                || in_array($name, $keep, true) || filemtime($directory) >= $now - 30 * 86400
-            ) {
-                continue;
+            if (self::isGeneration($name) && !is_link($directory) && !in_array($name, $keep, true)) {
+                $spare[$directory] = (int) filemtime($directory);
             }
-            self::removeTree($directory);
+        }
+        arsort($spare);
+        $rank = 0;
+        foreach ($spare as $directory => $retired) {
+            if (++$rank > self::SPARE_GENERATIONS || $retired < $now - 30 * 86400) {
+                self::removeTree($directory);
+            }
         }
         // The purified-timeline caches of generations no longer on disk.
         foreach (glob($this->workDir() . '/' . self::TIMELINE_CACHE . '/*', GLOB_ONLYDIR) ?: [] as $cache) {
@@ -259,6 +342,30 @@ class Deployment
                 self::removeTree($cache);
             }
         }
+    }
+
+    /**
+     * What the generations hold on disk, for the admin page: how many there
+     * are and their size in bytes, as their manifests state it. A walk of
+     * 27k files per generation is too slow for a page view; a generation
+     * whose manifest cannot be read counts for 0 bytes.
+     *
+     * @return array{count: int, bytes: int}
+     */
+    public function usage(): array
+    {
+        $usage = ['count' => 0, 'bytes' => 0];
+        foreach (glob($this->live . '/generations/*', GLOB_ONLYDIR) ?: [] as $directory) {
+            if (!self::isGeneration(basename($directory))) {
+                continue;
+            }
+            $usage['count']++;
+            $manifest = json_decode((string) @file_get_contents($directory . '/manifest.json'), true);
+            if (is_array($manifest)) {
+                $usage['bytes'] += Manifest::contentBytes($manifest);
+            }
+        }
+        return $usage;
     }
 
     /**

@@ -18,8 +18,8 @@ use IwacVisualizations\Site\ItemValue;
  * A link may name the site with or without the `/s/` prefix, and the item by
  * its numeric id or by its `dcterms:identifier` (`/item/iwac-article-0000123`):
  * IWAC-SEO#8 makes both the public URL shapes, behind switches, so all four
- * forms are read as the same citation. An identifier is resolved through the
- * API, in one search for all of them; one that names no readable item drops
+ * forms are read as the same citation. All the identifiers are resolved in
+ * one query (View\Helper\BatchReads); one that names no readable item drops
  * out, like a private one.
  */
 final class Sources
@@ -32,9 +32,6 @@ final class Sources
      * carry other identifiers too, Wikidata or ORCID, never in a page URL).
      */
     private const ITEM_LINK = '~href="https?://islam\.zmo\.de/(?:s/)?(?!(?:admin|api)/)[^/"?#]+/item/([0-9]+|(?i:iwac-[a-z]+-[0-9]{7}))/?"~';
-
-    /** The property an identifier link is resolved on. */
-    public const IDENTIFIER_TERM = 'dcterms:identifier';
 
     /**
      * IWAC-theme's masonry: MiniMasonry and the script that packs every
@@ -135,64 +132,29 @@ final class Sources
     }
 
     /**
-     * The cited items by id, in first-citation order, identifier links
-     * resolved: [item id => citing event ids, the items the identifier search
-     * already returned, by id]. An identifier no readable item carries drops
-     * out; one that resolves to an item also cited by number merges with it.
+     * Item id => citing event ids, in first-citation order, identifier links
+     * resolved. An identifier no readable item carries drops out; one that
+     * resolves to an item also cited by number merges with it.
      *
      * @param array{events?: array[]} $timeline
-     * @return array{0: array<int, string[]>, 1: array<int, object>}
+     * @param object|null $batch View\Helper\BatchReads
+     * @return array<int, string[]>
      */
-    private static function resolve(array $timeline, object $api): array
+    private static function resolve(array $timeline, ?object $batch): array
     {
         $identifiers = array_keys(self::identifiers($timeline));
-        if (!$identifiers) {
-            return [self::itemIds($timeline), []];
+        if (!$identifiers || !$batch) {
+            return self::itemIds($timeline);
         }
-        $byIdentifier = self::lookup($identifiers, $api);
+        $ids = $batch->itemIdsByIdentifier($identifiers);
         $cited = [];
-        $items = [];
         foreach (self::citations($timeline) as [$key, $event]) {
-            if (is_string($key)) {
-                $item = $byIdentifier[strtolower($key)] ?? null;
-                if ($item === null) {
-                    continue;
-                }
-                $key = (int) $item->id();
-                $items[$key] = $item;
-            }
-            $cited[$key][] = $event;
-        }
-        return [self::distinct($cited), $items];
-    }
-
-    /**
-     * The readable items carrying any of `$identifiers` as a
-     * `dcterms:identifier` value, keyed by that value lower-cased (MySQL
-     * compares them without case), from ONE search: the rows are joined by
-     * `or`, so Omeka reuses a single values join for them.
-     *
-     * @param string[] $identifiers
-     * @return array<string, object>
-     */
-    private static function lookup(array $identifiers, object $api): array
-    {
-        $property = [];
-        foreach (array_values($identifiers) as $index => $identifier) {
-            $property[] = ['joiner' => $index === 0 ? 'and' : 'or', 'property' => self::IDENTIFIER_TERM,
-                'type' => 'eq', 'text' => $identifier];
-        }
-        $wanted = array_flip(array_map('strtolower', $identifiers));
-        $found = [];
-        foreach ($api->search('items', ['property' => $property])->getContent() as $item) {
-            foreach ((array) $item->value(self::IDENTIFIER_TERM, ['all' => true]) as $value) {
-                $text = strtolower(ItemValue::text($value));
-                if (isset($wanted[$text]) && !isset($found[$text])) {
-                    $found[$text] = $item;
-                }
+            $id = is_string($key) ? ($ids[strtolower($key)] ?? null) : $key;
+            if ($id !== null) {
+                $cited[$id][] = $event;
             }
         }
-        return $found;
+        return self::distinct($cited);
     }
 
     /**
@@ -228,12 +190,16 @@ final class Sources
      * @param callable|null $language item => BCP 47 code or '': IWAC-theme's
      *     ResourceLanguage helper when the site's theme has it, so a French
      *     title on the English site is read as French (WCAG 3.1.2)
+     * @param object|null $batch View\Helper\BatchReads, which resolves the
+     *     identifier links and loads the cards' values together; without it
+     *     only numeric links are read, and each card loads its own values
      * @return array<int, array{id: int, url: string, title: string, lang: string, thumbnail: string, creators: string[], publisher: string, date: string, events: string[]}>
      */
-    public static function cards(array $timeline, object $api, string $locale, ?callable $language = null): array
+    public static function cards(array $timeline, object $api, string $locale, ?callable $language = null,
+        ?object $batch = null): array
     {
-        [$cited, $known] = self::resolve($timeline, $api);
-        return self::build($cited, self::fetch(array_keys($cited), $api, $known), $locale, $language);
+        $cited = self::resolve($timeline, $batch);
+        return self::build($cited, self::fetch(array_keys($cited), $api, $batch), $locale, $language);
     }
 
     /**
@@ -245,27 +211,27 @@ final class Sources
      * @param array{events?: array[], references?: mixed} $timeline
      * @return array<int, array{id: int, url: string, title: string, lang: string, thumbnail: string, creators: string[], publisher: string, date: string, events: string[]}>
      */
-    public static function referenceCards(array $timeline, object $api, string $locale, ?callable $language = null): array
+    public static function referenceCards(array $timeline, object $api, string $locale, ?callable $language = null,
+        ?object $batch = null): array
     {
-        [$cited, $known] = self::resolve($timeline, $api);
-        $referenced = array_fill_keys(self::referenceIds($timeline, $cited), []);
-        return self::build($referenced, self::fetch(array_keys($referenced), $api, $known), $locale, $language);
+        $referenced = array_fill_keys(self::referenceIds($timeline, self::resolve($timeline, $batch)), []);
+        return self::build($referenced, self::fetch(array_keys($referenced), $api, $batch), $locale, $language);
     }
 
     /**
-     * Both lists — `cards()` and `referenceCards()` — from ONE API search
-     * (two when a caption cites an item by identifier): the two id sets are
-     * disjoint (a cited reference is listed with the sources), so a single
-     * read of their union serves both.
+     * Both lists — `cards()` and `referenceCards()` — from ONE API search:
+     * the two id sets are disjoint (a cited reference is listed with the
+     * sources), so a single read of their union serves both.
      *
      * @param array{events?: array[], references?: mixed} $timeline
      * @return array{sources: array<int, array>, references: array<int, array>}
      */
-    public static function lists(array $timeline, object $api, string $locale, ?callable $language = null): array
+    public static function lists(array $timeline, object $api, string $locale, ?callable $language = null,
+        ?object $batch = null): array
     {
-        [$cited, $known] = self::resolve($timeline, $api);
+        $cited = self::resolve($timeline, $batch);
         $referenced = array_fill_keys(self::referenceIds($timeline, $cited), []);
-        $items = self::fetch(array_merge(array_keys($cited), array_keys($referenced)), $api, $known);
+        $items = self::fetch(array_merge(array_keys($cited), array_keys($referenced)), $api, $batch);
         return [
             'sources' => self::build($cited, $items, $locale, $language),
             'references' => self::build($referenced, $items, $locale, $language),
@@ -274,22 +240,22 @@ final class Sources
 
     /**
      * The readable items among `$ids`, by id, in one search — none when
-     * there is nothing to ask for. A private or deleted item is absent. An
-     * item in `$known` (the identifier search returned it) is not read again.
+     * there is nothing to ask for. A private or deleted item is absent.
      *
      * @param int[] $ids
-     * @param array<int, object> $known
      * @return array<int, object>
      */
-    private static function fetch(array $ids, object $api, array $known = []): array
+    private static function fetch(array $ids, object $api, ?object $batch): array
     {
-        $items = array_intersect_key($known, array_flip($ids));
-        $missing = array_values(array_diff($ids, array_keys($items)));
-        if (!$missing) {
-            return $items;
+        if (!$ids) {
+            return [];
         }
-        foreach ($api->search('items', ['id' => $missing])->getContent() as $item) {
+        $items = [];
+        foreach ($api->search('items', ['id' => $ids])->getContent() as $item) {
             $items[(int) $item->id()] = $item;
+        }
+        if ($batch) {
+            $batch->itemValues(array_keys($items));
         }
         return $items;
     }
@@ -356,7 +322,7 @@ final class Sources
         return preg_match('/^[a-z]{2,3}$/D', $code) ? $code : '';
     }
 
-    /** An ISO date at its own precision, in the timeline's words; anything else as given. */
+    /** An ISO date at its own precision, in words; anything else as given. */
     private static function dateLabel(string $value, string $locale): string
     {
         $patterns = ['day' => '/^\d{4}-\d{2}-\d{2}$/D', 'month' => '/^\d{4}-\d{2}$/D', 'year' => '/^\d{4}$/D'];

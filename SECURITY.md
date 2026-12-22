@@ -3,9 +3,10 @@
 ## Supported versions
 
 Security fixes are made on the current `2.x` release line. The module declares
-Omeka S `^4.0.0`; CI boots it on the literal floor (Omeka S 4.0.0 on PHP 8.1)
-and on the production pair (Omeka S 4.2.1 on PHP 8.5). Upgrade an older
-release before reporting against it.
+Omeka S `^4.0.0`; CI boots it on the literal floor (Omeka S 4.0.0 on PHP 8.1),
+on the production pair (Omeka S 4.2.1 on PHP 8.5) and on the current Omeka
+release (4.3.0 on PHP 8.5). Upgrade an older release before reporting against
+it.
 
 ## Reporting a vulnerability
 
@@ -25,11 +26,14 @@ window before disclosure.
   refuses an archive that quotes private text in the concordance or calendar
   outputs. Data that must stay private does not belong in a generator.
 - **Pulling data is a global-admin action.** The *Pull latest data* job
-  replaces `files/iwac-visualizations/` for every site on the installation.
-  It verifies the checksum sidecar before downloading the archive, every
+  replaces `files/iwac-visualizations/` for every site on the installation, so
+  site administrators are denied the page and the action explicitly (Omeka's
+  ACL otherwise allows that role everything). Up to v2.19.1 they could pull.
+  The job verifies the checksum sidecar before downloading the archive, every
   file against the manifest's SHA-256, the archive's data contract, and every
   entry's path and attributes before extracting. It publishes an immutable
-  generation and activates it in one step.
+  generation and activates it in one step. Pulling a build again replaces its
+  copy on disk if that copy no longer matches its manifest.
 - **Markup built from data is escaped.** Titles, names and OCR text are
   archive content. `npm run lint:js` (eslint-plugin-no-unsanitized) rejects
   unescaped `innerHTML` and popup HTML, and `tests/js/formatter-sweep.test.js`

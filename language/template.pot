@@ -11,40 +11,52 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: config/module.config.php:58 view/iwac-visualizations/admin/data/index.phtml:20
+#: config/module.config.php:58 view/iwac-visualizations/admin/data/index.phtml:22
 msgid "IWAC Visualizations"
 msgstr ""
 
-#: src/Controller/Admin/DataController.php:104
+#: src/Controller/Admin/DataController.php:81
+msgid "The data on this site was built for another version of the module (data contract %1$d; this version reads %2$d). Some visualisations may stay empty until you pull the latest data."
+msgstr ""
+
+#: src/Controller/Admin/DataController.php:136
 msgid "Invalid or expired form submission. Please try again."
 msgstr ""
 
-#: src/Controller/Admin/DataController.php:115
+#: src/Controller/Admin/DataController.php:147
 msgid "The release tag may contain only letters, digits, dots, hyphens and underscores, and must start and end with a letter or digit."
 msgstr ""
 
-#: src/Controller/Admin/DataController.php:131
+#: src/Controller/Admin/DataController.php:163
 msgid "A data sync is already running."
 msgstr ""
 
-#: src/Controller/Admin/DataController.php:137
+#: src/Controller/Admin/DataController.php:169
 msgid "The interrupted sync was marked as failed: no worker held the data lock."
 msgstr ""
 
-#: src/Controller/Admin/DataController.php:143
+#: src/Controller/Admin/DataController.php:175
 msgid "Data sync started. Watch its progress below."
 msgstr ""
 
-#: src/Controller/Admin/DataController.php:242
+#: src/Controller/Admin/DataController.php:274
 msgid "Release tag (optional)"
 msgstr ""
 
-#: src/Controller/Admin/DataController.php:243
+#: src/Controller/Admin/DataController.php:275
 msgid "Leave blank to pull the latest build from the moving “data” release."
 msgstr ""
 
-#: src/Controller/Admin/DataController.php:255
+#: src/Controller/Admin/DataController.php:287
 msgid "Retry an interrupted sync if no worker holds the data lock"
+msgstr ""
+
+#: src/Job/SyncData.php:554
+msgid "The data archive holds %1$d files, close to the %2$d this version of the module accepts. Upgrade the module before the archive outgrows it."
+msgstr ""
+
+#: src/Job/SyncData.php:560
+msgid "The data archive unpacks to %1$.1f GB, close to the %2$.1f GB this version of the module accepts. Upgrade the module before the archive outgrows it."
 msgstr ""
 
 #: src/Sentiment/Centralite.php:26 view/common/resource-page-block-layout/visualizations/article.phtml:70
@@ -183,31 +195,31 @@ msgstr ""
 msgid "Timeline"
 msgstr ""
 
-#: src/Site/BlockLayout/IwacTimeline.php:94
-msgid "Content language"
-msgstr ""
-
 #: src/Site/BlockLayout/IwacTimeline.php:95
 msgid "Site language"
 msgstr ""
 
 #: src/Site/BlockLayout/IwacTimeline.php:96
-msgid "Default view"
-msgstr ""
-
-#: src/Site/BlockLayout/IwacTimeline.php:97
-msgid "Narrative"
-msgstr ""
-
-#: src/Site/BlockLayout/IwacTimeline.php:97
-msgid "All events"
+msgid "Content language"
 msgstr ""
 
 #: src/Site/BlockLayout/IwacTimeline.php:98
+msgid "Narrative"
+msgstr ""
+
+#: src/Site/BlockLayout/IwacTimeline.php:98
+msgid "All events"
+msgstr ""
+
+#: src/Site/BlockLayout/IwacTimeline.php:99
+msgid "Default view"
+msgstr ""
+
+#: src/Site/BlockLayout/IwacTimeline.php:100
 msgid "Opening event ID (optional)"
 msgstr ""
 
-#: src/Site/BlockLayout/IwacTimeline.php:101
+#: src/Site/BlockLayout/IwacTimeline.php:103
 msgid "Pull the latest visualization data to make timelines available."
 msgstr ""
 
@@ -1623,27 +1635,27 @@ msgstr ""
 msgid "Show reasoning"
 msgstr ""
 
-#: view/common/timeline-reading.phtml:29
+#: view/common/timeline-reading.phtml:33
 msgid "Introduction"
 msgstr ""
 
-#: view/common/timeline-reading.phtml:48
+#: view/common/timeline-reading.phtml:52
 msgid "Link to this event"
 msgstr ""
 
-#: view/common/timeline-reading.phtml:52
+#: view/common/timeline-reading.phtml:56
 msgid "Documents in this timeline"
 msgstr ""
 
-#: view/common/timeline-reading.phtml:82
+#: view/common/timeline-reading.phtml:86
 msgid "Source document"
 msgstr ""
 
-#: view/common/timeline-reading.phtml:85
+#: view/common/timeline-reading.phtml:89
 msgid "View location"
 msgstr ""
 
-#: view/common/timeline-reading.phtml:85
+#: view/common/timeline-reading.phtml:89
 msgid "Open linked media"
 msgstr ""
 
@@ -1651,107 +1663,115 @@ msgstr ""
 msgid "Sources"
 msgstr ""
 
-#: view/iwac-visualizations/admin/data/index.phtml:25
+#: view/iwac-visualizations/admin/data/index.phtml:27
 msgid "Download the latest precomputed visualisation data and unpack it into the site files. The heavy generation runs in GitHub Actions, off this server; this only pulls the published archive. Progress and any errors are logged under Admin → Jobs."
 msgstr ""
 
-#: view/iwac-visualizations/admin/data/index.phtml:36
+#: view/iwac-visualizations/admin/data/index.phtml:38
 msgid "A data sync is currently running."
 msgstr ""
 
-#: view/iwac-visualizations/admin/data/index.phtml:39
+#: view/iwac-visualizations/admin/data/index.phtml:41
 msgid "View its progress"
 msgstr ""
 
-#: view/iwac-visualizations/admin/data/index.phtml:44
+#: view/iwac-visualizations/admin/data/index.phtml:54
 msgid "Current data"
 msgstr ""
 
-#: view/iwac-visualizations/admin/data/index.phtml:47
+#: view/iwac-visualizations/admin/data/index.phtml:57
 msgid "Last synced"
 msgstr ""
 
-#: view/iwac-visualizations/admin/data/index.phtml:49
+#: view/iwac-visualizations/admin/data/index.phtml:59
 msgid "Files"
 msgstr ""
 
-#: view/iwac-visualizations/admin/data/index.phtml:51
+#: view/iwac-visualizations/admin/data/index.phtml:61
 msgid "Archive size"
 msgstr ""
 
-#: view/iwac-visualizations/admin/data/index.phtml:53 view/iwac-visualizations/layout/embed.phtml:48
+#: view/iwac-visualizations/admin/data/index.phtml:63
 msgid "Source"
 msgstr ""
 
-#: view/iwac-visualizations/admin/data/index.phtml:58
+#: view/iwac-visualizations/admin/data/index.phtml:66
+msgid "Builds on disk"
+msgstr ""
+
+#: view/iwac-visualizations/admin/data/index.phtml:68
+msgid "%1$d, using %2$.1f GB. The active build, the one before it and at most two others are kept."
+msgstr ""
+
+#: view/iwac-visualizations/admin/data/index.phtml:76
 msgid "No data has been pulled yet. Use the button below to fetch it."
 msgstr ""
 
-#: view/iwac-visualizations/admin/data/index.phtml:63
+#: view/iwac-visualizations/admin/data/index.phtml:81
 msgid "Corpus health"
 msgstr ""
 
-#: view/iwac-visualizations/admin/data/index.phtml:65
+#: view/iwac-visualizations/admin/data/index.phtml:83
 msgid "How far the enrichment pipelines have got, measured against the Hugging Face dataset when the data was built. Use these meters to set digitisation and annotation priorities; they refresh with every data pull."
 msgstr ""
 
-#: view/iwac-visualizations/admin/data/index.phtml:71
+#: view/iwac-visualizations/admin/data/index.phtml:89
 msgid "Computed"
 msgstr ""
 
-#: view/iwac-visualizations/admin/data/index.phtml:119
+#: view/iwac-visualizations/admin/data/index.phtml:137
 msgid "Pull data"
 msgstr ""
 
-#: view/iwac-visualizations/admin/data/index.phtml:128
+#: view/iwac-visualizations/admin/data/index.phtml:146
 msgid "Pull latest data"
 msgstr ""
 
-#: view/iwac-visualizations/admin/data/index.phtml:133
+#: view/iwac-visualizations/admin/data/index.phtml:151
 msgid "Iframe embeds"
 msgstr ""
 
-#: view/iwac-visualizations/admin/data/index.phtml:135
+#: view/iwac-visualizations/admin/data/index.phtml:153
 msgid "Open a site-specific embed gallery to preview each page-block visualisation and copy its iframe snippet."
 msgstr ""
 
-#: view/iwac-visualizations/admin/data/index.phtml:147
+#: view/iwac-visualizations/admin/data/index.phtml:165
 msgid "Open embed gallery"
 msgstr ""
 
-#: view/iwac-visualizations/admin/data/index.phtml:154
+#: view/iwac-visualizations/admin/data/index.phtml:172
 msgid "No sites are available yet. Create a site before using iframe embeds."
 msgstr ""
 
-#: view/iwac-visualizations/embed/index.phtml:70 view/iwac-visualizations/embed/index.phtml:103
+#: view/iwac-visualizations/embed/index.phtml:72 view/iwac-visualizations/embed/index.phtml:105
 msgid "Copy"
 msgstr ""
 
-#: view/iwac-visualizations/embed/index.phtml:71
+#: view/iwac-visualizations/embed/index.phtml:73
 msgid "Copied!"
 msgstr ""
 
-#: view/iwac-visualizations/embed/index.phtml:72
+#: view/iwac-visualizations/embed/index.phtml:74
 msgid "Embed IWAC visualisations"
 msgstr ""
 
-#: view/iwac-visualizations/embed/index.phtml:73
+#: view/iwac-visualizations/embed/index.phtml:75
 msgid "Copy a snippet below to embed any visualisation on another website. Each iframe loads live from this site and resizes itself to fit."
 msgstr ""
 
-#: view/iwac-visualizations/embed/index.phtml:108
+#: view/iwac-visualizations/embed/index.phtml:110
 msgid "Embed a single panel"
 msgstr ""
 
-#: view/iwac-visualizations/embed/index.phtml:114
+#: view/iwac-visualizations/embed/index.phtml:116
 msgid "Every panel on the site has its own embed button, in its toolbar. A panel copied while another view or filter is showing embeds that view."
 msgstr ""
 
-#: view/iwac-visualizations/embed/index.phtml:123
+#: view/iwac-visualizations/embed/index.phtml:125
 msgid "Item dashboards can be embedded too: use the embed button on a panel of an item’s Visualisations section, or %1$s for the whole dashboard (%2$s for an item set)."
 msgstr ""
 
-#: view/iwac-visualizations/embed/index.phtml:126
+#: view/iwac-visualizations/embed/index.phtml:128
 msgid "Tip: embeds render in light mode by default; append %s for dark mode. Their colours follow the site’s theme."
 msgstr ""
 
@@ -1761,5 +1781,9 @@ msgstr ""
 
 #: view/iwac-visualizations/embed/not-found.phtml:44
 msgid "No embeddable visualisation matches this address."
+msgstr ""
+
+#: view/iwac-visualizations/layout/embed.phtml:48
+msgid "Source: %s"
 msgstr ""
 

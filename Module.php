@@ -95,6 +95,9 @@ class Module extends AbstractModule
      */
     public function uninstall(ServiceLocatorInterface $services)
     {
+        // Omeka registers a module's autoloader only while the module is
+        // active, and a deactivated one is uninstalled through this method too.
+        require_once __DIR__ . '/src/Data/Deployment.php';
         $services->get('Omeka\Settings')->delete(Data\Deployment::SETTING_LAST_SYNC);
     }
 
@@ -124,6 +127,13 @@ class Module extends AbstractModule
         // it.
         $acl->allow(
             ['global_admin'],
+            ['IwacVisualizations\Controller\Admin\Data']
+        );
+        // Omeka's ACL opens with a blanket `allow('site_admin')` and denies
+        // that role the core's own global pages one by one, so not allowing
+        // it here is not enough: it has to be denied.
+        $acl->deny(
+            'site_admin',
             ['IwacVisualizations\Controller\Admin\Data']
         );
 

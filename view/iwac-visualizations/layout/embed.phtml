@@ -45,7 +45,7 @@ $themeAttr = ' data-theme="' . $escapeAttr($mode) . '"';
 // "Source: <site>" back to the site this data lives on.
 $site        = $this->currentSite();
 $sourceUrl   = $site ? $site->siteUrl(null, true) : rtrim((string) $this->serverUrl(false), '/');
-$sourceLabel = $this->translate('Source') . ': ' . ($site ? $site->title() : 'Islam West Africa Collection');
+$sourceLabel = sprintf($this->translate('Source: %s'), $site ? $site->title() : 'Islam West Africa Collection');
 
 // The brand SEEDS this embed overrides: the IWAC theme's admin-set
 // `primary_color` / `secondary_color`, and nothing else, so an embed follows

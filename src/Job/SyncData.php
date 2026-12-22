@@ -61,12 +61,23 @@ class SyncData extends AbstractJob
      */
     const MARKER_ENTRY = Deployment::ROOT_SNAPSHOT;
 
-    /** Generous extraction ceilings: the normal bundle is ~18k entries / ~120 MB. */
+    /**
+     * Extraction ceilings. The December 2026 bundle is ~27k entries and
+     * ~760 MB expanded, and it grows with the collection, so a pull past
+     * CEILING_WARNING of either logs it and the admin page repeats it: a
+     * limit nobody saw coming would one day refuse a good archive.
+     */
     const MAX_ARCHIVE_ENTRIES = 50000;
     const MAX_ENTRY_BYTES = 536870912;       // 512 MB for one expanded entry
     const MAX_EXTRACTED_BYTES = 2147483648;  // 2 GB expanded in total
 
-    /** Global setting holding the last successful sync (time/count/bytes/tag). */
+    /** The share of a ceiling past which nearCeiling() speaks up. */
+    const CEILING_WARNING = 0.8;
+
+    /** How long to wait before the one retry of a failed download, in seconds. */
+    const RETRY_DELAY = 5;
+
+    /** Global setting holding the last successful sync (generation/time/count/bytes/tag…). */
     const SETTING_LAST_SYNC = Deployment::SETTING_LAST_SYNC;
 
     public function perform()
@@ -117,7 +128,7 @@ class SyncData extends AbstractJob
             // Sweep whatever a previous run left behind. The temp trees are
             // job-scoped and cleaned in a `finally`, which does not run on SIGKILL
             // or an OOM kill — and the cleanup only ever removed the CURRENT job's
-            // siblings, so every hard-killed sync left roughly 18k files under
+            // siblings, so every hard-killed sync left tens of thousands of files under
             // `files/iwac-visualizations.tmp/` forever. Safe to do here: the
             // exclusive lock above means no other sync is using them.
             $swept = $this->sweepStaleWork($deployment, $jobId, $logger);
@@ -239,6 +250,9 @@ class SyncData extends AbstractJob
                     );
                 }
             }
+            foreach (self::nearCeiling($count, $expandedBytes) as [$message, $values]) {
+                $logger->warn('IWAC data sync: ' . vsprintf($message, $values));
+            }
             // Existing generations already occupy disk; reserve staging plus 10% margin.
             $free = @disk_free_space($workRoot);
             if ($free !== false && $expandedBytes > 0 && $free < $expandedBytes * 1.1) {
@@ -273,22 +287,30 @@ class SyncData extends AbstractJob
             if (!is_string($generation)) {
                 throw new \RuntimeException('Missing data manifest.');
             }
-            Manifest::validate($stageDir);
-            $deployment->promote($stageDir, $generation);
+            $manifest = Manifest::validate($stageDir);
+            $deployment->promote($stageDir, $generation, static function (string $damage) use ($logger) {
+                $logger->warn('IWAC data sync: the copy of this build already on disk was damaged ('
+                    . $damage . ') and has been replaced.');
+            });
 
             // 6. Activate: record success for the admin status panel + the
             // client cache-buster. This setting IS the active-generation pointer.
-            $previous = $settings->get(self::SETTING_LAST_SYNC);
+            $last = $settings->get(self::SETTING_LAST_SYNC);
+            $outgoing = (string) ($last['generation'] ?? '');
+            // Pulling the active build again leaves the one before it in place.
+            $rollback = $outgoing === $generation ? (string) ($last['previous'] ?? '') : $outgoing;
             $settings->set(self::SETTING_LAST_SYNC, [
                 'generation' => $generation,
+                'previous' => $rollback,
+                'dataContract' => Manifest::contractOf($manifest),
                 'time'  => gmdate('Y-m-d\TH:i:s\Z'),
                 'count' => $count,
                 'bytes' => $bytes,
+                'expanded' => $expandedBytes,
                 'tag'   => $tag,
             ]);
             // The outgoing generation stops serving now: retention counts
             // from here, not from when it was published.
-            $outgoing = (string) ($previous['generation'] ?? '');
             if ($outgoing !== '' && $outgoing !== $generation) {
                 $deployment->retire($outgoing, time());
             }
@@ -310,7 +332,7 @@ class SyncData extends AbstractJob
 
             // 8. Retention.
             try {
-                $deployment->prune([$generation, $previous['generation'] ?? ''], time());
+                $deployment->prune([$generation, $rollback], time());
             } catch (\Throwable $e) {
                 $logger->warn('IWAC data sync: activated successfully; retention cleanup failed: ' . $e->getMessage());
             }
@@ -518,35 +540,89 @@ class SyncData extends AbstractJob
     }
 
     /**
-     * Stream a URL to a destination file, retrying once on a transport
-     * failure. The job's one network seam — protected so the fixture tests
-     * can replace it with a local copy.
+     * One message per extraction ceiling this archive comes close to; none
+     * for a comfortable one. The job logs them, the admin page translates
+     * them: each is a msgid and the values it takes.
      *
-     * A 300 MB download over a CDN fails sometimes for reasons that have
-     * nothing to do with the archive: a dropped connection, a timeout, a
-     * refused TCP handshake. This job runs on a schedule and by hand from an
-     * admin screen, and a single blip used to mean a red job and a manual
-     * re-run. Only the three transport errno values are retried — 7 (could
-     * not connect), 28 (timed out), 56 (receive error) — so an HTTP 404 or a
-     * TLS failure still fails immediately, because those will fail again.
+     * @return list<array{0: string, 1: array}>
+     */
+    public static function nearCeiling(int $entries, int $expandedBytes): array
+    {
+        $warnings = [];
+        if ($entries > self::MAX_ARCHIVE_ENTRIES * self::CEILING_WARNING) {
+            $warnings[] = [
+                'The data archive holds %1$d files, close to the %2$d this version of the module accepts. Upgrade the module before the archive outgrows it.', // @translate
+                [$entries, self::MAX_ARCHIVE_ENTRIES],
+            ];
+        }
+        if ($expandedBytes > self::MAX_EXTRACTED_BYTES * self::CEILING_WARNING) {
+            $warnings[] = [
+                'The data archive unpacks to %1$.1f GB, close to the %2$.1f GB this version of the module accepts. Upgrade the module before the archive outgrows it.', // @translate
+                [$expandedBytes / 1073741824, self::MAX_EXTRACTED_BYTES / 1073741824],
+            ];
+        }
+        return $warnings;
+    }
+
+    /**
+     * The curl errors that say nothing about the file asked for, so a second
+     * attempt may succeed: 6 could not resolve, 7 could not connect, 16 and
+     * 92 HTTP/2 stream errors, 18 body cut short, 28 timed out, 35 TLS
+     * handshake cut off, 52 empty reply, 55 and 56 send and receive errors.
+     * A certificate that does not verify (60) is not one of them.
+     */
+    const TRANSIENT_CURL_ERRORS = [6, 7, 16, 18, 28, 35, 52, 55, 56, 92];
+
+    /**
+     * Whether a failed attempt is worth repeating: one of the errors above,
+     * or a server that answered 429 or 5xx. A 404 will be a 404 again.
+     */
+    public static function isTransient(int $curlErrno, int $httpStatus): bool
+    {
+        return $httpStatus === 429 || $httpStatus >= 500
+            || ($httpStatus < 400 && in_array($curlErrno, self::TRANSIENT_CURL_ERRORS, true));
+    }
+
+    /**
+     * Stream a URL to a destination file, retrying once on a transient
+     * failure (isTransient()). The job's one network seam — protected so the
+     * fixture tests can replace it with a local copy.
+     *
+     * A download of this size over a CDN fails sometimes for reasons that
+     * have nothing to do with the archive, and a single blip used to mean a
+     * red job and a manual re-run.
      */
     protected function download(string $url, string $dest, $logger): void
     {
-        $transient = [7, 28, 56];   // CURLE_COULDNT_CONNECT / OPERATION_TIMEDOUT / RECV_ERROR
         try {
             $this->downloadOnce($url, $dest, $logger);
             return;
         } catch (\RuntimeException $e) {
-            if (!in_array($this->lastCurlErrno, $transient, true)) {
+            if (!self::isTransient($this->lastCurlErrno, $this->lastHttpStatus)) {
                 throw $e;
             }
             $logger->warn(sprintf(
-                'IWAC data sync: download failed with a transport error (%s) — retrying once.',
+                'IWAC data sync: download failed (%s) — retrying once.',
                 $e->getMessage()
             ));
         }
-        @unlink($dest);
+        self::discard($dest);
+        $this->pauseBeforeRetry();
         $this->downloadOnce($url, $dest, $logger);
+    }
+
+    /** A server that just answered 503 needs a moment. A seam for the tests. */
+    protected function pauseBeforeRetry(): void
+    {
+        sleep(self::RETRY_DELAY);
+    }
+
+    /** Remove a partial download — a regular file only, never a device node. */
+    private static function discard(string $path): void
+    {
+        if (is_file($path)) {
+            @unlink($path);
+        }
     }
 
     /**
@@ -556,10 +632,14 @@ class SyncData extends AbstractJob
      */
     protected int $lastCurlErrno = 0;
 
-    /** One transfer attempt; records its curl errno in `$lastCurlErrno`. */
+    /** HTTP status of the most recent attempt, 0 when no response arrived. */
+    protected int $lastHttpStatus = 0;
+
+    /** One transfer attempt; records its curl errno and HTTP status. */
     protected function downloadOnce(string $url, string $dest, $logger): void
     {
         $this->lastCurlErrno = 0;
+        $this->lastHttpStatus = 0;
         if (function_exists('curl_init')) {
             $fp = fopen($dest, 'wb');
             if ($fp === false) {
@@ -587,18 +667,19 @@ class SyncData extends AbstractJob
             $this->lastCurlErrno = $errNo;
             $errMsg = curl_error($ch);
             $status = (int) curl_getinfo($ch, CURLINFO_RESPONSE_CODE);
+            $this->lastHttpStatus = $status;
             // No curl_close(): the CurlHandle is freed by GC when it goes out of
             // scope. curl_close() is a deprecated no-op since PHP 8.0 (warns on 8.5).
             fclose($fp);
             // Check the HTTP status first so a 4xx yields a clear message rather
             // than the cryptic "curl 22" that CURLOPT_FAILONERROR produces.
             if ($status >= 400) {
-                @unlink($dest);
+                self::discard($dest);
                 $hint = $status === 404 ? self::notFoundHint($url) : '';
                 throw new \RuntimeException('Download failed: HTTP ' . $status . $hint);
             }
             if ($ok === false || $errNo !== 0) {
-                @unlink($dest);
+                self::discard($dest);
                 throw new \RuntimeException(sprintf('Download failed (curl %d): %s', $errNo, $errMsg ?: 'unknown error'));
             }
             return;

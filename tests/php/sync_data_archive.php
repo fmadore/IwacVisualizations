@@ -743,8 +743,122 @@ foreach ([$old, $previous, $recent] as $id) {
 (new Deployment($s['liveDir']))->prune([$first, $previous], time());
 check(!is_dir($generationRoot . $old), 'expired unreferenced generation survived retention');
 check(is_dir($generationRoot . $previous) && is_dir($generationRoot . $recent), 'retention deleted previous or recent readers');
-file_put_contents($generationRoot . $first . '/collection-overview.json', '{"tampered":true}');
-check(syncRun($s['job']) !== '', 'repeat import accepted corrupted immutable data');
+// Two spares at most, whatever their age: a day of many pulls must not fill
+// the disk. The active generation and the one before it never count.
+$spares = [];
+foreach (['1', '2', '3', '4'] as $age) {
+    $spares[$age] = str_repeat($age, 64);
+    mkdir($generationRoot . $spares[$age]);
+    touch($generationRoot . $spares[$age], time() - (int) $age * 60);
+}
+touch($generationRoot . $first, time() - 90 * 86400);
+touch($generationRoot . $previous, time() - 90 * 86400);
+(new Deployment($s['liveDir']))->prune([$first, $previous], time());
+$left = array_map('basename', glob($generationRoot . '*', GLOB_ONLYDIR));
+sort($left);
+$expected = [$spares['1'], $spares['2'], $first, $previous];
+sort($expected);
+check($left === $expected, 'retention kept more than two spare generations, or dropped the active or previous one: ' . implode(', ', array_map(static fn($id) => substr($id, 0, 4), $left)));
+file_put_contents($generationRoot . $first . '/manifest.json', json_encode(['files' => ['a.json' => ['bytes' => 40], 'b.json' => ['bytes' => 2]]]));
+check((new Deployment($s['liveDir']))->usage() === ['count' => 4, 'bytes' => 42], 'usage() misreports the generations on disk');
+check((new Deployment($s['root'] . '/nowhere'))->usage() === ['count' => 0, 'bytes' => 0], 'usage() of a site with no data is not zero');
+
+// Pulling a build again repairs its copy on disk, whatever is wrong with it.
+$damages = [
+    'a changed file' => static fn(string $dir) => file_put_contents($dir . '/collection-overview.json', '{"tampered":true}'),
+    'a missing file' => static fn(string $dir) => unlink($dir . '/collection-overview.json'),
+    'a stray file' => static fn(string $dir) => file_put_contents($dir . '/collection-overview.json.gz', 'x'),
+    'a changed manifest' => static fn(string $dir) => file_put_contents($dir . '/manifest.json', '{}'),
+    'a missing manifest' => static fn(string $dir) => unlink($dir . '/manifest.json'),
+];
+foreach ($damages as $what => $damage) {
+    $s = syncScenario('damaged-' . md5($what), ['collection-overview.json' => '{"summary":{"newspapers":85}}']);
+    $syncRoots[] = $s['root'];
+    check(syncRun($s['job']) === '', "repair ($what): the first import failed");
+    $dir = syncGenerationDir($s);
+    $cache = (new Deployment($s['liveDir']))->timelineCacheDir(basename($dir));
+    mkdir($cache, 0775, true);
+    $damage($dir);
+    $err = syncRun($s['job']);
+    check($err === '', "pulling again did not repair $what: $err");
+    check(is_file($dir . '/collection-overview.json')
+        && file_get_contents($dir . '/collection-overview.json') === '{"summary":{"newspapers":85}}'
+        && !is_file($dir . '/collection-overview.json.gz')
+        && hash_file('sha256', $dir . '/manifest.json') === basename($dir),
+        "the repaired generation still has $what");
+    check($s['services']->logger->has('was damaged'), "the repair of $what was not logged");
+    check(!is_dir($cache), "the timelines purified before the repair of $what were kept");
+    check((glob($s['workDir'] . '/damaged-*') ?: []) === [], "the repair of $what left the damaged copy behind");
+}
+
+// The damaged copy stays until a verified one is there to replace it, and
+// comes back when the replacement cannot be moved in.
+class HalfMovingDeployment extends Deployment
+{
+    public $moves = 0;
+    protected function move(string $from, string $to): bool
+    {
+        return ++$this->moves === 2 ? false : parent::move($from, $to);
+    }
+}
+$s = syncScenario('repair-fails', ['collection-overview.json' => '{"n":1}']);
+$syncRoots[] = $s['root'];
+check(syncRun($s['job']) === '', 'repair-fails: the first import failed');
+$dir = syncGenerationDir($s);
+$generation = basename($dir);
+$stage = $s['root'] . '/stage';
+mkdir($stage);
+copy($dir . '/manifest.json', $stage . '/manifest.json');
+file_put_contents($stage . '/collection-overview.json', '{"n":"bad stage"}');
+file_put_contents($dir . '/collection-overview.json', '{"n":"damaged"}');
+foreach ([[new Deployment($s['liveDir']), 'an unverified staging tree'], [new HalfMovingDeployment($s['liveDir']), 'a failed rename']] as [$deployment, $why]) {
+    try {
+        $deployment->promote($stage, $generation);
+        check(false, "$why still replaced the damaged generation");
+    } catch (\RuntimeException $e) {
+        check(@file_get_contents($dir . '/collection-overview.json') === '{"n":"damaged"}', "$why cost the site its damaged copy");
+        check(is_file($stage . '/collection-overview.json'), "$why discarded the staging tree");
+    }
+    file_put_contents($stage . '/collection-overview.json', '{"n":1}');
+}
+// Killed between the two renames: the damaged copy is put back; killed after
+// them, it is only litter.
+$deployment = new Deployment($s['liveDir']);
+rename($dir, $s['workDir'] . '/damaged-' . $generation);
+$deployment->recover();
+check(is_file($dir . '/collection-overview.json'), 'a repair killed half-way was not undone');
+mkdir($s['workDir'] . '/damaged-' . $generation);
+$deployment->recover();
+check(is_dir($dir) && !file_exists($s['workDir'] . '/damaged-' . $generation), 'the leftover of a finished repair was kept');
+
+// The setting records what the admin page reports, and the generation before
+// the active one, which a second pull of the same build must not forget.
+$s = syncScenario('previous', ['collection-overview.json' => '{"generation":"A"}']);
+$syncRoots[] = $s['root'];
+check(syncRun($s['job']) === '', 'previous: importing A failed');
+$a = $s['services']->settings->get(SyncData::SETTING_LAST_SYNC);
+check($a['previous'] === '' && $a['dataContract'] === \IwacVisualizations\Data\Manifest::DATA_CONTRACT && $a['expanded'] > 0,
+    'the last-sync setting lacks what the admin page reads: ' . json_encode($a));
+$dirA = syncGenerationDir($s);
+syncMakeZip($s['fixture'], ['collection-overview.json' => '{"generation":"B"}'], true, true);
+check(syncRun($s['job']) === '' && syncRun($s['job']) === '', 'previous: pulling B twice failed');
+check($s['services']->settings->get(SyncData::SETTING_LAST_SYNC)['previous'] === $a['generation'], 'a second pull of B forgot the generation before it');
+touch($dirA, time() - 90 * 86400);
+check(syncRun($s['job']) === '' && is_dir($dirA), 'a third pull of B deleted the generation before it');
+
+check(SyncData::nearCeiling(27255, 759 << 20) === [], 'the present archive already warns');
+check(count(SyncData::nearCeiling(40001, 1800 << 20)) === 2 && count(SyncData::nearCeiling(40001, 0)) === 1,
+    'an archive near a ceiling does not warn');
+$notices = static fn(?array $sync): array => array_map(
+    static fn(array $notice): string => vsprintf($notice[0], $notice[1]),
+    \IwacVisualizations\Controller\Admin\DataController::dataNotices($sync)
+);
+check($notices(null) === [] && $notices(['generation' => $a['generation'], 'count' => 27255]) === [] && $notices($a) === [],
+    'the admin page warns about data this version reads');
+$other = $notices(['dataContract' => 2, 'count' => 49000, 'expanded' => 2000 << 20]);
+check(count($other) === 3 && strpos($other[0], 'data contract 2; this version reads 1') !== false
+    && strpos($other[1], '49000 files') !== false && strpos($other[2], '2.0 GB') !== false,
+    'the admin page does not name the contract mismatch or the limits: ' . json_encode($other));
 
 // Retention runs from when a generation stopped serving, not from when it was
 // published: A served for 40 days, B replaced it, and a second pull of B
@@ -847,35 +961,39 @@ check(!is_file($probeZip . '.probe' . SyncData::CHECKSUM_SUFFIX), 'the fetched s
 
 /**
  * The retry policy inside the real `download()`, against scripted attempts:
- * each entry is a curl errno for a failing attempt, or 0 for success.
+ * each entry is a curl errno for a failing attempt, 0 for success, or an
+ * HTTP status (which curl reports as errno 22).
  */
 class RetryProbe extends SyncData
 {
     public $script = [];
     public $attempts = 0;
+    public $pauses = 0;
+    protected function pauseBeforeRetry(): void { $this->pauses++; }
     public function fetch(string $dest, FakeLogger $logger): void
     {
         $this->download('https://example.invalid/iwac-data.zip', $dest, $logger);
     }
     protected function downloadOnce(string $url, string $dest, $logger): void
     {
-        $errno = $this->script[$this->attempts++] ?? 0;
-        $this->lastCurlErrno = $errno;
-        if ($errno !== 0) {
-            throw new \RuntimeException($errno === 22 ? 'Download failed: HTTP 404' : 'Download failed (curl ' . $errno . ')');
+        $outcome = $this->script[$this->attempts++] ?? 0;
+        $this->lastHttpStatus = $outcome >= 100 ? $outcome : 0;
+        $this->lastCurlErrno = $outcome >= 100 ? 22 : $outcome;
+        if ($outcome !== 0) {
+            throw new \RuntimeException($outcome >= 100 ? 'Download failed: HTTP ' . $outcome : 'Download failed (curl ' . $outcome . ')');
         }
         file_put_contents($dest, 'ok');
     }
 }
 $retryDest = syncTempDir('retry') . '/download.zip';
 $syncRoots[] = dirname($retryDest);
-foreach ([7, 28, 56] as $transient) {
+foreach ([6, 7, 16, 18, 28, 35, 52, 55, 56, 92, 429, 500, 502, 503, 504] as $transient) {
     $retry = new RetryProbe();
     $retry->script = [$transient, 0];
     $retryLog = new FakeLogger();
     try {
         $retry->fetch($retryDest, $retryLog);
-        check($retry->attempts === 2, "a transient curl $transient was not retried exactly once");
+        check($retry->attempts === 2 && $retry->pauses === 1, "a transient curl $transient was not retried exactly once, after a pause");
         check($retryLog->has('retrying once'), "the curl $transient retry was not logged");
     } catch (\RuntimeException $e) {
         check(false, "a transient curl $transient failed the download: " . $e->getMessage());
@@ -889,14 +1007,36 @@ try {
 } catch (\RuntimeException $e) {
     check($retry->attempts === 2, 'a transient failure was retried more than once');
 }
+// A certificate that does not verify, a URL curl cannot parse, a full disk.
+foreach ([60, 3, 23, 403] as $permanent) {
+    $retry = new RetryProbe();
+    $retry->script = [$permanent, 0];
+    try {
+        $retry->fetch($retryDest, new FakeLogger());
+        check(false, "a permanent failure ($permanent) was retried");
+    } catch (\RuntimeException $e) {
+        check($retry->attempts === 1, "a permanent failure ($permanent) was retried");
+    }
+}
 $retry = new RetryProbe();
-$retry->script = [22];   // CURLE_HTTP_RETURNED_ERROR: what a 404 is under FAILONERROR
+$retry->script = [404];
 try {
     $retry->fetch($retryDest, new FakeLogger());
     check(false, 'an HTTP 404 was treated as a success');
 } catch (\RuntimeException $e) {
     check($retry->attempts === 1, 'an HTTP 404 was retried; it will fail again');
     check(strpos($e->getMessage(), '404') !== false, 'the 404 lost its message on the way out');
+}
+
+// Only a regular file is ever deleted to make way for a download: the job
+// never gets another path, but a probe handed /dev/null once deleted it.
+$fifo = dirname($retryDest) . '/fifo';
+if (function_exists('posix_mkfifo') && posix_mkfifo($fifo, 0600)) {
+    $discard = new \ReflectionMethod(SyncData::class, 'discard');
+    $discard->invoke(null, $fifo);
+    clearstatcache();
+    check(file_exists($fifo), 'a path that is not a regular file was deleted before a download');
+    unlink($fifo);
 }
 
 foreach ($syncRoots as $dir) {

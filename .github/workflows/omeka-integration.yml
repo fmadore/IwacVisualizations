@@ -12,6 +12,7 @@ on:
       - "bin/**"
       - "view/**"
       - "tests/integration/**"
+      - "tests/lib/**"
       - "phpstan.neon.dist"
       - ".github/workflows/omeka-integration.yml"
   pull_request:
@@ -24,6 +25,7 @@ on:
       - "bin/**"
       - "view/**"
       - "tests/integration/**"
+      - "tests/lib/**"
       - "phpstan.neon.dist"
       - ".github/workflows/omeka-integration.yml"
   workflow_dispatch:
@@ -62,6 +64,12 @@ jobs:
             omeka_version: 4.2.1
             php_version: "8.5"
             omeka_sha256: cc27d1c7aca0209523d19aa285f4a08e29e34950dcc446951a7c1311de348e82
+          # The newest Omeka S, so an upgrade of production is tested before it
+          # happens. It needs PHP 8.2 or later.
+          - target: current release
+            omeka_version: 4.3.0
+            php_version: "8.5"
+            omeka_sha256: b2412ba666acd5de9f6e85508878dfc819e4c202d986b16ea1ca0f8de09a2815
     env:
       OMEKA_VERSION: ${{ matrix.omeka_version }}
       EXPECTED_OMEKA_VERSION: ${{ matrix.omeka_version }}
@@ -164,25 +172,40 @@ jobs:
           OMEKA_PATH: ${{ runner.temp }}/omeka-s
         run: php tests/integration/timeline.php
 
+      - name: Timeline sources and exhibition pages from a real database
+        env:
+          OMEKA_PATH: ${{ runner.temp }}/omeka-s
+        run: php tests/integration/timeline_sources.php
+
+      - name: Who may pull the data, and what a pull dispatches
+        env:
+          OMEKA_PATH: ${{ runner.temp }}/omeka-s
+        run: php tests/integration/admin_data.php
+
+      - name: Deactivate, uninstall, install and upgrade the module
+        env:
+          OMEKA_PATH: ${{ runner.temp }}/omeka-s
+        run: php tests/integration/module_lifecycle.php
+
       # PHPStan rides along on the checkout above rather than fetching its
-      # own (Tier 8 / B2 (2)). It runs on the PRODUCTION leg only: the
-      # analysis is about this module's code against the host's signatures,
-      # and doing it twice against two Omeka versions would report the same
-      # thing twice for the cost of a second 19 MB unpack. The production
-      # leg is the one whose signatures are the ones that matter.
+      # own (Tier 8 / B2 (2)). It analyses this module's code against the
+      # host's signatures, so it runs where those matter: production, and the
+      # current release, whose newer Laminas declares some return types more
+      # narrowly (4.3.0 found three calls 4.2.1 accepts). Not the floor, whose
+      # looser signatures would add nothing.
       #
       # No composer.json here on purpose - see phpstan.neon.dist - so the
       # analyser arrives as a verified phar, the same shape as the Omeka
       # download above.
       - name: Download the verified PHPStan phar
-        if: matrix.target == 'production'
+        if: matrix.target != 'declared floor'
         run: |
           PHPSTAN_URL="https://github.com/phpstan/phpstan/releases/download/2.2.13/phpstan.phar"
           curl --fail --location --retry 3 "$PHPSTAN_URL" --output "$RUNNER_TEMP/phpstan.phar"
           echo "a3293d850a9966fbef43e39d04f2b081b8eec35839126c43a54684f21b10ad69  $RUNNER_TEMP/phpstan.phar" | sha256sum --check
 
       - name: PHPStan level 5 over Module.php, src/ and config/
-        if: matrix.target == 'production'
+        if: matrix.target != 'declared floor'
         env:
           OMEKA_PATH: ${{ runner.temp }}/omeka-s
         run: php "$RUNNER_TEMP/phpstan.phar" analyse --no-progress --error-format=github
