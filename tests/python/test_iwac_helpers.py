@@ -1026,6 +1026,42 @@ class ArticleSemanticNeighbourTests(unittest.TestCase):
     def ids(cards) -> list:
         return [card["o_id"] for card in cards]
 
+    def related(self, dates, entities, **meta) -> list:
+        """compute_related_articles(1) over articles with these dates and entity sets."""
+        gen = generate_article_dashboards.ArticleDashboardGenerator(output_dir=Path("unused"), **meta)
+        gen.article_meta = {i: {"pub_date": d} for i, d in dates.items()}
+        gen.article_entities = {i: set(e) for i, e in entities.items()}
+        for i, es in entities.items():
+            for e in es:
+                gen.entity_articles.setdefault(e, set()).add(i)
+        return gen.compute_related_articles(1)
+
+    def test_one_rare_entity_outweighs_two_that_nearly_every_article_has(self) -> None:
+        islam, burkina, imam = 10, 11, 12
+        entities = {1: {islam, burkina, imam}, 2: {islam, burkina}, 3: {imam},
+                    **{i: {islam, burkina} for i in range(4, 20)}}
+        related = self.related({i: "2000" for i in entities}, entities, top_k_related=2)
+        self.assertEqual(self.ids(related), [3, 2])
+        self.assertEqual([r["shared_count"] for r in related], [1, 2])
+        # The sample names the rarest entity first.
+        full = self.related({i: "2000" for i in entities}, {**entities, 3: {islam, imam}})
+        self.assertEqual((full[0]["o_id"], full[0]["shared"]), (3, [imam, islam]))
+
+    def test_equal_weights_go_to_the_nearest_date_then_the_lower_id(self) -> None:
+        dates = {1: "2000-06-01", 2: "1990-01-01", 3: "", 4: "2000-07", 5: "2000-05-02",
+                 6: "2000-05-02", 7: "1999"}
+        entities = {**{i: {10} for i in dates}, 8: set()}
+        self.assertEqual(self.ids(self.related({**dates, 8: ""}, entities)), [4, 5, 6, 7, 2, 3])
+
+    def test_topic_label_needs_a_topic(self) -> None:
+        gen = generate_article_dashboards.ArticleDashboardGenerator(output_dir=Path("unused"))
+        gen.articles_df = pd.DataFrame([
+            {**self.article(1, None), "lda_topic_label": "Hadj", "lda_topic_id": 4},
+            {**self.article(2, None), "lda_topic_label": "Hadj", "lda_topic_id": None},
+        ])
+        gen.resolve_articles()
+        self.assertEqual([gen.article_meta[i]["lda_label"] for i in (1, 2)], ["Hadj", ""])
+
     def test_stored_lists_win_and_empty_cells_fall_back(self) -> None:
         rows = [
             # Stored order contradicts the vectors (2 is closer than 3) and
