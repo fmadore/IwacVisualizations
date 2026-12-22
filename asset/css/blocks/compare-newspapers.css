@@ -231,6 +231,14 @@
     line-height: var(--line-height-tight, 1.25);
 }
 
+/*  Two up on a phone leaves ~84px a figure, and "5 576 936" needs 98: the
+ *  last digits were cut off, which reads as a different number. */
+@media (max-width: 599px) { /* sm */
+    .iwac-vis-compare-metric__pair {
+        grid-template-columns: 1fr;
+    }
+}
+
 /*  Corpus key: a round swatch dot before the figure (legend semantics),
  *  replacing the old 3px side stripes. */
 .iwac-vis-compare-metric__value[data-side="A"],
@@ -277,14 +285,10 @@
     }
 }
 
+/*  Only the flex stack is this grid's own; the ruled frame and its padding
+ *  are the core panel's. Restated here, the padding also undid the row the
+ *  phone rule clears for the toolbar, and the buttons sat on the titles. */
 .iwac-vis-compare-grid .iwac-vis-panel {
-    /*  The core panel's ruled section, restated for the compare grid's own
-     *  flex stack. */
-    background: transparent;
-    border: 0;
-    border-block-start: 1px solid var(--ink-strong, #05070c);
-    border-radius: 0;
-    padding: var(--space-3, 0.75rem) 0 0;
     display: flex;
     flex-direction: column;
     gap: var(--space-2, 0.5rem);
@@ -617,8 +621,8 @@ a.iwac-vis-compare-overlap__tag:focus-visible {
 /*  same top-right MapLibre control stack but lays its buttons out       */
 /*  horizontally (vs the default vertical maplibregl-ctrl-group). Text   */
 /*  labels rather than glyphs because the corpus names need to be        */
-/*  legible at a glance. CSS keeps the control compact on narrow         */
-/*  viewports — the buttons clip with ellipsis below 320px-wide host.    */
+/*  legible at a glance. On a narrow viewport the    */
+/*  row wraps.                                                           */
 /*                                                                       */
 /*  Lived in iwac-maplibre.css, outside the module's `iwac-vis-` prefix, */
 /*  though only this block draws it; it moved here with the prefix.      */
@@ -627,7 +631,7 @@ a.iwac-vis-compare-overlap__tag:focus-visible {
 .iwac-vis-compare-choropleth-ctrl {
     /* Override the default maplibregl-ctrl-group vertical stack. */
     display: flex;
-    flex-direction: row;
+    flex-flow: row wrap;
     align-items: stretch;
     background: var(--surface, #fdfcfb);
     border-radius: var(--radius-sm, 0);
@@ -637,16 +641,18 @@ a.iwac-vis-compare-overlap__tag:focus-visible {
      * navigation / globe / fullscreen controls. */
 }
 
-.iwac-vis-compare-choropleth-ctrl__btn {
+.iwac-vis-map .iwac-vis-compare-choropleth-ctrl button.iwac-vis-compare-choropleth-ctrl__btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    /*  MapLibre sizes every control button to a 29px square, which cut the
+     *  corpus names to "Bur…"; the text decides the width here. */
+    width: auto;
     height: 29px;
     min-width: 32px;
     padding: 0 0.55rem;
     border: 0;
     border-right: 1px solid var(--border-light, #e2e5e8);
-    background: transparent;
     color: var(--ink, #13161c);
     font-family: inherit;
     font-size: var(--text-2xs, 0.6875rem);
@@ -662,11 +668,11 @@ a.iwac-vis-compare-overlap__tag:focus-visible {
         color            var(--transition-fast, 150ms cubic-bezier(0.25, 1, 0.5, 1));
 }
 
-.iwac-vis-compare-choropleth-ctrl__btn:last-child {
+.iwac-vis-map .iwac-vis-compare-choropleth-ctrl button.iwac-vis-compare-choropleth-ctrl__btn:last-child {
     border-right: 0;
 }
 
-.iwac-vis-compare-choropleth-ctrl__btn:hover {
+.iwac-vis-map .iwac-vis-compare-choropleth-ctrl button.iwac-vis-compare-choropleth-ctrl__btn:hover {
     background: var(--iwac-vis-hover-bg);
 }
 
@@ -676,25 +682,22 @@ a.iwac-vis-compare-overlap__tag:focus-visible {
     z-index: var(--iwac-vis-z-raised, 5);
 }
 
-.iwac-vis-compare-choropleth-ctrl__btn--active {
+.iwac-vis-map .iwac-vis-compare-choropleth-ctrl button.iwac-vis-compare-choropleth-ctrl__btn--active {
     background: var(--iwac-vis-selected-bg);
     color: var(--iwac-vis-selected-ink);
     box-shadow: inset 0 0 0 1px var(--iwac-vis-selected-border);
     font-weight: 600;
 }
 
-.iwac-vis-compare-choropleth-ctrl__btn--active:hover {
+.iwac-vis-map .iwac-vis-compare-choropleth-ctrl button.iwac-vis-compare-choropleth-ctrl__btn--active:hover {
     background: var(--iwac-vis-selected-bg-hover);
 }
 
 @media (max-width: 599px) { /* sm */
-    /* Phones: shrink the labels — the default 'Bubbles' label gets
-     * clipped fast at 32-min-width buttons, but corpus names should
-     * still fit if the host is at least ~280px wide. */
-    .iwac-vis-compare-choropleth-ctrl__btn {
-        font-size: var(--text-2xs, 0.6875rem);
+    /* Phones: the row wraps rather than cutting a corpus name short. */
+    .iwac-vis-map .iwac-vis-compare-choropleth-ctrl button.iwac-vis-compare-choropleth-ctrl__btn {
         padding: 0 0.4rem;
-        max-width: 6rem;
+        max-width: 9rem;
     }
 }
 
