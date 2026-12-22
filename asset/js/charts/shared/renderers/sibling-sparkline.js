@@ -63,6 +63,10 @@
         var years  = (data && data.years)  || [];
         var values = (data && data.values) || [];
         if (years.length < 2 || values.length !== years.length) return null;
+        // A year with nothing in it is a zero on the line, not a year left out.
+        var filled = P.fillYears(years, [values]);
+        years = filled.periods;
+        values = filled.columns[0];
 
         var W = 320;
         var H = 56;
