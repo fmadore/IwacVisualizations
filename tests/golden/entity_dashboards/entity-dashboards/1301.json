@@ -61,7 +61,16 @@
       0,
       0
      ]
-    }
+    },
+    "totals": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ]
    }
   }
  },
@@ -74,6 +83,8 @@
      "articles": 3,
      "publications": 0,
      "references": 0,
+     "audiovisual": 0,
+     "documents": 0,
      "country": "Bénin",
      "year_min": 1996,
      "year_max": 2006
@@ -84,6 +95,8 @@
      "articles": 1,
      "publications": 0,
      "references": 0,
+     "audiovisual": 0,
+     "documents": 0,
      "country": "Côte d'Ivoire",
      "year_min": 1997,
      "year_max": 1997
@@ -94,6 +107,8 @@
      "articles": 0,
      "publications": 1,
      "references": 0,
+     "audiovisual": 0,
+     "documents": 0,
      "country": "Burkina Faso",
      "year_min": 2019,
      "year_max": 2019
@@ -104,6 +119,8 @@
      "articles": 0,
      "publications": 0,
      "references": 1,
+     "audiovisual": 0,
+     "documents": 0,
      "country": "Bénin",
      "year_min": 2005,
      "year_max": 2005
@@ -114,6 +131,8 @@
      "articles": 0,
      "publications": 0,
      "references": 1,
+     "audiovisual": 0,
+     "documents": 0,
      "country": "Bénin",
      "year_min": 2015,
      "year_max": 2015
@@ -165,18 +184,18 @@
       "score": 3.536
      },
      {
-      "o_id": 1308,
-      "title": "Femmes",
-      "type": "Sujets",
-      "cooc": 2,
-      "score": 1.911
-     },
-     {
       "o_id": 1304,
       "title": "Éducation",
       "type": "Sujets",
       "cooc": 3,
       "score": 1.8571
+     },
+     {
+      "o_id": 1308,
+      "title": "Femmes",
+      "type": "Sujets",
+      "cooc": 2,
+      "score": 1.7204
      },
      {
       "o_id": 1306,
@@ -210,16 +229,16 @@
      },
      {
       "source": 1301,
-      "target": 1308,
-      "weight": 1.911,
-      "cooc": 2,
+      "target": 1304,
+      "weight": 1.8571,
+      "cooc": 3,
       "kind": "ego"
      },
      {
       "source": 1301,
-      "target": 1304,
-      "weight": 1.8571,
-      "cooc": 3,
+      "target": 1308,
+      "weight": 1.7204,
+      "cooc": 2,
       "kind": "ego"
      },
      {
@@ -356,18 +375,18 @@
         "score": null
        },
        {
-        "o_id": 1308,
-        "title": "Femmes",
-        "type": "Sujets",
-        "cooc": 2,
-        "score": 1.911
-       },
-       {
         "o_id": 1304,
         "title": "Éducation",
         "type": "Sujets",
         "cooc": 3,
         "score": 1.8571
+       },
+       {
+        "o_id": 1308,
+        "title": "Femmes",
+        "type": "Sujets",
+        "cooc": 2,
+        "score": 1.7204
        },
        {
         "o_id": 1306,
@@ -380,16 +399,16 @@
       "edges": [
        {
         "source": 1301,
-        "target": 1308,
-        "weight": 1.911,
-        "cooc": 2,
+        "target": 1304,
+        "weight": 1.8571,
+        "cooc": 3,
         "kind": "ego"
        },
        {
         "source": 1301,
-        "target": 1304,
-        "weight": 1.8571,
-        "cooc": 3,
+        "target": 1308,
+        "weight": 1.7204,
+        "cooc": 2,
         "kind": "ego"
        },
        {
@@ -456,16 +475,6 @@
         1
        ]
       ],
-      "1308": [
-       [
-        1997,
-        1
-       ],
-       [
-        2019,
-        1
-       ]
-      ],
       "1304": [
        [
         1996,
@@ -477,6 +486,16 @@
        ],
        [
         2006,
+        1
+       ]
+      ],
+      "1308": [
+       [
+        1997,
+        1
+       ],
+       [
+        2019,
         1
        ]
       ],

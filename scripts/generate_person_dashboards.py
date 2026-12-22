@@ -58,6 +58,8 @@ CREATOR_FIELDS = {
     "articles":     "author",
     "publications": "author",
     "references":   "author",
+    "audiovisual":  "creator",
+    "documents":    "author",
 }
 # Editor is a separate role from creator (author). Only the references
 # subset distinguishes editors — bibliographic entries for edited volumes

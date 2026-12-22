@@ -8,11 +8,11 @@
  "summary": {
   "by_role": {
    "all": {
-    "total_mentions": 5,
+    "total_mentions": 7,
     "year_min": 1999,
     "year_max": 2022,
-    "newspapers_count": 4,
-    "countries_count": 4
+    "newspapers_count": 5,
+    "countries_count": 5
    }
   }
  },
@@ -24,12 +24,15 @@
      2003,
      2004,
      2010,
+     2018,
+     2019,
      2022
     ],
     "countries": [
      "Burkina Faso",
      "Bénin",
      "Niger",
+     "Nigeria",
      "Togo"
     ],
     "series": {
@@ -38,12 +41,16 @@
       0,
       0,
       0,
+      0,
+      1,
       0
      ],
      "Bénin": [
       0,
       0,
       1,
+      0,
+      0,
       0,
       1
      ],
@@ -52,6 +59,17 @@
       0,
       0,
       1,
+      0,
+      0,
+      0
+     ],
+     "Nigeria": [
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
       0
      ],
      "Togo": [
@@ -59,9 +77,20 @@
       1,
       0,
       0,
+      0,
+      0,
       0
      ]
-    }
+    },
+    "totals": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ]
    }
   }
  },
@@ -74,6 +103,8 @@
      "articles": 0,
      "publications": 2,
      "references": 0,
+     "audiovisual": 0,
+     "documents": 0,
      "country": "Bénin",
      "year_min": 2004,
      "year_max": 2022
@@ -84,6 +115,8 @@
      "articles": 1,
      "publications": 0,
      "references": 0,
+     "audiovisual": 0,
+     "documents": 0,
      "country": "Burkina Faso",
      "year_min": 1999,
      "year_max": 1999
@@ -94,6 +127,8 @@
      "articles": 1,
      "publications": 0,
      "references": 0,
+     "audiovisual": 0,
+     "documents": 0,
      "country": "Niger",
      "year_min": 2010,
      "year_max": 2010
@@ -104,9 +139,23 @@
      "articles": 1,
      "publications": 0,
      "references": 0,
+     "audiovisual": 0,
+     "documents": 0,
      "country": "Togo",
      "year_min": 2003,
      "year_max": 2003
+    },
+    {
+     "name": "Union des musulmans du Togo",
+     "total": 1,
+     "articles": 0,
+     "publications": 0,
+     "references": 0,
+     "audiovisual": 1,
+     "documents": 0,
+     "country": "Nigeria",
+     "year_min": 2018,
+     "year_max": 2018
     }
    ]
   }
@@ -115,12 +164,12 @@
   "by_role": {
    "all": [
     {
-     "name": "Bénin",
+     "name": "Burkina Faso",
      "count": 2
     },
     {
-     "name": "Burkina Faso",
-     "count": 1
+     "name": "Bénin",
+     "count": 2
     },
     {
      "name": "Niger",
@@ -128,6 +177,10 @@
     },
     {
      "name": "Togo",
+     "count": 1
+    },
+    {
+     "name": "Nigeria",
      "count": 1
     }
    ]
@@ -157,6 +210,13 @@
       "type": "Sujets",
       "cooc": 2,
       "score": 1.3863
+     },
+     {
+      "o_id": 1304,
+      "title": "Éducation",
+      "type": "Sujets",
+      "cooc": 2,
+      "score": 1.2381
      }
     ],
     "edges": [
@@ -171,6 +231,13 @@
       "source": 1212,
       "target": 1302,
       "weight": 1.3863,
+      "cooc": 2,
+      "kind": "ego"
+     },
+     {
+      "source": 1212,
+      "target": 1304,
+      "weight": 1.2381,
       "cooc": 2,
       "kind": "ego"
      }
@@ -234,6 +301,13 @@
         "type": "Sujets",
         "cooc": 2,
         "score": 1.3863
+       },
+       {
+        "o_id": 1304,
+        "title": "Éducation",
+        "type": "Sujets",
+        "cooc": 2,
+        "score": 1.2381
        }
       ],
       "edges": [
@@ -248,6 +322,13 @@
         "source": 1212,
         "target": 1302,
         "weight": 1.3863,
+        "cooc": 2,
+        "kind": "ego"
+       },
+       {
+        "source": 1212,
+        "target": 1304,
+        "weight": 1.2381,
         "cooc": 2,
         "kind": "ego"
        }
@@ -269,7 +350,7 @@
     "over_time": {
      "year_min": 1999,
      "year_max": 2022,
-     "dated_items": 5,
+     "dated_items": 7,
      "undated_items": 0,
      "entities": {
       "1303": [
@@ -291,6 +372,16 @@
         2022,
         1
        ]
+      ],
+      "1304": [
+       [
+        2010,
+        1
+       ],
+       [
+        2019,
+        1
+       ]
       ]
      }
     }
@@ -305,7 +396,7 @@
      "name": "Ouagadougou",
      "lat": 12.37,
      "lng": -1.52,
-     "count": 5,
+     "count": 7,
      "articles": [
       {
        "o_id": 6007,
@@ -313,6 +404,20 @@
        "title": "Al-Hikma, numéro 8",
        "publisher": "Al-Hikma",
        "date": "2022-12-23"
+      },
+      {
+       "o_id": 8001,
+       "subset": "documents",
+       "title": "Lettre circulaire 2",
+       "publisher": "",
+       "date": "2019-02-18"
+      },
+      {
+       "o_id": 9001,
+       "subset": "audiovisual",
+       "title": "Prêche du vendredi 2",
+       "publisher": "Union des musulmans du Togo",
+       "date": "2018-06-23"
       },
       {
        "o_id": 5013,
@@ -863,12 +968,22 @@
       1
      ],
      [
+      19,
+      5,
+      1
+     ],
+     [
+      20,
+      1,
+      1
+     ],
+     [
       23,
       11,
       1
      ]
     ],
-    "items": 5,
+    "items": 7,
     "hijri": {
      "years": [
       1419,
@@ -882,7 +997,16 @@
       1427,
       1428,
       1429,
-      1430
+      1430,
+      1431,
+      1432,
+      1433,
+      1434,
+      1435,
+      1436,
+      1437,
+      1438,
+      1439
      ],
      "months": [
       1,
@@ -915,6 +1039,11 @@
        1
       ],
       [
+       5,
+       4,
+       1
+      ],
+      [
        9,
        4,
        1
@@ -923,9 +1052,14 @@
        11,
        4,
        1
+      ],
+      [
+       20,
+       8,
+       1
       ]
      ],
-     "items": 5
+     "items": 7
     }
    }
   }
@@ -935,19 +1069,21 @@
    "all": {
     "names": [
      "Tabaski",
+     "Éducation",
      "Mosquées",
      "Laïcité",
      "Burkina Faso",
-     "Éducation",
      "Niger",
      "Islam",
      "Togo",
      "Radicalisation",
+     "Femmes",
      "Pèlerinage",
      "Jeunesse"
     ],
     "matrix": [
      [
+      0,
       0,
       0,
       1,
@@ -966,11 +1102,40 @@
       0,
       0,
       0,
+      1,
+      1,
       0,
       0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
       1,
       1,
+      0,
       1,
+      0
+     ],
+     [
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
       0
      ],
      [
@@ -984,53 +1149,16 @@
       0,
       0,
       0,
-      0
-     ],
-     [
-      1,
-      0,
-      1,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
       0,
       0
      ],
      [
       0,
-      0,
-      0,
-      0,
-      0,
-      1,
       1,
       0,
       0,
       0,
-      0
-     ],
-     [
       0,
-      0,
-      0,
-      0,
-      1,
-      0,
-      1,
-      0,
-      0,
-      0,
-      0
-     ],
-     [
-      0,
-      0,
-      0,
-      0,
-      1,
       1,
       0,
       0,
@@ -1044,14 +1172,16 @@
       0,
       0,
       0,
-      0,
-      0,
-      0,
       1,
+      0,
+      0,
+      0,
+      0,
       0,
       0
      ],
      [
+      0,
       0,
       1,
       0,
@@ -1066,6 +1196,35 @@
      ],
      [
       0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
       1,
       0,
       0,
@@ -1079,6 +1238,7 @@
      ],
      [
       1,
+      0,
       0,
       0,
       0,

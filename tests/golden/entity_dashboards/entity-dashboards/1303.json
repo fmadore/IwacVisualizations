@@ -8,9 +8,9 @@
  "summary": {
   "by_role": {
    "all": {
-    "total_mentions": 7,
+    "total_mentions": 8,
     "year_min": 1998,
-    "year_max": 2012,
+    "year_max": 2016,
     "newspapers_count": 4,
     "countries_count": 3
    }
@@ -26,7 +26,8 @@
      2004,
      2007,
      2009,
-     2012
+     2012,
+     2016
     ],
     "countries": [
      "Bénin",
@@ -41,7 +42,8 @@
       1,
       0,
       0,
-      0
+      0,
+      1
      ],
      "Côte d'Ivoire": [
       0,
@@ -50,7 +52,8 @@
       0,
       1,
       1,
-      1
+      1,
+      0
      ],
      "Togo": [
       1,
@@ -59,9 +62,20 @@
       0,
       0,
       0,
+      0,
       0
      ]
-    }
+    },
+    "totals": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ]
    }
   }
  },
@@ -74,6 +88,8 @@
      "articles": 3,
      "publications": 0,
      "references": 0,
+     "audiovisual": 0,
+     "documents": 0,
      "country": "Côte d'Ivoire",
      "year_min": 2002,
      "year_max": 2012
@@ -84,6 +100,8 @@
      "articles": 2,
      "publications": 0,
      "references": 0,
+     "audiovisual": 0,
+     "documents": 0,
      "country": "Togo",
      "year_min": 1998,
      "year_max": 2003
@@ -94,6 +112,8 @@
      "articles": 0,
      "publications": 1,
      "references": 0,
+     "audiovisual": 0,
+     "documents": 0,
      "country": "Bénin",
      "year_min": 2004,
      "year_max": 2004
@@ -104,6 +124,8 @@
      "articles": 0,
      "publications": 0,
      "references": 1,
+     "audiovisual": 0,
+     "documents": 0,
      "country": "Côte d'Ivoire",
      "year_min": 2009,
      "year_max": 2009
@@ -124,7 +146,7 @@
     },
     {
      "name": "Bénin",
-     "count": 1
+     "count": 2
     }
    ]
   }
@@ -173,7 +195,7 @@
       "title": "Ouagadougou",
       "type": "Lieux",
       "cooc": 2,
-      "score": 1.7204
+      "score": 1.5464
      },
      {
       "o_id": 1310,
@@ -181,6 +203,13 @@
       "type": "Sujets",
       "cooc": 2,
       "score": 1.3863
+     },
+     {
+      "o_id": 1211,
+      "title": "Cotonou",
+      "type": "Lieux",
+      "cooc": 2,
+      "score": 0.8498
      }
     ],
     "edges": [
@@ -215,7 +244,7 @@
      {
       "source": 1303,
       "target": 1212,
-      "weight": 1.7204,
+      "weight": 1.5464,
       "cooc": 2,
       "kind": "ego"
      },
@@ -223,6 +252,13 @@
       "source": 1303,
       "target": 1310,
       "weight": 1.3863,
+      "cooc": 2,
+      "kind": "ego"
+     },
+     {
+      "source": 1303,
+      "target": 1211,
+      "weight": 0.8498,
       "cooc": 2,
       "kind": "ego"
      },
@@ -323,7 +359,14 @@
         "title": "Ouagadougou",
         "type": "Lieux",
         "cooc": 2,
-        "score": 1.7204
+        "score": 1.5464
+       },
+       {
+        "o_id": 1211,
+        "title": "Cotonou",
+        "type": "Lieux",
+        "cooc": 2,
+        "score": 0.8498
        }
       ],
       "edges": [
@@ -344,7 +387,14 @@
        {
         "source": 1303,
         "target": 1212,
-        "weight": 1.7204,
+        "weight": 1.5464,
+        "cooc": 2,
+        "kind": "ego"
+       },
+       {
+        "source": 1303,
+        "target": 1211,
+        "weight": 0.8498,
         "cooc": 2,
         "kind": "ego"
        }
@@ -406,8 +456,8 @@
     },
     "over_time": {
      "year_min": 1998,
-     "year_max": 2012,
-     "dated_items": 7,
+     "year_max": 2016,
+     "dated_items": 8,
      "undated_items": 0,
      "entities": {
       "1203": [
@@ -489,6 +539,16 @@
         2003,
         1
        ]
+      ],
+      "1211": [
+       [
+        2007,
+        1
+       ],
+       [
+        2016,
+        1
+       ]
       ]
      }
     }
@@ -559,6 +619,29 @@
      ]
     },
     {
+     "o_id": 1211,
+     "name": "Cotonou",
+     "lat": 6.37,
+     "lng": 2.39,
+     "count": 2,
+     "articles": [
+      {
+       "o_id": 8000,
+       "subset": "documents",
+       "title": "Lettre circulaire 1",
+       "publisher": "",
+       "date": "2016-09-11"
+      },
+      {
+       "o_id": 5012,
+       "subset": "articles",
+       "title": "Article de synthèse numéro 13",
+       "publisher": "L'Écho d'Abidjan",
+       "date": "2007-01-04"
+      }
+     ]
+    },
+    {
      "o_id": 1212,
      "name": "Ouagadougou",
      "lat": 12.37,
@@ -610,22 +693,6 @@
        "title": "Article de synthèse numéro 10",
        "publisher": "La Voix de Lomé",
        "date": "1998-10-10"
-      }
-     ]
-    },
-    {
-     "o_id": 1211,
-     "name": "Cotonou",
-     "lat": 6.37,
-     "lng": 2.39,
-     "count": 1,
-     "articles": [
-      {
-       "o_id": 5012,
-       "subset": "articles",
-       "title": "Article de synthèse numéro 13",
-       "publisher": "L'Écho d'Abidjan",
-       "date": "2007-01-04"
       }
      ]
     },
@@ -1113,7 +1180,11 @@
      2009,
      2010,
      2011,
-     2012
+     2012,
+     2013,
+     2014,
+     2015,
+     2016
     ],
     "months": [
      1,
@@ -1159,9 +1230,14 @@
       14,
       2,
       1
+     ],
+     [
+      18,
+      8,
+      1
      ]
     ],
-    "items": 6,
+    "items": 7,
     "hijri": {
      "years": [
       1418,
@@ -1178,7 +1254,11 @@
       1429,
       1430,
       1431,
-      1432
+      1432,
+      1433,
+      1434,
+      1435,
+      1436
      ],
      "months": [
       1,
@@ -1224,9 +1304,14 @@
        14,
        4,
        1
+      ],
+      [
+       18,
+       4,
+       1
       ]
      ],
-     "items": 6
+     "items": 7
     }
    }
   }
@@ -1240,12 +1325,12 @@
      "Aïcha Mama",
      "Togo",
      "Radicalisation",
+     "Cotonou",
      "Ouagadougou",
      "Abidjan",
      "Union des musulmans du Togo",
      "Niamey",
      "Association des élèves musulmans",
-     "Cotonou",
      "Lomé",
      "Femmes"
     ],
@@ -1256,11 +1341,11 @@
       3,
       0,
       0,
+      1,
       0,
       1,
       0,
       0,
-      1,
       1,
       1,
       1
@@ -1273,9 +1358,9 @@
       0,
       1,
       1,
-      0,
-      0,
       1,
+      0,
+      0,
       1,
       1,
       0
@@ -1286,31 +1371,17 @@
       0,
       0,
       0,
+      1,
       0,
       1,
       0,
       0,
-      1,
       1,
       1,
       0
      ],
      [
       0,
-      0,
-      0,
-      0,
-      2,
-      1,
-      0,
-      1,
-      1,
-      0,
-      0,
-      0,
-      0
-     ],
-     [
       0,
       0,
       0,
@@ -1322,65 +1393,19 @@
       1,
       0,
       0,
-      0,
-      0
-     ],
-     [
-      0,
-      1,
-      0,
-      1,
-      1,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0
-     ],
-     [
-      1,
-      1,
-      1,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
       0
      ],
      [
       0,
       0,
       0,
-      1,
-      1,
-      0,
-      0,
-      0,
-      1,
-      0,
-      0,
-      0,
-      0
-     ],
-     [
-      0,
-      0,
-      0,
-      1,
-      1,
+      2,
       0,
       0,
       1,
       0,
-      0,
+      1,
+      1,
       0,
       0,
       0
@@ -1401,6 +1426,21 @@
       0
      ],
      [
+      0,
+      1,
+      0,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
       1,
       1,
       1,
@@ -1410,7 +1450,52 @@
       0,
       0,
       0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
       1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      1,
+      1,
+      1,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
       0,
       0,
       0

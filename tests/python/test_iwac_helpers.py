@@ -675,6 +675,58 @@ class DashboardNetworkTests(unittest.TestCase):
         )
         self.assertEqual(graph["over_time"]["entities"][str(person_id)], [[2001, 1]])
 
+    def test_timeline_keeps_items_with_no_country_and_counts_two_country_items_once(self) -> None:
+        agg = self.MiniAggregator(ROOT)
+        agg.item_keys = ["a", "b", "c", "d"]
+        agg.items_meta = {
+            "a": {"pub_date": "2001", "countries": ["Bénin"]},
+            "b": {"pub_date": "2001", "countries": ["Bénin", "Togo"]},
+            "c": {"pub_date": "2002-05", "countries": []},
+            "d": {"pub_date": "", "countries": ["Niger"]},
+        }
+        timeline = agg.compute_timeline(1)["by_role"]["all"]
+        self.assertEqual(timeline, {
+            "years": [2001, 2002],
+            "countries": ["Bénin", "Togo", dashboard_aggregator.NO_COUNTRY],
+            "series": {"Bénin": [2, 0], "Togo": [1, 0],
+                       dashboard_aggregator.NO_COUNTRY: [0, 1]},
+            "totals": [2, 1],
+        })
+        self.assertEqual(agg.compute_countries(1)["by_role"]["all"],
+                         [{"name": "Bénin", "count": 2}, {"name": "Togo", "count": 1},
+                          {"name": "Niger", "count": 1}])
+        self.assertEqual(agg.compute_summary(1)["by_role"]["all"]["countries_count"], 3)
+
+    def test_recordings_and_documents_are_mentions(self) -> None:
+        """A recording's outlet is its publisher; a document's ``source`` is
+        the archive holding it, not an outlet."""
+        class Entities(self.MiniAggregator):
+            def _register_item(self, item_key, roles, spatial_pairs):
+                if roles["subject"]:
+                    self.item_keys.append(item_key)
+
+            def _log_resolve_summary(self):
+                pass
+
+        agg = Entities(ROOT)
+        agg.item_keys = []
+        subject = {"o_id": 1, "title": "Islam", "type": "Sujets"}
+        agg.entity_lookup, agg.id_to_entity = {"islam": subject}, {1: subject}
+        row = {"subject": "Islam", "subject_ids": "1", "spatial": "", "country": "Togo",
+               "pub_date": "2020-01-01", "title": "T"}
+        agg.content_dfs = {
+            "audiovisual": pd.DataFrame([{**row, "o:id": 9000, "publisher": "RTB", "source": "Fonds X"}]),
+            "documents": pd.DataFrame([{**row, "o:id": 8000, "source": "Fonds X"}]),
+        }
+        self.assertLessEqual(set(agg.content_dfs), set(dashboard_aggregator.CONTENT_SUBSETS))
+        agg.resolve_items()
+        self.assertEqual(agg.compute_summary(1)["by_role"]["all"]["total_mentions"], 2)
+        outlets = agg.compute_newspapers(1)["by_role"]["all"]
+        self.assertEqual([o["name"] for o in outlets], ["RTB"])
+        self.assertEqual({k: outlets[0][k] for k in dashboard_aggregator.CONTENT_SUBSETS},
+                         {"articles": 0, "publications": 0, "references": 0,
+                          "audiovisual": 1, "documents": 0})
+
     def test_temporal_profile_counts_items_once_and_discloses_undated_items(self) -> None:
         agg = self.MiniAggregator(ROOT, min_cooccurrence=1)
         agg.item_keys = ["item-1", "item-2", "item-3", "item-4"]

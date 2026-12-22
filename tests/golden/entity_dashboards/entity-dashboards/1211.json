@@ -8,10 +8,10 @@
  "summary": {
   "by_role": {
    "all": {
-    "total_mentions": 6,
+    "total_mentions": 8,
     "year_min": 1996,
     "year_max": 2019,
-    "newspapers_count": 5,
+    "newspapers_count": 6,
     "countries_count": 4
    }
   }
@@ -25,6 +25,8 @@
      2001,
      2007,
      2014,
+     2015,
+     2016,
      2019
     ],
     "countries": [
@@ -40,6 +42,8 @@
       1,
       0,
       1,
+      1,
+      0,
       1
      ],
      "Bénin": [
@@ -48,6 +52,8 @@
       0,
       0,
       0,
+      0,
+      1,
       0
      ],
      "Côte d'Ivoire": [
@@ -55,6 +61,8 @@
       0,
       0,
       1,
+      0,
+      0,
       0,
       0
      ],
@@ -64,9 +72,21 @@
       0,
       0,
       0,
+      0,
+      0,
       0
      ]
-    }
+    },
+    "totals": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ]
    }
   }
  },
@@ -79,6 +99,8 @@
      "articles": 0,
      "publications": 2,
      "references": 0,
+     "audiovisual": 0,
+     "documents": 0,
      "country": "Burkina Faso",
      "year_min": 2001,
      "year_max": 2019
@@ -89,6 +111,8 @@
      "articles": 1,
      "publications": 0,
      "references": 0,
+     "audiovisual": 0,
+     "documents": 0,
      "country": "Bénin",
      "year_min": 1996,
      "year_max": 1996
@@ -99,6 +123,8 @@
      "articles": 1,
      "publications": 0,
      "references": 0,
+     "audiovisual": 0,
+     "documents": 0,
      "country": "Burkina Faso",
      "year_min": 2014,
      "year_max": 2014
@@ -109,6 +135,8 @@
      "articles": 1,
      "publications": 0,
      "references": 0,
+     "audiovisual": 0,
+     "documents": 0,
      "country": "Côte d'Ivoire",
      "year_min": 2007,
      "year_max": 2007
@@ -119,9 +147,23 @@
      "articles": 1,
      "publications": 0,
      "references": 0,
+     "audiovisual": 0,
+     "documents": 0,
      "country": "Niger",
      "year_min": 2000,
      "year_max": 2000
+    },
+    {
+     "name": "Association des élèves musulmans",
+     "total": 1,
+     "articles": 0,
+     "publications": 0,
+     "references": 0,
+     "audiovisual": 1,
+     "documents": 0,
+     "country": "Burkina Faso",
+     "year_min": 2015,
+     "year_max": 2015
     }
    ]
   }
@@ -131,11 +173,11 @@
    "all": [
     {
      "name": "Burkina Faso",
-     "count": 3
+     "count": 4
     },
     {
      "name": "Bénin",
-     "count": 1
+     "count": 2
     },
     {
      "name": "Côte d'Ivoire",
@@ -181,6 +223,20 @@
       "score": 1.7204
      },
      {
+      "o_id": 1303,
+      "title": "Mosquées",
+      "type": "Sujets",
+      "cooc": 2,
+      "score": 1.5464
+     },
+     {
+      "o_id": 1307,
+      "title": "Islam",
+      "type": "Sujets",
+      "cooc": 2,
+      "score": 1.3863
+     },
+     {
       "o_id": 1302,
       "title": "Tabaski",
       "type": "Sujets",
@@ -207,6 +263,20 @@
       "source": 1211,
       "target": 1301,
       "weight": 1.7204,
+      "cooc": 2,
+      "kind": "ego"
+     },
+     {
+      "source": 1211,
+      "target": 1303,
+      "weight": 1.5464,
+      "cooc": 2,
+      "kind": "ego"
+     },
+     {
+      "source": 1211,
+      "target": 1307,
+      "weight": 1.3863,
       "cooc": 2,
       "kind": "ego"
      },
@@ -301,6 +371,20 @@
         "score": 1.7204
        },
        {
+        "o_id": 1303,
+        "title": "Mosquées",
+        "type": "Sujets",
+        "cooc": 2,
+        "score": 1.5464
+       },
+       {
+        "o_id": 1307,
+        "title": "Islam",
+        "type": "Sujets",
+        "cooc": 2,
+        "score": 1.3863
+       },
+       {
         "o_id": 1302,
         "title": "Tabaski",
         "type": "Sujets",
@@ -313,6 +397,20 @@
         "source": 1211,
         "target": 1301,
         "weight": 1.7204,
+        "cooc": 2,
+        "kind": "ego"
+       },
+       {
+        "source": 1211,
+        "target": 1303,
+        "weight": 1.5464,
+        "cooc": 2,
+        "kind": "ego"
+       },
+       {
+        "source": 1211,
+        "target": 1307,
+        "weight": 1.3863,
         "cooc": 2,
         "kind": "ego"
        },
@@ -341,7 +439,7 @@
     "over_time": {
      "year_min": 1996,
      "year_max": 2019,
-     "dated_items": 6,
+     "dated_items": 8,
      "undated_items": 0,
      "entities": {
       "1103": [
@@ -374,6 +472,26 @@
         1
        ]
       ],
+      "1303": [
+       [
+        2007,
+        1
+       ],
+       [
+        2016,
+        1
+       ]
+      ],
+      "1307": [
+       [
+        2014,
+        1
+       ],
+       [
+        2015,
+        1
+       ]
+      ],
       "1302": [
        [
         2000,
@@ -397,7 +515,7 @@
      "name": "Cotonou",
      "lat": 6.37,
      "lng": 2.39,
-     "count": 6,
+     "count": 8,
      "articles": [
       {
        "o_id": 6006,
@@ -405,6 +523,20 @@
        "title": "Le Croissant, numéro 7",
        "publisher": "Le Croissant",
        "date": "2019-07-16"
+      },
+      {
+       "o_id": 8000,
+       "subset": "documents",
+       "title": "Lettre circulaire 1",
+       "publisher": "",
+       "date": "2016-09-11"
+      },
+      {
+       "o_id": 9000,
+       "subset": "audiovisual",
+       "title": "Prêche du vendredi 1",
+       "publisher": "Association des élèves musulmans",
+       "date": "2015-01-16"
       },
       {
        "o_id": 5006,
@@ -987,12 +1119,22 @@
       1
      ],
      [
+      19,
+      0,
+      1
+     ],
+     [
+      20,
+      8,
+      1
+     ],
+     [
       23,
       6,
       1
      ]
     ],
-    "items": 6,
+    "items": 8,
     "hijri": {
      "years": [
       1416,
@@ -1013,7 +1155,9 @@
       1431,
       1432,
       1433,
-      1434
+      1434,
+      1435,
+      1436
      ],
      "months": [
       1,
@@ -1046,6 +1190,11 @@
        1
       ],
       [
+       5,
+       0,
+       1
+      ],
+      [
        9,
        0,
        1
@@ -1059,9 +1208,14 @@
        18,
        0,
        1
+      ],
+      [
+       20,
+       4,
+       1
       ]
      ],
-     "items": 6
+     "items": 8
     }
    }
   }
@@ -1073,6 +1227,8 @@
      "Association des élèves musulmans",
      "Ramadan",
      "Conseil islamique du Bénin",
+     "Islam",
+     "Mosquées",
      "Tabaski",
      "Fatimata Ouédraogo",
      "Bénin",
@@ -1080,11 +1236,9 @@
      "Congrès islamique de 2004",
      "Moussa Koné",
      "Burkina Faso",
-     "Islam",
      "Radicalisation",
      "Aïcha Mama",
-     "Côte d'Ivoire",
-     "Mosquées"
+     "Côte d'Ivoire"
     ],
     "matrix": [
      [
@@ -1093,14 +1247,14 @@
       0,
       0,
       1,
+      0,
+      1,
       1,
       1,
       1,
       0,
       0,
       0,
-      0,
-      1,
       1,
       1
      ],
@@ -1109,12 +1263,12 @@
       0,
       0,
       0,
-      1,
-      1,
-      1,
-      1,
       0,
       0,
+      1,
+      1,
+      1,
+      1,
       0,
       0,
       0,
@@ -1127,99 +1281,14 @@
       0,
       1,
       0,
+      1,
+      0,
       0,
       0,
       0,
       1,
       1,
       1,
-      1,
-      0,
-      0,
-      0
-     ],
-     [
-      0,
-      0,
-      1,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0
-     ],
-     [
-      1,
-      1,
-      0,
-      0,
-      0,
-      1,
-      1,
-      1,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0
-     ],
-     [
-      1,
-      1,
-      0,
-      0,
-      1,
-      0,
-      1,
-      1,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0
-     ],
-     [
-      1,
-      1,
-      0,
-      0,
-      1,
-      1,
-      0,
-      1,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0
-     ],
-     [
-      1,
-      1,
-      0,
-      0,
-      1,
-      1,
-      1,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
       0,
       0
      ],
@@ -1233,61 +1302,10 @@
       0,
       0,
       0,
-      1,
-      1,
-      1,
-      0,
-      0,
-      0
-     ],
-     [
-      0,
-      0,
-      1,
-      0,
-      0,
-      0,
-      0,
-      0,
-      1,
-      0,
-      1,
-      1,
-      0,
-      0,
-      0
-     ],
-     [
-      0,
-      0,
-      1,
-      0,
-      0,
-      0,
-      0,
-      0,
-      1,
-      1,
-      0,
-      1,
-      0,
-      0,
-      0
-     ],
-     [
-      0,
-      0,
-      1,
-      0,
-      0,
-      0,
-      0,
       0,
       1,
       1,
       1,
-      0,
-      0,
       0,
       0
      ],
@@ -1309,6 +1327,146 @@
       1
      ],
      [
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      1,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      0
+     ],
+     [
+      1,
+      0,
+      0,
+      0,
       1,
       0,
       0,
@@ -1318,10 +1476,6 @@
       0,
       0,
       0,
-      0,
-      0,
-      0,
-      1,
       0,
       1
      ],
@@ -1330,15 +1484,15 @@
       0,
       0,
       0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
       1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
       1,
       0
      ]

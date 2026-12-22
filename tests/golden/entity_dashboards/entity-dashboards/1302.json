@@ -60,12 +60,22 @@
       1,
       0,
       0,
-      0,
+      1,
       0,
       1,
       0
      ]
-    }
+    },
+    "totals": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ]
    }
   }
  },
@@ -78,6 +88,8 @@
      "articles": 3,
      "publications": 0,
      "references": 0,
+     "audiovisual": 0,
+     "documents": 0,
      "country": "Burkina Faso",
      "year_min": 1999,
      "year_max": 2009
@@ -88,6 +100,8 @@
      "articles": 2,
      "publications": 0,
      "references": 0,
+     "audiovisual": 0,
+     "documents": 0,
      "country": "Niger",
      "year_min": 2000,
      "year_max": 2020
@@ -98,6 +112,8 @@
      "articles": 0,
      "publications": 1,
      "references": 0,
+     "audiovisual": 0,
+     "documents": 0,
      "country": "Burkina Faso",
      "year_min": 2001,
      "year_max": 2001
@@ -108,6 +124,8 @@
      "articles": 0,
      "publications": 1,
      "references": 0,
+     "audiovisual": 0,
+     "documents": 0,
      "country": "Bénin",
      "year_min": 2022,
      "year_max": 2022
@@ -118,6 +136,8 @@
      "articles": 0,
      "publications": 0,
      "references": 1,
+     "audiovisual": 0,
+     "documents": 0,
      "country": "Burkina Faso",
      "year_min": 2007,
      "year_max": 2007
@@ -134,7 +154,7 @@
     },
     {
      "name": "Niger",
-     "count": 2
+     "count": 3
     },
     {
      "name": "Bénin",
@@ -187,7 +207,7 @@
       "title": "Ouagadougou",
       "type": "Lieux",
       "cooc": 2,
-      "score": 1.7204
+      "score": 1.5464
      },
      {
       "o_id": 1204,
@@ -236,7 +256,7 @@
      {
       "source": 1302,
       "target": 1212,
-      "weight": 1.7204,
+      "weight": 1.5464,
       "cooc": 2,
       "kind": "ego"
      },
@@ -344,7 +364,7 @@
         "title": "Ouagadougou",
         "type": "Lieux",
         "cooc": 2,
-        "score": 1.7204
+        "score": 1.5464
        },
        {
         "o_id": 1204,
@@ -372,7 +392,7 @@
        {
         "source": 1302,
         "target": 1212,
-        "weight": 1.7204,
+        "weight": 1.5464,
         "cooc": 2,
         "kind": "ego"
        },

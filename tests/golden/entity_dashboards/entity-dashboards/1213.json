@@ -8,10 +8,10 @@
  "summary": {
   "by_role": {
    "all": {
-    "total_mentions": 4,
-    "year_min": 2002,
-    "year_max": 2020,
-    "newspapers_count": 4,
+    "total_mentions": 6,
+    "year_min": 1997,
+    "year_max": 2021,
+    "newspapers_count": 5,
     "countries_count": 4
    }
   }
@@ -20,10 +20,12 @@
   "by_role": {
    "all": {
     "years": [
+     1997,
      2002,
      2006,
      2013,
-     2020
+     2020,
+     2021
     ],
     "countries": [
      "Bénin",
@@ -34,12 +36,16 @@
     "series": {
      "Bénin": [
       0,
+      0,
       1,
       0,
-      0
+      0,
+      1
      ],
      "Côte d'Ivoire": [
       1,
+      1,
+      0,
       0,
       0,
       0
@@ -48,15 +54,27 @@
       0,
       0,
       0,
-      1
+      0,
+      1,
+      0
      ],
      "Togo": [
       0,
       0,
+      0,
       1,
+      0,
       0
      ]
-    }
+    },
+    "totals": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ]
    }
   }
  },
@@ -69,6 +87,8 @@
      "articles": 1,
      "publications": 0,
      "references": 0,
+     "audiovisual": 0,
+     "documents": 0,
      "country": "Côte d'Ivoire",
      "year_min": 2002,
      "year_max": 2002
@@ -79,6 +99,8 @@
      "articles": 1,
      "publications": 0,
      "references": 0,
+     "audiovisual": 0,
+     "documents": 0,
      "country": "Niger",
      "year_min": 2020,
      "year_max": 2020
@@ -89,6 +111,8 @@
      "articles": 1,
      "publications": 0,
      "references": 0,
+     "audiovisual": 0,
+     "documents": 0,
      "country": "Togo",
      "year_min": 2013,
      "year_max": 2013
@@ -99,9 +123,23 @@
      "articles": 1,
      "publications": 0,
      "references": 0,
+     "audiovisual": 0,
+     "documents": 0,
      "country": "Bénin",
      "year_min": 2006,
      "year_max": 2006
+    },
+    {
+     "name": "Conseil islamique du Bénin",
+     "total": 1,
+     "articles": 0,
+     "publications": 0,
+     "references": 0,
+     "audiovisual": 1,
+     "documents": 0,
+     "country": "Bénin",
+     "year_min": 2021,
+     "year_max": 2021
     }
    ]
   }
@@ -111,7 +149,11 @@
    "all": [
     {
      "name": "Côte d'Ivoire",
-     "count": 1
+     "count": 2
+    },
+    {
+     "name": "Bénin",
+     "count": 2
     },
     {
      "name": "Niger",
@@ -119,10 +161,6 @@
     },
     {
      "name": "Togo",
-     "count": 1
-    },
-    {
-     "name": "Bénin",
      "count": 1
     }
    ]
@@ -138,9 +176,38 @@
       "type": "center",
       "cooc": null,
       "score": null
+     },
+     {
+      "o_id": 1305,
+      "title": "Laïcité",
+      "type": "Sujets",
+      "cooc": 2,
+      "score": 1.5464
+     },
+     {
+      "o_id": 1309,
+      "title": "Jeunesse",
+      "type": "Sujets",
+      "cooc": 2,
+      "score": 1.2381
      }
     ],
-    "edges": [],
+    "edges": [
+     {
+      "source": 1213,
+      "target": 1305,
+      "weight": 1.5464,
+      "cooc": 2,
+      "kind": "ego"
+     },
+     {
+      "source": 1213,
+      "target": 1309,
+      "weight": 1.2381,
+      "cooc": 2,
+      "kind": "ego"
+     }
+    ],
     "by_type": {
      "Personnes": {
       "nodes": [
@@ -186,9 +253,38 @@
         "type": "center",
         "cooc": null,
         "score": null
+       },
+       {
+        "o_id": 1305,
+        "title": "Laïcité",
+        "type": "Sujets",
+        "cooc": 2,
+        "score": 1.5464
+       },
+       {
+        "o_id": 1309,
+        "title": "Jeunesse",
+        "type": "Sujets",
+        "cooc": 2,
+        "score": 1.2381
        }
       ],
-      "edges": []
+      "edges": [
+       {
+        "source": 1213,
+        "target": 1305,
+        "weight": 1.5464,
+        "cooc": 2,
+        "kind": "ego"
+       },
+       {
+        "source": 1213,
+        "target": 1309,
+        "weight": 1.2381,
+        "cooc": 2,
+        "kind": "ego"
+       }
+      ]
      },
      "Événements": {
       "nodes": [
@@ -204,11 +300,32 @@
      }
     },
     "over_time": {
-     "year_min": 2002,
-     "year_max": 2020,
-     "dated_items": 4,
+     "year_min": 1997,
+     "year_max": 2021,
+     "dated_items": 6,
      "undated_items": 0,
-     "entities": {}
+     "entities": {
+      "1305": [
+       [
+        1997,
+        1
+       ],
+       [
+        2013,
+        1
+       ]
+      ],
+      "1309": [
+       [
+        2020,
+        1
+       ],
+       [
+        2021,
+        1
+       ]
+      ]
+     }
     }
    }
   }
@@ -221,8 +338,15 @@
      "name": "Abidjan",
      "lat": 5.35,
      "lng": -4.01,
-     "count": 4,
+     "count": 6,
      "articles": [
+      {
+       "o_id": 9002,
+       "subset": "audiovisual",
+       "title": "Prêche du vendredi 3",
+       "publisher": "Conseil islamique du Bénin",
+       "date": "2021-11-03"
+      },
       {
        "o_id": 5008,
        "subset": "articles",
@@ -250,6 +374,13 @@
        "title": "Article de synthèse numéro 3",
        "publisher": "L'Écho d'Abidjan",
        "date": "2002-11-15"
+      },
+      {
+       "o_id": 8002,
+       "subset": "documents",
+       "title": "Lettre circulaire 3",
+       "publisher": "",
+       "date": "1997-07-25"
       }
      ]
     },
@@ -735,6 +866,11 @@
   "by_role": {
    "all": {
     "years": [
+     1997,
+     1998,
+     1999,
+     2000,
+     2001,
      2002,
      2003,
      2004,
@@ -753,7 +889,8 @@
      2017,
      2018,
      2019,
-     2020
+     2020,
+     2021
     ],
     "months": [
      1,
@@ -772,28 +909,43 @@
     "cells": [
      [
       0,
+      6,
+      1
+     ],
+     [
+      5,
       10,
       1
      ],
      [
-      4,
+      9,
       4,
       1
      ],
      [
-      11,
+      16,
       10,
       1
      ],
      [
-      18,
+      23,
       4,
+      1
+     ],
+     [
+      24,
+      10,
       1
      ]
     ],
-    "items": 4,
+    "items": 6,
     "hijri": {
      "years": [
+      1417,
+      1418,
+      1419,
+      1420,
+      1421,
       1422,
       1423,
       1424,
@@ -831,26 +983,36 @@
      "cells": [
       [
        0,
+       0,
+       1
+      ],
+      [
+       5,
        8,
        1
       ],
       [
-       4,
+       9,
        8,
        1
       ],
       [
-       11,
+       10,
        8,
        1
       ],
       [
-       18,
+       16,
+       8,
+       1
+      ],
+      [
+       23,
        8,
        1
       ]
      ],
-     "items": 4
+     "items": 6
     }
    }
   }
@@ -859,6 +1021,8 @@
   "by_role": {
    "all": {
     "names": [
+     "Jeunesse",
+     "Laïcité",
      "Aïcha Mama",
      "Côte d'Ivoire",
      "Mosquées",
@@ -867,10 +1031,8 @@
      "Niger",
      "Tabaski",
      "Congrès islamique de 2004",
-     "Jeunesse",
      "Amadou Diallo",
      "Togo",
-     "Laïcité",
      "Femmes",
      "Fatimata Ouédraogo",
      "Bénin"
@@ -878,73 +1040,6 @@
     "matrix": [
      [
       0,
-      1,
-      1,
-      1,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0
-     ],
-     [
-      1,
-      0,
-      1,
-      1,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0
-     ],
-     [
-      1,
-      1,
-      0,
-      1,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0
-     ],
-     [
-      1,
-      1,
-      1,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0
-     ],
-     [
       0,
       0,
       0,
@@ -954,75 +1049,6 @@
       1,
       1,
       1,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0
-     ],
-     [
-      0,
-      0,
-      0,
-      0,
-      1,
-      0,
-      1,
-      1,
-      1,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0
-     ],
-     [
-      0,
-      0,
-      0,
-      0,
-      1,
-      1,
-      0,
-      1,
-      1,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0
-     ],
-     [
-      0,
-      0,
-      0,
-      0,
-      1,
-      1,
-      1,
-      0,
-      1,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0
-     ],
-     [
-      0,
-      0,
-      0,
-      0,
-      1,
-      1,
-      1,
-      1,
-      0,
-      0,
       0,
       0,
       0,
@@ -1050,6 +1076,72 @@
       0,
       0,
       0,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      1,
+      0,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      1,
+      1,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      1,
       0,
       0,
       0,
@@ -1057,6 +1149,76 @@
       0,
       0,
       1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
       0,
       1,
       1,
@@ -1065,15 +1227,15 @@
      ],
      [
       0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
       1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
       1,
       0,
       1,
@@ -1082,15 +1244,15 @@
      ],
      [
       0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
       1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
       1,
       1,
       0,

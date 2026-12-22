@@ -8,10 +8,10 @@
  "summary": {
   "by_role": {
    "all": {
-    "total_mentions": 6,
+    "total_mentions": 7,
     "year_min": 1998,
-    "year_max": 2019,
-    "newspapers_count": 4,
+    "year_max": 2024,
+    "newspapers_count": 5,
     "countries_count": 3
    }
   }
@@ -25,7 +25,8 @@
      2013,
      2014,
      2016,
-     2019
+     2019,
+     2024
     ],
     "countries": [
      "Burkina Faso",
@@ -39,7 +40,8 @@
       0,
       1,
       0,
-      1
+      1,
+      0
      ],
      "Bénin": [
       0,
@@ -47,6 +49,7 @@
       0,
       0,
       1,
+      0,
       0
      ],
      "Togo": [
@@ -55,9 +58,19 @@
       1,
       0,
       0,
-      0
+      0,
+      1
      ]
-    }
+    },
+    "totals": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ]
    }
   }
  },
@@ -70,6 +83,8 @@
      "articles": 2,
      "publications": 0,
      "references": 0,
+     "audiovisual": 0,
+     "documents": 0,
      "country": "Burkina Faso",
      "year_min": 2014,
      "year_max": 2019
@@ -80,9 +95,23 @@
      "articles": 2,
      "publications": 0,
      "references": 0,
+     "audiovisual": 0,
+     "documents": 0,
      "country": "Togo",
      "year_min": 1998,
      "year_max": 2003
+    },
+    {
+     "name": "Communauté musulmane du Faso",
+     "total": 1,
+     "articles": 0,
+     "publications": 0,
+     "references": 0,
+     "audiovisual": 1,
+     "documents": 0,
+     "country": "Togo",
+     "year_min": 2024,
+     "year_max": 2024
     },
     {
      "name": "Al-Hikma",
@@ -90,6 +119,8 @@
      "articles": 0,
      "publications": 1,
      "references": 0,
+     "audiovisual": 0,
+     "documents": 0,
      "country": "Bénin",
      "year_min": 2016,
      "year_max": 2016
@@ -100,6 +131,8 @@
      "articles": 0,
      "publications": 0,
      "references": 1,
+     "audiovisual": 0,
+     "documents": 0,
      "country": "Togo",
      "year_min": 2013,
      "year_max": 2013
@@ -112,7 +145,7 @@
    "all": [
     {
      "name": "Togo",
-     "count": 3
+     "count": 4
     },
     {
      "name": "Burkina Faso",
@@ -170,6 +203,13 @@
       "type": "Sujets",
       "cooc": 2,
       "score": 1.5464
+     },
+     {
+      "o_id": 1214,
+      "title": "Niamey",
+      "type": "Lieux",
+      "cooc": 2,
+      "score": 1.1001
      }
     ],
     "edges": [
@@ -205,6 +245,13 @@
       "source": 1310,
       "target": 1303,
       "weight": 1.5464,
+      "cooc": 2,
+      "kind": "ego"
+     },
+     {
+      "source": 1310,
+      "target": 1214,
+      "weight": 1.1001,
       "cooc": 2,
       "kind": "ego"
      },
@@ -299,6 +346,13 @@
         "type": "Lieux",
         "cooc": 2,
         "score": 1.5464
+       },
+       {
+        "o_id": 1214,
+        "title": "Niamey",
+        "type": "Lieux",
+        "cooc": 2,
+        "score": 1.1001
        }
       ],
       "edges": [
@@ -313,6 +367,13 @@
         "source": 1310,
         "target": 1202,
         "weight": 1.5464,
+        "cooc": 2,
+        "kind": "ego"
+       },
+       {
+        "source": 1310,
+        "target": 1214,
+        "weight": 1.1001,
         "cooc": 2,
         "kind": "ego"
        }
@@ -374,8 +435,8 @@
     },
     "over_time": {
      "year_min": 1998,
-     "year_max": 2019,
-     "dated_items": 6,
+     "year_max": 2024,
+     "dated_items": 7,
      "undated_items": 0,
      "entities": {
       "1205": [
@@ -433,6 +494,16 @@
        ],
        [
         2003,
+        1
+       ]
+      ],
+      "1214": [
+       [
+        1998,
+        1
+       ],
+       [
+        2024,
         1
        ]
       ]
@@ -498,6 +569,29 @@
      ]
     },
     {
+     "o_id": 1214,
+     "name": "Niamey",
+     "lat": 13.51,
+     "lng": 2.11,
+     "count": 2,
+     "articles": [
+      {
+       "o_id": 9003,
+       "subset": "audiovisual",
+       "title": "Prêche du vendredi 4",
+       "publisher": "Communauté musulmane du Faso",
+       "date": "2024-04-10"
+      },
+      {
+       "o_id": 5009,
+       "subset": "articles",
+       "title": "Article de synthèse numéro 10",
+       "publisher": "La Voix de Lomé",
+       "date": "1998-10-10"
+      }
+     ]
+    },
+    {
      "o_id": 1211,
      "name": "Cotonou",
      "lat": 6.37,
@@ -510,22 +604,6 @@
        "title": "Article de synthèse numéro 7",
        "publisher": "Le Quotidien du Faso",
        "date": "2014-07-16"
-      }
-     ]
-    },
-    {
-     "o_id": 1214,
-     "name": "Niamey",
-     "lat": 13.51,
-     "lng": 2.11,
-     "count": 1,
-     "articles": [
-      {
-       "o_id": 5009,
-       "subset": "articles",
-       "title": "Article de synthèse numéro 10",
-       "publisher": "La Voix de Lomé",
-       "date": "1998-10-10"
       }
      ]
     },
@@ -1036,7 +1114,12 @@
      2016,
      2017,
      2018,
-     2019
+     2019,
+     2020,
+     2021,
+     2022,
+     2023,
+     2024
     ],
     "months": [
      1,
@@ -1077,9 +1160,14 @@
       21,
       8,
       1
+     ],
+     [
+      26,
+      3,
+      1
      ]
     ],
-    "items": 5,
+    "items": 6,
     "hijri": {
      "years": [
       1418,
@@ -1132,6 +1220,11 @@
        1
       ],
       [
+       12,
+       0,
+       1
+      ],
+      [
        16,
        0,
        1
@@ -1147,7 +1240,7 @@
        1
       ]
      ],
-     "items": 5
+     "items": 6
     }
    }
   }
@@ -1161,10 +1254,10 @@
      "Moussa Koné",
      "Burkina Faso",
      "Mosquées",
+     "Niamey",
      "Cotonou",
      "Conseil islamique du Bénin",
      "Union des musulmans du Togo",
-     "Niamey",
      "Congrès islamique de 2004",
      "Lomé",
      "Ouagadougou",
@@ -1178,9 +1271,9 @@
       2,
       2,
       0,
-      1,
-      1,
       0,
+      1,
+      1,
       0,
       1,
       1,
@@ -1194,9 +1287,9 @@
       0,
       0,
       2,
-      0,
-      0,
       1,
+      0,
+      0,
       1,
       0,
       0,
@@ -1210,9 +1303,9 @@
       0,
       2,
       0,
-      1,
-      1,
       0,
+      1,
+      1,
       0,
       1,
       1,
@@ -1226,9 +1319,9 @@
       2,
       0,
       0,
-      1,
-      1,
       0,
+      1,
+      1,
       0,
       1,
       1,
@@ -1242,45 +1335,13 @@
       0,
       0,
       0,
-      0,
-      0,
-      1,
-      1,
-      0,
-      0,
-      1,
-      0,
-      0
-     ],
-     [
-      1,
-      0,
-      1,
       1,
       0,
       0,
       1,
       0,
       0,
-      0,
-      0,
-      0,
-      0,
-      0
-     ],
-     [
       1,
-      0,
-      1,
-      1,
-      0,
-      1,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
       0,
       0
      ],
@@ -1301,14 +1362,46 @@
       0
      ],
      [
+      1,
       0,
+      1,
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      1,
+      0,
+      1,
       1,
       0,
       0,
       1,
       0,
       0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
       1,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
       0,
       0,
       0,

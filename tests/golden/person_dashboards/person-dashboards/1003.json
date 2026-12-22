@@ -17,10 +17,10 @@
  "summary": {
   "by_role": {
    "all": {
-    "total_mentions": 7,
+    "total_mentions": 8,
     "year_min": 1996,
-    "year_max": 2019,
-    "newspapers_count": 3,
+    "year_max": 2021,
+    "newspapers_count": 4,
     "countries_count": 3
    },
    "subject": {
@@ -31,10 +31,10 @@
     "countries_count": 1
    },
    "creator": {
-    "total_mentions": 5,
+    "total_mentions": 6,
     "year_min": 1996,
-    "year_max": 2012,
-    "newspapers_count": 2,
+    "year_max": 2021,
+    "newspapers_count": 3,
     "countries_count": 2
    },
    "editor": {
@@ -56,7 +56,8 @@
      2007,
      2012,
      2014,
-     2019
+     2019,
+     2021
     ],
     "countries": [
      "Burkina Faso",
@@ -71,7 +72,8 @@
       0,
       0,
       1,
-      1
+      1,
+      0
      ],
      "Bénin": [
       1,
@@ -80,7 +82,8 @@
       0,
       0,
       0,
-      0
+      0,
+      1
      ],
      "Côte d'Ivoire": [
       0,
@@ -89,9 +92,20 @@
       1,
       1,
       0,
+      0,
       0
      ]
-    }
+    },
+    "totals": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ]
    },
    "subject": {
     "years": [
@@ -106,7 +120,11 @@
       1,
       1
      ]
-    }
+    },
+    "totals": [
+     1,
+     1
+    ]
    },
    "creator": {
     "years": [
@@ -114,7 +132,8 @@
      2002,
      2006,
      2007,
-     2012
+     2012,
+     2021
     ],
     "countries": [
      "Bénin",
@@ -126,21 +145,32 @@
       0,
       1,
       0,
-      0
+      0,
+      1
      ],
      "Côte d'Ivoire": [
       0,
       1,
       0,
       1,
-      1
+      1,
+      0
      ]
-    }
+    },
+    "totals": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ]
    },
    "editor": {
     "years": [],
     "countries": [],
-    "series": {}
+    "series": {},
+    "totals": []
    }
   }
  },
@@ -153,6 +183,8 @@
      "articles": 3,
      "publications": 0,
      "references": 0,
+     "audiovisual": 0,
+     "documents": 0,
      "country": "Côte d'Ivoire",
      "year_min": 2002,
      "year_max": 2012
@@ -163,6 +195,8 @@
      "articles": 2,
      "publications": 0,
      "references": 0,
+     "audiovisual": 0,
+     "documents": 0,
      "country": "Bénin",
      "year_min": 1996,
      "year_max": 2006
@@ -173,9 +207,23 @@
      "articles": 2,
      "publications": 0,
      "references": 0,
+     "audiovisual": 0,
+     "documents": 0,
      "country": "Burkina Faso",
      "year_min": 2014,
      "year_max": 2019
+    },
+    {
+     "name": "Conseil islamique du Bénin",
+     "total": 1,
+     "articles": 0,
+     "publications": 0,
+     "references": 0,
+     "audiovisual": 1,
+     "documents": 0,
+     "country": "Bénin",
+     "year_min": 2021,
+     "year_max": 2021
     }
    ],
    "subject": [
@@ -185,6 +233,8 @@
      "articles": 2,
      "publications": 0,
      "references": 0,
+     "audiovisual": 0,
+     "documents": 0,
      "country": "Burkina Faso",
      "year_min": 2014,
      "year_max": 2019
@@ -197,6 +247,8 @@
      "articles": 3,
      "publications": 0,
      "references": 0,
+     "audiovisual": 0,
+     "documents": 0,
      "country": "Côte d'Ivoire",
      "year_min": 2002,
      "year_max": 2012
@@ -207,9 +259,23 @@
      "articles": 2,
      "publications": 0,
      "references": 0,
+     "audiovisual": 0,
+     "documents": 0,
      "country": "Bénin",
      "year_min": 1996,
      "year_max": 2006
+    },
+    {
+     "name": "Conseil islamique du Bénin",
+     "total": 1,
+     "articles": 0,
+     "publications": 0,
+     "references": 0,
+     "audiovisual": 1,
+     "documents": 0,
+     "country": "Bénin",
+     "year_min": 2021,
+     "year_max": 2021
     }
    ],
    "editor": []
@@ -219,12 +285,12 @@
   "by_role": {
    "all": [
     {
-     "name": "Côte d'Ivoire",
+     "name": "Bénin",
      "count": 3
     },
     {
-     "name": "Bénin",
-     "count": 2
+     "name": "Côte d'Ivoire",
+     "count": 3
     },
     {
      "name": "Burkina Faso",
@@ -239,12 +305,12 @@
    ],
    "creator": [
     {
-     "name": "Côte d'Ivoire",
+     "name": "Bénin",
      "count": 3
     },
     {
-     "name": "Bénin",
-     "count": 2
+     "name": "Côte d'Ivoire",
+     "count": 3
     }
    ],
    "editor": []
@@ -759,8 +825,8 @@
     },
     "over_time": {
      "year_min": 1996,
-     "year_max": 2019,
-     "dated_items": 7,
+     "year_max": 2021,
+     "dated_items": 8,
      "undated_items": 0,
      "entities": {
       "1002": [
@@ -1514,8 +1580,8 @@
     },
     "over_time": {
      "year_min": 1996,
-     "year_max": 2012,
-     "dated_items": 5,
+     "year_max": 2021,
+     "dated_items": 6,
      "undated_items": 0,
      "entities": {
       "1303": [
@@ -1760,6 +1826,36 @@
      ]
     },
     {
+     "o_id": 1213,
+     "name": "Abidjan",
+     "lat": 5.35,
+     "lng": -4.01,
+     "count": 3,
+     "articles": [
+      {
+       "o_id": 9002,
+       "subset": "audiovisual",
+       "title": "Prêche du vendredi 3",
+       "publisher": "Conseil islamique du Bénin",
+       "date": "2021-11-03"
+      },
+      {
+       "o_id": 5020,
+       "subset": "articles",
+       "title": "Article de synthèse numéro 21",
+       "publisher": "La Gazette du Golfe",
+       "date": "2006-05-06"
+      },
+      {
+       "o_id": 5002,
+       "subset": "articles",
+       "title": "Article de synthèse numéro 3",
+       "publisher": "L'Écho d'Abidjan",
+       "date": "2002-11-15"
+      }
+     ]
+    },
+    {
      "o_id": 1201,
      "name": "Bénin",
      "lat": 9.3,
@@ -1779,29 +1875,6 @@
        "title": "Article de synthèse numéro 1",
        "publisher": "La Gazette du Golfe",
        "date": "1996-01-01"
-      }
-     ]
-    },
-    {
-     "o_id": 1213,
-     "name": "Abidjan",
-     "lat": 5.35,
-     "lng": -4.01,
-     "count": 2,
-     "articles": [
-      {
-       "o_id": 5020,
-       "subset": "articles",
-       "title": "Article de synthèse numéro 21",
-       "publisher": "La Gazette du Golfe",
-       "date": "2006-05-06"
-      },
-      {
-       "o_id": 5002,
-       "subset": "articles",
-       "title": "Article de synthèse numéro 3",
-       "publisher": "L'Écho d'Abidjan",
-       "date": "2002-11-15"
       }
      ]
     },
@@ -1941,6 +2014,36 @@
      ]
     },
     {
+     "o_id": 1213,
+     "name": "Abidjan",
+     "lat": 5.35,
+     "lng": -4.01,
+     "count": 3,
+     "articles": [
+      {
+       "o_id": 9002,
+       "subset": "audiovisual",
+       "title": "Prêche du vendredi 3",
+       "publisher": "Conseil islamique du Bénin",
+       "date": "2021-11-03"
+      },
+      {
+       "o_id": 5020,
+       "subset": "articles",
+       "title": "Article de synthèse numéro 21",
+       "publisher": "La Gazette du Golfe",
+       "date": "2006-05-06"
+      },
+      {
+       "o_id": 5002,
+       "subset": "articles",
+       "title": "Article de synthèse numéro 3",
+       "publisher": "L'Écho d'Abidjan",
+       "date": "2002-11-15"
+      }
+     ]
+    },
+    {
      "o_id": 1201,
      "name": "Bénin",
      "lat": 9.3,
@@ -1983,29 +2086,6 @@
        "title": "Article de synthèse numéro 1",
        "publisher": "La Gazette du Golfe",
        "date": "1996-01-01"
-      }
-     ]
-    },
-    {
-     "o_id": 1213,
-     "name": "Abidjan",
-     "lat": 5.35,
-     "lng": -4.01,
-     "count": 2,
-     "articles": [
-      {
-       "o_id": 5020,
-       "subset": "articles",
-       "title": "Article de synthèse numéro 21",
-       "publisher": "La Gazette du Golfe",
-       "date": "2006-05-06"
-      },
-      {
-       "o_id": 5002,
-       "subset": "articles",
-       "title": "Article de synthèse numéro 3",
-       "publisher": "L'Écho d'Abidjan",
-       "date": "2002-11-15"
       }
      ]
     },
@@ -3499,7 +3579,9 @@
      2016,
      2017,
      2018,
-     2019
+     2019,
+     2020,
+     2021
     ],
     "months": [
      1,
@@ -3550,9 +3632,14 @@
       23,
       8,
       1
+     ],
+     [
+      25,
+      10,
+      1
      ]
     ],
-    "items": 7,
+    "items": 8,
     "hijri": {
      "years": [
       1416,
@@ -3616,6 +3703,11 @@
        1
       ],
       [
+       11,
+       8,
+       1
+      ],
+      [
        16,
        4,
        1
@@ -3631,7 +3723,7 @@
        1
       ]
      ],
-     "items": 7
+     "items": 8
     }
    },
    "subject": {
@@ -3726,7 +3818,16 @@
      2009,
      2010,
      2011,
-     2012
+     2012,
+     2013,
+     2014,
+     2015,
+     2016,
+     2017,
+     2018,
+     2019,
+     2020,
+     2021
     ],
     "months": [
      1,
@@ -3767,9 +3868,14 @@
       16,
       2,
       1
+     ],
+     [
+      25,
+      10,
+      1
      ]
     ],
-    "items": 5,
+    "items": 6,
     "hijri": {
      "years": [
       1416,
@@ -3826,12 +3932,17 @@
        1
       ],
       [
+       11,
+       8,
+       1
+      ],
+      [
        16,
        4,
        1
       ]
      ],
-     "items": 5
+     "items": 6
     }
    },
    "editor": {
@@ -3871,7 +3982,8 @@
      "Islam",
      "Radicalisation",
      "Conseil islamique du Bénin",
-     "Issa Sow"
+     "Issa Sow",
+     "Jeunesse"
     ],
     "matrix": [
      [
@@ -3887,6 +3999,7 @@
       2,
       2,
       1,
+      0,
       0
      ],
      [
@@ -3902,7 +4015,8 @@
       1,
       1,
       0,
-      1
+      1,
+      0
      ],
      [
       0,
@@ -3917,7 +4031,8 @@
       0,
       0,
       0,
-      1
+      1,
+      0
      ],
      [
       0,
@@ -3932,7 +4047,8 @@
       0,
       0,
       0,
-      1
+      1,
+      0
      ],
      [
       2,
@@ -3944,6 +4060,7 @@
       1,
       1,
       2,
+      0,
       0,
       0,
       0,
@@ -3962,51 +4079,23 @@
       0,
       0,
       0,
-      0
-     ],
-     [
-      1,
-      1,
-      1,
-      1,
-      1,
-      1,
-      0,
-      1,
-      1,
-      0,
-      0,
-      0,
-      1
-     ],
-     [
-      2,
-      1,
-      0,
-      0,
-      1,
-      1,
-      1,
-      0,
-      1,
-      1,
-      1,
       0,
       0
      ],
      [
-      2,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
       0,
-      0,
-      0,
-      2,
-      2,
       1,
       1,
       0,
       0,
       0,
-      0,
+      1,
       0
      ],
      [
@@ -4014,14 +4103,31 @@
       1,
       0,
       0,
-      0,
-      0,
+      1,
+      1,
+      1,
       0,
       1,
+      1,
+      1,
+      0,
+      0,
+      0
+     ],
+     [
+      2,
+      0,
       0,
       0,
       2,
+      2,
       1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
       0
      ],
      [
@@ -4034,27 +4140,45 @@
       0,
       1,
       0,
+      0,
+      2,
+      1,
+      0,
+      0
+     ],
+     [
+      2,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
       2,
       0,
       1,
-      0
-     ],
-     [
-      1,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      1,
-      1,
       0,
       0
      ],
      [
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      0
+     ],
+     [
       0,
       1,
       1,
@@ -4062,6 +4186,23 @@
       0,
       0,
       1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
       0,
       0,
       0,
@@ -4142,7 +4283,8 @@
      "Fatimata Ouédraogo",
      "Amadou Diallo",
      "Congrès islamique de 2004",
-     "Issa Sow"
+     "Issa Sow",
+     "Jeunesse"
     ],
     "matrix": [
      [
@@ -4155,7 +4297,8 @@
       0,
       0,
       0,
-      1
+      1,
+      0
      ],
      [
       3,
@@ -4167,7 +4310,8 @@
       0,
       0,
       0,
-      1
+      1,
+      0
      ],
      [
       3,
@@ -4179,7 +4323,8 @@
       0,
       0,
       0,
-      1
+      1,
+      0
      ],
      [
       0,
@@ -4191,6 +4336,7 @@
       2,
       2,
       1,
+      0,
       0
      ],
      [
@@ -4203,6 +4349,7 @@
       2,
       2,
       1,
+      0,
       0
      ],
      [
@@ -4215,17 +4362,6 @@
       1,
       1,
       1,
-      1
-     ],
-     [
-      0,
-      0,
-      0,
-      2,
-      2,
-      1,
-      0,
-      2,
       1,
       0
      ],
@@ -4236,30 +4372,59 @@
       2,
       2,
       1,
+      0,
+      2,
+      1,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      2,
+      2,
+      1,
       2,
       0,
       1,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0
+     ],
+     [
+      1,
+      1,
+      1,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
       0
      ],
      [
       0,
       0,
       0,
-      1,
-      1,
-      1,
-      1,
-      1,
-      0,
-      0
-     ],
-     [
-      1,
-      1,
-      1,
       0,
       0,
-      1,
+      0,
+      0,
       0,
       0,
       0,

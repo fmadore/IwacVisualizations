@@ -8,10 +8,10 @@
  "summary": {
   "by_role": {
    "all": {
-    "total_mentions": 7,
+    "total_mentions": 8,
     "year_min": 2000,
     "year_max": 2022,
-    "newspapers_count": 5,
+    "newspapers_count": 6,
     "countries_count": 3
    }
   }
@@ -25,18 +25,21 @@
      2013,
      2016,
      2020,
+     2021,
      2022
     ],
     "countries": [
      "Burkina Faso",
      "Bénin",
-     "Niger"
+     "Niger",
+     "No country recorded"
     ],
     "series": {
      "Burkina Faso": [
       0,
       0,
       1,
+      0,
       0,
       0,
       0
@@ -47,6 +50,7 @@
       0,
       1,
       0,
+      1,
       1
      ],
      "Niger": [
@@ -55,9 +59,28 @@
       0,
       0,
       1,
+      0,
+      0
+     ],
+     "No country recorded": [
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
       0
      ]
-    }
+    },
+    "totals": [
+     1,
+     2,
+     1,
+     1,
+     1,
+     1,
+     1
+    ]
    }
   }
  },
@@ -70,6 +93,8 @@
      "articles": 2,
      "publications": 0,
      "references": 0,
+     "audiovisual": 0,
+     "documents": 0,
      "country": "Bénin",
      "year_min": 2011,
      "year_max": 2016
@@ -80,9 +105,23 @@
      "articles": 2,
      "publications": 0,
      "references": 0,
+     "audiovisual": 0,
+     "documents": 0,
      "country": "Niger",
      "year_min": 2000,
      "year_max": 2020
+    },
+    {
+     "name": "Conseil islamique du Bénin",
+     "total": 1,
+     "articles": 0,
+     "publications": 0,
+     "references": 0,
+     "audiovisual": 1,
+     "documents": 0,
+     "country": "Bénin",
+     "year_min": 2021,
+     "year_max": 2021
     },
     {
      "name": "Le Croissant",
@@ -90,6 +129,8 @@
      "articles": 0,
      "publications": 1,
      "references": 0,
+     "audiovisual": 0,
+     "documents": 0,
      "country": "Burkina Faso",
      "year_min": 2013,
      "year_max": 2013
@@ -100,6 +141,8 @@
      "articles": 0,
      "publications": 1,
      "references": 0,
+     "audiovisual": 0,
+     "documents": 0,
      "country": "Bénin",
      "year_min": 2022,
      "year_max": 2022
@@ -110,6 +153,8 @@
      "articles": 0,
      "publications": 0,
      "references": 1,
+     "audiovisual": 0,
+     "documents": 0,
      "country": "",
      "year_min": 2011,
      "year_max": 2011
@@ -122,7 +167,7 @@
    "all": [
     {
      "name": "Bénin",
-     "count": 3
+     "count": 4
     },
     {
      "name": "Niger",
@@ -180,6 +225,13 @@
       "type": "Lieux",
       "cooc": 2,
       "score": 1.5464
+     },
+     {
+      "o_id": 1213,
+      "title": "Abidjan",
+      "type": "Lieux",
+      "cooc": 2,
+      "score": 1.3863
      }
     ],
     "edges": [
@@ -215,6 +267,13 @@
       "source": 1309,
       "target": 1201,
       "weight": 1.5464,
+      "cooc": 2,
+      "kind": "ego"
+     },
+     {
+      "source": 1309,
+      "target": 1213,
+      "weight": 1.3863,
       "cooc": 2,
       "kind": "ego"
      },
@@ -309,6 +368,13 @@
         "type": "Lieux",
         "cooc": 2,
         "score": 1.5464
+       },
+       {
+        "o_id": 1213,
+        "title": "Abidjan",
+        "type": "Lieux",
+        "cooc": 2,
+        "score": 1.3863
        }
       ],
       "edges": [
@@ -323,6 +389,13 @@
         "source": 1309,
         "target": 1201,
         "weight": 1.5464,
+        "cooc": 2,
+        "kind": "ego"
+       },
+       {
+        "source": 1309,
+        "target": 1213,
+        "weight": 1.3863,
         "cooc": 2,
         "kind": "ego"
        }
@@ -385,7 +458,7 @@
     "over_time": {
      "year_min": 2000,
      "year_max": 2022,
-     "dated_items": 7,
+     "dated_items": 8,
      "undated_items": 0,
      "entities": {
       "1005": [
@@ -447,6 +520,16 @@
        ],
        [
         2016,
+        1
+       ]
+      ],
+      "1213": [
+       [
+        2020,
+        1
+       ],
+       [
+        2021,
         1
        ]
       ]
@@ -512,6 +595,29 @@
      ]
     },
     {
+     "o_id": 1213,
+     "name": "Abidjan",
+     "lat": 5.35,
+     "lng": -4.01,
+     "count": 2,
+     "articles": [
+      {
+       "o_id": 9002,
+       "subset": "audiovisual",
+       "title": "Prêche du vendredi 3",
+       "publisher": "Conseil islamique du Bénin",
+       "date": "2021-11-03"
+      },
+      {
+       "o_id": 5008,
+       "subset": "articles",
+       "title": "Article de synthèse numéro 9",
+       "publisher": "Le Courrier du Sahel",
+       "date": "2020-05-03"
+      }
+     ]
+    },
+    {
      "o_id": 1216,
      "name": "Bobo-Dioulasso",
      "lat": 11.18,
@@ -524,22 +630,6 @@
        "title": "Article de synthèse numéro 6",
        "publisher": "La Gazette du Golfe",
        "date": "2011-02-09"
-      }
-     ]
-    },
-    {
-     "o_id": 1213,
-     "name": "Abidjan",
-     "lat": 5.35,
-     "lng": -4.01,
-     "count": 1,
-     "articles": [
-      {
-       "o_id": 5008,
-       "subset": "articles",
-       "title": "Article de synthèse numéro 9",
-       "publisher": "Le Courrier du Sahel",
-       "date": "2020-05-03"
       }
      ]
     },
@@ -1114,12 +1204,17 @@
       1
      ],
      [
+      21,
+      10,
+      1
+     ],
+     [
       22,
       11,
       1
      ]
     ],
-    "items": 6,
+    "items": 7,
     "hijri": {
      "years": [
       1420,
@@ -1170,6 +1265,11 @@
        1
       ],
       [
+       7,
+       8,
+       1
+      ],
+      [
        11,
        8,
        1
@@ -1190,7 +1290,7 @@
        1
       ]
      ],
-     "items": 6
+     "items": 7
     }
    }
   }
@@ -1204,9 +1304,9 @@
      "Tabaski",
      "Bénin",
      "Issa Sow",
+     "Abidjan",
      "Bobo-Dioulasso",
      "Congrès islamique de 2004",
-     "Abidjan",
      "Communauté musulmane du Faso",
      "Niamey",
      "Conseil islamique du Bénin",
@@ -1222,8 +1322,8 @@
       0,
       2,
       0,
-      1,
       0,
+      1,
       0,
       1,
       1,
@@ -1239,8 +1339,8 @@
       2,
       0,
       2,
-      0,
       1,
+      0,
       1,
       0,
       0,
@@ -1256,8 +1356,8 @@
       0,
       0,
       2,
-      0,
       1,
+      0,
       1,
       0,
       0,
@@ -1273,8 +1373,8 @@
       0,
       0,
       0,
-      1,
       0,
+      1,
       0,
       1,
       1,
@@ -1290,30 +1390,13 @@
       2,
       0,
       0,
-      0,
-      1,
       1,
       0,
-      0,
-      1,
-      1,
-      0,
-      0,
-      0
-     ],
-     [
       1,
       0,
       0,
       1,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
+      1,
       0,
       0,
       0
@@ -1336,13 +1419,30 @@
       0
      ],
      [
+      1,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
       0,
       1,
       1,
       0,
       1,
-      0,
       1,
+      0,
       0,
       0,
       0,

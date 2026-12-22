@@ -8,10 +8,10 @@
  "summary": {
   "by_role": {
    "all": {
-    "total_mentions": 5,
+    "total_mentions": 6,
     "year_min": 1998,
-    "year_max": 2016,
-    "newspapers_count": 5,
+    "year_max": 2024,
+    "newspapers_count": 6,
     "countries_count": 4
    }
   }
@@ -24,7 +24,8 @@
      2005,
      2009,
      2010,
-     2016
+     2016,
+     2024
     ],
     "countries": [
      "Burkina Faso",
@@ -38,6 +39,7 @@
       0,
       1,
       0,
+      0,
       0
      ],
      "Bénin": [
@@ -45,11 +47,13 @@
       0,
       0,
       1,
-      1
+      1,
+      0
      ],
      "Niger": [
       0,
       1,
+      0,
       0,
       0,
       0
@@ -59,9 +63,18 @@
       0,
       0,
       0,
-      0
+      0,
+      1
      ]
-    }
+    },
+    "totals": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ]
    }
   }
  },
@@ -74,6 +87,8 @@
      "articles": 1,
      "publications": 0,
      "references": 0,
+     "audiovisual": 0,
+     "documents": 0,
      "country": "Niger",
      "year_min": 2005,
      "year_max": 2005
@@ -84,6 +99,8 @@
      "articles": 1,
      "publications": 0,
      "references": 0,
+     "audiovisual": 0,
+     "documents": 0,
      "country": "Togo",
      "year_min": 1998,
      "year_max": 1998
@@ -94,6 +111,8 @@
      "articles": 1,
      "publications": 0,
      "references": 0,
+     "audiovisual": 0,
+     "documents": 0,
      "country": "Bénin",
      "year_min": 2016,
      "year_max": 2016
@@ -104,9 +123,23 @@
      "articles": 1,
      "publications": 0,
      "references": 0,
+     "audiovisual": 0,
+     "documents": 0,
      "country": "Burkina Faso",
      "year_min": 2009,
      "year_max": 2009
+    },
+    {
+     "name": "Communauté musulmane du Faso",
+     "total": 1,
+     "articles": 0,
+     "publications": 0,
+     "references": 0,
+     "audiovisual": 1,
+     "documents": 0,
+     "country": "Togo",
+     "year_min": 2024,
+     "year_max": 2024
     },
     {
      "name": "Al-Hikma",
@@ -114,6 +147,8 @@
      "articles": 0,
      "publications": 1,
      "references": 0,
+     "audiovisual": 0,
+     "documents": 0,
      "country": "Bénin",
      "year_min": 2010,
      "year_max": 2010
@@ -125,15 +160,15 @@
   "by_role": {
    "all": [
     {
+     "name": "Togo",
+     "count": 2
+    },
+    {
      "name": "Bénin",
      "count": 2
     },
     {
      "name": "Niger",
-     "count": 1
-    },
-    {
-     "name": "Togo",
      "count": 1
     },
     {
@@ -174,6 +209,13 @@
       "type": "Sujets",
       "cooc": 2,
       "score": 1.5464
+     },
+     {
+      "o_id": 1310,
+      "title": "Radicalisation",
+      "type": "Sujets",
+      "cooc": 2,
+      "score": 1.3863
      }
     ],
     "edges": [
@@ -195,6 +237,13 @@
       "source": 1214,
       "target": 1305,
       "weight": 1.5464,
+      "cooc": 2,
+      "kind": "ego"
+     },
+     {
+      "source": 1214,
+      "target": 1310,
+      "weight": 1.3863,
       "cooc": 2,
       "kind": "ego"
      }
@@ -280,6 +329,13 @@
         "type": "Sujets",
         "cooc": 2,
         "score": 1.5464
+       },
+       {
+        "o_id": 1310,
+        "title": "Radicalisation",
+        "type": "Sujets",
+        "cooc": 2,
+        "score": 1.3863
        }
       ],
       "edges": [
@@ -287,6 +343,13 @@
         "source": 1214,
         "target": 1305,
         "weight": 1.5464,
+        "cooc": 2,
+        "kind": "ego"
+       },
+       {
+        "source": 1214,
+        "target": 1310,
+        "weight": 1.3863,
         "cooc": 2,
         "kind": "ego"
        }
@@ -307,8 +370,8 @@
     },
     "over_time": {
      "year_min": 1998,
-     "year_max": 2016,
-     "dated_items": 5,
+     "year_max": 2024,
+     "dated_items": 6,
      "undated_items": 0,
      "entities": {
       "1104": [
@@ -340,6 +403,16 @@
         2010,
         1
        ]
+      ],
+      "1310": [
+       [
+        1998,
+        1
+       ],
+       [
+        2024,
+        1
+       ]
       ]
      }
     }
@@ -354,8 +427,15 @@
      "name": "Niamey",
      "lat": 13.51,
      "lng": 2.11,
-     "count": 5,
+     "count": 6,
      "articles": [
+      {
+       "o_id": 9003,
+       "subset": "audiovisual",
+       "title": "Prêche du vendredi 4",
+       "publisher": "Communauté musulmane du Faso",
+       "date": "2024-04-10"
+      },
       {
        "o_id": 5015,
        "subset": "articles",
@@ -893,7 +973,15 @@
      2013,
      2014,
      2015,
-     2016
+     2016,
+     2017,
+     2018,
+     2019,
+     2020,
+     2021,
+     2022,
+     2023,
+     2024
     ],
     "months": [
      1,
@@ -934,9 +1022,14 @@
       18,
       3,
       1
+     ],
+     [
+      26,
+      3,
+      1
      ]
     ],
-    "items": 5,
+    "items": 6,
     "hijri": {
      "years": [
       1418,
@@ -990,6 +1083,11 @@
        1
       ],
       [
+       12,
+       0,
+       1
+      ],
+      [
        16,
        0,
        1
@@ -1000,7 +1098,7 @@
        1
       ]
      ],
-     "items": 5
+     "items": 6
     }
    }
   }
@@ -1011,13 +1109,13 @@
     "names": [
      "Communauté musulmane du Faso",
      "Union des musulmans du Togo",
+     "Radicalisation",
      "Laïcité",
      "Niger",
      "Éducation",
      "Islam",
      "Togo",
      "Mosquées",
-     "Radicalisation",
      "Bénin",
      "Pèlerinage",
      "Jeunesse",
@@ -1030,10 +1128,10 @@
       0,
       0,
       0,
-      1,
-      1,
-      1,
       0,
+      1,
+      1,
+      1,
       0,
       0,
       1,
@@ -1047,17 +1145,34 @@
       0,
       0,
       1,
-      0,
-      0,
-      0,
-      1,
-      1,
       1,
       0,
       0,
       0,
       1,
       1,
+      0,
+      0,
+      0,
+      1,
+      1,
+      0
+     ],
+     [
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
       0
      ],
      [
@@ -1082,9 +1197,9 @@
       0,
       0,
       0,
-      1,
-      1,
       0,
+      1,
+      1,
       0,
       0,
       0,
@@ -1098,10 +1213,10 @@
       1,
       0,
       0,
-      1,
       0,
       1,
       0,
+      1,
       0,
       0,
       0,
@@ -1115,9 +1230,9 @@
       1,
       0,
       0,
-      1,
-      1,
       0,
+      1,
+      1,
       0,
       0,
       0,
@@ -1131,28 +1246,11 @@
      [
       0,
       1,
-      0,
-      0,
-      0,
-      0,
-      0,
-      1,
       1,
       0,
       0,
       0,
       0,
-      0,
-      0
-     ],
-     [
-      0,
-      1,
-      0,
-      0,
-      0,
-      0,
-      1,
       0,
       1,
       0,
@@ -1165,11 +1263,11 @@
      [
       0,
       1,
-      0,
-      0,
-      0,
-      0,
       1,
+      0,
+      0,
+      0,
+      0,
       1,
       0,
       0,
@@ -1233,8 +1331,8 @@
      [
       0,
       1,
-      1,
       0,
+      1,
       0,
       0,
       0,
@@ -1250,8 +1348,8 @@
      [
       0,
       1,
-      1,
       0,
+      1,
       0,
       0,
       0,
@@ -1267,8 +1365,8 @@
      [
       0,
       0,
-      1,
       0,
+      1,
       0,
       0,
       0,

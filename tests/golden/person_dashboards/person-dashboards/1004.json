@@ -19,11 +19,11 @@
  "summary": {
   "by_role": {
    "all": {
-    "total_mentions": 10,
+    "total_mentions": 11,
     "year_min": 2000,
-    "year_max": 2020,
-    "newspapers_count": 4,
-    "countries_count": 4
+    "year_max": 2024,
+    "newspapers_count": 5,
+    "countries_count": 5
    },
    "subject": {
     "total_mentions": 3,
@@ -33,11 +33,11 @@
     "countries_count": 1
    },
    "creator": {
-    "total_mentions": 7,
+    "total_mentions": 8,
     "year_min": 2000,
-    "year_max": 2020,
-    "newspapers_count": 3,
-    "countries_count": 3
+    "year_max": 2024,
+    "newspapers_count": 4,
+    "countries_count": 4
    },
    "editor": {
     "total_mentions": 0,
@@ -60,13 +60,15 @@
      2012,
      2015,
      2019,
-     2020
+     2020,
+     2024
     ],
     "countries": [
      "Burkina Faso",
      "Bénin",
      "Côte d'Ivoire",
-     "Niger"
+     "Niger",
+     "Togo"
     ],
     "series": {
      "Burkina Faso": [
@@ -78,6 +80,7 @@
       0,
       0,
       1,
+      0,
       0
      ],
      "Bénin": [
@@ -86,6 +89,7 @@
       0,
       0,
       1,
+      0,
       0,
       0,
       0,
@@ -100,6 +104,7 @@
       1,
       0,
       0,
+      0,
       0
      ],
      "Niger": [
@@ -111,9 +116,34 @@
       0,
       1,
       0,
+      1,
+      0
+     ],
+     "Togo": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
       1
      ]
-    }
+    },
+    "totals": [
+     1,
+     1,
+     1,
+     1,
+     2,
+     1,
+     1,
+     1,
+     1,
+     1
+    ]
    },
    "subject": {
     "years": [
@@ -130,7 +160,12 @@
       1,
       1
      ]
-    }
+    },
+    "totals": [
+     1,
+     1,
+     1
+    ]
    },
    "creator": {
     "years": [
@@ -139,12 +174,14 @@
      2010,
      2015,
      2019,
-     2020
+     2020,
+     2024
     ],
     "countries": [
      "Burkina Faso",
      "Bénin",
-     "Niger"
+     "Niger",
+     "Togo"
     ],
     "series": {
      "Burkina Faso": [
@@ -153,12 +190,14 @@
       0,
       0,
       1,
+      0,
       0
      ],
      "Bénin": [
       0,
       0,
       1,
+      0,
       0,
       0,
       0
@@ -169,14 +208,34 @@
       1,
       1,
       0,
+      1,
+      0
+     ],
+     "Togo": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
       1
      ]
-    }
+    },
+    "totals": [
+     1,
+     1,
+     2,
+     1,
+     1,
+     1,
+     1
+    ]
    },
    "editor": {
     "years": [],
     "countries": [],
-    "series": {}
+    "series": {},
+    "totals": []
    }
   }
  },
@@ -189,6 +248,8 @@
      "articles": 5,
      "publications": 0,
      "references": 0,
+     "audiovisual": 0,
+     "documents": 0,
      "country": "Niger",
      "year_min": 2000,
      "year_max": 2020
@@ -199,6 +260,8 @@
      "articles": 3,
      "publications": 0,
      "references": 0,
+     "audiovisual": 0,
+     "documents": 0,
      "country": "Côte d'Ivoire",
      "year_min": 2002,
      "year_max": 2012
@@ -209,9 +272,23 @@
      "articles": 1,
      "publications": 0,
      "references": 0,
+     "audiovisual": 0,
+     "documents": 0,
      "country": "Burkina Faso",
      "year_min": 2019,
      "year_max": 2019
+    },
+    {
+     "name": "Communauté musulmane du Faso",
+     "total": 1,
+     "articles": 0,
+     "publications": 0,
+     "references": 0,
+     "audiovisual": 1,
+     "documents": 0,
+     "country": "Togo",
+     "year_min": 2024,
+     "year_max": 2024
     },
     {
      "name": "Al-Hikma",
@@ -219,6 +296,8 @@
      "articles": 0,
      "publications": 1,
      "references": 0,
+     "audiovisual": 0,
+     "documents": 0,
      "country": "Bénin",
      "year_min": 2010,
      "year_max": 2010
@@ -231,6 +310,8 @@
      "articles": 3,
      "publications": 0,
      "references": 0,
+     "audiovisual": 0,
+     "documents": 0,
      "country": "Côte d'Ivoire",
      "year_min": 2002,
      "year_max": 2012
@@ -243,6 +324,8 @@
      "articles": 5,
      "publications": 0,
      "references": 0,
+     "audiovisual": 0,
+     "documents": 0,
      "country": "Niger",
      "year_min": 2000,
      "year_max": 2020
@@ -253,9 +336,23 @@
      "articles": 1,
      "publications": 0,
      "references": 0,
+     "audiovisual": 0,
+     "documents": 0,
      "country": "Burkina Faso",
      "year_min": 2019,
      "year_max": 2019
+    },
+    {
+     "name": "Communauté musulmane du Faso",
+     "total": 1,
+     "articles": 0,
+     "publications": 0,
+     "references": 0,
+     "audiovisual": 1,
+     "documents": 0,
+     "country": "Togo",
+     "year_min": 2024,
+     "year_max": 2024
     },
     {
      "name": "Al-Hikma",
@@ -263,6 +360,8 @@
      "articles": 0,
      "publications": 1,
      "references": 0,
+     "audiovisual": 0,
+     "documents": 0,
      "country": "Bénin",
      "year_min": 2010,
      "year_max": 2010
@@ -287,6 +386,10 @@
      "count": 1
     },
     {
+     "name": "Togo",
+     "count": 1
+    },
+    {
      "name": "Bénin",
      "count": 1
     }
@@ -304,6 +407,10 @@
     },
     {
      "name": "Burkina Faso",
+     "count": 1
+    },
+    {
+     "name": "Togo",
      "count": 1
     },
     {
@@ -361,18 +468,18 @@
       "score": 1.2164
      },
      {
-      "o_id": 1309,
-      "title": "Jeunesse",
-      "type": "Sujets",
-      "cooc": 2,
-      "score": 0.8109
-     },
-     {
       "o_id": 1306,
       "title": "Pèlerinage",
       "type": "Sujets",
       "cooc": 3,
       "score": 0.547
+     },
+     {
+      "o_id": 1309,
+      "title": "Jeunesse",
+      "type": "Sujets",
+      "cooc": 2,
+      "score": 0.3646
      },
      {
       "o_id": 1302,
@@ -385,6 +492,13 @@
       "o_id": 1401,
       "title": "Congrès islamique de 2004",
       "type": "Événements",
+      "cooc": 2,
+      "score": 0.3646
+     },
+     {
+      "o_id": 1310,
+      "title": "Radicalisation",
+      "type": "Sujets",
       "cooc": 2,
       "score": 0.3646
      }
@@ -427,16 +541,16 @@
      },
      {
       "source": 1004,
-      "target": 1309,
-      "weight": 0.8109,
-      "cooc": 2,
+      "target": 1306,
+      "weight": 0.547,
+      "cooc": 3,
       "kind": "ego"
      },
      {
       "source": 1004,
-      "target": 1306,
-      "weight": 0.547,
-      "cooc": 3,
+      "target": 1309,
+      "weight": 0.3646,
+      "cooc": 2,
       "kind": "ego"
      },
      {
@@ -449,6 +563,13 @@
      {
       "source": 1004,
       "target": 1401,
+      "weight": 0.3646,
+      "cooc": 2,
+      "kind": "ego"
+     },
+     {
+      "source": 1004,
+      "target": 1310,
       "weight": 0.3646,
       "cooc": 2,
       "kind": "ego"
@@ -600,13 +721,6 @@
         "score": 1.2164
        },
        {
-        "o_id": 1309,
-        "title": "Jeunesse",
-        "type": "Sujets",
-        "cooc": 2,
-        "score": 0.8109
-       },
-       {
         "o_id": 1306,
         "title": "Pèlerinage",
         "type": "Sujets",
@@ -614,8 +728,22 @@
         "score": 0.547
        },
        {
+        "o_id": 1309,
+        "title": "Jeunesse",
+        "type": "Sujets",
+        "cooc": 2,
+        "score": 0.3646
+       },
+       {
         "o_id": 1302,
         "title": "Tabaski",
+        "type": "Sujets",
+        "cooc": 2,
+        "score": 0.3646
+       },
+       {
+        "o_id": 1310,
+        "title": "Radicalisation",
         "type": "Sujets",
         "cooc": 2,
         "score": 0.3646
@@ -645,13 +773,6 @@
        },
        {
         "source": 1004,
-        "target": 1309,
-        "weight": 0.8109,
-        "cooc": 2,
-        "kind": "ego"
-       },
-       {
-        "source": 1004,
         "target": 1306,
         "weight": 0.547,
         "cooc": 3,
@@ -659,7 +780,21 @@
        },
        {
         "source": 1004,
+        "target": 1309,
+        "weight": 0.3646,
+        "cooc": 2,
+        "kind": "ego"
+       },
+       {
+        "source": 1004,
         "target": 1302,
+        "weight": 0.3646,
+        "cooc": 2,
+        "kind": "ego"
+       },
+       {
+        "source": 1004,
+        "target": 1310,
         "weight": 0.3646,
         "cooc": 2,
         "kind": "ego"
@@ -717,8 +852,8 @@
     },
     "over_time": {
      "year_min": 2000,
-     "year_max": 2020,
-     "dated_items": 10,
+     "year_max": 2024,
+     "dated_items": 11,
      "undated_items": 0,
      "entities": {
       "1003": [
@@ -799,16 +934,6 @@
         1
        ]
       ],
-      "1309": [
-       [
-        2000,
-        1
-       ],
-       [
-        2020,
-        1
-       ]
-      ],
       "1306": [
        [
         2002,
@@ -820,6 +945,16 @@
        ],
        [
         2012,
+        1
+       ]
+      ],
+      "1309": [
+       [
+        2000,
+        1
+       ],
+       [
+        2020,
         1
        ]
       ],
@@ -840,6 +975,16 @@
        ],
        [
         2020,
+        1
+       ]
+      ],
+      "1310": [
+       [
+        2019,
+        1
+       ],
+       [
+        2024,
         1
        ]
       ]
@@ -1109,18 +1254,18 @@
       "score": 1.2164
      },
      {
-      "o_id": 1309,
-      "title": "Jeunesse",
-      "type": "Sujets",
-      "cooc": 2,
-      "score": 0.8109
-     },
-     {
       "o_id": 1005,
       "title": "Issa Sow",
       "type": "Personnes",
       "cooc": 2,
       "score": 0.8109
+     },
+     {
+      "o_id": 1309,
+      "title": "Jeunesse",
+      "type": "Sujets",
+      "cooc": 2,
+      "score": 0.3646
      },
      {
       "o_id": 1302,
@@ -1133,6 +1278,13 @@
       "o_id": 1401,
       "title": "Congrès islamique de 2004",
       "type": "Événements",
+      "cooc": 2,
+      "score": 0.3646
+     },
+     {
+      "o_id": 1310,
+      "title": "Radicalisation",
+      "type": "Sujets",
       "cooc": 2,
       "score": 0.3646
      }
@@ -1154,15 +1306,15 @@
      },
      {
       "source": 1004,
-      "target": 1309,
+      "target": 1005,
       "weight": 0.8109,
       "cooc": 2,
       "kind": "ego"
      },
      {
       "source": 1004,
-      "target": 1005,
-      "weight": 0.8109,
+      "target": 1309,
+      "weight": 0.3646,
       "cooc": 2,
       "kind": "ego"
      },
@@ -1176,6 +1328,13 @@
      {
       "source": 1004,
       "target": 1401,
+      "weight": 0.3646,
+      "cooc": 2,
+      "kind": "ego"
+     },
+     {
+      "source": 1004,
+      "target": 1310,
       "weight": 0.3646,
       "cooc": 2,
       "kind": "ego"
@@ -1289,11 +1448,18 @@
         "title": "Jeunesse",
         "type": "Sujets",
         "cooc": 2,
-        "score": 0.8109
+        "score": 0.3646
        },
        {
         "o_id": 1302,
         "title": "Tabaski",
+        "type": "Sujets",
+        "cooc": 2,
+        "score": 0.3646
+       },
+       {
+        "o_id": 1310,
+        "title": "Radicalisation",
         "type": "Sujets",
         "cooc": 2,
         "score": 0.3646
@@ -1317,13 +1483,20 @@
        {
         "source": 1004,
         "target": 1309,
-        "weight": 0.8109,
+        "weight": 0.3646,
         "cooc": 2,
         "kind": "ego"
        },
        {
         "source": 1004,
         "target": 1302,
+        "weight": 0.3646,
+        "cooc": 2,
+        "kind": "ego"
+       },
+       {
+        "source": 1004,
+        "target": 1310,
         "weight": 0.3646,
         "cooc": 2,
         "kind": "ego"
@@ -1374,8 +1547,8 @@
     },
     "over_time": {
      "year_min": 2000,
-     "year_max": 2020,
-     "dated_items": 7,
+     "year_max": 2024,
+     "dated_items": 8,
      "undated_items": 0,
      "entities": {
       "1307": [
@@ -1410,7 +1583,7 @@
         1
        ]
       ],
-      "1309": [
+      "1005": [
        [
         2000,
         1
@@ -1420,7 +1593,7 @@
         1
        ]
       ],
-      "1005": [
+      "1309": [
        [
         2000,
         1
@@ -1447,6 +1620,16 @@
        ],
        [
         2020,
+        1
+       ]
+      ],
+      "1310": [
+       [
+        2019,
+        1
+       ],
+       [
+        2024,
         1
        ]
       ]
@@ -1614,6 +1797,36 @@
      ]
     },
     {
+     "o_id": 1214,
+     "name": "Niamey",
+     "lat": 13.51,
+     "lng": 2.11,
+     "count": 3,
+     "articles": [
+      {
+       "o_id": 9003,
+       "subset": "audiovisual",
+       "title": "Prêche du vendredi 4",
+       "publisher": "Communauté musulmane du Faso",
+       "date": "2024-04-10"
+      },
+      {
+       "o_id": 6003,
+       "subset": "publications",
+       "title": "Al-Hikma, numéro 4",
+       "publisher": "Al-Hikma",
+       "date": "2010-04-22"
+      },
+      {
+       "o_id": 5003,
+       "subset": "articles",
+       "title": "Article de synthèse numéro 4",
+       "publisher": "Le Courrier du Sahel",
+       "date": "2005-04-22"
+      }
+     ]
+    },
+    {
      "o_id": 1213,
      "name": "Abidjan",
      "lat": 5.35,
@@ -1633,29 +1846,6 @@
        "title": "Article de synthèse numéro 3",
        "publisher": "L'Écho d'Abidjan",
        "date": "2002-11-15"
-      }
-     ]
-    },
-    {
-     "o_id": 1214,
-     "name": "Niamey",
-     "lat": 13.51,
-     "lng": 2.11,
-     "count": 2,
-     "articles": [
-      {
-       "o_id": 6003,
-       "subset": "publications",
-       "title": "Al-Hikma, numéro 4",
-       "publisher": "Al-Hikma",
-       "date": "2010-04-22"
-      },
-      {
-       "o_id": 5003,
-       "subset": "articles",
-       "title": "Article de synthèse numéro 4",
-       "publisher": "Le Courrier du Sahel",
-       "date": "2005-04-22"
       }
      ]
     },
@@ -1884,8 +2074,15 @@
      "name": "Niamey",
      "lat": 13.51,
      "lng": 2.11,
-     "count": 2,
+     "count": 3,
      "articles": [
+      {
+       "o_id": 9003,
+       "subset": "audiovisual",
+       "title": "Prêche du vendredi 4",
+       "publisher": "Communauté musulmane du Faso",
+       "date": "2024-04-10"
+      },
       {
        "o_id": 6003,
        "subset": "publications",
@@ -3513,7 +3710,11 @@
      2017,
      2018,
      2019,
-     2020
+     2020,
+     2021,
+     2022,
+     2023,
+     2024
     ],
     "months": [
      1,
@@ -3579,9 +3780,14 @@
       20,
       4,
       1
+     ],
+     [
+      24,
+      3,
+      1
      ]
     ],
-    "items": 10,
+    "items": 11,
     "hijri": {
      "years": [
       1420,
@@ -3643,6 +3849,11 @@
       ],
       [
        10,
+       0,
+       1
+      ],
+      [
+       10,
        4,
        1
       ],
@@ -3672,7 +3883,7 @@
        1
       ]
      ],
-     "items": 10
+     "items": 11
     }
    },
    "subject": {
@@ -3791,7 +4002,11 @@
      2017,
      2018,
      2019,
-     2020
+     2020,
+     2021,
+     2022,
+     2023,
+     2024
     ],
     "months": [
      1,
@@ -3842,9 +4057,14 @@
       20,
       4,
       1
+     ],
+     [
+      24,
+      3,
+      1
      ]
     ],
-    "items": 7,
+    "items": 8,
     "hijri": {
      "years": [
       1420,
@@ -3896,6 +4116,11 @@
       ],
       [
        10,
+       0,
+       1
+      ],
+      [
+       10,
        4,
        1
       ],
@@ -3920,7 +4145,7 @@
        1
       ]
      ],
-     "items": 7
+     "items": 8
     }
    },
    "editor": {
@@ -3957,10 +4182,10 @@
      "Jeunesse",
      "Tabaski",
      "Congrès islamique de 2004",
+     "Radicalisation",
      "Communauté musulmane du Faso",
      "Amadou Diallo",
      "Association des élèves musulmans",
-     "Radicalisation",
      "Fatimata Ouédraogo",
      "Conseil islamique du Bénin"
     ],
@@ -3975,23 +4200,6 @@
       0,
       0,
       1,
-      0,
-      0,
-      1,
-      1,
-      1,
-      0
-     ],
-     [
-      1,
-      0,
-      0,
-      0,
-      3,
-      0,
-      0,
-      0,
-      1,
       1,
       0,
       0,
@@ -4000,6 +4208,23 @@
       0
      ],
      [
+      1,
+      0,
+      0,
+      0,
+      3,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      0,
+      0,
+      1,
+      0
+     ],
+     [
       3,
       0,
       0,
@@ -4011,8 +4236,8 @@
       0,
       0,
       0,
-      1,
       0,
+      1,
       0,
       0
      ],
@@ -4028,8 +4253,8 @@
       0,
       0,
       0,
-      1,
       0,
+      1,
       0,
       0
      ],
@@ -4043,8 +4268,8 @@
       0,
       0,
       0,
-      1,
       0,
+      1,
       0,
       0,
       0,
@@ -4061,9 +4286,9 @@
       2,
       1,
       0,
-      1,
-      1,
       0,
+      1,
+      1,
       0,
       1
      ],
@@ -4078,8 +4303,8 @@
       2,
       1,
       0,
-      1,
       0,
+      1,
       0,
       0,
       1
@@ -4095,8 +4320,8 @@
       0,
       1,
       0,
-      1,
       0,
+      1,
       0,
       0,
       1
@@ -4111,10 +4336,27 @@
       1,
       1,
       0,
-      0,
       1,
       0,
       1,
+      0,
+      1,
+      0
+     ],
+     [
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
       1,
       0
      ],
@@ -4179,27 +4421,10 @@
       0,
       0,
       1,
-      0,
-      0,
-      0,
-      0,
-      1,
-      0
-     ],
-     [
-      1,
       1,
       0,
       0,
       0,
-      0,
-      0,
-      0,
-      1,
-      0,
-      0,
-      0,
-      1,
       0,
       0
      ],
@@ -4276,9 +4501,9 @@
      "Tabaski",
      "Issa Sow",
      "Congrès islamique de 2004",
+     "Radicalisation",
      "Communauté musulmane du Faso",
      "Amadou Diallo",
-     "Radicalisation",
      "Moussa Koné",
      "Fatimata Ouédraogo",
      "Conseil islamique du Bénin",
@@ -4294,8 +4519,8 @@
       0,
       1,
       1,
-      0,
       1,
+      0,
       1,
       1,
       0,
@@ -4309,8 +4534,8 @@
       0,
       0,
       0,
-      1,
       0,
+      1,
       0,
       0,
       0,
@@ -4326,8 +4551,8 @@
       2,
       1,
       0,
-      1,
       0,
+      1,
       0,
       0,
       1,
@@ -4342,8 +4567,8 @@
       2,
       1,
       0,
-      1,
       0,
+      1,
       0,
       0,
       1,
@@ -4358,8 +4583,8 @@
       0,
       1,
       0,
-      1,
       0,
+      1,
       0,
       0,
       1,
@@ -4373,43 +4598,11 @@
       1,
       1,
       0,
+      1,
       0,
       1,
       1,
       1,
-      1,
-      0,
-      0,
-      0
-     ],
-     [
-      1,
-      1,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0
-     ],
-     [
-      0,
-      0,
-      1,
-      1,
-      1,
-      1,
-      0,
-      0,
-      0,
-      0,
-      0,
       0,
       0,
       0
@@ -4432,14 +4625,46 @@
      ],
      [
       1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      1,
       0,
       0,
       0,
       0,
       1,
-      0,
-      0,
       1,
+      0,
+      0,
       0,
       1,
       0,
@@ -4453,9 +4678,9 @@
       0,
       0,
       1,
-      0,
-      0,
       1,
+      0,
+      0,
       1,
       0,
       0,

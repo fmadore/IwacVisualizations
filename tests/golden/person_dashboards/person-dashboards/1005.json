@@ -91,7 +91,16 @@
       1,
       0
      ]
-    }
+    },
+    "totals": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ]
    },
    "subject": {
     "years": [
@@ -106,7 +115,11 @@
       1,
       1
      ]
-    }
+    },
+    "totals": [
+     1,
+     1
+    ]
    },
    "creator": {
     "years": [
@@ -135,12 +148,20 @@
       1,
       1
      ]
-    }
+    },
+    "totals": [
+     1,
+     1,
+     1,
+     1,
+     1
+    ]
    },
    "editor": {
     "years": [],
     "countries": [],
-    "series": {}
+    "series": {},
+    "totals": []
    }
   }
  },
@@ -153,6 +174,8 @@
      "articles": 4,
      "publications": 0,
      "references": 0,
+     "audiovisual": 0,
+     "documents": 0,
      "country": "Togo",
      "year_min": 1998,
      "year_max": 2013
@@ -163,6 +186,8 @@
      "articles": 2,
      "publications": 0,
      "references": 0,
+     "audiovisual": 0,
+     "documents": 0,
      "country": "Niger",
      "year_min": 2000,
      "year_max": 2020
@@ -173,6 +198,8 @@
      "articles": 1,
      "publications": 0,
      "references": 0,
+     "audiovisual": 0,
+     "documents": 0,
      "country": "Côte d'Ivoire",
      "year_min": 2007,
      "year_max": 2007
@@ -185,6 +212,8 @@
      "articles": 2,
      "publications": 0,
      "references": 0,
+     "audiovisual": 0,
+     "documents": 0,
      "country": "Niger",
      "year_min": 2000,
      "year_max": 2020
@@ -197,6 +226,8 @@
      "articles": 4,
      "publications": 0,
      "references": 0,
+     "audiovisual": 0,
+     "documents": 0,
      "country": "Togo",
      "year_min": 1998,
      "year_max": 2013
@@ -207,6 +238,8 @@
      "articles": 1,
      "publications": 0,
      "references": 0,
+     "audiovisual": 0,
+     "documents": 0,
      "country": "Côte d'Ivoire",
      "year_min": 2007,
      "year_max": 2007
@@ -290,15 +323,15 @@
       "score": 0.8109
      },
      {
-      "o_id": 1309,
-      "title": "Jeunesse",
-      "type": "Sujets",
-      "cooc": 2,
-      "score": 0.8109
-     },
-     {
       "o_id": 1308,
       "title": "Femmes",
+      "type": "Sujets",
+      "cooc": 2,
+      "score": 0.3646
+     },
+     {
+      "o_id": 1309,
+      "title": "Jeunesse",
       "type": "Sujets",
       "cooc": 2,
       "score": 0.3646
@@ -349,14 +382,14 @@
      },
      {
       "source": 1005,
-      "target": 1309,
-      "weight": 0.8109,
+      "target": 1308,
+      "weight": 0.3646,
       "cooc": 2,
       "kind": "ego"
      },
      {
       "source": 1005,
-      "target": 1308,
+      "target": 1309,
       "weight": 0.3646,
       "cooc": 2,
       "kind": "ego"
@@ -515,15 +548,15 @@
         "score": 0.8109
        },
        {
-        "o_id": 1309,
-        "title": "Jeunesse",
-        "type": "Sujets",
-        "cooc": 2,
-        "score": 0.8109
-       },
-       {
         "o_id": 1308,
         "title": "Femmes",
+        "type": "Sujets",
+        "cooc": 2,
+        "score": 0.3646
+       },
+       {
+        "o_id": 1309,
+        "title": "Jeunesse",
         "type": "Sujets",
         "cooc": 2,
         "score": 0.3646
@@ -560,14 +593,14 @@
        },
        {
         "source": 1005,
-        "target": 1309,
-        "weight": 0.8109,
+        "target": 1308,
+        "weight": 0.3646,
         "cooc": 2,
         "kind": "ego"
        },
        {
         "source": 1005,
-        "target": 1308,
+        "target": 1309,
         "weight": 0.3646,
         "cooc": 2,
         "kind": "ego"
@@ -680,16 +713,6 @@
         1
        ]
       ],
-      "1309": [
-       [
-        2000,
-        1
-       ],
-       [
-        2020,
-        1
-       ]
-      ],
       "1308": [
        [
         2008,
@@ -697,6 +720,16 @@
        ],
        [
         2013,
+        1
+       ]
+      ],
+      "1309": [
+       [
+        2000,
+        1
+       ],
+       [
+        2020,
         1
        ]
       ],
@@ -733,18 +766,18 @@
       "score": null
      },
      {
-      "o_id": 1309,
-      "title": "Jeunesse",
-      "type": "Sujets",
-      "cooc": 2,
-      "score": 0.8109
-     },
-     {
       "o_id": 1004,
       "title": "Aïcha Mama",
       "type": "Personnes",
       "cooc": 2,
       "score": 0.8109
+     },
+     {
+      "o_id": 1309,
+      "title": "Jeunesse",
+      "type": "Sujets",
+      "cooc": 2,
+      "score": 0.3646
      },
      {
       "o_id": 1302,
@@ -757,15 +790,15 @@
     "edges": [
      {
       "source": 1005,
-      "target": 1309,
+      "target": 1004,
       "weight": 0.8109,
       "cooc": 2,
       "kind": "ego"
      },
      {
       "source": 1005,
-      "target": 1004,
-      "weight": 0.8109,
+      "target": 1309,
+      "weight": 0.3646,
       "cooc": 2,
       "kind": "ego"
      },
@@ -864,7 +897,7 @@
         "title": "Jeunesse",
         "type": "Sujets",
         "cooc": 2,
-        "score": 0.8109
+        "score": 0.3646
        },
        {
         "o_id": 1302,
@@ -878,7 +911,7 @@
        {
         "source": 1005,
         "target": 1309,
-        "weight": 0.8109,
+        "weight": 0.3646,
         "cooc": 2,
         "kind": "ego"
        },
@@ -917,7 +950,7 @@
      "dated_items": 2,
      "undated_items": 0,
      "entities": {
-      "1309": [
+      "1004": [
        [
         2000,
         1
@@ -927,7 +960,7 @@
         1
        ]
       ],
-      "1004": [
+      "1309": [
        [
         2000,
         1
