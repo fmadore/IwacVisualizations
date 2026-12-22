@@ -54,7 +54,9 @@
                     type: 'category',
                     data: top,
                     axisTick: { show: false },
-                    axisLabel: { width: 160, overflow: 'truncate' }
+                    // Every bar named: ECharts drops every other label on
+                    // a phone, where the chart is shorter.
+                    axisLabel: { interval: 0, width: 160, overflow: 'truncate' }
                 },
                 series: [
                     {
