@@ -51,7 +51,6 @@
             return {
                 name: kw,
                 type: 'line',
-                smooth: true,
                 symbol: 'circle',
                 symbolSize: 6,
                 showSymbol: false,
@@ -116,6 +115,11 @@
         emptyEl.hidden = true;
         panelEl.panel.insertBefore(emptyEl, panelEl.chart);
 
+        // Which picks the chart leaves out, and why.
+        var undrawnEl = P.el('p', 'iwac-vis-muted iwac-vis-keywords-chart__undrawn');
+        undrawnEl.setAttribute('role', 'status');
+        panelEl.panel.insertBefore(undrawnEl, panelEl.chart);
+
         function applyFromState(instance) {
             var snap = state.get();
             var derived = state.derivedSeries();
@@ -137,10 +141,15 @@
             }
             subtitle.textContent = parts.join(' \u2014 ');
 
+            undrawnEl.textContent = derived.undrawn.length
+                ? P.t('index.keywords_undrawn', { keywords: derived.undrawn.join(', ') })
+                : '';
+            undrawnEl.hidden = !derived.undrawn.length;
+
             if (keywords.length === 0) {
                 panelEl.chart.hidden = true;
                 emptyEl.hidden = false;
-                emptyEl.textContent = snap.view === 'compare'
+                emptyEl.textContent = snap.view === 'compare' && !snap.selected.length
                     ? P.t('Select keywords to compare')
                     : P.t('No data available');
                 return;
