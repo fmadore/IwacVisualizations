@@ -8,10 +8,10 @@
  "summary": {
   "by_role": {
    "all": {
-    "total_mentions": 5,
-    "year_min": 2002,
-    "year_max": 2020,
-    "newspapers_count": 5,
+    "total_mentions": 9,
+    "year_min": 1997,
+    "year_max": 2021,
+    "newspapers_count": 6,
     "countries_count": 5
    }
   }
@@ -20,11 +20,14 @@
   "by_role": {
    "all": {
     "years": [
+     1997,
      2002,
      2006,
-     2007,
+     2010,
+     2012,
      2013,
-     2020
+     2020,
+     2021
     ],
     "countries": [
      "Burkina Faso",
@@ -37,18 +40,27 @@
      "Burkina Faso": [
       0,
       0,
+      0,
+      0,
       1,
+      0,
       0,
       0
      ],
      "Bénin": [
       0,
+      0,
       1,
       0,
       0,
-      0
+      0,
+      0,
+      1
      ],
      "Côte d'Ivoire": [
+      1,
+      1,
+      0,
       1,
       0,
       0,
@@ -60,16 +72,32 @@
       0,
       0,
       0,
-      1
+      1,
+      0,
+      1,
+      0
      ],
      "Togo": [
       0,
       0,
       0,
+      0,
+      0,
       1,
+      0,
       0
      ]
-    }
+    },
+    "totals": [
+     1,
+     1,
+     1,
+     1,
+     2,
+     1,
+     1,
+     1
+    ]
    }
   }
  },
@@ -78,22 +106,26 @@
    "all": [
     {
      "name": "L'Écho d'Abidjan",
-     "total": 1,
-     "articles": 1,
+     "total": 2,
+     "articles": 2,
      "publications": 0,
      "references": 0,
+     "audiovisual": 0,
+     "documents": 0,
      "country": "Côte d'Ivoire",
      "year_min": 2002,
-     "year_max": 2002
+     "year_max": 2010
     },
     {
      "name": "Le Courrier du Sahel",
-     "total": 1,
-     "articles": 1,
+     "total": 2,
+     "articles": 2,
      "publications": 0,
      "references": 0,
+     "audiovisual": 0,
+     "documents": 0,
      "country": "Niger",
-     "year_min": 2020,
+     "year_min": 2012,
      "year_max": 2020
     },
     {
@@ -102,6 +134,8 @@
      "articles": 1,
      "publications": 0,
      "references": 0,
+     "audiovisual": 0,
+     "documents": 0,
      "country": "Togo",
      "year_min": 2013,
      "year_max": 2013
@@ -112,19 +146,35 @@
      "articles": 1,
      "publications": 0,
      "references": 0,
+     "audiovisual": 0,
+     "documents": 0,
      "country": "Bénin",
      "year_min": 2006,
      "year_max": 2006
     },
     {
-     "name": "Le Croissant",
+     "name": "Le Quotidien du Faso",
+     "total": 1,
+     "articles": 1,
+     "publications": 0,
+     "references": 0,
+     "audiovisual": 0,
+     "documents": 0,
+     "country": "Burkina Faso",
+     "year_min": 2012,
+     "year_max": 2012
+    },
+    {
+     "name": "Conseil islamique du Bénin",
      "total": 1,
      "articles": 0,
-     "publications": 1,
+     "publications": 0,
      "references": 0,
-     "country": "Burkina Faso",
-     "year_min": 2007,
-     "year_max": 2007
+     "audiovisual": 1,
+     "documents": 0,
+     "country": "Bénin",
+     "year_min": 2021,
+     "year_max": 2021
     }
    ]
   }
@@ -134,18 +184,18 @@
    "all": [
     {
      "name": "Côte d'Ivoire",
-     "count": 1
+     "count": 3
     },
     {
      "name": "Niger",
-     "count": 1
-    },
-    {
-     "name": "Togo",
-     "count": 1
+     "count": 2
     },
     {
      "name": "Bénin",
+     "count": 2
+    },
+    {
+     "name": "Togo",
      "count": 1
     },
     {
@@ -167,20 +217,244 @@
       "score": null
      },
      {
-      "o_id": 1304,
-      "title": "Éducation",
+      "o_id": 1005,
+      "title": "Issa Sow",
+      "type": "Personnes",
+      "cooc": 2,
+      "score": 2.1972
+     },
+     {
+      "o_id": 1004,
+      "title": "Aïcha Mama",
+      "type": "Personnes",
+      "cooc": 2,
+      "score": 2.0066
+     },
+     {
+      "o_id": 1309,
+      "title": "Jeunesse",
+      "type": "Sujets",
+      "cooc": 3,
+      "score": 1.5325
+     },
+     {
+      "o_id": 1203,
+      "title": "Côte d'Ivoire",
+      "type": "Lieux",
+      "cooc": 2,
+      "score": 1.0217
+     },
+     {
+      "o_id": 1204,
+      "title": "Niger",
+      "type": "Lieux",
+      "cooc": 2,
+      "score": 1.0217
+     },
+     {
+      "o_id": 1302,
+      "title": "Tabaski",
       "type": "Sujets",
       "cooc": 2,
-      "score": 1.2381
+      "score": 1.0217
+     },
+     {
+      "o_id": 1305,
+      "title": "Laïcité",
+      "type": "Sujets",
+      "cooc": 2,
+      "score": 1.0217
+     },
+     {
+      "o_id": 1306,
+      "title": "Pèlerinage",
+      "type": "Sujets",
+      "cooc": 2,
+      "score": 0.9135
+     },
+     {
+      "o_id": 1313,
+      "title": "Prédication",
+      "type": "Sujets",
+      "cooc": 2,
+      "score": 0.9135
+     },
+     {
+      "o_id": 1303,
+      "title": "Mosquées",
+      "type": "Sujets",
+      "cooc": 2,
+      "score": 0.8109
+     },
+     {
+      "o_id": 1401,
+      "title": "Congrès islamique de 2004",
+      "type": "Événements",
+      "cooc": 2,
+      "score": 0.8109
      }
     ],
     "edges": [
      {
       "source": 1213,
-      "target": 1304,
-      "weight": 1.2381,
+      "target": 1005,
+      "weight": 2.1972,
       "cooc": 2,
       "kind": "ego"
+     },
+     {
+      "source": 1213,
+      "target": 1004,
+      "weight": 2.0066,
+      "cooc": 2,
+      "kind": "ego"
+     },
+     {
+      "source": 1213,
+      "target": 1309,
+      "weight": 1.5325,
+      "cooc": 3,
+      "kind": "ego"
+     },
+     {
+      "source": 1213,
+      "target": 1203,
+      "weight": 1.0217,
+      "cooc": 2,
+      "kind": "ego"
+     },
+     {
+      "source": 1213,
+      "target": 1204,
+      "weight": 1.0217,
+      "cooc": 2,
+      "kind": "ego"
+     },
+     {
+      "source": 1213,
+      "target": 1302,
+      "weight": 1.0217,
+      "cooc": 2,
+      "kind": "ego"
+     },
+     {
+      "source": 1213,
+      "target": 1305,
+      "weight": 1.0217,
+      "cooc": 2,
+      "kind": "ego"
+     },
+     {
+      "source": 1213,
+      "target": 1306,
+      "weight": 0.9135,
+      "cooc": 2,
+      "kind": "ego"
+     },
+     {
+      "source": 1213,
+      "target": 1313,
+      "weight": 0.9135,
+      "cooc": 2,
+      "kind": "ego"
+     },
+     {
+      "source": 1213,
+      "target": 1303,
+      "weight": 0.8109,
+      "cooc": 2,
+      "kind": "ego"
+     },
+     {
+      "source": 1213,
+      "target": 1401,
+      "weight": 0.8109,
+      "cooc": 2,
+      "kind": "ego"
+     },
+     {
+      "source": 1004,
+      "target": 1203,
+      "weight": 2,
+      "cooc": 2,
+      "kind": "cross"
+     },
+     {
+      "source": 1004,
+      "target": 1303,
+      "weight": 2,
+      "cooc": 2,
+      "kind": "cross"
+     },
+     {
+      "source": 1004,
+      "target": 1306,
+      "weight": 2,
+      "cooc": 2,
+      "kind": "cross"
+     },
+     {
+      "source": 1005,
+      "target": 1204,
+      "weight": 2,
+      "cooc": 2,
+      "kind": "cross"
+     },
+     {
+      "source": 1005,
+      "target": 1302,
+      "weight": 2,
+      "cooc": 2,
+      "kind": "cross"
+     },
+     {
+      "source": 1005,
+      "target": 1309,
+      "weight": 2,
+      "cooc": 2,
+      "kind": "cross"
+     },
+     {
+      "source": 1203,
+      "target": 1303,
+      "weight": 2,
+      "cooc": 2,
+      "kind": "cross"
+     },
+     {
+      "source": 1203,
+      "target": 1306,
+      "weight": 2,
+      "cooc": 2,
+      "kind": "cross"
+     },
+     {
+      "source": 1204,
+      "target": 1302,
+      "weight": 2,
+      "cooc": 2,
+      "kind": "cross"
+     },
+     {
+      "source": 1204,
+      "target": 1309,
+      "weight": 2,
+      "cooc": 2,
+      "kind": "cross"
+     },
+     {
+      "source": 1302,
+      "target": 1309,
+      "weight": 2,
+      "cooc": 2,
+      "kind": "cross"
+     },
+     {
+      "source": 1303,
+      "target": 1306,
+      "weight": 2,
+      "cooc": 2,
+      "kind": "cross"
      }
     ],
     "by_type": {
@@ -192,9 +466,38 @@
         "type": "center",
         "cooc": null,
         "score": null
+       },
+       {
+        "o_id": 1005,
+        "title": "Issa Sow",
+        "type": "Personnes",
+        "cooc": 2,
+        "score": 2.1972
+       },
+       {
+        "o_id": 1004,
+        "title": "Aïcha Mama",
+        "type": "Personnes",
+        "cooc": 2,
+        "score": 2.0066
        }
       ],
-      "edges": []
+      "edges": [
+       {
+        "source": 1213,
+        "target": 1005,
+        "weight": 2.1972,
+        "cooc": 2,
+        "kind": "ego"
+       },
+       {
+        "source": 1213,
+        "target": 1004,
+        "weight": 2.0066,
+        "cooc": 2,
+        "kind": "ego"
+       }
+      ]
      },
      "Organisations": {
       "nodes": [
@@ -216,9 +519,38 @@
         "type": "center",
         "cooc": null,
         "score": null
+       },
+       {
+        "o_id": 1203,
+        "title": "Côte d'Ivoire",
+        "type": "Lieux",
+        "cooc": 2,
+        "score": 1.0217
+       },
+       {
+        "o_id": 1204,
+        "title": "Niger",
+        "type": "Lieux",
+        "cooc": 2,
+        "score": 1.0217
        }
       ],
-      "edges": []
+      "edges": [
+       {
+        "source": 1213,
+        "target": 1203,
+        "weight": 1.0217,
+        "cooc": 2,
+        "kind": "ego"
+       },
+       {
+        "source": 1213,
+        "target": 1204,
+        "weight": 1.0217,
+        "cooc": 2,
+        "kind": "ego"
+       }
+      ]
      },
      "Sujets": {
       "nodes": [
@@ -230,20 +562,104 @@
         "score": null
        },
        {
-        "o_id": 1304,
-        "title": "Éducation",
+        "o_id": 1309,
+        "title": "Jeunesse",
+        "type": "Sujets",
+        "cooc": 3,
+        "score": 1.5325
+       },
+       {
+        "o_id": 1302,
+        "title": "Tabaski",
         "type": "Sujets",
         "cooc": 2,
-        "score": 1.2381
+        "score": 1.0217
+       },
+       {
+        "o_id": 1305,
+        "title": "Laïcité",
+        "type": "Sujets",
+        "cooc": 2,
+        "score": 1.0217
+       },
+       {
+        "o_id": 1306,
+        "title": "Pèlerinage",
+        "type": "Sujets",
+        "cooc": 2,
+        "score": 0.9135
+       },
+       {
+        "o_id": 1313,
+        "title": "Prédication",
+        "type": "Sujets",
+        "cooc": 2,
+        "score": 0.9135
+       },
+       {
+        "o_id": 1303,
+        "title": "Mosquées",
+        "type": "Sujets",
+        "cooc": 2,
+        "score": 0.8109
        }
       ],
       "edges": [
        {
         "source": 1213,
-        "target": 1304,
-        "weight": 1.2381,
+        "target": 1309,
+        "weight": 1.5325,
+        "cooc": 3,
+        "kind": "ego"
+       },
+       {
+        "source": 1213,
+        "target": 1302,
+        "weight": 1.0217,
         "cooc": 2,
         "kind": "ego"
+       },
+       {
+        "source": 1213,
+        "target": 1305,
+        "weight": 1.0217,
+        "cooc": 2,
+        "kind": "ego"
+       },
+       {
+        "source": 1213,
+        "target": 1306,
+        "weight": 0.9135,
+        "cooc": 2,
+        "kind": "ego"
+       },
+       {
+        "source": 1213,
+        "target": 1313,
+        "weight": 0.9135,
+        "cooc": 2,
+        "kind": "ego"
+       },
+       {
+        "source": 1213,
+        "target": 1303,
+        "weight": 0.8109,
+        "cooc": 2,
+        "kind": "ego"
+       },
+       {
+        "source": 1302,
+        "target": 1309,
+        "weight": 2,
+        "cooc": 2,
+        "kind": "cross"
+       },
+       {
+        "source": 1303,
+        "target": 1306,
+        "weight": 2,
+        "cooc": 2,
+        "kind": "cross"
        }
       ]
      },
@@ -255,24 +671,139 @@
         "type": "center",
         "cooc": null,
         "score": null
+       },
+       {
+        "o_id": 1401,
+        "title": "Congrès islamique de 2004",
+        "type": "Événements",
+        "cooc": 2,
+        "score": 0.8109
        }
       ],
-      "edges": []
+      "edges": [
+       {
+        "source": 1213,
+        "target": 1401,
+        "weight": 0.8109,
+        "cooc": 2,
+        "kind": "ego"
+       }
+      ]
      }
     },
     "over_time": {
-     "year_min": 2002,
-     "year_max": 2020,
-     "dated_items": 5,
+     "year_min": 1997,
+     "year_max": 2021,
+     "dated_items": 9,
      "undated_items": 0,
      "entities": {
-      "1304": [
+      "1005": [
        [
-        2006,
+        2012,
         1
        ],
        [
-        2007,
+        2020,
+        1
+       ]
+      ],
+      "1004": [
+       [
+        2002,
+        1
+       ],
+       [
+        2010,
+        1
+       ]
+      ],
+      "1309": [
+       [
+        2012,
+        1
+       ],
+       [
+        2020,
+        1
+       ],
+       [
+        2021,
+        1
+       ]
+      ],
+      "1203": [
+       [
+        2002,
+        1
+       ],
+       [
+        2010,
+        1
+       ]
+      ],
+      "1204": [
+       [
+        2012,
+        1
+       ],
+       [
+        2020,
+        1
+       ]
+      ],
+      "1302": [
+       [
+        2012,
+        1
+       ],
+       [
+        2020,
+        1
+       ]
+      ],
+      "1305": [
+       [
+        1997,
+        1
+       ],
+       [
+        2013,
+        1
+       ]
+      ],
+      "1306": [
+       [
+        2002,
+        1
+       ],
+       [
+        2010,
+        1
+       ]
+      ],
+      "1313": [
+       [
+        2012,
+        2
+       ]
+      ],
+      "1303": [
+       [
+        2002,
+        1
+       ],
+       [
+        2010,
+        1
+       ]
+      ],
+      "1401": [
+       [
+        2010,
+        1
+       ],
+       [
+        2020,
         1
        ]
       ]
@@ -289,8 +820,15 @@
      "name": "Abidjan",
      "lat": 5.35,
      "lng": -4.01,
-     "count": 5,
+     "count": 9,
      "articles": [
+      {
+       "o_id": 9002,
+       "subset": "audiovisual",
+       "title": "Prêche du vendredi 3",
+       "publisher": "Conseil islamique du Bénin",
+       "date": "2021-11-03"
+      },
       {
        "o_id": 5008,
        "subset": "articles",
@@ -306,11 +844,25 @@
        "date": "2013-11-18"
       },
       {
-       "o_id": 6002,
-       "subset": "publications",
-       "title": "Le Croissant, numéro 3",
-       "publisher": "Le Croissant",
-       "date": "2007-11-15"
+       "o_id": 5038,
+       "subset": "articles",
+       "title": "Article de synthèse numéro 39",
+       "publisher": "Le Courrier du Sahel",
+       "date": "2012-11-24"
+      },
+      {
+       "o_id": 5026,
+       "subset": "articles",
+       "title": "Article de synthèse numéro 27",
+       "publisher": "Le Quotidien du Faso",
+       "date": "2012-11-21"
+      },
+      {
+       "o_id": 5032,
+       "subset": "articles",
+       "title": "Article de synthèse numéro 33",
+       "publisher": "L'Écho d'Abidjan",
+       "date": "2010-05-09"
       },
       {
        "o_id": 5020,
@@ -325,6 +877,13 @@
        "title": "Article de synthèse numéro 3",
        "publisher": "L'Écho d'Abidjan",
        "date": "2002-11-15"
+      },
+      {
+       "o_id": 8002,
+       "subset": "documents",
+       "title": "Lettre circulaire 3",
+       "publisher": "",
+       "date": "1997-07-25"
       }
      ]
     },
@@ -333,8 +892,15 @@
      "name": "Côte d'Ivoire",
      "lat": 7.54,
      "lng": -5.55,
-     "count": 1,
+     "count": 2,
      "articles": [
+      {
+       "o_id": 5032,
+       "subset": "articles",
+       "title": "Article de synthèse numéro 33",
+       "publisher": "L'Écho d'Abidjan",
+       "date": "2010-05-09"
+      },
       {
        "o_id": 5002,
        "subset": "articles",
@@ -349,7 +915,7 @@
      "name": "Niger",
      "lat": 17.61,
      "lng": 8.08,
-     "count": 1,
+     "count": 2,
      "articles": [
       {
        "o_id": 5008,
@@ -357,6 +923,13 @@
        "title": "Article de synthèse numéro 9",
        "publisher": "Le Courrier du Sahel",
        "date": "2020-05-03"
+      },
+      {
+       "o_id": 5038,
+       "subset": "articles",
+       "title": "Article de synthèse numéro 39",
+       "publisher": "Le Courrier du Sahel",
+       "date": "2012-11-24"
       }
      ]
     },
@@ -391,6 +964,22 @@
        "date": "2006-05-06"
       }
      ]
+    },
+    {
+     "o_id": 1202,
+     "name": "Burkina Faso",
+     "lat": 12.24,
+     "lng": -1.56,
+     "count": 1,
+     "articles": [
+      {
+       "o_id": 5026,
+       "subset": "articles",
+       "title": "Article de synthèse numéro 27",
+       "publisher": "Le Quotidien du Faso",
+       "date": "2012-11-21"
+      }
+     ]
     }
    ]
   }
@@ -400,11 +989,11 @@
    "all": [
     {
      "label": "pèlerinage mecque hadj voyage",
-     "count": 2
+     "count": 4
     },
     {
      "label": "mosquée prière fidèle imam",
-     "count": 2
+     "count": 3
     }
    ]
   }
@@ -441,7 +1030,7 @@
        },
        {
         "name": "Très négatif",
-        "count": 4
+        "count": 6
        }
       ],
       "centralite": [
@@ -455,11 +1044,11 @@
        },
        {
         "name": "Secondaire",
-        "count": 1
+        "count": 2
        },
        {
         "name": "Marginal",
-        "count": 1
+        "count": 2
        },
        {
         "name": "Non abordé",
@@ -477,19 +1066,19 @@
        },
        {
         "name": "3",
-        "count": 1
+        "count": 2
        },
        {
         "name": "4",
-        "count": 1
+        "count": 2
        },
        {
         "name": "5",
         "count": 1
        }
       ],
-      "subjectivite_avg": 3.25,
-      "rated_articles": 4
+      "subjectivite_avg": 3.33,
+      "rated_articles": 6
      },
      "mistral_small_2603": {
       "polarite": [
@@ -515,7 +1104,7 @@
        },
        {
         "name": "Non applicable",
-        "count": 4
+        "count": 6
        }
       ],
       "centralite": [
@@ -529,11 +1118,11 @@
        },
        {
         "name": "Secondaire",
-        "count": 0
+        "count": 1
        },
        {
         "name": "Marginal",
-        "count": 1
+        "count": 2
        },
        {
         "name": "Non abordé",
@@ -555,27 +1144,27 @@
        },
        {
         "name": "4",
-        "count": 0
+        "count": 1
        },
        {
         "name": "5",
-        "count": 1
+        "count": 2
        }
       ],
-      "subjectivite_avg": 2.75,
-      "rated_articles": 4
+      "subjectivite_avg": 3.33,
+      "rated_articles": 6
      },
      "deepseek_v4_flash_0731": {
       "polarite": [
        {
         "name": "Très positif",
-        "count": 4
+        "count": 7
        }
       ],
       "centralite": [
        {
         "name": "Très central",
-        "count": 1
+        "count": 2
        },
        {
         "name": "Central",
@@ -587,25 +1176,25 @@
        },
        {
         "name": "Marginal",
-        "count": 0
+        "count": 1
        },
        {
         "name": "Non abordé",
-        "count": 1
+        "count": 2
        }
       ],
       "subjectivite": [
        {
         "name": "1",
-        "count": 0
+        "count": 1
        },
        {
         "name": "2",
-        "count": 1
+        "count": 2
        },
        {
         "name": "3",
-        "count": 1
+        "count": 2
        },
        {
         "name": "4",
@@ -616,8 +1205,8 @@
         "count": 1
        }
       ],
-      "subjectivite_avg": 3.5,
-      "rated_articles": 4
+      "subjectivite_avg": 2.86,
+      "rated_articles": 7
      },
      "gemma_4_31b_it": {
       "polarite": [
@@ -627,17 +1216,17 @@
        },
        {
         "name": "Positif",
-        "count": 4
+        "count": 7
        }
       ],
       "centralite": [
        {
         "name": "Très central",
-        "count": 1
+        "count": 2
        },
        {
         "name": "Central",
-        "count": 1
+        "count": 2
        },
        {
         "name": "Secondaire",
@@ -645,6 +1234,10 @@
        },
        {
         "name": "Marginal",
+        "count": 1
+       },
+       {
+        "name": "Non abordé",
         "count": 1
        }
       ],
@@ -659,19 +1252,19 @@
        },
        {
         "name": "3",
-        "count": 0
+        "count": 1
        },
        {
         "name": "4",
-        "count": 1
+        "count": 2
        },
        {
         "name": "5",
-        "count": 1
+        "count": 2
        }
       ],
-      "subjectivite_avg": 3.0,
-      "rated_articles": 4
+      "subjectivite_avg": 3.43,
+      "rated_articles": 7
      },
      "qwen3_8_27b": {
       "polarite": [
@@ -685,21 +1278,21 @@
        },
        {
         "name": "Neutre",
-        "count": 4
+        "count": 7
        }
       ],
       "centralite": [
        {
         "name": "Très central",
-        "count": 0
+        "count": 1
        },
        {
         "name": "Central",
-        "count": 1
+        "count": 2
        },
        {
         "name": "Secondaire",
-        "count": 1
+        "count": 2
        },
        {
         "name": "Marginal",
@@ -713,11 +1306,11 @@
       "subjectivite": [
        {
         "name": "1",
-        "count": 1
+        "count": 2
        },
        {
         "name": "2",
-        "count": 1
+        "count": 2
        },
        {
         "name": "3",
@@ -729,11 +1322,11 @@
        },
        {
         "name": "5",
-        "count": 0
+        "count": 1
        }
       ],
-      "subjectivite_avg": 2.5,
-      "rated_articles": 4
+      "subjectivite_avg": 2.57,
+      "rated_articles": 7
      },
      "claude_haiku_5_5": {
       "polarite": [
@@ -751,7 +1344,7 @@
        },
        {
         "name": "Négatif",
-        "count": 3
+        "count": 6
        }
       ],
       "centralite": [
@@ -761,15 +1354,15 @@
        },
        {
         "name": "Central",
-        "count": 0
-       },
-       {
-        "name": "Secondaire",
         "count": 1
        },
        {
+        "name": "Secondaire",
+        "count": 2
+       },
+       {
         "name": "Marginal",
-        "count": 0
+        "count": 1
        },
        {
         "name": "Non abordé",
@@ -783,15 +1376,15 @@
        },
        {
         "name": "2",
-        "count": 0
-       },
-       {
-        "name": "3",
         "count": 1
        },
        {
+        "name": "3",
+        "count": 2
+       },
+       {
         "name": "4",
-        "count": 0
+        "count": 1
        },
        {
         "name": "5",
@@ -799,10 +1392,10 @@
        }
       ],
       "subjectivite_avg": 3.0,
-      "rated_articles": 3
+      "rated_articles": 6
      }
     },
-    "articles_total": 4
+    "articles_total": 7
    }
   }
  },
@@ -810,6 +1403,11 @@
   "by_role": {
    "all": {
     "years": [
+     1997,
+     1998,
+     1999,
+     2000,
+     2001,
      2002,
      2003,
      2004,
@@ -828,7 +1426,8 @@
      2017,
      2018,
      2019,
-     2020
+     2020,
+     2021
     ],
     "months": [
      1,
@@ -847,12 +1446,7 @@
     "cells": [
      [
       0,
-      10,
-      1
-     ],
-     [
-      4,
-      4,
+      6,
       1
      ],
      [
@@ -861,19 +1455,44 @@
       1
      ],
      [
-      11,
+      9,
+      4,
+      1
+     ],
+     [
+      13,
+      4,
+      1
+     ],
+     [
+      15,
+      10,
+      2
+     ],
+     [
+      16,
       10,
       1
      ],
      [
-      18,
+      23,
       4,
+      1
+     ],
+     [
+      24,
+      10,
       1
      ]
     ],
-    "items": 5,
+    "items": 9,
     "hijri": {
      "years": [
+      1417,
+      1418,
+      1419,
+      1420,
+      1421,
       1422,
       1423,
       1424,
@@ -911,11 +1530,16 @@
      "cells": [
       [
        0,
+       0,
+       1
+      ],
+      [
+       2,
        8,
        1
       ],
       [
-       4,
+       5,
        8,
        1
       ],
@@ -925,17 +1549,32 @@
        1
       ],
       [
-       11,
+       10,
        8,
        1
       ],
       [
-       18,
+       13,
+       8,
+       1
+      ],
+      [
+       16,
+       8,
+       1
+      ],
+      [
+       20,
+       8,
+       1
+      ],
+      [
+       23,
        8,
        1
       ]
      ],
-     "items": 5
+     "items": 9
     }
    }
   }
@@ -944,7 +1583,7 @@
   "by_role": {
    "all": {
     "names": [
-     "Éducation",
+     "Jeunesse",
      "Aïcha Mama",
      "Côte d'Ivoire",
      "Mosquées",
@@ -953,10 +1592,10 @@
      "Niger",
      "Tabaski",
      "Congrès islamique de 2004",
-     "Jeunesse",
+     "Laïcité",
+     "Prédication",
      "Amadou Diallo",
      "Togo",
-     "Laïcité",
      "Femmes",
      "Fatimata Ouédraogo"
     ],
@@ -967,27 +1606,27 @@
       0,
       0,
       0,
+      2,
+      2,
+      2,
+      1,
+      0,
+      1,
       0,
       0,
       0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      1
+      0
      ],
      [
       0,
       0,
+      2,
+      2,
+      2,
+      0,
+      0,
+      0,
       1,
-      1,
-      1,
-      0,
-      0,
-      0,
-      0,
       0,
       0,
       0,
@@ -997,14 +1636,14 @@
      ],
      [
       0,
-      1,
+      2,
+      0,
+      2,
+      2,
+      0,
+      0,
       0,
       1,
-      1,
-      0,
-      0,
-      0,
-      0,
       0,
       0,
       0,
@@ -1014,14 +1653,14 @@
      ],
      [
       0,
-      1,
-      1,
+      2,
+      2,
+      0,
+      2,
+      0,
+      0,
       0,
       1,
-      0,
-      0,
-      0,
-      0,
       0,
       0,
       0,
@@ -1031,14 +1670,14 @@
      ],
      [
       0,
+      2,
+      2,
+      2,
+      0,
+      0,
+      0,
+      0,
       1,
-      1,
-      1,
-      0,
-      0,
-      0,
-      0,
-      0,
       0,
       0,
       0,
@@ -1047,83 +1686,66 @@
       0
      ],
      [
+      2,
       0,
       0,
       0,
       0,
       0,
+      2,
+      2,
+      1,
       0,
       1,
-      1,
-      1,
-      1,
-      0,
       0,
       0,
       0,
       0
      ],
      [
+      2,
       0,
       0,
       0,
       0,
+      2,
       0,
+      2,
       1,
       0,
       1,
-      1,
-      1,
-      0,
       0,
       0,
       0,
       0
      ],
      [
+      2,
       0,
       0,
       0,
       0,
+      2,
+      2,
       0,
       1,
-      1,
       0,
       1,
-      1,
-      0,
       0,
       0,
       0,
       0
      ],
      [
-      0,
-      0,
-      0,
-      0,
-      0,
-      1,
-      1,
-      1,
-      0,
-      1,
-      0,
-      0,
-      0,
-      0,
-      0
-     ],
-     [
-      0,
-      0,
-      0,
-      0,
-      0,
       1,
       1,
       1,
       1,
+      1,
+      1,
+      1,
+      1,
+      0,
       0,
       0,
       0,
@@ -1149,7 +1771,23 @@
       0
      ],
      [
+      1,
       0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
       0,
       0,
       0,
@@ -1160,6 +1798,7 @@
       0,
       0,
       1,
+      0,
       0,
       1,
       1,
@@ -1175,8 +1814,8 @@
       0,
       0,
       0,
-      0,
       1,
+      0,
       1,
       0,
       1,
@@ -1192,15 +1831,15 @@
       0,
       0,
       0,
-      0,
       1,
+      0,
       1,
       1,
       0,
       0
      ],
      [
-      1,
+      0,
       0,
       0,
       0,

@@ -1,0 +1,1375 @@
+{
+ "generated_at": "2026-01-01T00:00:00Z",
+ "models": [
+  "gpt_5_6_luna",
+  "mistral_small_2603",
+  "deepseek_v4_flash_0731",
+  "gemma_4_31b_it",
+  "qwen3_8_27b",
+  "claude_haiku_5_5"
+ ],
+ "items": 30,
+ "corpus_items": 43,
+ "min_newspaper_items": 2,
+ "by_model": {
+  "gpt_5_6_luna": {
+   "matched": {
+    "polarite": {
+     "dossier": {
+      "Neutre": 1
+     },
+     "weighted_controls": {
+      "Très négatif": 1.0
+     },
+     "matched": 1,
+     "eligible": 27,
+     "control_items": 1,
+     "strata": 1
+    },
+    "centralite": {
+     "dossier": {
+      "Très central": 1
+     },
+     "weighted_controls": {
+      "Très central": 1.0
+     },
+     "matched": 1,
+     "eligible": 27,
+     "control_items": 1,
+     "strata": 1
+    },
+    "subjectivite": {
+     "dossier": {
+      "Très objectif": 1
+     },
+     "weighted_controls": {
+      "Très objectif": 1.0
+     },
+     "matched": 1,
+     "eligible": 27,
+     "control_items": 1,
+     "strata": 1
+    }
+   },
+   "property_coverage": {
+    "polarity": 27,
+    "centrality": 27,
+    "subjectivity": 27
+   },
+   "rated": 27,
+   "polarity": {
+    "Neutre": 13,
+    "Très négatif": 7,
+    "Très positif": 7
+   },
+   "centrality": {
+    "Central": 7,
+    "Non abordé": 6,
+    "Très central": 5,
+    "Secondaire": 5,
+    "Marginal": 4
+   },
+   "subjectivity": [
+    5,
+    7,
+    5,
+    4,
+    6
+   ],
+   "polarity_by_decade": {
+    "1990s": {
+     "Neutre": 1
+    },
+    "2000s": {
+     "Neutre": 3,
+     "Très négatif": 1,
+     "Très positif": 1
+    },
+    "2010s": {
+     "Très négatif": 6,
+     "Neutre": 9,
+     "Très positif": 6
+    }
+   },
+   "by_newspaper": [
+    {
+     "newspaper": "Le Quotidien du Faso",
+     "items": 7,
+     "polarity": {
+      "Neutre": 3,
+      "Très négatif": 2,
+      "Très positif": 2
+     }
+    },
+    {
+     "newspaper": "La Voix de Lomé",
+     "items": 6,
+     "polarity": {
+      "Neutre": 3,
+      "Très négatif": 2,
+      "Très positif": 1
+     }
+    },
+    {
+     "newspaper": "La Gazette du Golfe",
+     "items": 5,
+     "polarity": {
+      "Neutre": 3,
+      "Très positif": 1,
+      "Très négatif": 1
+     }
+    },
+    {
+     "newspaper": "L'Écho d'Abidjan",
+     "items": 5,
+     "polarity": {
+      "Neutre": 2,
+      "Très positif": 2,
+      "Très négatif": 1
+     }
+    },
+    {
+     "newspaper": "Le Courrier du Sahel",
+     "items": 4,
+     "polarity": {
+      "Neutre": 2,
+      "Très positif": 1,
+      "Très négatif": 1
+     }
+    }
+   ],
+   "register": [
+    {
+     "level": 1,
+     "dossier": {
+      "items": 5,
+      "readability": 55.0,
+      "readability_n": 5,
+      "richness": 0.688,
+      "richness_n": 5
+     },
+     "corpus": {
+      "items": 8,
+      "readability": 55.0,
+      "readability_n": 8,
+      "richness": 0.685,
+      "richness_n": 8
+     }
+    },
+    {
+     "level": 2,
+     "dossier": {
+      "items": 7,
+      "readability": 52.9,
+      "readability_n": 7,
+      "richness": 0.6443,
+      "richness_n": 7
+     },
+     "corpus": {
+      "items": 8,
+      "readability": 53.1,
+      "readability_n": 8,
+      "richness": 0.655,
+      "richness_n": 8
+     }
+    },
+    {
+     "level": 3,
+     "dossier": {
+      "items": 5,
+      "readability": 54.0,
+      "readability_n": 5,
+      "richness": 0.646,
+      "richness_n": 5
+     },
+     "corpus": {
+      "items": 8,
+      "readability": 51.6,
+      "readability_n": 8,
+      "richness": 0.6587,
+      "richness_n": 8
+     }
+    },
+    {
+     "level": 4,
+     "dossier": {
+      "items": 4,
+      "readability": 53.1,
+      "readability_n": 4,
+      "richness": 0.67,
+      "richness_n": 4
+     },
+     "corpus": {
+      "items": 8,
+      "readability": 52.5,
+      "readability_n": 8,
+      "richness": 0.67,
+      "richness_n": 8
+     }
+    },
+    {
+     "level": 5,
+     "dossier": {
+      "items": 6,
+      "readability": 50.4,
+      "readability_n": 6,
+      "richness": 0.675,
+      "richness_n": 6
+     },
+     "corpus": {
+      "items": 7,
+      "readability": 52.1,
+      "readability_n": 7,
+      "richness": 0.6571,
+      "richness_n": 7
+     }
+    }
+   ],
+   "corpus": {
+    "rated": 39,
+    "polarity": {
+     "Neutre": 13,
+     "Très négatif": 13,
+     "Très positif": 13
+    },
+    "subjectivity": [
+     8,
+     8,
+     8,
+     8,
+     7
+    ]
+   }
+  },
+  "mistral_small_2603": {
+   "matched": {
+    "polarite": {
+     "dossier": {},
+     "weighted_controls": {},
+     "matched": 0,
+     "eligible": 28,
+     "control_items": 0,
+     "strata": 0
+    },
+    "centralite": {
+     "dossier": {},
+     "weighted_controls": {},
+     "matched": 0,
+     "eligible": 28,
+     "control_items": 0,
+     "strata": 0
+    },
+    "subjectivite": {
+     "dossier": {},
+     "weighted_controls": {},
+     "matched": 0,
+     "eligible": 28,
+     "control_items": 0,
+     "strata": 0
+    }
+   },
+   "property_coverage": {
+    "polarity": 28,
+    "centrality": 28,
+    "subjectivity": 28
+   },
+   "rated": 28,
+   "polarity": {
+    "Négatif": 13,
+    "Non applicable": 7,
+    "Positif": 8
+   },
+   "centrality": {
+    "Secondaire": 8,
+    "Très central": 7,
+    "Central": 4,
+    "Non abordé": 4,
+    "Marginal": 5
+   },
+   "subjectivity": [
+    4,
+    7,
+    4,
+    8,
+    5
+   ],
+   "polarity_by_decade": {
+    "1990s": {
+     "Négatif": 1
+    },
+    "2000s": {
+     "Négatif": 3,
+     "Non applicable": 1,
+     "Positif": 1
+    },
+    "2010s": {
+     "Négatif": 9,
+     "Non applicable": 6,
+     "Positif": 7
+    }
+   },
+   "by_newspaper": [
+    {
+     "newspaper": "Le Quotidien du Faso",
+     "items": 8,
+     "polarity": {
+      "Négatif": 3,
+      "Non applicable": 3,
+      "Positif": 2
+     }
+    },
+    {
+     "newspaper": "La Voix de Lomé",
+     "items": 7,
+     "polarity": {
+      "Négatif": 3,
+      "Non applicable": 2,
+      "Positif": 2
+     }
+    },
+    {
+     "newspaper": "L'Écho d'Abidjan",
+     "items": 5,
+     "polarity": {
+      "Négatif": 2,
+      "Positif": 2,
+      "Non applicable": 1
+     }
+    },
+    {
+     "newspaper": "La Gazette du Golfe",
+     "items": 4,
+     "polarity": {
+      "Négatif": 2,
+      "Positif": 1,
+      "Non applicable": 1
+     }
+    },
+    {
+     "newspaper": "Le Courrier du Sahel",
+     "items": 4,
+     "polarity": {
+      "Négatif": 3,
+      "Positif": 1
+     }
+    }
+   ],
+   "register": [
+    {
+     "level": 1,
+     "dossier": {
+      "items": 4,
+      "readability": 51.2,
+      "readability_n": 4,
+      "richness": 0.685,
+      "richness_n": 4
+     },
+     "corpus": {
+      "items": 8,
+      "readability": 51.6,
+      "readability_n": 8,
+      "richness": 0.6775,
+      "richness_n": 8
+     }
+    },
+    {
+     "level": 2,
+     "dossier": {
+      "items": 7,
+      "readability": 51.1,
+      "readability_n": 7,
+      "richness": 0.67,
+      "richness_n": 7
+     },
+     "corpus": {
+      "items": 8,
+      "readability": 52.5,
+      "readability_n": 8,
+      "richness": 0.655,
+      "richness_n": 8
+     }
+    },
+    {
+     "level": 3,
+     "dossier": {
+      "items": 4,
+      "readability": 56.9,
+      "readability_n": 4,
+      "richness": 0.67,
+      "richness_n": 4
+     },
+     "corpus": {
+      "items": 8,
+      "readability": 54.1,
+      "readability_n": 8,
+      "richness": 0.6587,
+      "richness_n": 8
+     }
+    },
+    {
+     "level": 4,
+     "dossier": {
+      "items": 8,
+      "readability": 52.5,
+      "readability_n": 8,
+      "richness": 0.6625,
+      "richness_n": 8
+     },
+     "corpus": {
+      "items": 9,
+      "readability": 52.8,
+      "readability_n": 9,
+      "richness": 0.67,
+      "richness_n": 9
+     }
+    },
+    {
+     "level": 5,
+     "dossier": {
+      "items": 5,
+      "readability": 54.0,
+      "readability_n": 5,
+      "richness": 0.646,
+      "richness_n": 5
+     },
+     "corpus": {
+      "items": 7,
+      "readability": 52.9,
+      "readability_n": 7,
+      "richness": 0.6614,
+      "richness_n": 7
+     }
+    }
+   ],
+   "corpus": {
+    "rated": 40,
+    "polarity": {
+     "Positif": 14,
+     "Négatif": 13,
+     "Non applicable": 13
+    },
+    "subjectivity": [
+     8,
+     8,
+     8,
+     9,
+     7
+    ]
+   }
+  },
+  "deepseek_v4_flash_0731": {
+   "matched": {
+    "polarite": {
+     "dossier": {
+      "Très négatif": 1
+     },
+     "weighted_controls": {
+      "Très positif": 1.0
+     },
+     "matched": 1,
+     "eligible": 27,
+     "control_items": 1,
+     "strata": 1
+    },
+    "centralite": {
+     "dossier": {
+      "Secondaire": 1
+     },
+     "weighted_controls": {
+      "Secondaire": 1.0
+     },
+     "matched": 1,
+     "eligible": 27,
+     "control_items": 1,
+     "strata": 1
+    },
+    "subjectivite": {
+     "dossier": {
+      "Très subjectif": 1
+     },
+     "weighted_controls": {
+      "Très subjectif": 1.0
+     },
+     "matched": 1,
+     "eligible": 27,
+     "control_items": 1,
+     "strata": 1
+    }
+   },
+   "property_coverage": {
+    "polarity": 27,
+    "centrality": 27,
+    "subjectivity": 27
+   },
+   "rated": 27,
+   "polarity": {
+    "Très négatif": 13,
+    "Très positif": 7,
+    "Neutre": 7
+   },
+   "centrality": {
+    "Marginal": 7,
+    "Central": 6,
+    "Secondaire": 5,
+    "Très central": 5,
+    "Non abordé": 4
+   },
+   "subjectivity": [
+    7,
+    4,
+    5,
+    6,
+    5
+   ],
+   "polarity_by_decade": {
+    "1990s": {
+     "Très négatif": 1
+    },
+    "2000s": {
+     "Très négatif": 3,
+     "Neutre": 1
+    },
+    "2010s": {
+     "Très négatif": 9,
+     "Très positif": 7,
+     "Neutre": 6
+    }
+   },
+   "by_newspaper": [
+    {
+     "newspaper": "Le Quotidien du Faso",
+     "items": 7,
+     "polarity": {
+      "Très négatif": 3,
+      "Neutre": 2,
+      "Très positif": 2
+     }
+    },
+    {
+     "newspaper": "La Voix de Lomé",
+     "items": 6,
+     "polarity": {
+      "Très négatif": 3,
+      "Très positif": 2,
+      "Neutre": 1
+     }
+    },
+    {
+     "newspaper": "La Gazette du Golfe",
+     "items": 5,
+     "polarity": {
+      "Très négatif": 3,
+      "Neutre": 1,
+      "Très positif": 1
+     }
+    },
+    {
+     "newspaper": "Le Courrier du Sahel",
+     "items": 5,
+     "polarity": {
+      "Très négatif": 3,
+      "Neutre": 1,
+      "Très positif": 1
+     }
+    },
+    {
+     "newspaper": "L'Écho d'Abidjan",
+     "items": 4,
+     "polarity": {
+      "Très négatif": 1,
+      "Neutre": 2,
+      "Très positif": 1
+     }
+    }
+   ],
+   "register": [
+    {
+     "level": 1,
+     "dossier": {
+      "items": 7,
+      "readability": 54.3,
+      "readability_n": 7,
+      "richness": 0.67,
+      "richness_n": 7
+     },
+     "corpus": {
+      "items": 8,
+      "readability": 54.4,
+      "readability_n": 8,
+      "richness": 0.6775,
+      "richness_n": 8
+     }
+    },
+    {
+     "level": 2,
+     "dossier": {
+      "items": 4,
+      "readability": 55.0,
+      "readability_n": 4,
+      "richness": 0.6625,
+      "richness_n": 4
+     },
+     "corpus": {
+      "items": 7,
+      "readability": 51.8,
+      "readability_n": 7,
+      "richness": 0.67,
+      "richness_n": 7
+     }
+    },
+    {
+     "level": 3,
+     "dossier": {
+      "items": 5,
+      "readability": 51.5,
+      "readability_n": 5,
+      "richness": 0.67,
+      "richness_n": 5
+     },
+     "corpus": {
+      "items": 9,
+      "readability": 51.7,
+      "readability_n": 9,
+      "richness": 0.67,
+      "richness_n": 9
+     }
+    },
+    {
+     "level": 4,
+     "dossier": {
+      "items": 6,
+      "readability": 52.1,
+      "readability_n": 6,
+      "richness": 0.66,
+      "richness_n": 6
+     },
+     "corpus": {
+      "items": 7,
+      "readability": 53.6,
+      "readability_n": 7,
+      "richness": 0.6443,
+      "richness_n": 7
+     }
+    },
+    {
+     "level": 5,
+     "dossier": {
+      "items": 5,
+      "readability": 55.0,
+      "readability_n": 5,
+      "richness": 0.688,
+      "richness_n": 5
+     },
+     "corpus": {
+      "items": 9,
+      "readability": 53.3,
+      "readability_n": 9,
+      "richness": 0.67,
+      "richness_n": 9
+     }
+    }
+   ],
+   "corpus": {
+    "rated": 40,
+    "polarity": {
+     "Neutre": 14,
+     "Très négatif": 13,
+     "Très positif": 13
+    },
+    "subjectivity": [
+     8,
+     7,
+     9,
+     7,
+     9
+    ]
+   }
+  },
+  "gemma_4_31b_it": {
+   "matched": {
+    "polarite": {
+     "dossier": {
+      "Non applicable": 1
+     },
+     "weighted_controls": {
+      "Positif": 1.0
+     },
+     "matched": 1,
+     "eligible": 28,
+     "control_items": 1,
+     "strata": 1
+    },
+    "centralite": {
+     "dossier": {
+      "Marginal": 1
+     },
+     "weighted_controls": {
+      "Marginal": 1.0
+     },
+     "matched": 1,
+     "eligible": 28,
+     "control_items": 1,
+     "strata": 1
+    },
+    "subjectivite": {
+     "dossier": {
+      "Plutôt objectif": 1
+     },
+     "weighted_controls": {
+      "Plutôt objectif": 1.0
+     },
+     "matched": 1,
+     "eligible": 28,
+     "control_items": 1,
+     "strata": 1
+    }
+   },
+   "property_coverage": {
+    "polarity": 28,
+    "centrality": 28,
+    "subjectivity": 28
+   },
+   "rated": 28,
+   "polarity": {
+    "Non applicable": 13,
+    "Positif": 8,
+    "Négatif": 7
+   },
+   "centrality": {
+    "Non abordé": 7,
+    "Secondaire": 7,
+    "Central": 5,
+    "Très central": 5,
+    "Marginal": 4
+   },
+   "subjectivity": [
+    7,
+    4,
+    7,
+    5,
+    5
+   ],
+   "polarity_by_decade": {
+    "1990s": {
+     "Non applicable": 1
+    },
+    "2000s": {
+     "Non applicable": 2,
+     "Positif": 1,
+     "Négatif": 1
+    },
+    "2010s": {
+     "Non applicable": 10,
+     "Positif": 7,
+     "Négatif": 6
+    }
+   },
+   "by_newspaper": [
+    {
+     "newspaper": "Le Quotidien du Faso",
+     "items": 7,
+     "polarity": {
+      "Non applicable": 3,
+      "Positif": 3,
+      "Négatif": 1
+     }
+    },
+    {
+     "newspaper": "La Voix de Lomé",
+     "items": 7,
+     "polarity": {
+      "Non applicable": 3,
+      "Positif": 2,
+      "Négatif": 2
+     }
+    },
+    {
+     "newspaper": "Le Courrier du Sahel",
+     "items": 5,
+     "polarity": {
+      "Non applicable": 3,
+      "Négatif": 1,
+      "Positif": 1
+     }
+    },
+    {
+     "newspaper": "L'Écho d'Abidjan",
+     "items": 5,
+     "polarity": {
+      "Non applicable": 2,
+      "Négatif": 2,
+      "Positif": 1
+     }
+    },
+    {
+     "newspaper": "La Gazette du Golfe",
+     "items": 4,
+     "polarity": {
+      "Non applicable": 2,
+      "Négatif": 1,
+      "Positif": 1
+     }
+    }
+   ],
+   "register": [
+    {
+     "level": 1,
+     "dossier": {
+      "items": 7,
+      "readability": 51.1,
+      "readability_n": 7,
+      "richness": 0.67,
+      "richness_n": 7
+     },
+     "corpus": {
+      "items": 8,
+      "readability": 52.5,
+      "readability_n": 8,
+      "richness": 0.655,
+      "richness_n": 8
+     }
+    },
+    {
+     "level": 2,
+     "dossier": {
+      "items": 4,
+      "readability": 52.5,
+      "readability_n": 4,
+      "richness": 0.715,
+      "richness_n": 4
+     },
+     "corpus": {
+      "items": 8,
+      "readability": 51.9,
+      "readability_n": 8,
+      "richness": 0.6812,
+      "richness_n": 8
+     }
+    },
+    {
+     "level": 3,
+     "dossier": {
+      "items": 7,
+      "readability": 53.2,
+      "readability_n": 7,
+      "richness": 0.6786,
+      "richness_n": 7
+     },
+     "corpus": {
+      "items": 8,
+      "readability": 53.4,
+      "readability_n": 8,
+      "richness": 0.685,
+      "richness_n": 8
+     }
+    },
+    {
+     "level": 4,
+     "dossier": {
+      "items": 5,
+      "readability": 54.0,
+      "readability_n": 5,
+      "richness": 0.646,
+      "richness_n": 5
+     },
+     "corpus": {
+      "items": 8,
+      "readability": 51.6,
+      "readability_n": 8,
+      "richness": 0.6587,
+      "richness_n": 8
+     }
+    },
+    {
+     "level": 5,
+     "dossier": {
+      "items": 5,
+      "readability": 51.5,
+      "readability_n": 5,
+      "richness": 0.67,
+      "richness_n": 5
+     },
+     "corpus": {
+      "items": 8,
+      "readability": 52.8,
+      "readability_n": 8,
+      "richness": 0.6663,
+      "richness_n": 8
+     }
+    }
+   ],
+   "corpus": {
+    "rated": 40,
+    "polarity": {
+     "Négatif": 14,
+     "Non applicable": 13,
+     "Positif": 13
+    },
+    "subjectivity": [
+     8,
+     8,
+     8,
+     8,
+     8
+    ]
+   }
+  },
+  "qwen3_8_27b": {
+   "matched": {
+    "polarite": {
+     "dossier": {
+      "Très positif": 1
+     },
+     "weighted_controls": {
+      "Neutre": 1.0
+     },
+     "matched": 1,
+     "eligible": 28,
+     "control_items": 1,
+     "strata": 1
+    },
+    "centralite": {
+     "dossier": {
+      "Non abordé": 1
+     },
+     "weighted_controls": {
+      "Non abordé": 1.0
+     },
+     "matched": 1,
+     "eligible": 28,
+     "control_items": 1,
+     "strata": 1
+    },
+    "subjectivite": {
+     "dossier": {
+      "Plutôt subjectif": 1
+     },
+     "weighted_controls": {
+      "Plutôt subjectif": 1.0
+     },
+     "matched": 1,
+     "eligible": 28,
+     "control_items": 1,
+     "strata": 1
+    }
+   },
+   "property_coverage": {
+    "polarity": 28,
+    "centrality": 28,
+    "subjectivity": 28
+   },
+   "rated": 28,
+   "polarity": {
+    "Très positif": 13,
+    "Neutre": 7,
+    "Très négatif": 8
+   },
+   "centrality": {
+    "Très central": 8,
+    "Marginal": 7,
+    "Non abordé": 4,
+    "Secondaire": 5,
+    "Central": 4
+   },
+   "subjectivity": [
+    4,
+    5,
+    7,
+    4,
+    8
+   ],
+   "polarity_by_decade": {
+    "1990s": {
+     "Très positif": 1
+    },
+    "2000s": {
+     "Très positif": 3,
+     "Neutre": 1,
+     "Très négatif": 1
+    },
+    "2010s": {
+     "Très positif": 9,
+     "Neutre": 6,
+     "Très négatif": 7
+    }
+   },
+   "by_newspaper": [
+    {
+     "newspaper": "Le Quotidien du Faso",
+     "items": 8,
+     "polarity": {
+      "Très positif": 3,
+      "Neutre": 3,
+      "Très négatif": 2
+     }
+    },
+    {
+     "newspaper": "La Voix de Lomé",
+     "items": 7,
+     "polarity": {
+      "Très positif": 3,
+      "Neutre": 2,
+      "Très négatif": 2
+     }
+    },
+    {
+     "newspaper": "Le Courrier du Sahel",
+     "items": 5,
+     "polarity": {
+      "Très positif": 3,
+      "Très négatif": 1,
+      "Neutre": 1
+     }
+    },
+    {
+     "newspaper": "La Gazette du Golfe",
+     "items": 4,
+     "polarity": {
+      "Très positif": 3,
+      "Très négatif": 1
+     }
+    },
+    {
+     "newspaper": "L'Écho d'Abidjan",
+     "items": 4,
+     "polarity": {
+      "Très négatif": 2,
+      "Neutre": 1,
+      "Très positif": 1
+     }
+    }
+   ],
+   "register": [
+    {
+     "level": 1,
+     "dossier": {
+      "items": 4,
+      "readability": 57.5,
+      "readability_n": 4,
+      "richness": 0.64,
+      "richness_n": 4
+     },
+     "corpus": {
+      "items": 7,
+      "readability": 53.2,
+      "readability_n": 7,
+      "richness": 0.6571,
+      "richness_n": 7
+     }
+    },
+    {
+     "level": 2,
+     "dossier": {
+      "items": 5,
+      "readability": 51.5,
+      "readability_n": 5,
+      "richness": 0.67,
+      "richness_n": 5
+     },
+     "corpus": {
+      "items": 9,
+      "readability": 51.7,
+      "readability_n": 9,
+      "richness": 0.67,
+      "richness_n": 9
+     }
+    },
+    {
+     "level": 3,
+     "dossier": {
+      "items": 7,
+      "readability": 51.1,
+      "readability_n": 7,
+      "richness": 0.67,
+      "richness_n": 7
+     },
+     "corpus": {
+      "items": 7,
+      "readability": 51.1,
+      "readability_n": 7,
+      "richness": 0.67,
+      "richness_n": 7
+     }
+    },
+    {
+     "level": 4,
+     "dossier": {
+      "items": 4,
+      "readability": 57.5,
+      "readability_n": 4,
+      "richness": 0.6625,
+      "richness_n": 4
+     },
+     "corpus": {
+      "items": 8,
+      "readability": 54.4,
+      "readability_n": 8,
+      "richness": 0.655,
+      "richness_n": 8
+     }
+    },
+    {
+     "level": 5,
+     "dossier": {
+      "items": 8,
+      "readability": 52.5,
+      "readability_n": 8,
+      "richness": 0.6625,
+      "richness_n": 8
+     },
+     "corpus": {
+      "items": 9,
+      "readability": 52.8,
+      "readability_n": 9,
+      "richness": 0.67,
+      "richness_n": 9
+     }
+    }
+   ],
+   "corpus": {
+    "rated": 40,
+    "polarity": {
+     "Très négatif": 14,
+     "Très positif": 13,
+     "Neutre": 13
+    },
+    "subjectivity": [
+     7,
+     9,
+     7,
+     8,
+     9
+    ]
+   }
+  },
+  "claude_haiku_5_5": {
+   "matched": {
+    "polarite": {
+     "dossier": {
+      "Positif": 1
+     },
+     "weighted_controls": {
+      "Négatif": 1.0
+     },
+     "matched": 1,
+     "eligible": 28,
+     "control_items": 1,
+     "strata": 1
+    },
+    "centralite": {
+     "dossier": {
+      "Très central": 1
+     },
+     "weighted_controls": {
+      "Très central": 1.0
+     },
+     "matched": 1,
+     "eligible": 28,
+     "control_items": 1,
+     "strata": 1
+    },
+    "subjectivite": {
+     "dossier": {
+      "Très objectif": 1
+     },
+     "weighted_controls": {
+      "Très objectif": 1.0
+     },
+     "matched": 1,
+     "eligible": 28,
+     "control_items": 1,
+     "strata": 1
+    }
+   },
+   "property_coverage": {
+    "polarity": 28,
+    "centrality": 28,
+    "subjectivity": 28
+   },
+   "rated": 28,
+   "polarity": {
+    "Positif": 13,
+    "Négatif": 8,
+    "Non applicable": 7
+   },
+   "centrality": {
+    "Central": 7,
+    "Non abordé": 6,
+    "Très central": 5,
+    "Marginal": 5,
+    "Secondaire": 5
+   },
+   "subjectivity": [
+    5,
+    7,
+    5,
+    5,
+    6
+   ],
+   "polarity_by_decade": {
+    "1990s": {
+     "Positif": 1
+    },
+    "2000s": {
+     "Positif": 3,
+     "Négatif": 1
+    },
+    "2010s": {
+     "Positif": 9,
+     "Négatif": 7,
+     "Non applicable": 7
+    }
+   },
+   "by_newspaper": [
+    {
+     "newspaper": "Le Quotidien du Faso",
+     "items": 7,
+     "polarity": {
+      "Positif": 3,
+      "Négatif": 3,
+      "Non applicable": 1
+     }
+    },
+    {
+     "newspaper": "La Voix de Lomé",
+     "items": 6,
+     "polarity": {
+      "Positif": 2,
+      "Négatif": 2,
+      "Non applicable": 2
+     }
+    },
+    {
+     "newspaper": "La Gazette du Golfe",
+     "items": 5,
+     "polarity": {
+      "Positif": 3,
+      "Non applicable": 1,
+      "Négatif": 1
+     }
+    },
+    {
+     "newspaper": "Le Courrier du Sahel",
+     "items": 5,
+     "polarity": {
+      "Positif": 3,
+      "Non applicable": 1,
+      "Négatif": 1
+     }
+    },
+    {
+     "newspaper": "L'Écho d'Abidjan",
+     "items": 5,
+     "polarity": {
+      "Positif": 2,
+      "Non applicable": 2,
+      "Négatif": 1
+     }
+    }
+   ],
+   "register": [
+    {
+     "level": 1,
+     "dossier": {
+      "items": 5,
+      "readability": 55.0,
+      "readability_n": 5,
+      "richness": 0.688,
+      "richness_n": 5
+     },
+     "corpus": {
+      "items": 9,
+      "readability": 53.3,
+      "readability_n": 9,
+      "richness": 0.67,
+      "richness_n": 9
+     }
+    },
+    {
+     "level": 2,
+     "dossier": {
+      "items": 7,
+      "readability": 50.7,
+      "readability_n": 7,
+      "richness": 0.6657,
+      "richness_n": 7
+     },
+     "corpus": {
+      "items": 8,
+      "readability": 51.2,
+      "readability_n": 8,
+      "richness": 0.6737,
+      "richness_n": 8
+     }
+    },
+    {
+     "level": 3,
+     "dossier": {
+      "items": 5,
+      "readability": 54.0,
+      "readability_n": 5,
+      "richness": 0.646,
+      "richness_n": 5
+     },
+     "corpus": {
+      "items": 8,
+      "readability": 51.6,
+      "readability_n": 8,
+      "richness": 0.6587,
+      "richness_n": 8
+     }
+    },
+    {
+     "level": 4,
+     "dossier": {
+      "items": 5,
+      "readability": 51.5,
+      "readability_n": 5,
+      "richness": 0.67,
+      "richness_n": 5
+     },
+     "corpus": {
+      "items": 8,
+      "readability": 50.6,
+      "readability_n": 8,
+      "richness": 0.655,
+      "richness_n": 8
+     }
+    },
+    {
+     "level": 5,
+     "dossier": {
+      "items": 6,
+      "readability": 52.5,
+      "readability_n": 6,
+      "richness": 0.655,
+      "richness_n": 6
+     },
+     "corpus": {
+      "items": 7,
+      "readability": 53.9,
+      "readability_n": 7,
+      "richness": 0.64,
+      "richness_n": 7
+     }
+    }
+   ],
+   "corpus": {
+    "rated": 40,
+    "polarity": {
+     "Non applicable": 14,
+     "Positif": 13,
+     "Négatif": 13
+    },
+    "subjectivity": [
+     9,
+     8,
+     8,
+     8,
+     7
+    ]
+   }
+  }
+ },
+ "ai_note": "These values are model output, not catalogued metadata. Each of these models annotated the corpus independently: gpt-5-6-luna, mistral-small-2603, deepseek-v4-flash-0731, gemma-4-31b-it, qwen3-8-27b and claude-haiku-5-5. They are reported separately because they disagree."
+}

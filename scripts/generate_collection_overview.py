@@ -291,9 +291,11 @@ def compute_languages_faceted(
         {
           "global":     [{"name": "French", "count": 11234}, ...],
           "by_type":    { "article": [...], "publication": [...], ... },
-          "by_country": { "Burkina Faso": [...], ... }
+          "by_country": { "Burkina Faso": [...], ... },
+          "total":      13
         }
-    Each list is sorted by count desc, top N.
+    Each list is sorted by count desc, top N; ``total`` is the number of
+    distinct languages before that cut, which is what the summary states.
     """
     global_counter: Counter = Counter()
     by_type: Dict[str, Counter] = defaultdict(Counter)
@@ -350,6 +352,7 @@ def compute_languages_faceted(
         "global": to_sorted_list(global_counter),
         "by_type": {k: to_sorted_list(v) for k, v in by_type.items()},
         "by_country": {k: to_sorted_list(v) for k, v in by_country.items()},
+        "total": len(global_counter),
     }
 
 
@@ -1154,7 +1157,7 @@ def compute_summary(
         "audiovisual_count": counts.get("audiovisual", 0),
         "newspapers": newspapers.get("total", 0),
         "countries": len(country_distribution),
-        "languages": _count_languages(language_distribution),
+        "languages": language_distribution["total"],
         "year_min": years[0] if years else None,
         "year_max": years[-1] if years else None,
     }
@@ -1211,13 +1214,6 @@ def compute_references_section(references_df: Optional[pd.DataFrame]) -> Optiona
             for decade in range(first, last + 10, 10)
         ]
     return section
-
-
-def _count_languages(language_distribution: Any) -> int:
-    """Count distinct languages in compute_languages_faceted's output."""
-    if isinstance(language_distribution, dict):
-        return len(language_distribution.get("global", []))
-    return 0
 
 
 def build_overview(

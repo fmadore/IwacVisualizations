@@ -1,0 +1,94 @@
+{
+ "generated_at": "2026-01-01T00:00:00Z",
+ "slice_sizes": {
+  "tagged_only": 6,
+  "said": 30
+ },
+ "tokens_tested": {
+  "tagged_only": 373,
+  "said": 1917
+ },
+ "note": "Keyness of items tagged Laïcité that never use the word, against those that do. Catalogued entity names are removed from both sides, and a term must recur across distinct documents to count — otherwise the list is just the names and one-off nouns of a handful of items.",
+ "min_documents": 4,
+ "min_terms_for_verdict": 8,
+ "entity_names_excluded": true,
+ "has_vocabulary": false,
+ "diagnostics": {
+  "significant_terms": 7,
+  "surviving_terms": 7,
+  "document_spread": {
+   "1": 0,
+   "2": 0,
+   "3": 0,
+   "4": 0,
+   "5": 7
+  }
+ },
+ "verdict_is_heuristic": true,
+ "terms": [
+  {
+   "token": "jihad",
+   "log_ratio": 1.849,
+   "g2": 39.58,
+   "q": 3.14126183e-09,
+   "count": 44,
+   "rate_ratio": 3.59,
+   "documents": 6
+  },
+  {
+   "token": "tolerance",
+   "log_ratio": 1.826,
+   "g2": 38.85,
+   "q": 3.14126183e-09,
+   "count": 44,
+   "rate_ratio": 3.53,
+   "documents": 6
+  },
+  {
+   "token": "femmes",
+   "log_ratio": 1.793,
+   "g2": 36.88,
+   "q": 3.14126183e-09,
+   "count": 43,
+   "rate_ratio": 3.45,
+   "documents": 6
+  },
+  {
+   "token": "fideles",
+   "log_ratio": 1.793,
+   "g2": 36.88,
+   "q": 3.14126183e-09,
+   "count": 43,
+   "rate_ratio": 3.45,
+   "documents": 6
+  },
+  {
+   "token": "pelerinage",
+   "log_ratio": 1.793,
+   "g2": 36.88,
+   "q": 3.14126183e-09,
+   "count": 43,
+   "rate_ratio": 3.45,
+   "documents": 6
+  },
+  {
+   "token": "priere",
+   "log_ratio": 1.782,
+   "g2": 37.44,
+   "q": 3.14126183e-09,
+   "count": 44,
+   "rate_ratio": 3.43,
+   "documents": 6
+  },
+  {
+   "token": "ecole",
+   "log_ratio": 1.566,
+   "g2": 29.89,
+   "q": 9.82276531e-08,
+   "count": 43,
+   "rate_ratio": 2.95,
+   "documents": 6
+  }
+ ],
+ "rejected_terms": []
+}

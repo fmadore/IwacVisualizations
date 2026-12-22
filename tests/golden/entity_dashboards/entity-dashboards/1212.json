@@ -8,11 +8,11 @@
  "summary": {
   "by_role": {
    "all": {
-    "total_mentions": 6,
+    "total_mentions": 11,
     "year_min": 1999,
     "year_max": 2022,
-    "newspapers_count": 5,
-    "countries_count": 5
+    "newspapers_count": 7,
+    "countries_count": 6
    }
   }
  },
@@ -24,7 +24,10 @@
      2003,
      2004,
      2010,
-     2017,
+     2011,
+     2013,
+     2018,
+     2019,
      2022
     ],
     "countries": [
@@ -32,6 +35,7 @@
      "Bénin",
      "Côte d'Ivoire",
      "Niger",
+     "Nigeria",
      "Togo"
     ],
     "series": {
@@ -41,12 +45,18 @@
       0,
       0,
       0,
+      1,
+      0,
+      1,
       0
      ],
      "Bénin": [
       0,
       0,
       1,
+      0,
+      1,
+      0,
       0,
       0,
       1
@@ -57,9 +67,26 @@
       0,
       0,
       1,
+      0,
+      0,
+      0,
       0
      ],
      "Niger": [
+      0,
+      0,
+      0,
+      1,
+      0,
+      1,
+      0,
+      0,
+      0
+     ],
+     "Nigeria": [
+      0,
+      0,
+      0,
       0,
       0,
       0,
@@ -73,9 +100,23 @@
       0,
       0,
       0,
+      0,
+      0,
+      0,
       0
      ]
-    }
+    },
+    "totals": [
+     1,
+     1,
+     1,
+     1,
+     2,
+     2,
+     1,
+     1,
+     1
+    ]
    }
   }
  },
@@ -83,44 +124,40 @@
   "by_role": {
    "all": [
     {
+     "name": "Le Quotidien du Faso",
+     "total": 2,
+     "articles": 2,
+     "publications": 0,
+     "references": 0,
+     "audiovisual": 0,
+     "documents": 0,
+     "country": "Burkina Faso",
+     "year_min": 1999,
+     "year_max": 2013
+    },
+    {
+     "name": "Le Courrier du Sahel",
+     "total": 2,
+     "articles": 2,
+     "publications": 0,
+     "references": 0,
+     "audiovisual": 0,
+     "documents": 0,
+     "country": "Niger",
+     "year_min": 2010,
+     "year_max": 2013
+    },
+    {
      "name": "Al-Hikma",
      "total": 2,
      "articles": 0,
      "publications": 2,
      "references": 0,
+     "audiovisual": 0,
+     "documents": 0,
      "country": "Bénin",
      "year_min": 2004,
      "year_max": 2022
-    },
-    {
-     "name": "Le Quotidien du Faso",
-     "total": 1,
-     "articles": 1,
-     "publications": 0,
-     "references": 0,
-     "country": "Burkina Faso",
-     "year_min": 1999,
-     "year_max": 1999
-    },
-    {
-     "name": "L'Écho d'Abidjan",
-     "total": 1,
-     "articles": 1,
-     "publications": 0,
-     "references": 0,
-     "country": "Côte d'Ivoire",
-     "year_min": 2017,
-     "year_max": 2017
-    },
-    {
-     "name": "Le Courrier du Sahel",
-     "total": 1,
-     "articles": 1,
-     "publications": 0,
-     "references": 0,
-     "country": "Niger",
-     "year_min": 2010,
-     "year_max": 2010
     },
     {
      "name": "La Voix de Lomé",
@@ -128,9 +165,47 @@
      "articles": 1,
      "publications": 0,
      "references": 0,
+     "audiovisual": 0,
+     "documents": 0,
      "country": "Togo",
      "year_min": 2003,
      "year_max": 2003
+    },
+    {
+     "name": "La Gazette du Golfe",
+     "total": 1,
+     "articles": 1,
+     "publications": 0,
+     "references": 0,
+     "audiovisual": 0,
+     "documents": 0,
+     "country": "Bénin",
+     "year_min": 2011,
+     "year_max": 2011
+    },
+    {
+     "name": "L'Écho d'Abidjan",
+     "total": 1,
+     "articles": 1,
+     "publications": 0,
+     "references": 0,
+     "audiovisual": 0,
+     "documents": 0,
+     "country": "Côte d'Ivoire",
+     "year_min": 2011,
+     "year_max": 2011
+    },
+    {
+     "name": "Union des musulmans du Togo",
+     "total": 1,
+     "articles": 0,
+     "publications": 0,
+     "references": 0,
+     "audiovisual": 1,
+     "documents": 0,
+     "country": "Nigeria",
+     "year_min": 2018,
+     "year_max": 2018
     }
    ]
   }
@@ -139,11 +214,19 @@
   "by_role": {
    "all": [
     {
+     "name": "Burkina Faso",
+     "count": 3
+    },
+    {
      "name": "Bénin",
+     "count": 3
+    },
+    {
+     "name": "Niger",
      "count": 2
     },
     {
-     "name": "Burkina Faso",
+     "name": "Togo",
      "count": 1
     },
     {
@@ -151,11 +234,7 @@
      "count": 1
     },
     {
-     "name": "Niger",
-     "count": 1
-    },
-    {
-     "name": "Togo",
+     "name": "Nigeria",
      "count": 1
     }
    ]
@@ -173,34 +252,216 @@
       "score": null
      },
      {
+      "o_id": 1302,
+      "title": "Tabaski",
+      "type": "Sujets",
+      "cooc": 3,
+      "score": 1.5325
+     },
+     {
+      "o_id": 1304,
+      "title": "Éducation",
+      "type": "Sujets",
+      "cooc": 3,
+      "score": 1.2164
+     },
+     {
+      "o_id": 1305,
+      "title": "Laïcité",
+      "type": "Sujets",
+      "cooc": 2,
+      "score": 1.0217
+     },
+     {
+      "o_id": 1202,
+      "title": "Burkina Faso",
+      "type": "Lieux",
+      "cooc": 2,
+      "score": 1.0217
+     },
+     {
+      "o_id": 1204,
+      "title": "Niger",
+      "type": "Lieux",
+      "cooc": 2,
+      "score": 1.0217
+     },
+     {
+      "o_id": 1309,
+      "title": "Jeunesse",
+      "type": "Sujets",
+      "cooc": 2,
+      "score": 1.0217
+     },
+     {
+      "o_id": 1308,
+      "title": "Femmes",
+      "type": "Sujets",
+      "cooc": 2,
+      "score": 1.0217
+     },
+     {
+      "o_id": 1312,
+      "title": "Arabe",
+      "type": "Sujets",
+      "cooc": 2,
+      "score": 0.9135
+     },
+     {
+      "o_id": 1306,
+      "title": "Pèlerinage",
+      "type": "Sujets",
+      "cooc": 2,
+      "score": 0.9135
+     },
+     {
+      "o_id": 1314,
+      "title": "Médias",
+      "type": "Sujets",
+      "cooc": 2,
+      "score": 0.9135
+     },
+     {
+      "o_id": 1307,
+      "title": "Islam",
+      "type": "Sujets",
+      "cooc": 2,
+      "score": 0.8109
+     },
+     {
       "o_id": 1303,
       "title": "Mosquées",
       "type": "Sujets",
       "cooc": 2,
-      "score": 1.5464
-     },
-     {
-      "o_id": 1302,
-      "title": "Tabaski",
-      "type": "Sujets",
-      "cooc": 2,
-      "score": 1.3863
+      "score": 0.8109
      }
     ],
     "edges": [
      {
       "source": 1212,
-      "target": 1303,
-      "weight": 1.5464,
+      "target": 1302,
+      "weight": 1.5325,
+      "cooc": 3,
+      "kind": "ego"
+     },
+     {
+      "source": 1212,
+      "target": 1304,
+      "weight": 1.2164,
+      "cooc": 3,
+      "kind": "ego"
+     },
+     {
+      "source": 1212,
+      "target": 1305,
+      "weight": 1.0217,
       "cooc": 2,
       "kind": "ego"
      },
      {
       "source": 1212,
-      "target": 1302,
-      "weight": 1.3863,
+      "target": 1202,
+      "weight": 1.0217,
       "cooc": 2,
       "kind": "ego"
+     },
+     {
+      "source": 1212,
+      "target": 1204,
+      "weight": 1.0217,
+      "cooc": 2,
+      "kind": "ego"
+     },
+     {
+      "source": 1212,
+      "target": 1309,
+      "weight": 1.0217,
+      "cooc": 2,
+      "kind": "ego"
+     },
+     {
+      "source": 1212,
+      "target": 1308,
+      "weight": 1.0217,
+      "cooc": 2,
+      "kind": "ego"
+     },
+     {
+      "source": 1212,
+      "target": 1312,
+      "weight": 0.9135,
+      "cooc": 2,
+      "kind": "ego"
+     },
+     {
+      "source": 1212,
+      "target": 1306,
+      "weight": 0.9135,
+      "cooc": 2,
+      "kind": "ego"
+     },
+     {
+      "source": 1212,
+      "target": 1314,
+      "weight": 0.9135,
+      "cooc": 2,
+      "kind": "ego"
+     },
+     {
+      "source": 1212,
+      "target": 1307,
+      "weight": 0.8109,
+      "cooc": 2,
+      "kind": "ego"
+     },
+     {
+      "source": 1212,
+      "target": 1303,
+      "weight": 0.8109,
+      "cooc": 2,
+      "kind": "ego"
+     },
+     {
+      "source": 1202,
+      "target": 1302,
+      "weight": 2,
+      "cooc": 2,
+      "kind": "cross"
+     },
+     {
+      "source": 1202,
+      "target": 1305,
+      "weight": 2,
+      "cooc": 2,
+      "kind": "cross"
+     },
+     {
+      "source": 1204,
+      "target": 1304,
+      "weight": 2,
+      "cooc": 2,
+      "kind": "cross"
+     },
+     {
+      "source": 1204,
+      "target": 1307,
+      "weight": 2,
+      "cooc": 2,
+      "kind": "cross"
+     },
+     {
+      "source": 1302,
+      "target": 1305,
+      "weight": 2,
+      "cooc": 2,
+      "kind": "cross"
+     },
+     {
+      "source": 1304,
+      "target": 1307,
+      "weight": 2,
+      "cooc": 2,
+      "kind": "cross"
      }
     ],
     "by_type": {
@@ -236,9 +497,38 @@
         "type": "center",
         "cooc": null,
         "score": null
+       },
+       {
+        "o_id": 1202,
+        "title": "Burkina Faso",
+        "type": "Lieux",
+        "cooc": 2,
+        "score": 1.0217
+       },
+       {
+        "o_id": 1204,
+        "title": "Niger",
+        "type": "Lieux",
+        "cooc": 2,
+        "score": 1.0217
        }
       ],
-      "edges": []
+      "edges": [
+       {
+        "source": 1212,
+        "target": 1202,
+        "weight": 1.0217,
+        "cooc": 2,
+        "kind": "ego"
+       },
+       {
+        "source": 1212,
+        "target": 1204,
+        "weight": 1.0217,
+        "cooc": 2,
+        "kind": "ego"
+       }
+      ]
      },
      "Sujets": {
       "nodes": [
@@ -250,34 +540,160 @@
         "score": null
        },
        {
+        "o_id": 1302,
+        "title": "Tabaski",
+        "type": "Sujets",
+        "cooc": 3,
+        "score": 1.5325
+       },
+       {
+        "o_id": 1304,
+        "title": "Éducation",
+        "type": "Sujets",
+        "cooc": 3,
+        "score": 1.2164
+       },
+       {
+        "o_id": 1305,
+        "title": "Laïcité",
+        "type": "Sujets",
+        "cooc": 2,
+        "score": 1.0217
+       },
+       {
+        "o_id": 1309,
+        "title": "Jeunesse",
+        "type": "Sujets",
+        "cooc": 2,
+        "score": 1.0217
+       },
+       {
+        "o_id": 1308,
+        "title": "Femmes",
+        "type": "Sujets",
+        "cooc": 2,
+        "score": 1.0217
+       },
+       {
+        "o_id": 1312,
+        "title": "Arabe",
+        "type": "Sujets",
+        "cooc": 2,
+        "score": 0.9135
+       },
+       {
+        "o_id": 1306,
+        "title": "Pèlerinage",
+        "type": "Sujets",
+        "cooc": 2,
+        "score": 0.9135
+       },
+       {
+        "o_id": 1314,
+        "title": "Médias",
+        "type": "Sujets",
+        "cooc": 2,
+        "score": 0.9135
+       },
+       {
+        "o_id": 1307,
+        "title": "Islam",
+        "type": "Sujets",
+        "cooc": 2,
+        "score": 0.8109
+       },
+       {
         "o_id": 1303,
         "title": "Mosquées",
         "type": "Sujets",
         "cooc": 2,
-        "score": 1.5464
-       },
-       {
-        "o_id": 1302,
-        "title": "Tabaski",
-        "type": "Sujets",
-        "cooc": 2,
-        "score": 1.3863
+        "score": 0.8109
        }
       ],
       "edges": [
        {
         "source": 1212,
-        "target": 1303,
-        "weight": 1.5464,
+        "target": 1302,
+        "weight": 1.5325,
+        "cooc": 3,
+        "kind": "ego"
+       },
+       {
+        "source": 1212,
+        "target": 1304,
+        "weight": 1.2164,
+        "cooc": 3,
+        "kind": "ego"
+       },
+       {
+        "source": 1212,
+        "target": 1305,
+        "weight": 1.0217,
         "cooc": 2,
         "kind": "ego"
        },
        {
         "source": 1212,
-        "target": 1302,
-        "weight": 1.3863,
+        "target": 1309,
+        "weight": 1.0217,
         "cooc": 2,
         "kind": "ego"
+       },
+       {
+        "source": 1212,
+        "target": 1308,
+        "weight": 1.0217,
+        "cooc": 2,
+        "kind": "ego"
+       },
+       {
+        "source": 1212,
+        "target": 1312,
+        "weight": 0.9135,
+        "cooc": 2,
+        "kind": "ego"
+       },
+       {
+        "source": 1212,
+        "target": 1306,
+        "weight": 0.9135,
+        "cooc": 2,
+        "kind": "ego"
+       },
+       {
+        "source": 1212,
+        "target": 1314,
+        "weight": 0.9135,
+        "cooc": 2,
+        "kind": "ego"
+       },
+       {
+        "source": 1212,
+        "target": 1307,
+        "weight": 0.8109,
+        "cooc": 2,
+        "kind": "ego"
+       },
+       {
+        "source": 1212,
+        "target": 1303,
+        "weight": 0.8109,
+        "cooc": 2,
+        "kind": "ego"
+       },
+       {
+        "source": 1302,
+        "target": 1305,
+        "weight": 2,
+        "cooc": 2,
+        "kind": "cross"
+       },
+       {
+        "source": 1304,
+        "target": 1307,
+        "weight": 2,
+        "cooc": 2,
+        "kind": "cross"
        }
       ]
      },
@@ -297,9 +713,119 @@
     "over_time": {
      "year_min": 1999,
      "year_max": 2022,
-     "dated_items": 6,
+     "dated_items": 11,
      "undated_items": 0,
      "entities": {
+      "1302": [
+       [
+        1999,
+        1
+       ],
+       [
+        2013,
+        1
+       ],
+       [
+        2022,
+        1
+       ]
+      ],
+      "1304": [
+       [
+        2010,
+        1
+       ],
+       [
+        2013,
+        1
+       ],
+       [
+        2019,
+        1
+       ]
+      ],
+      "1305": [
+       [
+        1999,
+        1
+       ],
+       [
+        2013,
+        1
+       ]
+      ],
+      "1202": [
+       [
+        1999,
+        1
+       ],
+       [
+        2013,
+        1
+       ]
+      ],
+      "1204": [
+       [
+        2010,
+        1
+       ],
+       [
+        2013,
+        1
+       ]
+      ],
+      "1309": [
+       [
+        2011,
+        1
+       ],
+       [
+        2022,
+        1
+       ]
+      ],
+      "1308": [
+       [
+        2011,
+        1
+       ],
+       [
+        2018,
+        1
+       ]
+      ],
+      "1312": [
+       [
+        2011,
+        2
+       ]
+      ],
+      "1306": [
+       [
+        2004,
+        1
+       ],
+       [
+        2011,
+        1
+       ]
+      ],
+      "1314": [
+       [
+        2013,
+        2
+       ]
+      ],
+      "1307": [
+       [
+        2010,
+        1
+       ],
+       [
+        2013,
+        1
+       ]
+      ],
       "1303": [
        [
         2003,
@@ -307,16 +833,6 @@
        ],
        [
         2004,
-        1
-       ]
-      ],
-      "1302": [
-       [
-        1999,
-        1
-       ],
-       [
-        2022,
         1
        ]
       ]
@@ -333,7 +849,7 @@
      "name": "Ouagadougou",
      "lat": 12.37,
      "lng": -1.52,
-     "count": 6,
+     "count": 11,
      "articles": [
       {
        "o_id": 6007,
@@ -343,11 +859,46 @@
        "date": "2022-12-23"
       },
       {
-       "o_id": 5007,
+       "o_id": 8001,
+       "subset": "documents",
+       "title": "Lettre circulaire 2",
+       "publisher": "",
+       "date": "2019-02-18"
+      },
+      {
+       "o_id": 9001,
+       "subset": "audiovisual",
+       "title": "Prêche du vendredi 2",
+       "publisher": "Union des musulmans du Togo",
+       "date": "2018-06-23"
+      },
+      {
+       "o_id": 5043,
        "subset": "articles",
-       "title": "Article de synthèse numéro 8",
+       "title": "Article de synthèse numéro 44",
+       "publisher": "Le Courrier du Sahel",
+       "date": "2013-12-05"
+      },
+      {
+       "o_id": 5031,
+       "subset": "articles",
+       "title": "Article de synthèse numéro 32",
+       "publisher": "Le Quotidien du Faso",
+       "date": "2013-12-02"
+      },
+      {
+       "o_id": 5037,
+       "subset": "articles",
+       "title": "Article de synthèse numéro 38",
        "publisher": "L'Écho d'Abidjan",
-       "date": "2017-12-23"
+       "date": "2011-06-17"
+      },
+      {
+       "o_id": 5025,
+       "subset": "articles",
+       "title": "Article de synthèse numéro 26",
+       "publisher": "La Gazette du Golfe",
+       "date": "2011-06-14"
       },
       {
        "o_id": 5013,
@@ -384,8 +935,15 @@
      "name": "Burkina Faso",
      "lat": 12.24,
      "lng": -1.56,
-     "count": 1,
+     "count": 2,
      "articles": [
+      {
+       "o_id": 5031,
+       "subset": "articles",
+       "title": "Article de synthèse numéro 32",
+       "publisher": "Le Quotidien du Faso",
+       "date": "2013-12-02"
+      },
       {
        "o_id": 5001,
        "subset": "articles",
@@ -396,28 +954,19 @@
      ]
     },
     {
-     "o_id": 1203,
-     "name": "Côte d'Ivoire",
-     "lat": 7.54,
-     "lng": -5.55,
-     "count": 1,
-     "articles": [
-      {
-       "o_id": 5007,
-       "subset": "articles",
-       "title": "Article de synthèse numéro 8",
-       "publisher": "L'Écho d'Abidjan",
-       "date": "2017-12-23"
-      }
-     ]
-    },
-    {
      "o_id": 1204,
      "name": "Niger",
      "lat": 17.61,
      "lng": 8.08,
-     "count": 1,
+     "count": 2,
      "articles": [
+      {
+       "o_id": 5043,
+       "subset": "articles",
+       "title": "Article de synthèse numéro 44",
+       "publisher": "Le Courrier du Sahel",
+       "date": "2013-12-05"
+      },
       {
        "o_id": 5013,
        "subset": "articles",
@@ -442,6 +991,38 @@
        "date": "2003-12-26"
       }
      ]
+    },
+    {
+     "o_id": 1201,
+     "name": "Bénin",
+     "lat": 9.3,
+     "lng": 2.31,
+     "count": 1,
+     "articles": [
+      {
+       "o_id": 5025,
+       "subset": "articles",
+       "title": "Article de synthèse numéro 26",
+       "publisher": "La Gazette du Golfe",
+       "date": "2011-06-14"
+      }
+     ]
+    },
+    {
+     "o_id": 1203,
+     "name": "Côte d'Ivoire",
+     "lat": 7.54,
+     "lng": -5.55,
+     "count": 1,
+     "articles": [
+      {
+       "o_id": 5037,
+       "subset": "articles",
+       "title": "Article de synthèse numéro 38",
+       "publisher": "L'Écho d'Abidjan",
+       "date": "2011-06-17"
+      }
+     ]
     }
    ]
   }
@@ -451,11 +1032,11 @@
    "all": [
     {
      "label": "école enseignement élève franco-arabe",
-     "count": 2
+     "count": 4
     },
     {
      "label": "sécurité terrorisme attaque armée",
-     "count": 1
+     "count": 2
     }
    ]
   }
@@ -484,17 +1065,17 @@
        },
        {
         "name": "Neutre",
-        "count": 3
+        "count": 6
        }
       ],
       "centralite": [
        {
         "name": "Très central",
-        "count": 0
+        "count": 1
        },
        {
         "name": "Central",
-        "count": 1
+        "count": 2
        },
        {
         "name": "Secondaire",
@@ -502,7 +1083,7 @@
        },
        {
         "name": "Marginal",
-        "count": 0
+        "count": 1
        },
        {
         "name": "Non abordé",
@@ -512,11 +1093,11 @@
       "subjectivite": [
        {
         "name": "1",
-        "count": 0
+        "count": 1
        },
        {
         "name": "2",
-        "count": 1
+        "count": 2
        },
        {
         "name": "3",
@@ -524,15 +1105,15 @@
        },
        {
         "name": "4",
-        "count": 0
+        "count": 1
        },
        {
         "name": "5",
         "count": 1
        }
       ],
-      "subjectivite_avg": 3.33,
-      "rated_articles": 3
+      "subjectivite_avg": 2.83,
+      "rated_articles": 6
      },
      "mistral_small_2603": {
       "polarite": [
@@ -550,7 +1131,7 @@
        },
        {
         "name": "Négatif",
-        "count": 4
+        "count": 6
        }
       ],
       "centralite": [
@@ -564,7 +1145,7 @@
        },
        {
         "name": "Secondaire",
-        "count": 1
+        "count": 2
        },
        {
         "name": "Marginal",
@@ -572,13 +1153,13 @@
        },
        {
         "name": "Non abordé",
-        "count": 1
+        "count": 2
        }
       ],
       "subjectivite": [
        {
         "name": "1",
-        "count": 1
+        "count": 2
        },
        {
         "name": "2",
@@ -590,15 +1171,15 @@
        },
        {
         "name": "4",
-        "count": 1
+        "count": 2
        },
        {
         "name": "5",
         "count": 1
        }
       ],
-      "subjectivite_avg": 3.0,
-      "rated_articles": 4
+      "subjectivite_avg": 2.83,
+      "rated_articles": 6
      },
      "deepseek_v4_flash_0731": {
       "polarite": [
@@ -620,13 +1201,13 @@
        },
        {
         "name": "Très négatif",
-        "count": 4
+        "count": 6
        }
       ],
       "centralite": [
        {
         "name": "Très central",
-        "count": 1
+        "count": 2
        },
        {
         "name": "Central",
@@ -634,29 +1215,25 @@
        },
        {
         "name": "Secondaire",
-        "count": 0
+        "count": 1
        },
        {
         "name": "Marginal",
-        "count": 1
-       },
-       {
-        "name": "Non abordé",
-        "count": 1
+        "count": 2
        }
       ],
       "subjectivite": [
        {
         "name": "1",
-        "count": 1
+        "count": 2
        },
        {
         "name": "2",
-        "count": 1
+        "count": 0
        },
        {
         "name": "3",
-        "count": 1
+        "count": 2
        },
        {
         "name": "4",
@@ -664,11 +1241,11 @@
        },
        {
         "name": "5",
-        "count": 0
+        "count": 1
        }
       ],
-      "subjectivite_avg": 2.5,
-      "rated_articles": 4
+      "subjectivite_avg": 2.83,
+      "rated_articles": 6
      },
      "gemma_4_31b_it": {
       "polarite": [
@@ -694,7 +1271,7 @@
        },
        {
         "name": "Non applicable",
-        "count": 4
+        "count": 7
        }
       ],
       "centralite": [
@@ -704,7 +1281,7 @@
        },
        {
         "name": "Central",
-        "count": 1
+        "count": 2
        },
        {
         "name": "Secondaire",
@@ -712,7 +1289,61 @@
        },
        {
         "name": "Marginal",
-        "count": 0
+        "count": 1
+       },
+       {
+        "name": "Non abordé",
+        "count": 2
+       }
+      ],
+      "subjectivite": [
+       {
+        "name": "1",
+        "count": 1
+       },
+       {
+        "name": "2",
+        "count": 1
+       },
+       {
+        "name": "3",
+        "count": 2
+       },
+       {
+        "name": "4",
+        "count": 1
+       },
+       {
+        "name": "5",
+        "count": 2
+       }
+      ],
+      "subjectivite_avg": 3.29,
+      "rated_articles": 7
+     },
+     "qwen3_8_27b": {
+      "polarite": [
+       {
+        "name": "Très positif",
+        "count": 7
+       }
+      ],
+      "centralite": [
+       {
+        "name": "Très central",
+        "count": 2
+       },
+       {
+        "name": "Central",
+        "count": 1
+       },
+       {
+        "name": "Secondaire",
+        "count": 2
+       },
+       {
+        "name": "Marginal",
+        "count": 1
        },
        {
         "name": "Non abordé",
@@ -726,7 +1357,7 @@
        },
        {
         "name": "2",
-        "count": 0
+        "count": 2
        },
        {
         "name": "3",
@@ -738,61 +1369,11 @@
        },
        {
         "name": "5",
-        "count": 1
+        "count": 2
        }
       ],
-      "subjectivite_avg": 3.25,
-      "rated_articles": 4
-     },
-     "qwen3_8_27b": {
-      "polarite": [
-       {
-        "name": "Très positif",
-        "count": 4
-       }
-      ],
-      "centralite": [
-       {
-        "name": "Très central",
-        "count": 1
-       },
-       {
-        "name": "Central",
-        "count": 1
-       },
-       {
-        "name": "Secondaire",
-        "count": 1
-       },
-       {
-        "name": "Marginal",
-        "count": 1
-       }
-      ],
-      "subjectivite": [
-       {
-        "name": "1",
-        "count": 1
-       },
-       {
-        "name": "2",
-        "count": 1
-       },
-       {
-        "name": "3",
-        "count": 1
-       },
-       {
-        "name": "4",
-        "count": 0
-       },
-       {
-        "name": "5",
-        "count": 1
-       }
-      ],
-      "subjectivite_avg": 2.75,
-      "rated_articles": 4
+      "subjectivite_avg": 3.14,
+      "rated_articles": 7
      },
      "claude_haiku_5_5": {
       "polarite": [
@@ -802,17 +1383,17 @@
        },
        {
         "name": "Positif",
-        "count": 4
+        "count": 7
        }
       ],
       "centralite": [
        {
         "name": "Très central",
-        "count": 0
+        "count": 1
        },
        {
         "name": "Central",
-        "count": 1
+        "count": 2
        },
        {
         "name": "Secondaire",
@@ -820,7 +1401,7 @@
        },
        {
         "name": "Marginal",
-        "count": 1
+        "count": 2
        },
        {
         "name": "Non abordé",
@@ -830,11 +1411,11 @@
       "subjectivite": [
        {
         "name": "1",
-        "count": 0
+        "count": 1
        },
        {
         "name": "2",
-        "count": 1
+        "count": 2
        },
        {
         "name": "3",
@@ -842,18 +1423,18 @@
        },
        {
         "name": "4",
-        "count": 1
+        "count": 2
        },
        {
         "name": "5",
         "count": 1
        }
       ],
-      "subjectivite_avg": 3.5,
-      "rated_articles": 4
+      "subjectivite_avg": 3.0,
+      "rated_articles": 7
      }
     },
-    "articles_total": 4
+    "articles_total": 7
    }
   }
  },
@@ -922,8 +1503,23 @@
       1
      ],
      [
-      18,
+      12,
+      5,
+      2
+     ],
+     [
+      14,
       11,
+      2
+     ],
+     [
+      19,
+      5,
+      1
+     ],
+     [
+      20,
+      1,
       1
      ],
      [
@@ -932,9 +1528,12 @@
       1
      ]
     ],
-    "items": 6,
+    "items": 11,
     "hijri": {
      "years": [
+      1416,
+      1417,
+      1418,
       1419,
       1420,
       1421,
@@ -953,7 +1552,9 @@
       1434,
       1435,
       1436,
-      1437
+      1437,
+      1438,
+      1439
      ],
      "months": [
       1,
@@ -976,7 +1577,7 @@
        1
       ],
       [
-       2,
+       3,
        4,
        1
       ],
@@ -986,7 +1587,17 @@
        1
       ],
       [
-       9,
+       5,
+       4,
+       1
+      ],
+      [
+       7,
+       4,
+       1
+      ],
+      [
+       8,
        4,
        1
       ],
@@ -996,12 +1607,27 @@
        1
       ],
       [
+       12,
+       4,
+       1
+      ],
+      [
+       14,
+       4,
+       1
+      ],
+      [
        18,
        4,
        1
+      ],
+      [
+       23,
+       8,
+       1
       ]
      ],
-     "items": 6
+     "items": 11
     }
    }
   }
@@ -1011,33 +1637,154 @@
    "all": {
     "names": [
      "Tabaski",
-     "Mosquées",
+     "Éducation",
      "Laïcité",
      "Burkina Faso",
-     "Côte d'Ivoire",
-     "Femmes",
-     "Ramadan",
-     "Éducation",
      "Niger",
      "Islam",
+     "Mosquées",
+     "Arabe",
+     "Pèlerinage",
+     "Jeunesse",
+     "Médias",
+     "Femmes",
      "Togo",
      "Radicalisation",
-     "Pèlerinage",
-     "Jeunesse"
+     "Bénin"
     ],
     "matrix": [
      [
       0,
       0,
+      2,
+      2,
+      0,
+      0,
+      0,
+      0,
+      0,
       1,
       1,
       0,
       0,
       0,
+      0
+     ],
+     [
       0,
       0,
       0,
       0,
+      2,
+      2,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      2,
+      0,
+      0,
+      2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      2,
+      0,
+      2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      2,
+      0,
+      0,
+      0,
+      2,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      2,
+      0,
+      0,
+      2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      1,
+      1,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      0,
+      1,
       0,
       0,
       1
@@ -1049,86 +1796,41 @@
       0,
       0,
       0,
-      0,
-      0,
-      0,
-      0,
       1,
       1,
+      0,
       1,
-      0
+      0,
+      0,
+      0,
+      0,
+      1
      ],
      [
       1,
       0,
       0,
+      0,
+      0,
+      0,
+      0,
+      1,
       1,
       0,
       0,
       0,
       0,
       0,
-      0,
-      0,
-      0,
-      0,
-      0
+      1
      ],
      [
       1,
-      0,
       1,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0
-     ],
-     [
-      0,
-      0,
-      0,
-      0,
-      0,
+      1,
+      1,
       1,
       1,
       0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0
-     ],
-     [
-      0,
-      0,
-      0,
-      0,
-      1,
-      0,
-      1,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0
-     ],
-     [
-      0,
-      0,
-      0,
-      0,
-      1,
-      1,
       0,
       0,
       0,
@@ -1146,9 +1848,10 @@
       0,
       0,
       0,
+      1,
       0,
-      1,
-      1,
+      0,
+      0,
       0,
       0,
       0,
@@ -1161,12 +1864,30 @@
       0,
       0,
       0,
-      0,
-      1,
-      0,
       1,
       0,
       0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
       0,
       0
      ],
@@ -1180,70 +1901,7 @@
       0,
       1,
       1,
-      0,
-      0,
-      0,
-      0,
-      0
-     ],
-     [
-      0,
       1,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      1,
-      0,
-      0
-     ],
-     [
-      0,
-      1,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      1,
-      0,
-      0,
-      0
-     ],
-     [
-      0,
-      1,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0
-     ],
-     [
-      1,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
       0,
       0,
       0,

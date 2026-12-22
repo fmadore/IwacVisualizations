@@ -1,0 +1,320 @@
+{
+ "generated_at": "2026-01-01T00:00:00Z",
+ "context_window": 80,
+ "minimum_cell": 5,
+ "excluded_without_anchor": 6,
+ "frames": [
+  "separation",
+  "liberte-religieuse",
+  "pluralisme",
+  "ecole",
+  "espace-public",
+  "droit-famille",
+  "etat-rites",
+  "concurrence"
+ ],
+ "decades": [
+  "1990s",
+  "2000s",
+  "2010s"
+ ],
+ "countries": [
+  "Burkina Faso",
+  "Bénin",
+  "Côte d'Ivoire",
+  "Niger",
+  "Togo"
+ ],
+ "global": {
+  "separation": [
+   0,
+   0,
+   10
+  ],
+  "liberte-religieuse": [
+   0,
+   0,
+   10
+  ],
+  "pluralisme": [
+   0,
+   0,
+   0
+  ],
+  "ecole": [
+   0,
+   0,
+   9
+  ],
+  "espace-public": [
+   0,
+   0,
+   4
+  ],
+  "droit-famille": [
+   0,
+   0,
+   4
+  ],
+  "etat-rites": [
+   0,
+   0,
+   0
+  ],
+  "concurrence": [
+   0,
+   0,
+   7
+  ]
+ },
+ "global_totals": [
+  1,
+  3,
+  25
+ ],
+ "by_country": {
+  "Burkina Faso": {
+   "separation": [
+    0,
+    0,
+    1
+   ],
+   "liberte-religieuse": [
+    0,
+    0,
+    4
+   ],
+   "pluralisme": [
+    0,
+    0,
+    0
+   ],
+   "ecole": [
+    0,
+    0,
+    2
+   ],
+   "espace-public": [
+    0,
+    0,
+    0
+   ],
+   "droit-famille": [
+    0,
+    0,
+    0
+   ],
+   "etat-rites": [
+    0,
+    0,
+    0
+   ],
+   "concurrence": [
+    0,
+    0,
+    1
+   ]
+  },
+  "Bénin": {
+   "separation": [
+    0,
+    0,
+    4
+   ],
+   "liberte-religieuse": [
+    0,
+    0,
+    2
+   ],
+   "pluralisme": [
+    0,
+    0,
+    0
+   ],
+   "ecole": [
+    0,
+    0,
+    1
+   ],
+   "espace-public": [
+    0,
+    0,
+    0
+   ],
+   "droit-famille": [
+    0,
+    0,
+    0
+   ],
+   "etat-rites": [
+    0,
+    0,
+    0
+   ],
+   "concurrence": [
+    0,
+    0,
+    1
+   ]
+  },
+  "Côte d'Ivoire": {
+   "separation": [
+    0,
+    0,
+    2
+   ],
+   "liberte-religieuse": [
+    0,
+    0,
+    1
+   ],
+   "pluralisme": [
+    0,
+    0,
+    0
+   ],
+   "ecole": [
+    0,
+    0,
+    4
+   ],
+   "espace-public": [
+    0,
+    0,
+    0
+   ],
+   "droit-famille": [
+    0,
+    0,
+    0
+   ],
+   "etat-rites": [
+    0,
+    0,
+    0
+   ],
+   "concurrence": [
+    0,
+    0,
+    2
+   ]
+  },
+  "Niger": {
+   "separation": [
+    0,
+    0,
+    1
+   ],
+   "liberte-religieuse": [
+    0,
+    0,
+    2
+   ],
+   "pluralisme": [
+    0,
+    0,
+    0
+   ],
+   "ecole": [
+    0,
+    0,
+    1
+   ],
+   "espace-public": [
+    0,
+    0,
+    4
+   ],
+   "droit-famille": [
+    0,
+    0,
+    0
+   ],
+   "etat-rites": [
+    0,
+    0,
+    0
+   ],
+   "concurrence": [
+    0,
+    0,
+    1
+   ]
+  },
+  "Togo": {
+   "separation": [
+    0,
+    0,
+    2
+   ],
+   "liberte-religieuse": [
+    0,
+    0,
+    1
+   ],
+   "pluralisme": [
+    0,
+    0,
+    0
+   ],
+   "ecole": [
+    0,
+    0,
+    1
+   ],
+   "espace-public": [
+    0,
+    0,
+    0
+   ],
+   "droit-famille": [
+    0,
+    0,
+    4
+   ],
+   "etat-rites": [
+    0,
+    0,
+    0
+   ],
+   "concurrence": [
+    0,
+    0,
+    2
+   ]
+  }
+ },
+ "country_totals": {
+  "Burkina Faso": [
+   1,
+   0,
+   6
+  ],
+  "Bénin": [
+   0,
+   1,
+   5
+  ],
+  "Côte d'Ivoire": [
+   0,
+   0,
+   5
+  ],
+  "Niger": [
+   0,
+   0,
+   5
+  ],
+  "Togo": [
+   0,
+   2,
+   4
+  ]
+ },
+ "dropped_countries": [],
+ "membership_excluded": [
+  "laicite",
+  "secularisme"
+ ],
+ "scope": "Primary sources with a core match, including YouTube. Categories must occur within 80 tokens of a core match in the same field. Scholarship and unanchored tag-only records are excluded. This is lexical context, not argument coding."
+}

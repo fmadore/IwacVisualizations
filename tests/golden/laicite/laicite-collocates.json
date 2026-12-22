@@ -1,0 +1,387 @@
+{
+ "generated_at": "2026-01-01T00:00:00Z",
+ "window": 5,
+ "method": "Dunning log-likelihood as the significance test, Benjamini-Hochberg corrected within each slice, ranked by log-ratio effect size.",
+ "reference": "The rest of the same documents — a collocate sits near the word more than it does elsewhere in writing already about it.",
+ "source_scope": "Press, periodicals, archives and YouTube are primary sources; scholarship is separate. Language, genre and length can confound pooled comparisons. Use the within-language view to compare keyword windows with the rest of those texts.",
+ "decade_scope": "Press, periodicals and archival documents only. Scholarship is excluded from the temporal slices: a reference is dated by when the analysis was published, not by the period it analyses, so it would misattribute its vocabulary to the decade it was written in.",
+ "min_count": 4,
+ "top_n": 40,
+ "min_document_frequency": 3,
+ "global": [
+  {
+   "token": "dialogue",
+   "log_ratio": 8.211,
+   "g2": 216.17,
+   "q": 1.11243284e-47,
+   "count": 152,
+   "rate_ratio": null,
+   "documents": 17
+  },
+  {
+   "token": "paix",
+   "log_ratio": 8.173,
+   "g2": 210.22,
+   "q": 1.10774772e-46,
+   "count": 148,
+   "rate_ratio": null,
+   "documents": 17
+  },
+  {
+   "token": "jeune",
+   "log_ratio": 6.549,
+   "g2": 193.63,
+   "q": 3.08306873e-43,
+   "count": 144,
+   "rate_ratio": 139.95,
+   "documents": 17
+  },
+  {
+   "token": "jeunesse",
+   "log_ratio": 5.356,
+   "g2": 183.2,
+   "q": 4.36942575e-41,
+   "count": 147,
+   "rate_ratio": 47.62,
+   "documents": 17
+  },
+  {
+   "token": "communaute",
+   "log_ratio": 4.934,
+   "g2": 168.41,
+   "q": 4.92850424e-38,
+   "count": 141,
+   "rate_ratio": 34.26,
+   "documents": 17,
+   "proper": true
+  },
+  {
+   "token": "union",
+   "log_ratio": 4.502,
+   "g2": 171.48,
+   "q": 1.26318435e-38,
+   "count": 151,
+   "rate_ratio": 24.46,
+   "documents": 17,
+   "proper": true
+  },
+  {
+   "token": "culte",
+   "log_ratio": 4.482,
+   "g2": 14.99,
+   "q": 0.000162511179,
+   "count": 11,
+   "rate_ratio": null,
+   "documents": 10
+  },
+  {
+   "token": "liberte",
+   "log_ratio": 4.482,
+   "g2": 14.99,
+   "q": 0.000162511179,
+   "count": 11,
+   "rate_ratio": null,
+   "documents": 10
+  },
+  {
+   "token": "neutralite",
+   "log_ratio": 4.482,
+   "g2": 14.99,
+   "q": 0.000162511179,
+   "count": 11,
+   "rate_ratio": null,
+   "documents": 10
+  },
+  {
+   "token": "terrorisme",
+   "log_ratio": 4.453,
+   "g2": 164.47,
+   "q": 3.0728416e-37,
+   "count": 146,
+   "rate_ratio": 23.65,
+   "documents": 17
+  },
+  {
+   "token": "publique",
+   "log_ratio": 4.351,
+   "g2": 13.62,
+   "q": 0.000309997003,
+   "count": 10,
+   "rate_ratio": null,
+   "documents": 9
+  },
+  {
+   "token": "mosquee",
+   "log_ratio": 3.835,
+   "g2": 140.75,
+   "q": 4.1044417e-32,
+   "count": 139,
+   "rate_ratio": 15.01,
+   "documents": 17
+  },
+  {
+   "token": "code",
+   "log_ratio": 3.129,
+   "g2": 5.44,
+   "q": 0.0208610274,
+   "count": 4,
+   "rate_ratio": null,
+   "documents": 4
+  },
+  {
+   "token": "famille",
+   "log_ratio": 3.129,
+   "g2": 5.44,
+   "q": 0.0208610274,
+   "count": 4,
+   "rate_ratio": null,
+   "documents": 4
+  },
+  {
+   "token": "port",
+   "log_ratio": 3.129,
+   "g2": 5.44,
+   "q": 0.0208610274,
+   "count": 4,
+   "rate_ratio": null,
+   "documents": 4
+  },
+  {
+   "token": "voile",
+   "log_ratio": 3.129,
+   "g2": 5.44,
+   "q": 0.0208610274,
+   "count": 4,
+   "rate_ratio": null,
+   "documents": 4
+  }
+ ],
+ "by_language": {
+  "Français": [
+   {
+    "token": "dialogue",
+    "log_ratio": 8.211,
+    "g2": 216.17,
+    "q": 1.11243284e-47,
+    "count": 152,
+    "rate_ratio": null,
+    "documents": 17
+   },
+   {
+    "token": "paix",
+    "log_ratio": 8.173,
+    "g2": 210.22,
+    "q": 1.10774772e-46,
+    "count": 148,
+    "rate_ratio": null,
+    "documents": 17
+   },
+   {
+    "token": "jeune",
+    "log_ratio": 6.549,
+    "g2": 193.63,
+    "q": 3.08306873e-43,
+    "count": 144,
+    "rate_ratio": 139.95,
+    "documents": 17
+   },
+   {
+    "token": "jeunesse",
+    "log_ratio": 5.356,
+    "g2": 183.2,
+    "q": 4.36942575e-41,
+    "count": 147,
+    "rate_ratio": 47.62,
+    "documents": 17
+   },
+   {
+    "token": "communaute",
+    "log_ratio": 4.934,
+    "g2": 168.41,
+    "q": 4.92850424e-38,
+    "count": 141,
+    "rate_ratio": 34.26,
+    "documents": 17,
+    "proper": true
+   },
+   {
+    "token": "union",
+    "log_ratio": 4.502,
+    "g2": 171.48,
+    "q": 1.26318435e-38,
+    "count": 151,
+    "rate_ratio": 24.46,
+    "documents": 17,
+    "proper": true
+   },
+   {
+    "token": "culte",
+    "log_ratio": 4.482,
+    "g2": 14.99,
+    "q": 0.000162511179,
+    "count": 11,
+    "rate_ratio": null,
+    "documents": 10
+   },
+   {
+    "token": "liberte",
+    "log_ratio": 4.482,
+    "g2": 14.99,
+    "q": 0.000162511179,
+    "count": 11,
+    "rate_ratio": null,
+    "documents": 10
+   },
+   {
+    "token": "neutralite",
+    "log_ratio": 4.482,
+    "g2": 14.99,
+    "q": 0.000162511179,
+    "count": 11,
+    "rate_ratio": null,
+    "documents": 10
+   },
+   {
+    "token": "terrorisme",
+    "log_ratio": 4.453,
+    "g2": 164.47,
+    "q": 3.0728416e-37,
+    "count": 146,
+    "rate_ratio": 23.65,
+    "documents": 17
+   },
+   {
+    "token": "publique",
+    "log_ratio": 4.351,
+    "g2": 13.62,
+    "q": 0.000309997003,
+    "count": 10,
+    "rate_ratio": null,
+    "documents": 9
+   },
+   {
+    "token": "mosquee",
+    "log_ratio": 3.835,
+    "g2": 140.75,
+    "q": 4.1044417e-32,
+    "count": 139,
+    "rate_ratio": 15.01,
+    "documents": 17
+   },
+   {
+    "token": "code",
+    "log_ratio": 3.129,
+    "g2": 5.44,
+    "q": 0.0208610274,
+    "count": 4,
+    "rate_ratio": null,
+    "documents": 4
+   },
+   {
+    "token": "famille",
+    "log_ratio": 3.129,
+    "g2": 5.44,
+    "q": 0.0208610274,
+    "count": 4,
+    "rate_ratio": null,
+    "documents": 4
+   },
+   {
+    "token": "port",
+    "log_ratio": 3.129,
+    "g2": 5.44,
+    "q": 0.0208610274,
+    "count": 4,
+    "rate_ratio": null,
+    "documents": 4
+   },
+   {
+    "token": "voile",
+    "log_ratio": 3.129,
+    "g2": 5.44,
+    "q": 0.0208610274,
+    "count": 4,
+    "rate_ratio": null,
+    "documents": 4
+   }
+  ]
+ },
+ "comparators": {
+  "global": "windows_vs_rest_same_documents",
+  "by_language": "windows_vs_rest_same_language_documents",
+  "other_slices": "windows_vs_other_slices_windows"
+ },
+ "by_source_type": {},
+ "by_decade": {},
+ "by_country": {
+  "Côte d'Ivoire": [
+   {
+    "token": "ecole",
+    "log_ratio": 2.658,
+    "g2": 7.59,
+    "q": 0.0292848963,
+    "count": 5,
+    "rate_ratio": 6.31,
+    "documents": 4
+   },
+   {
+    "token": "publique",
+    "log_ratio": 2.658,
+    "g2": 7.59,
+    "q": 0.0292848963,
+    "count": 5,
+    "rate_ratio": 6.31,
+    "documents": 4
+   }
+  ]
+ },
+ "by_subset": {},
+ "slice_sizes": {
+  "decade": {
+   "2000s": 3,
+   "2010s": 25
+  },
+  "country": {
+   "Burkina Faso": 7,
+   "Togo": 7,
+   "Bénin": 6,
+   "Niger": 5,
+   "Côte d'Ivoire": 5
+  },
+  "subset": {
+   "articles": 27,
+   "publications": 1,
+   "documents": 1,
+   "references": 1
+  },
+  "source_type": {
+   "primary": 29,
+   "scholarship": 1
+  }
+ },
+ "source_members": {
+  "primary": [
+   "articles",
+   "audiovisual",
+   "documents",
+   "publications"
+  ],
+  "scholarship": [
+   "references"
+  ]
+ },
+ "dropped_slices": {
+  "decades": [
+   "1990s"
+  ],
+  "countries": [],
+  "reason": "fewer than 3 items",
+  "subsets": [
+   "articles",
+   "documents",
+   "publications",
+   "references"
+  ],
+  "subsets_reason": "no token appeared in at least 3 distinct documents"
+ }
+}

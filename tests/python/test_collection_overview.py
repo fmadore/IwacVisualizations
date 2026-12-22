@@ -58,6 +58,14 @@ class TypeTotalsTests(unittest.TestCase):
         self.assertEqual(_summary(frames)["documents_count"], 0)
 
 
+    def test_languages_are_counted_before_the_list_is_cut(self):
+        """The live overview said "10 languages" for a collection with 13."""
+        frames = golden_corpus.corpus()
+        self.assertGreater(len(golden_corpus.RARE_LANGUAGES) + 2, 10)
+        self.assertEqual(len(overview.compute_languages_faceted(frames, top_n=10)["global"]), 10)
+        self.assertEqual(_summary(frames)["languages"], len(golden_corpus.RARE_LANGUAGES) + 2)
+
+
 class ReferencesSectionTests(unittest.TestCase):
     def frame(self):
         refs = golden_corpus.references(8).copy()

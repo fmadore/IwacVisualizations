@@ -1,0 +1,80 @@
+{
+ "generated_at": "2026-01-01T00:00:00Z",
+ "context_chars": 120,
+ "max_snippets_per_subset": 60,
+ "per_item_cap": {
+  "documents": null,
+  "publications": 12,
+  "articles": 6,
+  "references": 4,
+  "audiovisual": 6
+ },
+ "totals": {
+  "occurrences": 312,
+  "quotable": 292,
+  "withheld": 20,
+  "emitted": 75
+ },
+ "by_subset": {
+  "articles": {
+   "occurrences": 292,
+   "quotable": 277,
+   "withheld": 15,
+   "emitted": 60,
+   "items": 25,
+   "file": "laicite-concordance-articles.json"
+  },
+  "publications": {
+   "occurrences": 9,
+   "quotable": 9,
+   "withheld": 0,
+   "emitted": 9,
+   "items": 1,
+   "file": "laicite-concordance-publications.json"
+  },
+  "documents": {
+   "occurrences": 6,
+   "quotable": 6,
+   "withheld": 0,
+   "emitted": 6,
+   "items": 1,
+   "file": "laicite-concordance-documents.json"
+  },
+  "audiovisual": {
+   "occurrences": 0,
+   "quotable": 0,
+   "withheld": 0,
+   "emitted": 0,
+   "items": 0,
+   "file": "laicite-concordance-audiovisual.json"
+  },
+  "references": {
+   "occurrences": 5,
+   "quotable": 0,
+   "withheld": 5,
+   "emitted": 0,
+   "items": 0,
+   "file": "laicite-concordance-references.json"
+  }
+ },
+ "row_keys": {
+  "i": "index into items[]",
+  "f": "frame",
+  "d": "source field",
+  "l": "left context",
+  "m": "match",
+  "r": "right context"
+ },
+ "item_keys": {
+  "o": "o:id",
+  "t": "title",
+  "u": "item URL",
+  "y": "year",
+  "c": "countries",
+  "n": "newspaper (omitted when absent)",
+  "g": "1 when carrying the curated subject tag",
+  "s": "membership route: tag+text | text>=2 | text=1 | tag-only",
+  "h": "1 when a core hit falls in the title",
+  "b": "1 when every core full-text hit sits in a bibliography"
+ }
+}

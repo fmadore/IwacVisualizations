@@ -76,9 +76,11 @@ from iwac_utils import (
     find_column,
     first_country,
     ids_column,
+    is_unknown,
     iter_records,
     lda_topic_id,
     load_dataset_safe,
+    parse_country_list,
     present_sentiment_models,
     read_hijri_month,
     resolve_linked,
@@ -98,9 +100,15 @@ logger = logging.getLogger(__name__)
 # =============================================================================
 
 # Content subsets that can reference an entity. ``index`` is loaded
-# separately (authority). ``documents`` and ``audiovisual`` are too
-# small to justify the join cost and are intentionally excluded.
-CONTENT_SUBSETS = ["articles", "publications", "references"]
+# separately (authority). ``documents`` and ``audiovisual`` were left out
+# while they held a few dozen rows; with some 1,800 recordings that hid a
+# quarter of what the overview counts for Togo, so they are in since 2026-12.
+# ``images`` stays out: a photograph is not a mention of its subject.
+CONTENT_SUBSETS = ["articles", "publications", "references", "audiovisual", "documents"]
+
+# Timeline series of the items whose record names no country. Dropping them,
+# as the timeline did, left some entities without a fifth of their items.
+NO_COUNTRY = "No country recorded"
 
 # Subject field per subset — columns containing pipe-separated lists of
 # entity names the item is "about". Subsets where a field is missing or
@@ -109,6 +117,8 @@ SUBJECT_FIELDS = {
     "articles":     "subject",
     "publications": "subject",
     "references":   "subject",
+    "audiovisual":  "subject",
+    "documents":    "subject",
 }
 
 # Spatial coverage field — multivalue, pipe-separated, contains place
@@ -117,11 +127,13 @@ SPATIAL_FIELDS = {
     "articles":     "spatial",
     "publications": "spatial",
     "references":   "spatial",
+    "audiovisual":  "spatial",
+    "documents":    "spatial",
 }
 
 # Sentiment columns only exist on the articles subset, and the Topics panel
 # reads the articles' LDA model only (publications and references carry
-# lda_* columns from unrelated models). Items from publications/references
+# lda_* columns from unrelated models). Items from the other subsets
 # contribute to mention counts but are skipped by the sentiment / topics /
 # heatmap aggregators.
 #
@@ -419,11 +431,15 @@ class DashboardAggregator:
             # to render an article list per location. Fall through the
             # usual IWAC alias ladder.
             title_col = find_column(df, ["Titre", "dcterms:title", "title"])
-            # References are books/edited volumes — the per-item "outlet"
-            # lives in ``publisher``, not ``newspaper``. Other subsets keep
-            # the newspaper-first fallback chain.
-            if subset == "references":
+            # References are books/edited volumes and recordings come from a
+            # broadcaster or channel: their "outlet" lives in ``publisher``,
+            # not ``newspaper``. Documents have none — their ``source`` is
+            # the archive that holds them. Articles and publications keep the
+            # newspaper-first fallback chain.
+            if subset in ("references", "audiovisual"):
                 newspaper_col = find_column(df, ["publisher", "dcterms:publisher"])
+            elif subset == "documents":
+                newspaper_col = None
             else:
                 newspaper_col = find_column(df, ["newspaper", "dcterms:publisher", "source"])
 
@@ -461,6 +477,9 @@ class DashboardAggregator:
                     "title": clean_str(row.get(title_col)) if title_col else "",
                     "pub_date": clean_str(row.get(date_col)) if date_col else "",
                     "country": first_country(row.get(country_col)) if country_col else "",
+                    "countries": [
+                        c for c in parse_country_list(row.get(country_col)) if not is_unknown(c)
+                    ] if country_col else [],
                     "newspaper": clean_str(row.get(newspaper_col)) if newspaper_col else "",
                     "lda_label": (
                         clean_str(row.get(lda_label_col))
@@ -556,8 +575,7 @@ class DashboardAggregator:
                     years.append(y)
                 if meta.get("newspaper"):
                     newspapers.add(meta["newspaper"])
-                if meta.get("country"):
-                    countries.add(meta["country"])
+                countries.update(meta.get("countries", ()))
             by_role[role] = {
                 "total_mentions": len(item_keys),
                 "year_min": min(years) if years else None,
@@ -568,18 +586,28 @@ class DashboardAggregator:
         return {"by_role": by_role}
 
     def compute_timeline(self, target_id: int) -> Dict[str, Any]:
-        """Year × country stacked series, mirrors C.timeline shape."""
+        """Year × country stacked series, mirrors C.timeline shape.
+
+        An item counts once in the series of each country it names, or in
+        ``NO_COUNTRY`` (stacked last) when it names none, and once in
+        ``totals``, so every dated item is in the chart and the totals are
+        items.
+        """
         by_role: Dict[str, Any] = {}
         for role, item_keys in self._role_slices(target_id):
             pairs: List[Tuple[int, str]] = []
+            items_per_year: Counter = Counter()
             for key in item_keys:
                 meta = self.items_meta.get(key, {})
                 y = extract_year(meta.get("pub_date"))
-                c = meta.get("country") or ""
-                if y is None or not c:
+                if y is None:
                     continue
-                pairs.append((y, c))
-            by_role[role] = build_timeline_series(pairs, order="alpha")
+                items_per_year[y] += 1
+                pairs.extend((y, c) for c in meta.get("countries") or [NO_COUNTRY])
+            order = sorted({c for _, c in pairs} - {NO_COUNTRY}) + [NO_COUNTRY]
+            timeline = build_timeline_series(pairs, order=order)
+            timeline["totals"] = [items_per_year[y] for y in timeline["years"]]
+            by_role[role] = timeline
         return {"by_role": by_role}
 
     def compute_newspapers(self, target_id: int, top_n: int = 15) -> Dict[str, Any]:
@@ -594,20 +622,13 @@ class DashboardAggregator:
                 s = stats.setdefault(name, {
                     "name": name,
                     "total": 0,
-                    "articles": 0,
-                    "publications": 0,
-                    "references": 0,
+                    **{subset: 0 for subset in CONTENT_SUBSETS},
                     "country": meta.get("country") or "",
                     "year_min": None,
                     "year_max": None,
                 })
                 s["total"] += 1
-                if meta.get("subset") == "articles":
-                    s["articles"] += 1
-                elif meta.get("subset") == "publications":
-                    s["publications"] += 1
-                elif meta.get("subset") == "references":
-                    s["references"] += 1
+                s[meta["subset"]] += 1
                 y = extract_year(meta.get("pub_date"))
                 if y is not None:
                     s["year_min"] = y if s["year_min"] is None else min(s["year_min"], y)
@@ -621,9 +642,7 @@ class DashboardAggregator:
         for role, item_keys in self._role_slices(target_id):
             counter: Counter = Counter()
             for key in item_keys:
-                c = self.items_meta.get(key, {}).get("country") or ""
-                if c:
-                    counter[c] += 1
+                counter.update(self.items_meta.get(key, {}).get("countries", ()))
             entries = [{"name": name, "count": count} for name, count in counter.most_common()]
             by_role[role] = entries
         return {"by_role": by_role}

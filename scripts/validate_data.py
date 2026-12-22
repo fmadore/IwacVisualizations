@@ -16,7 +16,10 @@ JSON with the one key its panel reads renamed.
    ``generatedAt``/``generated_at`` timestamp in the ``…Z`` form
    :func:`iwac_utils.generate_timestamp` produces (three fan-outs emitted
    ``+00:00`` until this tier);
-3. the top-level keys the JavaScript actually reads are present, per bundle.
+3. the top-level keys the JavaScript actually reads are present, per bundle,
+   and not empty;
+4. each per-item fan-out holds about as many files as the collection has
+   items, with each section filled in a floor share of them.
 
 The table below is mirrored BY HAND from the consuming JS, which is the honest
 description of it: it is a regression net for the shapes that exist today, not
@@ -38,6 +41,7 @@ import os
 import re
 import sys
 import tempfile
+from collections import Counter, defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
@@ -221,12 +225,46 @@ NO_ENVELOPE = (
     "laicite-events.json",
 )
 
-#: Directories that must contain at least one JSON file (the per-item fan-outs).
-REQUIRED_FANOUT = (
-    "article-dashboards", "person-dashboards", "entity-dashboards",
-    "publication-dashboards", "reference-dashboards", "on-this-day",
-    "term-trends", "compare-newspapers",
-)
+#: The per-item fan-outs: directory → the fewest JSON files it may hold.
+#: About 85% of the 2026-12 build (16,715 / 3,695 / 3,191 / 1,501 / 1,241 /
+#: 727 / 25 / 70), so ordinary growth or a cleanup of the catalogue passes and
+#: a run over half a subset does not. "Any file at all" accepted one.
+REQUIRED_FANOUT: Dict[str, int] = {
+    "article-dashboards": 14000, "person-dashboards": 3000, "entity-dashboards": 2600,
+    "publication-dashboards": 1250, "reference-dashboards": 1000, "on-this-day": 600,
+    "term-trends": 20, "compare-newspapers": 55,
+}
+
+#: The share of a fan-out's files in which a section must hold data.
+#:
+#: A column renamed or cleared upstream empties one panel on every page while
+#: each file stays valid: stripping ``related_scholarship`` and
+#: ``semantic_neighbors`` from all 16,715 article dashboards passed every
+#: check here. The floors sit well under the live share (in the comments), as
+#: a missing embedding is ordinary and only a collapse is a fault. ``by_role``
+#: sections are read at ``all``; a dotted key goes one level down.
+COVERAGE: Dict[str, Dict[str, float]] = {
+    "article-dashboards": {
+        "entities": 0.9, "related_by_entities": 0.9,             # 0.997
+        "semantic_neighbors": 0.9, "related_scholarship": 0.9,   # 0.997
+        "article.lda_label": 0.85,                               # 0.993
+        "spatial": 0.8,                                          # 0.959
+    },
+    "person-dashboards": {
+        "summary": 0.9, "timeline": 0.85, "newspapers": 0.85,    # 0.98 and up
+        "cooccurrence": 0.8, "locations": 0.8, "topics": 0.6,    # 0.96, 0.97, 0.79
+    },
+    "entity-dashboards": {
+        "summary": 0.8, "timeline": 0.8, "newspapers": 0.8,      # 0.91
+        "cooccurrence": 0.8, "locations": 0.75, "topics": 0.65,  # 0.92, 0.91, 0.85
+    },
+    "publication-dashboards": {
+        "wordcloud": 0.8, "run": 0.9, "semantic_neighbors": 0.6,  # 0.97, 1.0, 0.79
+    },
+    "reference-dashboards": {
+        "semantic_neighbors": 0.45, "press_neighbors": 0.45,      # 0.59: those with an abstract
+    },
+}
 
 #: The two hand-curated sidecars ride in from the checkout, not a generator.
 COMMITTED = ("scary-terms-events.json", "laicite-events.json")
@@ -400,6 +438,71 @@ def check_payload(name: str, payload: Any) -> List[str]:
                 # homepage banner (V-05). Every banner figure is a count of
                 # something the collection has.
                 problems.append(f"{name}: {parent}.{key} is {value!r} - a banner figure must be positive")
+    return problems
+
+
+def hollow(value: Any) -> bool:
+    """Whether a value carries nothing: null, zero, blank, or a container of
+    such values (``{"years": [], "series": {}}`` parses and draws nothing)."""
+    if isinstance(value, dict):
+        return all(hollow(v) for v in value.values())
+    if isinstance(value, list):
+        return all(hollow(v) for v in value)
+    return not value
+
+
+def check_content(name: str, payload: Any) -> List[str]:
+    """Required containers that are present and empty.
+
+    Separate from :func:`check_payload`, which is about shape: every bundle in
+    ``REQUIRED_KEYS`` is an aggregate over the whole collection, so none of
+    its required keys is legitimately empty in a build.
+    """
+    if not isinstance(payload, dict):
+        return []
+    problems = [
+        f"{name}: {key!r} is empty"
+        for key in REQUIRED_KEYS.get(name, ())
+        if key in payload and key not in SCALAR_KEYS and hollow(payload[key])
+    ]
+    for parent, keys in NESTED_KEYS.get(name, {}).items():
+        block = payload.get(parent)
+        problems += [
+            f"{name}: {parent}.{key!r} is empty"
+            for key in keys
+            if isinstance(block, dict) and key in block
+            and key not in SCALAR_KEYS and hollow(block[key])
+        ]
+    return problems
+
+
+def filled_sections(fanout: str, payload: Any) -> List[str]:
+    """The ``COVERAGE`` keys of one fan-out that hold data in this file."""
+    out = []
+    for key in COVERAGE.get(fanout, ()):
+        value = payload
+        for part in key.split("."):
+            value = value.get(part) if isinstance(value, dict) else None
+        if isinstance(value, dict) and "by_role" in value:
+            value = value["by_role"].get("all")
+        if not hollow(value):
+            out.append(key)
+    return out
+
+
+def check_coverage(files: Dict[str, int], filled: Dict[str, Counter]) -> List[str]:
+    """Fan-outs with too few files, or a section empty in too many of them."""
+    problems = []
+    for fanout, floor in REQUIRED_FANOUT.items():
+        n = files.get(fanout, 0)
+        if n < floor:
+            problems.append(f"{fanout}/: {n} JSON files, expected at least {floor}")
+        for key, share in COVERAGE.get(fanout, {}).items():
+            got = filled.get(fanout, Counter())[key]
+            if n and got < share * n:
+                problems.append(
+                    f"{fanout}/: {key} holds data in {got} of {n} files "
+                    f"({got / n:.0%}), expected at least {share:.0%}")
     return problems
 
 
@@ -747,6 +850,8 @@ def check_timelines(data_dir: Path) -> List[str]:
 def validate(data_dir: Path) -> List[str]:
     problems: List[str] = []
     seen = set()
+    files: Counter = Counter()
+    filled: Dict[str, Counter] = defaultdict(Counter)
 
     # All sidecars and all per-item files must parse, not just named aggregates.
     for path in data_dir.rglob("*.json"):
@@ -759,6 +864,10 @@ def validate(data_dir: Path) -> List[str]:
             problems.extend(null_text_problems(name, value))
             if name in REQUIRED_KEYS:
                 problems.extend(check_payload(name, value))
+                problems.extend(check_content(name, value))
+            fanout = name.split("/")[0]
+            files[fanout] += 1
+            filled[fanout].update(filled_sections(fanout, value))
         except (ValueError, UnicodeError) as exc:
             problems.append(f"{path}: invalid JSON ({exc})")
 
@@ -787,13 +896,7 @@ def validate(data_dir: Path) -> List[str]:
         if not path.is_file() or path.stat().st_size == 0:
             problems.append(f"{name}: missing or empty (committed sidecar)")
 
-    for name in REQUIRED_FANOUT:
-        directory = data_dir / name
-        if not directory.is_dir():
-            problems.append(f"{name}/: missing")
-        elif not any(directory.rglob("*.json")):
-            problems.append(f"{name}/: no JSON files")
-
+    problems.extend(check_coverage(files, filled))
     problems.extend(check_timelines(data_dir))
     return problems
 
@@ -883,6 +986,34 @@ def self_test() -> List[str]:
             {"by_subset": {"articles": {"file": "laicite-concordance-articles.json"}}}))
         if not any("laicite-concordance-articles.json: missing" in p for p in validate(Path(tmp))):
             failures.append("a concordance file named by the index but absent was accepted")
+
+    # A required container that is there and empty.
+    if check_content("scary-terms-places.json", {**places, "families": ["x"], "places": [{"n": 1}]}):
+        failures.append("a filled scary-terms-places payload was rejected")
+    for label, bundle, payload in (
+        ("an empty list", "scary-terms-places.json", {**places, "families": ["x"]}),
+        ("a timeline of empty arrays", "collection-overview.json",
+         {**good, "timeline": {"years": [], "series": {}}}),
+        ("empty research cells", "laicite-trends.json", trends),
+    ):
+        if not check_content(bundle, payload):
+            failures.append(f"{label} was accepted as content")
+
+    # The fan-outs: enough files, and each section filled in enough of them.
+    full = {name: Counter({key: floor for key in COVERAGE.get(name, ())})
+            for name, floor in REQUIRED_FANOUT.items()}
+    if check_coverage(dict(REQUIRED_FANOUT), full):
+        failures.append("complete fan-outs were rejected")
+    if not check_coverage({**REQUIRED_FANOUT, "article-dashboards": 9000}, full):
+        failures.append("half an article fan-out was accepted")
+    full["article-dashboards"]["semantic_neighbors"] = 0
+    if len(check_coverage(dict(REQUIRED_FANOUT), full)) != 1:
+        failures.append("article dashboards that all lost their neighbours were accepted")
+    if filled_sections("person-dashboards", {
+        "timeline": {"by_role": {"all": {"years": [], "series": {}}, "subject": {"years": [1]}}},
+        "summary": {"by_role": {"all": {"total_mentions": 3}}},
+    }) != ["summary"]:
+        failures.append("a person section is not read at by_role.all")
 
     if not null_text_problems("x.json", {"items": [{"title": "nan"}]}):
         failures.append("a null published as 'nan' was accepted")

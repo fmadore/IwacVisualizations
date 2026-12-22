@@ -64,6 +64,17 @@ class LoaderProjectionTests(unittest.TestCase):
         self.assertEqual(str(df["nb_mots"].dtype), "Int64")   # the dtype survives
         self.assertEqual(df["thumbnail"].iloc[1], "https://x/2.jpg")  # not named
 
+    def test_labels_stay_row_positions_after_a_row_is_dropped(self) -> None:
+        """Generators index embeddings and cells with the frame's labels, so a
+        hidden row in the middle must not leave a gap in them."""
+        hidden_first = _subset()
+        hidden_first["item_is_public"] = [False, True, True]
+        with patch.object(iwac_utils, "_load_hf_dataset",
+                          return_value={"train": _Split(hidden_first)}):
+            df = iwac_utils.load_dataset_safe("articles")
+        self.assertEqual(list(df["o:id"]), ["2", "3"])
+        self.assertEqual(list(df.index), [0, 1])
+
     def test_private_ocr_stays_for_aggregates_but_closes_the_gate(self) -> None:
         df = iwac_utils.load_dataset_safe("articles", columns=["o:id", "OCR", "OCR_is_public"])
         self.assertEqual(df["OCR"].iloc[1], "texte deux")
@@ -73,6 +84,21 @@ class LoaderProjectionTests(unittest.TestCase):
         df = iwac_utils.load_dataset_safe("articles", columns=["title", "o:id"])
         self.assertEqual(list(df.columns), ["title", "o:id"])
         self.assertEqual(list(df["title"]), ["Public", ""])
+
+    def test_a_strict_load_raises_on_an_absent_column(self) -> None:
+        """A renamed column used to be a warning and an empty panel."""
+        columns = ["o:id", "titre"]
+        self.assertEqual(list(iwac_utils.load_dataset_safe("articles", columns=columns)), ["o:id"])
+        self.addCleanup(iwac_utils.set_strict_loads, iwac_utils.set_strict_loads(True))
+        with self.assertRaisesRegex(RuntimeError, "titre"):
+            iwac_utils.load_dataset_safe("articles", columns=columns)
+        self.assertEqual(
+            list(iwac_utils.load_dataset_safe("articles", columns=columns, optional=["titre"])), ["o:id"])
+        # The memo serves a narrow frame the same way.
+        iwac_utils.set_frame_store(iwac_frames.FrameStore())
+        with patch.object(iwac_utils, "dataset_revision", return_value="r1"), \
+                self.assertRaisesRegex(RuntimeError, "titre"):
+            iwac_utils.load_dataset_safe("articles", columns=columns)
 
     def test_raw_opt_out_keeps_everything(self) -> None:
         df = iwac_utils.load_dataset_safe("articles", raw=True)

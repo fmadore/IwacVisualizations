@@ -37,9 +37,9 @@ import json
 import logging
 import math
 import urllib.request
-from collections import Counter
+from collections import Counter, defaultdict
 from dataclasses import dataclass, field
-from typing import Any, Dict, List, Optional
+from typing import Any, Callable, Dict, List, Optional
 
 from iwac_utils import (
     clean_int, clean_str, extract_year, is_public_flag, parse_pipe_separated,
@@ -275,3 +275,35 @@ def fetch_media(rec: Recording, timeout: float = 20.0) -> None:
         if expected and got and expected != got and got != 1:
             logger.info(f"  {rec.o_id} part {ordinal}: {got} windows for "
                         f"{item['duration']}s of media (expected {expected})")
+
+
+def spread_rows(
+    rows: List[Dict[str, Any]],
+    cap: int,
+    recording: Callable[[Dict[str, Any]], str],
+) -> List[Dict[str, Any]]:
+    """At most ``cap`` rows, round-robin across recordings.
+
+    Truncating in order would hand the whole budget to the first long
+    recording that uses the word. Inside a recording the rows are taken in a
+    golden-ratio order, so a recording's share is spread over its whole
+    length rather than being its first few minutes.
+    """
+    if len(rows) <= cap:
+        return rows
+    by_rec: Dict[str, List[Dict[str, Any]]] = defaultdict(list)
+    for row in rows:
+        by_rec[recording(row)].append(row)
+    queues = []
+    for o_id in sorted(by_rec, key=lambda o: (0, int(o)) if o.isdigit() else (1, o)):
+        queue = by_rec[o_id]
+        order = sorted(range(len(queue)), key=lambda i: (i * 0.6180339887) % 1.0)
+        queues.append([queue[i] for i in order])
+    picked: List[Dict[str, Any]] = []
+    depth = 0
+    while len(picked) < cap:
+        for queue in queues:
+            if depth < len(queue) and len(picked) < cap:
+                picked.append(queue[depth])
+        depth += 1
+    return picked

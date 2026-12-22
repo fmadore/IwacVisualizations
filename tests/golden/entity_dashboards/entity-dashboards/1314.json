@@ -1,0 +1,1326 @@
+{
+ "version": 4,
+ "entity": {
+  "o_id": 1314,
+  "title": "Médias",
+  "type": "Sujets"
+ },
+ "summary": {
+  "by_role": {
+   "all": {
+    "total_mentions": 5,
+    "year_min": 2013,
+    "year_max": 2013,
+    "newspapers_count": 5,
+    "countries_count": 5
+   }
+  }
+ },
+ "timeline": {
+  "by_role": {
+   "all": {
+    "years": [
+     2013
+    ],
+    "countries": [
+     "Burkina Faso",
+     "Bénin",
+     "Côte d'Ivoire",
+     "Niger",
+     "Togo"
+    ],
+    "series": {
+     "Burkina Faso": [
+      1
+     ],
+     "Bénin": [
+      1
+     ],
+     "Côte d'Ivoire": [
+      1
+     ],
+     "Niger": [
+      1
+     ],
+     "Togo": [
+      1
+     ]
+    },
+    "totals": [
+     5
+    ]
+   }
+  }
+ },
+ "newspapers": {
+  "by_role": {
+   "all": [
+    {
+     "name": "L'Écho d'Abidjan",
+     "total": 1,
+     "articles": 1,
+     "publications": 0,
+     "references": 0,
+     "audiovisual": 0,
+     "documents": 0,
+     "country": "Côte d'Ivoire",
+     "year_min": 2013,
+     "year_max": 2013
+    },
+    {
+     "name": "Le Quotidien du Faso",
+     "total": 1,
+     "articles": 1,
+     "publications": 0,
+     "references": 0,
+     "audiovisual": 0,
+     "documents": 0,
+     "country": "Burkina Faso",
+     "year_min": 2013,
+     "year_max": 2013
+    },
+    {
+     "name": "La Gazette du Golfe",
+     "total": 1,
+     "articles": 1,
+     "publications": 0,
+     "references": 0,
+     "audiovisual": 0,
+     "documents": 0,
+     "country": "Bénin",
+     "year_min": 2013,
+     "year_max": 2013
+    },
+    {
+     "name": "La Voix de Lomé",
+     "total": 1,
+     "articles": 1,
+     "publications": 0,
+     "references": 0,
+     "audiovisual": 0,
+     "documents": 0,
+     "country": "Togo",
+     "year_min": 2013,
+     "year_max": 2013
+    },
+    {
+     "name": "Le Courrier du Sahel",
+     "total": 1,
+     "articles": 1,
+     "publications": 0,
+     "references": 0,
+     "audiovisual": 0,
+     "documents": 0,
+     "country": "Niger",
+     "year_min": 2013,
+     "year_max": 2013
+    }
+   ]
+  }
+ },
+ "countries": {
+  "by_role": {
+   "all": [
+    {
+     "name": "Côte d'Ivoire",
+     "count": 1
+    },
+    {
+     "name": "Burkina Faso",
+     "count": 1
+    },
+    {
+     "name": "Bénin",
+     "count": 1
+    },
+    {
+     "name": "Togo",
+     "count": 1
+    },
+    {
+     "name": "Niger",
+     "count": 1
+    }
+   ]
+  }
+ },
+ "network": {
+  "by_role": {
+   "all": {
+    "nodes": [
+     {
+      "o_id": 1314,
+      "title": "Médias",
+      "type": "center",
+      "cooc": null,
+      "score": null
+     },
+     {
+      "o_id": 1104,
+      "title": "Communauté musulmane du Faso",
+      "type": "Organisations",
+      "cooc": 2,
+      "score": 1.5243
+     },
+     {
+      "o_id": 1212,
+      "title": "Ouagadougou",
+      "type": "Lieux",
+      "cooc": 2,
+      "score": 1.136
+     },
+     {
+      "o_id": 1214,
+      "title": "Niamey",
+      "type": "Lieux",
+      "cooc": 2,
+      "score": 0.9135
+     }
+    ],
+    "edges": [
+     {
+      "source": 1314,
+      "target": 1104,
+      "weight": 1.5243,
+      "cooc": 2,
+      "kind": "ego"
+     },
+     {
+      "source": 1314,
+      "target": 1212,
+      "weight": 1.136,
+      "cooc": 2,
+      "kind": "ego"
+     },
+     {
+      "source": 1314,
+      "target": 1214,
+      "weight": 0.9135,
+      "cooc": 2,
+      "kind": "ego"
+     },
+     {
+      "source": 1104,
+      "target": 1214,
+      "weight": 2,
+      "cooc": 2,
+      "kind": "cross"
+     }
+    ],
+    "by_type": {
+     "Personnes": {
+      "nodes": [
+       {
+        "o_id": 1314,
+        "title": "Médias",
+        "type": "center",
+        "cooc": null,
+        "score": null
+       }
+      ],
+      "edges": []
+     },
+     "Organisations": {
+      "nodes": [
+       {
+        "o_id": 1314,
+        "title": "Médias",
+        "type": "center",
+        "cooc": null,
+        "score": null
+       },
+       {
+        "o_id": 1104,
+        "title": "Communauté musulmane du Faso",
+        "type": "Organisations",
+        "cooc": 2,
+        "score": 1.5243
+       }
+      ],
+      "edges": [
+       {
+        "source": 1314,
+        "target": 1104,
+        "weight": 1.5243,
+        "cooc": 2,
+        "kind": "ego"
+       }
+      ]
+     },
+     "Lieux": {
+      "nodes": [
+       {
+        "o_id": 1314,
+        "title": "Médias",
+        "type": "center",
+        "cooc": null,
+        "score": null
+       },
+       {
+        "o_id": 1212,
+        "title": "Ouagadougou",
+        "type": "Lieux",
+        "cooc": 2,
+        "score": 1.136
+       },
+       {
+        "o_id": 1214,
+        "title": "Niamey",
+        "type": "Lieux",
+        "cooc": 2,
+        "score": 0.9135
+       }
+      ],
+      "edges": [
+       {
+        "source": 1314,
+        "target": 1212,
+        "weight": 1.136,
+        "cooc": 2,
+        "kind": "ego"
+       },
+       {
+        "source": 1314,
+        "target": 1214,
+        "weight": 0.9135,
+        "cooc": 2,
+        "kind": "ego"
+       }
+      ]
+     },
+     "Sujets": {
+      "nodes": [
+       {
+        "o_id": 1314,
+        "title": "Médias",
+        "type": "center",
+        "cooc": null,
+        "score": null
+       }
+      ],
+      "edges": []
+     },
+     "Événements": {
+      "nodes": [
+       {
+        "o_id": 1314,
+        "title": "Médias",
+        "type": "center",
+        "cooc": null,
+        "score": null
+       }
+      ],
+      "edges": []
+     }
+    },
+    "over_time": {
+     "year_min": 2013,
+     "year_max": 2013,
+     "dated_items": 5,
+     "undated_items": 0,
+     "entities": {
+      "1104": [
+       [
+        2013,
+        2
+       ]
+      ],
+      "1212": [
+       [
+        2013,
+        2
+       ]
+      ],
+      "1214": [
+       [
+        2013,
+        2
+       ]
+      ]
+     }
+    }
+   }
+  }
+ },
+ "locations": {
+  "by_role": {
+   "all": [
+    {
+     "o_id": 1214,
+     "name": "Niamey",
+     "lat": 13.51,
+     "lng": 2.11,
+     "count": 2,
+     "articles": [
+      {
+       "o_id": 5039,
+       "subset": "articles",
+       "title": "Article de synthèse numéro 40",
+       "publisher": "La Voix de Lomé",
+       "date": "2013-04-04"
+      },
+      {
+       "o_id": 5027,
+       "subset": "articles",
+       "title": "Article de synthèse numéro 28",
+       "publisher": "L'Écho d'Abidjan",
+       "date": "2013-04-01"
+      }
+     ]
+    },
+    {
+     "o_id": 1212,
+     "name": "Ouagadougou",
+     "lat": 12.37,
+     "lng": -1.52,
+     "count": 2,
+     "articles": [
+      {
+       "o_id": 5043,
+       "subset": "articles",
+       "title": "Article de synthèse numéro 44",
+       "publisher": "Le Courrier du Sahel",
+       "date": "2013-12-05"
+      },
+      {
+       "o_id": 5031,
+       "subset": "articles",
+       "title": "Article de synthèse numéro 32",
+       "publisher": "Le Quotidien du Faso",
+       "date": "2013-12-02"
+      }
+     ]
+    },
+    {
+     "o_id": 1203,
+     "name": "Côte d'Ivoire",
+     "lat": 7.54,
+     "lng": -5.55,
+     "count": 1,
+     "articles": [
+      {
+       "o_id": 5027,
+       "subset": "articles",
+       "title": "Article de synthèse numéro 28",
+       "publisher": "L'Écho d'Abidjan",
+       "date": "2013-04-01"
+      }
+     ]
+    },
+    {
+     "o_id": 1202,
+     "name": "Burkina Faso",
+     "lat": 12.24,
+     "lng": -1.56,
+     "count": 1,
+     "articles": [
+      {
+       "o_id": 5031,
+       "subset": "articles",
+       "title": "Article de synthèse numéro 32",
+       "publisher": "Le Quotidien du Faso",
+       "date": "2013-12-02"
+      }
+     ]
+    },
+    {
+     "o_id": 1216,
+     "name": "Bobo-Dioulasso",
+     "lat": 11.18,
+     "lng": -4.3,
+     "count": 1,
+     "articles": [
+      {
+       "o_id": 5035,
+       "subset": "articles",
+       "title": "Article de synthèse numéro 36",
+       "publisher": "La Gazette du Golfe",
+       "date": "2013-08-03"
+      }
+     ]
+    },
+    {
+     "o_id": 1201,
+     "name": "Bénin",
+     "lat": 9.3,
+     "lng": 2.31,
+     "count": 1,
+     "articles": [
+      {
+       "o_id": 5035,
+       "subset": "articles",
+       "title": "Article de synthèse numéro 36",
+       "publisher": "La Gazette du Golfe",
+       "date": "2013-08-03"
+      }
+     ]
+    },
+    {
+     "o_id": 1205,
+     "name": "Togo",
+     "lat": 8.62,
+     "lng": 0.82,
+     "count": 1,
+     "articles": [
+      {
+       "o_id": 5039,
+       "subset": "articles",
+       "title": "Article de synthèse numéro 40",
+       "publisher": "La Voix de Lomé",
+       "date": "2013-04-04"
+      }
+     ]
+    },
+    {
+     "o_id": 1204,
+     "name": "Niger",
+     "lat": 17.61,
+     "lng": 8.08,
+     "count": 1,
+     "articles": [
+      {
+       "o_id": 5043,
+       "subset": "articles",
+       "title": "Article de synthèse numéro 44",
+       "publisher": "Le Courrier du Sahel",
+       "date": "2013-12-05"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "topics": {
+  "by_role": {
+   "all": [
+    {
+     "label": "sécurité terrorisme attaque armée",
+     "count": 4
+    }
+   ]
+  }
+ },
+ "sentiment": {
+  "by_role": {
+   "all": {
+    "models": [
+     "gpt_5_6_luna",
+     "mistral_small_2603",
+     "deepseek_v4_flash_0731",
+     "gemma_4_31b_it",
+     "qwen3_8_27b",
+     "claude_haiku_5_5"
+    ],
+    "by_model": {
+     "gpt_5_6_luna": {
+      "polarite": [
+       {
+        "name": "Très positif",
+        "count": 1
+       },
+       {
+        "name": "Positif",
+        "count": 0
+       },
+       {
+        "name": "Neutre",
+        "count": 2
+       },
+       {
+        "name": "Négatif",
+        "count": 0
+       },
+       {
+        "name": "Très négatif",
+        "count": 1
+       }
+      ],
+      "centralite": [
+       {
+        "name": "Très central",
+        "count": 1
+       },
+       {
+        "name": "Central",
+        "count": 1
+       },
+       {
+        "name": "Secondaire",
+        "count": 1
+       },
+       {
+        "name": "Marginal",
+        "count": 1
+       }
+      ],
+      "subjectivite": [
+       {
+        "name": "1",
+        "count": 1
+       },
+       {
+        "name": "2",
+        "count": 1
+       },
+       {
+        "name": "3",
+        "count": 1
+       },
+       {
+        "name": "4",
+        "count": 1
+       },
+       {
+        "name": "5",
+        "count": 0
+       }
+      ],
+      "subjectivite_avg": 2.5,
+      "rated_articles": 4
+     },
+     "mistral_small_2603": {
+      "polarite": [
+       {
+        "name": "Très positif",
+        "count": 0
+       },
+       {
+        "name": "Positif",
+        "count": 2
+       },
+       {
+        "name": "Neutre",
+        "count": 0
+       },
+       {
+        "name": "Négatif",
+        "count": 2
+       },
+       {
+        "name": "Très négatif",
+        "count": 0
+       },
+       {
+        "name": "Non applicable",
+        "count": 1
+       }
+      ],
+      "centralite": [
+       {
+        "name": "Très central",
+        "count": 1
+       },
+       {
+        "name": "Central",
+        "count": 1
+       },
+       {
+        "name": "Secondaire",
+        "count": 1
+       },
+       {
+        "name": "Marginal",
+        "count": 1
+       },
+       {
+        "name": "Non abordé",
+        "count": 1
+       }
+      ],
+      "subjectivite": [
+       {
+        "name": "1",
+        "count": 1
+       },
+       {
+        "name": "2",
+        "count": 1
+       },
+       {
+        "name": "3",
+        "count": 1
+       },
+       {
+        "name": "4",
+        "count": 1
+       },
+       {
+        "name": "5",
+        "count": 1
+       }
+      ],
+      "subjectivite_avg": 3.0,
+      "rated_articles": 5
+     },
+     "deepseek_v4_flash_0731": {
+      "polarite": [
+       {
+        "name": "Très positif",
+        "count": 1
+       },
+       {
+        "name": "Positif",
+        "count": 0
+       },
+       {
+        "name": "Neutre",
+        "count": 2
+       },
+       {
+        "name": "Négatif",
+        "count": 0
+       },
+       {
+        "name": "Très négatif",
+        "count": 2
+       }
+      ],
+      "centralite": [
+       {
+        "name": "Très central",
+        "count": 1
+       },
+       {
+        "name": "Central",
+        "count": 1
+       },
+       {
+        "name": "Secondaire",
+        "count": 1
+       },
+       {
+        "name": "Marginal",
+        "count": 1
+       },
+       {
+        "name": "Non abordé",
+        "count": 1
+       }
+      ],
+      "subjectivite": [
+       {
+        "name": "1",
+        "count": 1
+       },
+       {
+        "name": "2",
+        "count": 1
+       },
+       {
+        "name": "3",
+        "count": 1
+       },
+       {
+        "name": "4",
+        "count": 1
+       },
+       {
+        "name": "5",
+        "count": 1
+       }
+      ],
+      "subjectivite_avg": 3.0,
+      "rated_articles": 5
+     },
+     "gemma_4_31b_it": {
+      "polarite": [
+       {
+        "name": "Très positif",
+        "count": 0
+       },
+       {
+        "name": "Positif",
+        "count": 1
+       },
+       {
+        "name": "Neutre",
+        "count": 0
+       },
+       {
+        "name": "Négatif",
+        "count": 2
+       },
+       {
+        "name": "Très négatif",
+        "count": 0
+       },
+       {
+        "name": "Non applicable",
+        "count": 2
+       }
+      ],
+      "centralite": [
+       {
+        "name": "Très central",
+        "count": 1
+       },
+       {
+        "name": "Central",
+        "count": 1
+       },
+       {
+        "name": "Secondaire",
+        "count": 1
+       },
+       {
+        "name": "Marginal",
+        "count": 1
+       },
+       {
+        "name": "Non abordé",
+        "count": 1
+       }
+      ],
+      "subjectivite": [
+       {
+        "name": "1",
+        "count": 1
+       },
+       {
+        "name": "2",
+        "count": 1
+       },
+       {
+        "name": "3",
+        "count": 1
+       },
+       {
+        "name": "4",
+        "count": 1
+       },
+       {
+        "name": "5",
+        "count": 1
+       }
+      ],
+      "subjectivite_avg": 3.0,
+      "rated_articles": 5
+     },
+     "qwen3_8_27b": {
+      "polarite": [
+       {
+        "name": "Très positif",
+        "count": 2
+       },
+       {
+        "name": "Positif",
+        "count": 0
+       },
+       {
+        "name": "Neutre",
+        "count": 0
+       },
+       {
+        "name": "Négatif",
+        "count": 0
+       },
+       {
+        "name": "Très négatif",
+        "count": 2
+       }
+      ],
+      "centralite": [
+       {
+        "name": "Très central",
+        "count": 1
+       },
+       {
+        "name": "Central",
+        "count": 1
+       },
+       {
+        "name": "Secondaire",
+        "count": 1
+       },
+       {
+        "name": "Marginal",
+        "count": 1
+       }
+      ],
+      "subjectivite": [
+       {
+        "name": "1",
+        "count": 1
+       },
+       {
+        "name": "2",
+        "count": 1
+       },
+       {
+        "name": "3",
+        "count": 1
+       },
+       {
+        "name": "4",
+        "count": 0
+       },
+       {
+        "name": "5",
+        "count": 1
+       }
+      ],
+      "subjectivite_avg": 2.75,
+      "rated_articles": 4
+     },
+     "claude_haiku_5_5": {
+      "polarite": [
+       {
+        "name": "Très positif",
+        "count": 0
+       },
+       {
+        "name": "Positif",
+        "count": 2
+       },
+       {
+        "name": "Neutre",
+        "count": 0
+       },
+       {
+        "name": "Négatif",
+        "count": 1
+       },
+       {
+        "name": "Très négatif",
+        "count": 0
+       },
+       {
+        "name": "Non applicable",
+        "count": 2
+       }
+      ],
+      "centralite": [
+       {
+        "name": "Très central",
+        "count": 1
+       },
+       {
+        "name": "Central",
+        "count": 1
+       },
+       {
+        "name": "Secondaire",
+        "count": 1
+       },
+       {
+        "name": "Marginal",
+        "count": 1
+       },
+       {
+        "name": "Non abordé",
+        "count": 1
+       }
+      ],
+      "subjectivite": [
+       {
+        "name": "1",
+        "count": 1
+       },
+       {
+        "name": "2",
+        "count": 1
+       },
+       {
+        "name": "3",
+        "count": 1
+       },
+       {
+        "name": "4",
+        "count": 1
+       },
+       {
+        "name": "5",
+        "count": 1
+       }
+      ],
+      "subjectivite_avg": 3.0,
+      "rated_articles": 5
+     }
+    },
+    "articles_total": 5
+   }
+  }
+ },
+ "heatmap": {
+  "by_role": {
+   "all": {
+    "years": [
+     2013
+    ],
+    "months": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ],
+    "cells": [
+     [
+      0,
+      3,
+      2
+     ],
+     [
+      0,
+      7,
+      1
+     ],
+     [
+      0,
+      11,
+      2
+     ]
+    ],
+    "items": 5,
+    "hijri": {
+     "years": [
+      1420,
+      1421,
+      1422,
+      1423,
+      1424,
+      1425,
+      1426,
+      1427,
+      1428,
+      1429,
+      1430,
+      1431,
+      1432,
+      1433,
+      1434
+     ],
+     "months": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+     ],
+     "cells": [
+      [
+       0,
+       4,
+       1
+      ],
+      [
+       1,
+       8,
+       1
+      ],
+      [
+       2,
+       0,
+       1
+      ],
+      [
+       13,
+       0,
+       1
+      ],
+      [
+       14,
+       4,
+       1
+      ]
+     ],
+     "items": 5
+    }
+   }
+  }
+ },
+ "cooccurrence": {
+  "by_role": {
+   "all": {
+    "names": [
+     "Communauté musulmane du Faso",
+     "Niamey",
+     "Ouagadougou",
+     "Côte d'Ivoire",
+     "Ramadan",
+     "Femmes",
+     "Burkina Faso",
+     "Tabaski",
+     "Laïcité",
+     "Bobo-Dioulasso",
+     "Bénin",
+     "Pèlerinage",
+     "Jeunesse",
+     "Togo",
+     "Mosquées"
+    ],
+    "matrix": [
+     [
+      0,
+      2,
+      0,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1
+     ],
+     [
+      2,
+      0,
+      0,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      1,
+      1,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      1,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      1,
+      1,
+      0,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      1,
+      1,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      0,
+      1,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0
+     ],
+     [
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1
+     ],
+     [
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0
+     ]
+    ]
+   }
+  }
+ }
+}

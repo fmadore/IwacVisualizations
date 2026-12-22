@@ -26,6 +26,7 @@ if str(SCRIPTS) not in sys.path:
 
 import dashboard_aggregator  # noqa: E402
 import generate_compare_newspapers  # noqa: E402
+import generate_keyword_explorer  # noqa: E402
 import generate_index_overview  # noqa: E402
 import iwac_utils  # noqa: E402
 from laicite.actors import ActorsMixin  # noqa: E402
@@ -132,6 +133,22 @@ def content_frame() -> pd.DataFrame:
         "spatial": ["Borgou", "Borgou", "Borgou", "Borgou"],
         "spatial_ids": ["30", "31", "31", ""],
     })
+
+
+class KeywordHomonymTests(unittest.TestCase):
+    def test_two_authorities_with_one_title_are_two_keywords(self) -> None:
+        payload = generate_keyword_explorer.process_keywords(
+            {"articles": content_frame()}, "subject", index_frame())
+        totals = {k["keyword"]: k["total"] for k in payload["all_keywords"]}
+        # Rows 1 and 4 (no ids: the first writer) are record 10, rows 2 and 3
+        # record 11; the tie leaves the lower id its plain label. The classless
+        # stub 999 keeps its own.
+        self.assertEqual(totals, {"Diplomatie": 2, "Diplomatie (#11)": 2, "Moussa Diallo": 1})
+
+    def test_a_tag_repeated_in_one_record_counts_once(self) -> None:
+        frame = content_frame().head(1).assign(subject="Diplomatie|Diplomatie", subject_ids="10|10")
+        payload = generate_keyword_explorer.process_keywords({"articles": frame}, "subject", index_frame())
+        self.assertEqual(payload["all_keywords"], [{"keyword": "Diplomatie", "total": 1, "articles": 1}])
 
 
 class TopEntitiesIdJoinTests(unittest.TestCase):
