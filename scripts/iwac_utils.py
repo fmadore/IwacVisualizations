@@ -794,11 +794,14 @@ def set_frame_store(store: Any) -> Any:
 #: partial mirror and wrong for a publication build, where a transient 5xx on
 #: one subset used to produce an archive with seven empty sections that the
 #: validator accepted and the data job published (V-05).
+#:
+#: Strict also makes a projected load raise on a column the subset lacks.
 _STRICT_LOADS = False
 
 
 def set_strict_loads(on: bool) -> bool:
-    """Make every subset load ``required``; returns the previous setting."""
+    """Make every subset load ``required``, and every named column with it;
+    returns the previous setting."""
     global _STRICT_LOADS
     previous = _STRICT_LOADS
     _STRICT_LOADS = bool(on)
@@ -806,7 +809,7 @@ def set_strict_loads(on: bool) -> bool:
 
 
 def strict_loads() -> bool:
-    """Whether a failed subset load is fatal for every caller."""
+    """Whether a failed subset load, or an absent column, is fatal."""
     return _STRICT_LOADS
 
 
@@ -915,6 +918,7 @@ def load_dataset_safe(
     columns: Optional[List[str]] = None,
     required: bool = False,
     raw: bool = False,
+    optional: Iterable[str] = (),
 ) -> Optional[pd.DataFrame]:
     """
     Load a HuggingFace dataset subset with error handling.
@@ -928,9 +932,11 @@ def load_dataset_safe(
             needs a handful of scalar fields, so the OCR text and the 768-dim
             embedding columns never get converted to Python objects (the
             pandas conversion, not the download, is where the memory goes).
-            Requested columns missing from the subset are skipped with a
-            warning rather than failing, so callers can share one list across
-            subsets whose schemas differ slightly.
+            A requested column missing from the subset is skipped with a
+            warning in a hand run and is an error under
+            :func:`set_strict_loads`: a renamed column otherwise publishes an
+            empty panel. List it in ``optional`` when the generator is right
+            to do without it.
         required: Raise ``RuntimeError`` instead of returning ``None`` (or an
             empty frame) when the subset cannot be loaded. A generator whose
             whole output rests on one subset has nothing sensible to write
@@ -940,6 +946,7 @@ def load_dataset_safe(
             keep non-public rows and private cells. Only for callers whose
             output is counts about the mirror itself, never its values
             (``generate_corpus_health``, ``run_all.privacy_evidence``).
+        optional: Names in ``columns`` the subset may lack, strict or not.
 
     The projection is applied here, on every call, and never below: the
     frame store caches the raw frame, so a raw caller and a projected one
@@ -969,6 +976,14 @@ def load_dataset_safe(
             config_name, repo_id=repo_id, token=token,
             columns=want, required=required,
         )
+    if frame is not None and columns is not None and _STRICT_LOADS:
+        # The visibility columns have their own check (run_all.privacy_evidence).
+        missing = sorted(
+            set(columns) - set(frame.columns) - set(optional) - set(VISIBILITY_COLUMNS))
+        if missing:
+            raise RuntimeError(
+                f"Subset '{config_name}' lacks column(s) this generator reads: {', '.join(missing)}"
+            )
     if frame is None or raw:
         return frame
     frame = apply_public_projection(frame, config_name)

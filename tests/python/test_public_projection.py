@@ -85,6 +85,21 @@ class LoaderProjectionTests(unittest.TestCase):
         self.assertEqual(list(df.columns), ["title", "o:id"])
         self.assertEqual(list(df["title"]), ["Public", ""])
 
+    def test_a_strict_load_raises_on_an_absent_column(self) -> None:
+        """A renamed column used to be a warning and an empty panel."""
+        columns = ["o:id", "titre"]
+        self.assertEqual(list(iwac_utils.load_dataset_safe("articles", columns=columns)), ["o:id"])
+        self.addCleanup(iwac_utils.set_strict_loads, iwac_utils.set_strict_loads(True))
+        with self.assertRaisesRegex(RuntimeError, "titre"):
+            iwac_utils.load_dataset_safe("articles", columns=columns)
+        self.assertEqual(
+            list(iwac_utils.load_dataset_safe("articles", columns=columns, optional=["titre"])), ["o:id"])
+        # The memo serves a narrow frame the same way.
+        iwac_utils.set_frame_store(iwac_frames.FrameStore())
+        with patch.object(iwac_utils, "dataset_revision", return_value="r1"), \
+                self.assertRaisesRegex(RuntimeError, "titre"):
+            iwac_utils.load_dataset_safe("articles", columns=columns)
+
     def test_raw_opt_out_keeps_everything(self) -> None:
         df = iwac_utils.load_dataset_safe("articles", raw=True)
         self.assertEqual(len(df), 3)
