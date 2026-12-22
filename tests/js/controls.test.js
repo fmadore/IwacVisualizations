@@ -141,6 +141,7 @@ function load() {
     vm.createContext(context);
     vm.runInContext(read('panels.js'), context, { filename: 'panels.js' });
     vm.runInContext(read('panels-controls.js'), context, { filename: 'panels-controls.js' });
+    vm.runInContext(read('pagination.js'), context, { filename: 'pagination.js' });
     vm.runInContext(read('facet-buttons.js'), context, { filename: 'facet-buttons.js' });
     vm.runInContext(read('choropleth.js'), context, { filename: 'choropleth.js' });
     return { P: context.window.IWACVis.panels, document };
@@ -317,6 +318,19 @@ test('withFocusRestored puts focus on the control carrying the same handle', () 
     assert.notEqual(rebuilt.control, select.control);
     assert.equal(document.activeElement, rebuilt.control, 'the new select took focus');
 
+    // A handle built from an option key is not always a bare word.
+    let button = P.el('button');
+    button.setAttribute('data-iwac-control', "country:Côte d'Ivoire");
+    host.appendChild(button);
+    button.focus();
+    P.withFocusRestored(host, () => {
+        host.innerHTML = '';
+        button = P.el('button');
+        button.setAttribute('data-iwac-control', "country:Côte d'Ivoire");
+        host.appendChild(button);
+    });
+    assert.equal(document.activeElement, button);
+
     // Focus outside the host is left alone.
     const elsewhere = P.el('button');
     elsewhere.focus();
@@ -340,6 +354,27 @@ test('withFocusRestored puts focus on the control carrying the same handle', () 
     });
     assert.equal(document.activeElement, again);
     assert.deepEqual([again._selectionStart, again._selectionEnd], [2, 2]);
+});
+
+test('reaching the last page by keyboard leaves focus on the pager', () => {
+    // Disabling the focused button sends focus to <body> in every browser.
+    const { P, document } = load();
+    const pages = [];
+    const pager = P.buildPagination({ currentPage: 0, totalPages: 2, onChange: (p) => pages.push(p) });
+    const [prev, , next] = pager.root.children;
+    next.focus();
+    next.dispatch('click');
+    assert.equal(next.disabled, true);
+    assert.equal(document.activeElement, prev);
+    prev.dispatch('click');
+    assert.equal(document.activeElement, next);
+    assert.deepEqual(pages, [1, 0]);
+
+    // A pager driven from elsewhere does not steal focus.
+    const other = P.el('button');
+    other.focus();
+    next.dispatch('click');
+    assert.equal(document.activeElement, other);
 });
 
 /* ------------------------------------------------------------------ */

@@ -32,6 +32,12 @@
  * chart draws something the option does not describe opts out with
  * `data-iwac-no-table="1"`.
  *
+ * Series marked `iwacAnnotation` (the timeline's event markers) carry no
+ * numbers and are skipped, rather than costing the table an empty column.
+ *
+ * A column is `{ label, numeric, year }`: `numeric` right-aligns it, and
+ * `year: true` prints its numbers as they are — "1991", not "1 991".
+ *
  * Cells are numbers, strings, null, or `{ text, href }` for a link — the
  * map panels hand their place lists through the same shape
  * (`P.setPanelRows`), which is also the only non-pointer route to a map's
@@ -54,6 +60,10 @@
     function toArray(value) {
         if (value == null) return [];
         return Array.isArray(value) ? value : [value];
+    }
+
+    function has(map, key) {
+        return Object.prototype.hasOwnProperty.call(map, key);
     }
 
     function isNum(v) {
@@ -126,6 +136,9 @@
         var grid = categories.map(function (c) { return [c]; });
         series.forEach(function (s, si) {
             columns.push({ label: seriesName(s, si), numeric: true });
+            // An item that names the category at its own position is read by
+            // position: two authority records may share a title, and by name
+            // alone the second took the first one's figure.
             var byName = null;
             // Items that name their category (the named bar items of the
             // horizontal builders, `[cat, v]` pairs) are placed by name;
@@ -137,11 +150,14 @@
                 s.data.forEach(function (d, di) {
                     var cat = itemCategory(d, along);
                     if (cat == null) cat = categories[di];
-                    if (cat != null && !(cat in byName)) byName[cat] = itemValue(d, along);
+                    if (cat != null && !has(byName, cat)) byName[cat] = itemValue(d, along);
                 });
             }
             categories.forEach(function (c, ci) {
-                var v = byName ? (c in byName ? byName[c] : null) : itemValue(s.data[ci], along);
+                var own = s.data[ci];
+                var v = !byName || itemCategory(own, along) === c
+                    ? itemValue(own, along)
+                    : (has(byName, c) ? byName[c] : null);
                 grid[ci].push(v);
                 if (v != null && !isNum(v)) columns[columns.length - 1].numeric = false;
             });
@@ -206,7 +222,7 @@
             var flat = [];
             flattenNamed(s.data, '', flat);
             flat.forEach(function (pair) {
-                if (!(pair[0] in byName)) { byName[pair[0]] = {}; names.push(pair[0]); }
+                if (!has(byName, pair[0])) { byName[pair[0]] = {}; names.push(pair[0]); }
                 byName[pair[0]][si] = pair[1];
             });
         });
@@ -246,7 +262,9 @@
      * be the chart.
      */
     function readableSeries(base) {
-        var all = toArray(base && base.series).filter(function (s) { return s && Array.isArray(s.data); });
+        var all = toArray(base && base.series).filter(function (s) {
+            return s && !s.iwacAnnotation && Array.isArray(s.data);
+        });
         if (!all.length) return [];
         for (var i = 0; i < all.length; i++) {
             if (NO_TABLE[all[i].type || 'line']) return [];
@@ -360,9 +378,11 @@
 
     function csvField(value) {
         var s = cellText(value);
-        // Formula injection: a cell starting with = + - @ is executed by
-        // spreadsheet software. A leading apostrophe makes it text.
-        if (/^[=+\-@]/.test(s) && !/^-?\d/.test(s)) s = '\'' + s;
+        // Formula injection: a cell starting with = + - @ (or a tab or a
+        // return, which spreadsheets skip before reading one) is executed.
+        // A leading apostrophe makes it text. Only a complete number is
+        // let through as it is: "-1+cmd|…" also starts with a digit.
+        if (/^[=+\-@\t\r]/.test(s) && !/^-?\d+([.,]\d+)?$/.test(s)) s = '\'' + s;
         return /[",\r\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
     }
 

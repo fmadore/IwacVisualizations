@@ -104,8 +104,10 @@
      *   category labels (C._truncate), for names whose ends both matter.
      * @param {boolean} [opts.clickable=false] Pointer cursor on the bars.
      * @param {Object} [opts.grid] Overrides merged into the grid.
-     * @param {boolean} [opts.labelEveryRow=false] Name every bar instead of
-     *   letting ECharts thin the labels; size the host with C.barRowsHeight.
+     * @param {boolean} [opts.labelEveryRow=true] Every bar is named, and the
+     *   option asks for the height that takes (`iwacMinHeight`, which
+     *   dashboard-core.js gives the host). Pass false only for a host that
+     *   cannot grow: ECharts then names as many bars as fit.
      */
     C.horizontalBar = function (entries, opts) {
         opts = opts || {};
@@ -135,8 +137,8 @@
         // `interval: 0` labels EVERY bar. ECharts' default ('auto') drops
         // labels it thinks would collide, so a panel too short for its rows
         // showed one name per two or three bars and left the rest unnamed.
-        // Pass it only with a host sized to the row count (C.barRowsHeight).
-        if (opts.labelEveryRow) axisLabel.interval = 0;
+        var everyRow = opts.labelEveryRow !== false;
+        if (everyRow) axisLabel.interval = 0;
         if (opts.maxLabelLength) {
             axisLabel.width = 220;
             axisLabel.formatter = function (v) { return C._truncate(v, opts.maxLabelLength); };
@@ -171,8 +173,8 @@
             // label + tooltip; only the bar LENGTH is log-scaled.
             xAxis: opts.log
                 ? { type: 'log', min: 1, minorSplitLine: { show: false },
-                    axisLabel: { formatter: function (v) { return fmt(v); } } }
-                : { type: 'value' },
+                    splitNumber: 5, axisLabel: { formatter: function (v) { return fmt(v); } } }
+                : { type: 'value', splitNumber: 5 },
             yAxis: {
                 type: 'category',
                 data: names,
@@ -197,6 +199,7 @@
             }]
         };
         if (opts.clickable) base.series[0].cursor = 'pointer';
+        if (everyRow) base.iwacMinHeight = C.barRowsHeight(list.length, 1);
 
         return R && R.withMedia
             ? R.withMedia(base, R.labelMedia({ smWidth: 110 }), R.barGridMedia(gridOpts.right))
@@ -223,8 +226,8 @@
      * glued a lower-cased column title to a formatted number.
      *
      * @param {Array<Object>} entries
-     *   Each: { name, total, articles?, publications?, references?,
-     *   year_min?, year_max?, country? }
+     *   Each: { name, total, articles?, publications?, audiovisual?,
+     *   documents?, references?, year_min?, year_max?, country? }
      */
     C.newspaper = function (entries) {
         var list = entries || [];
@@ -242,6 +245,8 @@
                 var bits = [];
                 if (entry.articles)     bits.push(t('articles_count', { count: entry.articles }));
                 if (entry.publications) bits.push(t('publications_count', { count: entry.publications }));
+                if (entry.audiovisual)  bits.push(t('audiovisual_count', { count: entry.audiovisual }));
+                if (entry.documents)    bits.push(t('documents_count', { count: entry.documents }));
                 if (entry.references)   bits.push(t('references_count', { count: entry.references }));
                 if (bits.length) lines.push(bits.join(' &middot; '));
                 if (entry.country) lines.push(esc(entry.country));

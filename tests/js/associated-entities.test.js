@@ -15,7 +15,7 @@ function loadModule() {
         console,
         window: {
             IWACVis: {
-                panels: { mountEntityGraph() {} },
+                panels: { mountEntityGraph() {}, decadeLabel: (d) => 'années ' + d },
             },
         },
     };
@@ -121,4 +121,5 @@ test('associated-entity time matrix keeps rank order and aggregates into periods
     const decades = mod.buildTimeMatrix(graph, temporal, 10);
     assert.deepEqual(Array.from(decades.periods, (period) => period.start), [1990, 2000]);
     assert.deepEqual(Array.from(decades.rows[0].values), [1, 3]);
+    assert.deepEqual(Array.from(decades.periods, (period) => period.label), ['années 1990', 'années 2000']);
 });

@@ -346,8 +346,11 @@
             }
         }
         rebuild();
-        if (!handle || !/^[\w.:-]+$/.test(handle)) return;
-        var next = container.querySelector('[data-iwac-control="' + handle + '"]');
+        if (!handle) return;
+        // A handle carries option keys ("country:Côte d'Ivoire"), so it is
+        // escaped for the quoted selector.
+        var next = container.querySelector('[data-iwac-control="'
+            + handle.replace(/["\\]/g, '\\$&') + '"]');
         if (!next || next === active || !doc.contains(next)) return;
         try {
             next.focus({ preventScroll: true });

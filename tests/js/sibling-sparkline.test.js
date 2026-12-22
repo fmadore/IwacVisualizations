@@ -19,6 +19,7 @@ const SOURCE = readFileSync(
     join(ROOT, 'asset', 'js', 'charts', 'shared', 'renderers', 'sibling-sparkline.js'),
     'utf8'
 );
+const PANELS = readFileSync(join(ROOT, 'asset', 'js', 'charts', 'shared', 'panels.js'), 'utf8');
 
 class Node {
     constructor(tag) {
@@ -40,10 +41,6 @@ function loadRenderer() {
         document: { createElementNS: (ns, tag) => new Node(tag) },
         window: {
             IWACVis: {
-                panels: {
-                    el: (tag, cls, text) => Object.assign(new Node(tag), { className: cls, textContent: text }),
-                    buildEmptyState: () => new Node('empty'),
-                },
                 dashboardLayout: {
                     registerRenderer: (name, fn) => { renderers[name] = fn; },
                     registerMetadata() {},
@@ -52,6 +49,11 @@ function loadRenderer() {
         },
     };
     vm.createContext(context);
+    vm.runInContext(PANELS, context, { filename: 'panels.js' });
+    Object.assign(context.window.IWACVis.panels, {
+        el: (tag, cls, text) => Object.assign(new Node(tag), { className: cls, textContent: text }),
+        buildEmptyState: () => new Node('empty'),
+    });
     vm.runInContext(SOURCE, context, { filename: 'sibling-sparkline.js' });
     return renderers.siblingSparkline;
 }
@@ -108,4 +110,13 @@ test('sparkline without a highlight labels both ends', () => {
     const { labels, svg } = render({ years: YEARS, values: VALUES });
     assert.deepEqual(labels.map((l) => l.text), ['1992', '2019']);
     assert.ok(!svg.children.some((n) => n.tag === 'circle'));
+});
+
+test('a year with nothing in it is a zero on the line', () => {
+    const { svg } = render({ years: [2000, 2001, 2004], values: [2, 4, 4] });
+    const line = svg.children.find((n) => n.attrs.class === 'iwac-vis-sparkline__line');
+    const points = line.attrs.d.slice(1).split(' L').map((pair) => pair.split(',').map(Number));
+    assert.equal(points.length, 5);
+    assert.equal(points[2][1], points[3][1]);
+    assert.ok(points[2][1] > points[0][1]);
 });

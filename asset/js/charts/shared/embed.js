@@ -216,14 +216,23 @@
         var all = blockEl.querySelectorAll('.iwac-vis-panel');
         var out = [];
         var used = {};
+        // This runs again each time a lazy panel lands: a slug handed out
+        // once stays with its panel, and is not offered to another.
+        for (var s = 0; s < all.length; s++) {
+            if (all[s]._iwacPanelSlug) used['$' + all[s]._iwacPanelSlug] = true;
+        }
         for (var i = 0; i < all.length; i++) {
             var p = all[i];
             if (p.parentElement && p.parentElement.closest('.iwac-vis-panel')) continue;
-            var slug = p.getAttribute('data-iwac-panel') || ('panel-' + out.length);
+            var key = p.getAttribute('data-iwac-panel') || ('panel-' + out.length);
             // Two panels claiming one key would make the permalink ambiguous;
             // suffix the later ones rather than silently shadowing.
-            if (used[slug]) slug = slug + '-' + used[slug];
-            used[slug] = (used[slug] || 0) + 1;
+            var slug = p._iwacPanelSlug || key;
+            if (!p._iwacPanelSlug) {
+                for (var n = 1; used['$' + slug]; n++) slug = key + '-' + n;
+                used['$' + slug] = true;
+                p._iwacPanelSlug = slug;
+            }
             p.setAttribute('data-iwac-panel', slug);
             // At any level: a panel promoted to <h2>/<h3> was listed untitled.
             var heading = ns.panels && ns.panels.panelTitle ? ns.panels.panelTitle(p) : null;

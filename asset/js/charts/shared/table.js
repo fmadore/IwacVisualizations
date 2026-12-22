@@ -142,11 +142,16 @@
         return div;
     }
 
+    /** A column's kind, the modifier its cells and its header share. */
+    function kindOf(col) {
+        return typeof col.render === 'function' ? 'custom' : (col.render || 'text');
+    }
+
     function renderCell(col, row, role) {
         var value = row[col.key];
         var td = P.el('td', 'iwac-vis-table__cell' +
             ' iwac-vis-table__cell--' +
-            (typeof col.render === 'function' ? 'custom' : (col.render || 'text')) +
+            kindOf(col) +
             ' iwac-vis-table__cell--card-' + role);
         td.setAttribute('role', 'cell');
         // A custom property, not `style.width`: an inline width would
@@ -275,7 +280,10 @@
         var headerRow = P.el('tr');
         headerRow.setAttribute('role', 'row');
         columns.forEach(function (col) {
-            var th = P.el('th', 'iwac-vis-table__header', col.label || '');
+            // The same modifier as the column's cells, so a header can be
+            // aligned with the figures under it.
+            var th = P.el('th', 'iwac-vis-table__header iwac-vis-table__header--'
+                + kindOf(col), col.label || '');
             th.setAttribute('role', 'columnheader');
             th.setAttribute('scope', 'col');
             if (col.width) th.style.setProperty('--iwac-vis-col-w', col.width);

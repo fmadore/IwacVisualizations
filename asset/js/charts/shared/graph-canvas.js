@@ -400,7 +400,9 @@
                     var sx = spots[s][0], sy = spots[s][1], align = spots[s][2];
                     var x0 = align === 'left' ? sx : align === 'right' ? sx - width : sx - width / 2;
                     var box = [x0 - 2, sy - half, x0 + width + 2, sy + half];
-                    if (box[2] < 0 || box[0] > o.w || box[3] < 0 || box[1] > o.h) continue;
+                    // Whole or not at all: a name cut by the canvas edge is
+                    // not readable, and one of the other sides usually fits.
+                    if (box[0] < 0 || box[2] > o.w || box[1] < 0 || box[3] > o.h) continue;
                     if (!forced && overlaps(box, boxes)) continue;
                     // The on-node spot sits on its own disc by design, and a
                     // hub's disc is ringed by its neighbours: there it only
@@ -410,8 +412,11 @@
                 }
                 if (!placed) {
                     if (!forced) continue;
-                    placed = { x: spots[0][0], y: cy, align: 'left',
-                        box: [spots[0][0] - 2, cy - half, spots[0][0] + width + 2, cy + half] };
+                    // Beside the node, moved in from the edge if it is on screen.
+                    var lx = spots[0][0];
+                    if (cx >= 0 && cx <= o.w) lx = Math.max(2, Math.min(lx, o.w - width - 2));
+                    placed = { x: lx, y: cy, align: 'left',
+                        box: [lx - 2, cy - half, lx + width + 2, cy + half] };
                 }
                 boxes.push(placed.box);
 

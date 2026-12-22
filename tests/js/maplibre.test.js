@@ -398,6 +398,114 @@ test('a named map host gets a role, so its aria-label is not a prohibited attrib
     assert.deepEqual({ ...named.attrs }, { 'aria-label': 'Own name', role: 'region' });
 });
 
+/** A map that records its layers and fires what the test tells it to. */
+class FakeMap {
+    constructor() { this.handlers = {}; this.sources = {}; this.layers = {}; this.controls = []; this.ready = true; }
+    on(type, layer, fn) { (this.handlers[type] ||= []).push(fn || layer); return this; }
+    once(type, fn) { const once = (e) => { this.off(type, once); fn(e); }; return this.on(type, once); }
+    off(type, fn) { this.handlers[type] = (this.handlers[type] || []).filter((f) => f !== fn); return this; }
+    fire(type, e) { (this.handlers[type] || []).slice().forEach((fn) => fn(e || {})); }
+    addControl(c) { this.controls.push(c); if (c.onAdd) c.onAdd(this); }
+    isStyleLoaded() { return this.ready; }
+    getSource(id) { return this.sources[id]; }
+    addSource(id, spec) { this.sources[id] = spec; }
+    getLayer(id) { return this.layers[id]; }
+    addLayer(spec) { this.layers[spec.id] = spec; }
+    setLayoutProperty(id, name, value) { this.layers[id].layout = { ...this.layers[id].layout, [name]: value }; }
+    getCanvas() { return { style: {} }; }
+}
+
+test('a map says it is on its way until it has something drawn', () => {
+    const node = () => ({ style: {}, classList: { add() {} }, parentNode: null });
+    const host = {
+        children: [], getAttribute: () => 'x', setAttribute() {},
+        appendChild(c) { c.parentNode = this; this.children.push(c); },
+        removeChild(c) { this.children.splice(this.children.indexOf(c), 1); c.parentNode = null; },
+    };
+    let map;
+    const said = [];
+    const context = {
+        console: { warn() {} }, setTimeout: () => 0, clearTimeout() {},
+        document: { createElement: () => ({ getContext: () => null }) },
+        maplibregl: { Map: class extends FakeMap { constructor() { super(); map = this; } }, NavigationControl: class {} },
+        window: { IWACVis: { t: (k) => k, getBasemapStyle: () => '', getChartTokens: () => ({}),
+            panels: { buildLoadingState: (key) => { said.push(key); return node(); } } } },
+    };
+    vm.createContext(context);
+    vm.runInContext(MAPLIBRE_SOURCE, context, { filename: 'maplibre.js' });
+    const P = context.window.IWACVis.panels;
+
+    P.createIwacMap(host, {});
+    assert.equal(host.children.length, 1);
+    map.fire('load');
+    assert.equal(host.children.length, 0, 'a basemap is there at load');
+
+    P.buildGraphStyle = () => ({});
+    P.createIwacMap(host, { styleMode: 'graph' });
+    map.fire('load');
+    map.fire('idle');
+    assert.equal(host.children.length, 1, 'a graph canvas is still empty then');
+    map.fire('sourcedata', { isSourceLoaded: false });
+    map.fire('sourcedata', { isSourceLoaded: true });
+    map.fire('idle');
+    assert.equal(host.children.length, 0);
+    assert.deepEqual(said, ['Loading map', 'Drawing the network']);
+});
+
+test('country shapes that do not load leave the bubbles up and say so', async () => {
+    const el = (cls) => ({ className: cls || '', style: {}, children: [], attrs: {},
+        classList: { add() {}, toggle() {} },
+        setAttribute(k, v) { this.attrs[k] = v; }, addEventListener() {},
+        appendChild(c) { this.children.push(c); return c; },
+        set innerHTML(v) { this.children = []; } });
+    let online = false;
+    const popups = [];
+    const P = {
+        t: (k) => k, el: (tag, cls) => el(cls), setIcon: (n) => n, formatNumber: String,
+        buildErrorState: () => el('error'), attachFeatureStateHover() {},
+        createIwacPopup: () => ({ setLngLat() { return this; }, setDOMContent() { return this; }, addTo() {} }),
+        buildMapPopup: (content) => { popups.push(content.subtitleLines[0]); },
+        fetchJSON: () => (online ? Promise.resolve({ features: [] }) : Promise.reject(new Error('offline'))),
+    };
+    const context = {
+        console: { error() {}, warn() {} }, document: { createElement: () => el() },
+        window: { IWACVis: { panels: P, heatmapRamp: () => ['#fff', '#00f'], getChartTokens: () => ({ border: '#ccc' }) } },
+    };
+    vm.runInNewContext(readFileSync(join(ROOT, 'asset/js/charts/shared/choropleth.js'), 'utf8'), context);
+    const map = new FakeMap();
+    map.addLayer({ id: 'bubbles', layout: {} });
+    const modes = [];
+    const toggle = P.attachChoroplethToggle(map, {
+        countryCounts: { Togo: 3 }, bubbleLayers: ['bubbles'], onModeChange: (m) => modes.push(m),
+    });
+    const settle = () => new Promise((resolve) => setTimeout(resolve, 5));
+    const legend = map.controls.map((c) => c._container).find((c) => /legend/.test(c.className));
+
+    toggle.setMode('choropleth');
+    await settle();
+    assert.equal(map.layers.bubbles.layout.visibility, 'visible', 'the bubbles are not hidden for a fill that is not there');
+    assert.equal(toggle.getMode(), 'bubbles');
+    assert.deepEqual(modes, ['bubbles']);
+    assert.equal(legend.children[0].className, 'error');
+
+    online = true;
+    toggle.setMode('choropleth');
+    await settle();
+    assert.equal(toggle.getMode(), 'choropleth', 'the next press tries again');
+    assert.equal(map.layers.bubbles.layout.visibility, 'none');
+
+    // The figures' unit follows them: a difference between two shares is not
+    // itself a share.
+    map.setPaintProperty = () => {};
+    const click = () => map.fire('click', { features: [{ properties: { name: 'Togo' } }] });
+    click();
+    toggle.updateCounts({ Togo: -2 }, { labelKey: 'points' });
+    click();
+    toggle.updateCounts({ Togo: 5 });
+    click();
+    assert.deepEqual(popups, ['3 mentions', '-2 points', '5 points']);
+});
+
 test('every map call site names its map with a translated title', () => {
     // A map with no `title` leaves its host without an accessible name: a
     // screen reader reaches an interactive canvas it can only call

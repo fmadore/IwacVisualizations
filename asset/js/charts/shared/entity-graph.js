@@ -195,8 +195,8 @@
                     rows.push(P.el('div', null, coocText(d.cooc)));
                 }
                 if (showScore && d.score != null) {
-                    rows.push(P.el('div', null, t('Distinctiveness score') + ': '
-                        + fmt(Math.round(d.score * 10) / 10)));
+                    rows.push(P.el('div', null, P.labelled(t('Distinctiveness score'),
+                        fmt(Math.round(d.score * 10) / 10))));
                 }
                 rows.push(P.el('div', 'iwac-vis-graph-tooltip__hint',
                     node.isCenter ? t('Drag to move it') : t('Click to see its connections')));

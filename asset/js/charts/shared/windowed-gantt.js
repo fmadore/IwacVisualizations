@@ -62,6 +62,8 @@
      *   (rows, expanded); default `C.gantt` with the window
      * @param {function(): number} [cfg.extraHeight]  px added under the rows
      *   (a legend the option draws below the axis)
+     * @param {string} [cfg.emptyKey]  message when there are no rows
+     *   (default 'No data available')
      * @param {function(Array): void} [cfg.onRender]  runs before each draw with
      *   the rows (a key built from them)
      * @returns {{chart: (echarts.ECharts|null), redraw: function(): void,
@@ -94,8 +96,9 @@
             var rows = cfg.rows();
             if (cfg.onRender) cfg.onRender(rows);
             if (rows.length === 0) {
-                instance.clear();
                 host.style.height = '';
+                instance.resize();
+                instance.setOption(P.emptyChartOption(cfg.emptyKey), true);
                 return;
             }
             var visible = disclosure.isExpanded()
