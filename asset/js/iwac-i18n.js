@@ -138,6 +138,11 @@
             'lang_Haoussa':   'Hausa',
             'lang_Portugais': 'Portuguese',
             'lang_N\u00e9erlandais': 'Dutch',
+            'lang_Ewé':       'Ewe',
+            'lang_Kabyè':     'Kabiye',
+            'lang_Mooré':     'Mooré',
+            'lang_Dendi':     'Dendi',
+            'lang_Dioula':    'Dyula',
 
             // Plural-ish
             'items_count': '{count} items',
@@ -155,6 +160,12 @@
             'publications_count': '{count} publications',
             'publications_count_one': '{count} publication',
             'publications_count_other': '{count} publications',
+            'audiovisual_count': '{count} recordings',
+            'audiovisual_count_one': '{count} recording',
+            'audiovisual_count_other': '{count} recordings',
+            'documents_count': '{count} documents',
+            'documents_count_one': '{count} document',
+            'documents_count_other': '{count} documents',
             'mentions_count': '{count} mentions',
             'mentions_count_one': '{count} mention',
             'mentions_count_other': '{count} mentions',
@@ -338,6 +349,8 @@
 
             'Count': 'Nombre',
             'Year': 'Ann\u00e9e',
+            'First year': 'Premi\u00e8re ann\u00e9e',
+            'Last year': 'Derni\u00e8re ann\u00e9e',
             'Total': 'Total',
             'Logarithmic scale': 'Échelle logarithmique (rapports égaux)',
 
@@ -349,6 +362,8 @@
             'Words': 'Mots',
             'Newspapers': 'Journaux',
             'Unknown': 'Inconnu',
+            // The timelines' series for items that name no country.
+            'No country recorded': 'Sans pays enregistr\u00e9',
             'Pages': 'Pages',
             'Language': 'Langue',
             'Date': 'Date',
@@ -427,6 +442,11 @@
             'lang_Haoussa':   'Haoussa',
             'lang_Portugais': 'Portugais',
             'lang_N\u00e9erlandais': 'N\u00e9erlandais',
+            'lang_Ewé':       'Ewé',
+            'lang_Kabyè':     'Kabyè',
+            'lang_Mooré':     'Mooré',
+            'lang_Dendi':     'Dendi',
+            'lang_Dioula':    'Dioula',
 
             'items_count': '{count} documents',
             'items_count_one': '{count} document',
@@ -442,6 +462,12 @@
             'publications_count': '{count} publications',
             'publications_count_one': '{count} publication',
             'publications_count_other': '{count} publications',
+            'audiovisual_count': '{count} enregistrements',
+            'audiovisual_count_one': '{count} enregistrement',
+            'audiovisual_count_other': '{count} enregistrements',
+            'documents_count': '{count} documents',
+            'documents_count_one': '{count} document',
+            'documents_count_other': '{count} documents',
             'mentions_count': '{count} mentions',
             'mentions_count_one': '{count} mention',
             'mentions_count_other': '{count} mentions',
@@ -477,6 +503,7 @@
             'tagged': 'indexé',
             'Map library unavailable':'Biblioth\u00e8que de cartographie indisponible',
             'Loading map': 'Chargement de la carte',
+            'Drawing the network': 'Trac\u00e9 du r\u00e9seau en cours',
 
             // Item type badges (user's preferred French labels)
             'item_type_article':     'Article de presse',

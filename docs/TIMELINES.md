@@ -189,7 +189,7 @@ private or deleted item drops out. The link may also omit `/s/`
 (`…/westafrica/item/8397`) or name the item by its identifier
 (`…/item/iwac-article-0000123`), the URL shapes IWAC-SEO#8 introduces:
 `Sources::identifiers()` collects the latter, and they are resolved on
-`dcterms:identifier` in one more search; an identifier no readable item
+`dcterms:identifier` in one more query (`View\Helper\BatchReads`); an identifier no readable item
 carries drops out. Cards are ordered by the item's own
 `dcterms:date`, a dateless one last. Titles carry the record's language through
 IWAC-theme's `ResourceLanguage` helper when the site runs that theme.

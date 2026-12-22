@@ -125,7 +125,9 @@
         }
         if (!title) title = t('Chart');
 
-        var series = toArray(option && option.series);
+        var series = toArray(option && option.series).filter(function (s) {
+            return !(s && s.iwacAnnotation);
+        });
         var points = 0;
         var countable = series.length > 0;
         for (var i = 0; i < series.length; i++) {
@@ -137,6 +139,10 @@
         var text;
         if (!countable || !isFinite(points) || points <= 0) {
             text = t('chart_aria_plain', { title: title });
+            // `P.emptyChartOption` draws its message on the canvas, where no
+            // screen reader can find it.
+            var note = titles[0] ? String(titles[0].text || '').trim() : '';
+            if (!series.length && note && note !== title) text += ' ' + note + '.';
         } else if (series.length === 1) {
             // `count`, not a free placeholder: t() picks the plural form
             // only from `count`, and "1 values" is what `points` produced.
@@ -368,6 +374,54 @@
         });
     };
 
+    /**
+     * Read `grid.containLabel: true` as ECharts 6's own label bounds.
+     *
+     * The builders say `containLabel`, which ECharts 6 keeps as a legacy path
+     * that under-measures: long names were drawn from 8px LEFT of the canvas
+     * ("Roch Marc Christian Kaboré" lost its first letter), and an axis name
+     * stays where it is put, across the tick labels. The replacement measures
+     * the labels it draws and moves the name clear of them. Here, once, for
+     * the base option and every media rule, since one rule left on the old
+     * path would put the whole chart back on it.
+     */
+    function useLabelBounds(option) {
+        [option.baseOption || option].concat(toArray(option.media).map(function (rule) {
+            return (rule && rule.option) || {};
+        })).forEach(function (part) {
+            toArray(part.grid).forEach(function (grid) {
+                if (!grid || grid.containLabel !== true) return;
+                grid.containLabel = false;
+                grid.outerBoundsMode = 'same';
+                grid.outerBoundsContain = 'axisLabel';
+            });
+        });
+    }
+
+    /**
+     * Give the host the height its option asks for. A chart with one row per
+     * item (C.horizontalBar) knows how tall it has to be to name every row;
+     * its host was 320px whatever it held, so ECharts dropped every second
+     * name. `iwacMinHeight` is that height in px, or a function of the host's
+     * width. Only ever a floor, only on a full paint, and never over a
+     * min-height the block has set on the host itself.
+     */
+    function giveHeight(instance, el, base, arg) {
+        var full = arg === true || !!(arg && typeof arg === 'object' && (arg.notMerge || arg.replaceMerge));
+        if (!el || !el.style || !(full || base.iwacMinHeight)) return;
+        if (el.style.minHeight && el.style.minHeight !== el._iwacMinHeight) return;
+        var asked = typeof base.iwacMinHeight === 'function'
+            ? base.iwacMinHeight(instance.getWidth()) : base.iwacMinHeight;
+        var next = '';
+        if (asked > 0) {
+            el.style.minHeight = '';
+            if (el.clientHeight < asked) next = Math.ceil(asked) + 'px';
+        }
+        el.style.minHeight = next;
+        el._iwacMinHeight = next;
+        if (el.clientHeight && el.clientHeight !== instance.getHeight()) instance.resize();
+    }
+
     function trackOptionChanges(instance, el) {
         if (!instance || instance._iwacAriaPatched) return;
         instance._iwacAriaPatched = true;
@@ -394,6 +448,9 @@
                     + ' set beside baseOption is ignored by ECharts; set it on option.baseOption');
             }
             if (option && typeof option === 'object') {
+                try { giveHeight(instance, el, option.baseOption || option, arg); }
+                catch (e) { /* the chart draws in the box it has */ }
+                useLabelBounds(option);
                 try { ns.reserveAxisNameRoom(option); }
                 catch (e) { /* layout nudge only — never let it break a render */ }
                 try {
@@ -813,8 +870,9 @@
     ns.repaint = function (instance, option, opts) {
         if (!instance || (instance.isDisposed && instance.isDisposed())) return false;
         opts = opts || {};
-        var wrapped = !!(option && option.baseOption);
-        var base = wrapped ? option.baseOption : option;
+        // With rules to apply, wrapped or beside the option's own keys.
+        var wrapped = !!(option && (option.baseOption || option.media));
+        var base = (option && option.baseOption) || option;
         var shape = base && typeof base === 'object' ? optionShape(base) : '';
         var stable = !!(shape && instance._iwacShape === shape);
         instance._iwacShape = shape;

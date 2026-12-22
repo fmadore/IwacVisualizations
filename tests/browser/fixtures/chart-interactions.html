@@ -9,6 +9,7 @@
         // whose interactions issue #50 found broken: Press Bylines and
         // Distinctive Vocabulary (custom tooltips), Semantic Landscape (the
         // panel toolbar) and Scary Terms (Table/CSV across its views).
+        // Term Trends joined them for its chips.
         // Each row is what its BlockRegistry shell renders and loads.
         const fixtureParams = new URLSearchParams(location.search);
         const fixtureLang = /^fr/i.test(fixtureParams.get('lang') || '') ? 'fr' : 'en';
@@ -18,6 +19,7 @@
             'distinctive-vocabulary': { cls: 'iwac-vis-keyness', css: 'distinctive-vocabulary', ui: true },
             'semantic-landscape':     { cls: 'iwac-vis-semantic-landscape', ui: true },
             'scary-terms':            { cls: 'iwac-vis-scary', css: 'scary-terms', ui: true, map: true },
+            'term-trends':            { cls: 'iwac-vis-ngram', css: 'term-trends' },
         };
         const fixtureBlock = FIXTURE_BLOCKS[fixtureParams.get('block')] ? fixtureParams.get('block') : 'press-bylines';
         const fixtureCfg = FIXTURE_BLOCKS[fixtureBlock];
@@ -44,6 +46,7 @@
                 'press-bylines.json', 'keyness.json', 'semantic-landscape.json',
                 'scary-terms-metadata.json', 'scary-terms-temporal.json', 'scary-terms-countries.json',
                 'scary-terms-global.json', 'scary-terms-places.json',
+                'term-trends-index.json', 'term-trends/m.json',
             ]);
             window.fetch = function (url, init) {
                 const u = String(url);

@@ -49,7 +49,10 @@ import pandas as pd
 
 from iwac_utils import (
     add_standard_args,
+    build_entity_index,
+    linked_cells,
     parse_standard_args,
+    resolve_linked_pairs,
     generate_timestamp,
     canonical_country,
     canonicalize_country_field,
@@ -106,9 +109,58 @@ def _pick_newspaper(value: Any) -> Optional[str]:
     return s
 
 
+def tag_names(
+    dataframes: Dict[str, pd.DataFrame],
+    field: str,
+    index_df: Optional[pd.DataFrame],
+) -> Dict[str, List[List[str]]]:
+    """The keywords of every row, per subset, homonyms kept apart.
+
+    A keyword is the tag's label, which is what the explorer lists. Where two
+    authority records share one label ("Mamadou Traoré" names two people),
+    the ids tell them apart: the record with the most items keeps the plain
+    label and each other one is listed as ``label (#o:id)``. A tag whose id
+    is not in the index keeps its label: those are unclassed duplicates of
+    the record it names. An item counts once per keyword.
+    """
+    lookup: Dict[str, Dict[str, Any]] = {}
+    by_id: Dict[int, Dict[str, Any]] = {}
+    if index_df is not None:
+        lookup, by_id, _ = build_entity_index(index_df)
+
+    resolved = {
+        subset: [resolve_linked_pairs(labels, ids, lookup, by_id)
+                 for labels, ids in linked_cells(df, field)]
+        for subset, df in dataframes.items()
+        if df is not None and not df.empty and field in df.columns
+    }
+    uses: Dict[str, Counter] = defaultdict(Counter)      # label -> o:id -> items
+    for rows in resolved.values():
+        for pairs in rows:
+            for label, info in pairs:
+                if info is not None:
+                    uses[label][info["o_id"]] += 1
+    renamed = {
+        (label, o_id): f"{label} (#{o_id})"
+        for label, counts in uses.items() if len(counts) > 1
+        for o_id in sorted(counts, key=lambda o: (-counts[o], o))[1:]
+    }
+    return {
+        subset: [
+            list(dict.fromkeys(
+                renamed.get((label, info["o_id"]), label) if info is not None else label
+                for label, info in pairs
+            ))
+            for pairs in rows
+        ]
+        for subset, rows in resolved.items()
+    }
+
+
 def process_keywords(
     dataframes: Dict[str, pd.DataFrame],
     field: str,
+    index_df: Optional[pd.DataFrame] = None,
 ) -> Dict[str, Any]:
     """Aggregate ``field`` (``subject`` or ``spatial``) across every
     content subset and emit the iwac-dashboard-shaped payload."""
@@ -136,15 +188,13 @@ def process_keywords(
     newspapers_set: Set[str] = set()
     years_set: Set[int] = set()
 
-    for subset_name, df in dataframes.items():
-        if df is None or df.empty or field not in df.columns:
-            continue
+    for subset_name, rows in tag_names(dataframes, field, index_df).items():
+        df = dataframes[subset_name]
         has_date = "pub_date" in df.columns
         has_country = "country" in df.columns
         has_newspaper = "newspaper" in df.columns
 
-        for idx in range(len(df)):
-            keywords = parse_pipe_separated(df[field].iat[idx])
+        for idx, keywords in enumerate(rows):
             if not keywords:
                 continue
 
@@ -371,8 +421,9 @@ def main() -> None:
     if not dataframes:
         raise RuntimeError("No content subsets loaded — aborting")
 
-    subjects_payload = process_keywords(dataframes, "subject")
-    spatial_payload = process_keywords(dataframes, "spatial")
+    index_df = load_dataset_safe("index", repo_id=args.repo, token=token)
+    subjects_payload = process_keywords(dataframes, "subject", index_df)
+    spatial_payload = process_keywords(dataframes, "spatial", index_df)
     metadata = build_metadata(dataframes, subjects_payload, spatial_payload)
 
     output_dir = Path(args.output_dir)

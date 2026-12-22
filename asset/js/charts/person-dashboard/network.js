@@ -136,7 +136,7 @@
                 start: start,
                 end: end,
                 label: size === 10
-                    ? String(start) + 's'
+                    ? P.decadeLabel(start)
                     : String(start) + '\u2013' + String(end).slice(-2),
                 fullLabel: String(start) + '\u2013' + String(end)
             });

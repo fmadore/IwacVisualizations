@@ -59,6 +59,7 @@ const SEARCH_DIRS = [
  */
 const COMPOSED_PREFIXES = [
     ['iwac-vis-table__cell--', 'shared/table.js — `--' + '${render}` and `--card-${role}`'],
+    ['iwac-vis-table__header--', 'shared/table.js — `--${kindOf(col)}`'],
     ['iwac-vis-sent-axis__verdict--', 'visualizations/article.phtml — `--<?= $v[0] ?>` (agree / close / differ)'],
     ['iwac-vis-otd-clippings__plate--r', 'on-this-day/clippings.js — `--r${ratio}`'],
     ['iwac-vis-albani__strip-cell--', 'albani-sermons/vocabulary.js — `--${stripBin(rate)}`'],

@@ -420,6 +420,8 @@
         var STROKE = SOURCE + '-stroke';
 
         var mode = 'bubbles';
+        // The last switch to countries could not load their shapes.
+        var failed = false;
         var pendingFetch = null;
 
         /** This map's count for a feature, read live rather than from its
@@ -573,7 +575,7 @@
                     var hc = countFor(hp);
                     // The count is part of the key: the filter can change it
                     // under a pointer that has not moved to another country.
-                    var key = (f.id != null ? f.id : hp.name) + '|' + hc;
+                    var key = (f.id != null ? f.id : hp.name) + '|' + hc + '|' + labelKey;
                     hoverPopup.setLngLat(e.lngLat);
                     if (key === hoverKey && hoverPopup.isOpen()) return;
                     hoverKey = key;
@@ -599,6 +601,16 @@
                 // to bubbles; showing the fill then would leave the map in
                 // the mode the control no longer names.
                 if (mode !== 'choropleth') return;
+                // The shapes did not arrive (ensureLayers has logged why).
+                // Hiding the bubbles now would leave an empty map under a
+                // legend for a fill nobody can see: stay on the bubbles, and
+                // say so. The next press on the control tries again.
+                if (!map.getLayer(FILL)) {
+                    mode = 'bubbles';
+                    failed = true;
+                    showBubbles();
+                    return;
+                }
                 if (map.getLayer(FILL))   map.setLayoutProperty(FILL,   'visibility', 'visible');
                 if (map.getLayer(STROKE)) map.setLayoutProperty(STROKE, 'visibility', 'visible');
                 bubbleLayers.forEach(function (id) {
@@ -621,7 +633,10 @@
          */
         function refreshLegend(scale) {
             if (!legendControl) return;
-            if (mode !== 'choropleth') { legendControl.show(null); return; }
+            if (mode !== 'choropleth') {
+                legendControl.show(failed ? P.buildErrorState() : null);
+                return;
+            }
             legendControl.show(P.buildChoroplethLegend({
                 title: opts.legendTitle || P.t(labelKey),
                 stops: (scale || P.choroplethScale(currentPaint, countryCounts)).stops
@@ -632,6 +647,7 @@
             if (next !== 'bubbles' && next !== 'choropleth') return;
             if (next === mode) return;
             mode = next;
+            failed = false;
             (mode === 'choropleth' ? showChoropleth() : Promise.resolve(showBubbles()))
                 .then(function () {
                     if (control && typeof control.refresh === 'function') {
@@ -664,7 +680,10 @@
         // choropleth mode.
         map.on('style.load', function () {
             if (mode === 'choropleth') {
-                showChoropleth();
+                showChoropleth().then(function () {
+                    if (control && control.refresh) control.refresh(mode);
+                    refreshLegend();
+                });
                 // The ramp is theme-resolved: repaint the legend in the
                 // new theme's colours along with the fill.
                 refreshLegend();
@@ -683,14 +702,19 @@
              * compare-newspapers' Bubbles | A | B | A−B selector
              * cycles paint config on every click).
              *
+             * `labelKey` goes with them when the new figures count
+             * something else: the popup prints it after each figure, and
+             * the legend is titled with it unless `legendTitle` is set.
+             *
              * @param {Object<string, number>} newCounts
-             * @param {{paint?: Object}} [opts]
+             * @param {{paint?: Object, labelKey?: string}} [opts]
              */
             updateCounts: function (newCounts, updateOpts) {
                 countryCounts = newCounts || {};
                 if (updateOpts && Object.prototype.hasOwnProperty.call(updateOpts, 'paint')) {
                     currentPaint = updateOpts.paint;
                 }
+                if (updateOpts && updateOpts.labelKey) labelKey = updateOpts.labelKey;
                 // One scale for the fill and the legend: resolving it reads
                 // the heatmap ramp's tokens, and a slider calls this per tick.
                 var scale = null;

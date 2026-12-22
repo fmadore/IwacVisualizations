@@ -640,3 +640,35 @@ test('the keyword panel names every bar, at a phone width too', async ({ page })
         expect(seen.height).toBeGreaterThanOrEqual(22 * seen.rows);
     }
 });
+
+/** How `sentiment.ai_note` opens. */
+const NOTE_START = 'Each AI model assessed the articles independently';
+
+test('the AI caveat is stated once on the page, and with the panel when it is embedded alone', async ({ page }) => {
+    await ready(page, '?bundle=v4');
+    const block = page.locator('.iwac-vis-sentiment-atlas');
+    await expect(block.locator('.iwac-vis-panel .iwac-vis-panel-desc', { hasText: NOTE_START })).toHaveCount(0);
+    await expect(block.getByText(NOTE_START)).toHaveCount(1);
+
+    // The single-panel route's body class is what the block reads at boot.
+    await page.addInitScript(() => {
+        document.addEventListener('readystatechange', () => {
+            document.body.classList.add('iwac-embed-single');
+            document.body.setAttribute('data-embed-panel', 'model-dissent');
+        }, { once: true });
+    });
+    await ready(page, '?bundle=v4');
+    await expect(block.locator('[data-iwac-panel="model-dissent"] .iwac-vis-panel-desc')).toContainText(NOTE_START);
+});
+
+test('a dimension with no article rated by every model says so in place of a blank chart', async ({ page }) => {
+    await page.route('**/sentiment-atlas-v4.json', (route) => {
+        const data = JSON.parse(JSON.stringify(V4));
+        data.consensus.polarity.n = 0;
+        return route.fulfill({ contentType: 'application/json', body: JSON.stringify(data) });
+    });
+    await ready(page, '?bundle=v4');
+    const panel = page.locator('[data-iwac-panel="model-dissent"]');
+    await expect(panel.locator('.iwac-vis-empty')).toBeVisible();
+    await expect(panel.locator('.iwac-vis-chart')).toBeHidden();
+});

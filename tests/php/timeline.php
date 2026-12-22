@@ -6,6 +6,7 @@ require_once __DIR__ . '/../../src/Timeline/Sources.php';
 require_once __DIR__ . '/../lib/fake-items.php';
 
 use IwacVisualizations\Tests\FakeApi;
+use IwacVisualizations\Tests\FakeBatch;
 use IwacVisualizations\Tests\FakeItem;
 use IwacVisualizations\Tests\FakeValue;
 use IwacVisualizations\Timeline\Catalog;
@@ -16,6 +17,10 @@ check(Catalog::validDate(['value' => '2000-02-29', 'precision' => 'day']), 'leap
 check(!Catalog::validDate(['value' => '1900-02-29', 'precision' => 'day']), 'invalid leap date accepted');
 check(!Catalog::validDate(['value' => '1970-02', 'precision' => 'year']), 'precision mismatch accepted');
 check(Catalog::dateLabel(['value' => '1996-04', 'precision' => 'month'], 'fr') === 'avril 1996', 'French partial date changed');
+check(Catalog::dateLabel(['value' => '1994-11-01', 'precision' => 'day'], 'fr') === '1er novembre 1994'
+    && Catalog::dateLabel(['value' => '1994-11-11', 'precision' => 'day'], 'fr') === '11 novembre 1994'
+    && Catalog::dateLabel(['value' => '1994-11-01', 'precision' => 'day'], 'en') === 'November 1, 1994',
+    'French writes the first of the month as an ordinal, and only the first');
 check(Catalog::safeUrl('javascript:alert(1)') === '', 'unsafe media URL accepted');
 check(Catalog::safeUrl('https://user:pass@example.com/a.jpg') === '', 'URL credentials accepted');
 // The axis card's thumbnail, and the introduction's collage (issue #30).
@@ -117,30 +122,31 @@ check(Sources::identifiers($matrix) === ['iwac-article-0000123' => ['s-ident'], 
     'iwac-article-9999999' => ['s-unknown'], 'iwac-article-8888888' => ['bare-unknown']],
     'identifier links must be read with and without /s/: ' . json_encode(Sources::identifiers($matrix)));
 $identified = static fn (string $identifier) => ['dcterms:identifier' => [new FakeValue($identifier)]];
-$matrixApi = new FakeApi([
+$matrixItems = [
     new FakeItem(6738, 'Départ des Pélerins', ['dcterms:date' => [new FakeValue('1962-04')]]),
     new FakeItem(8377, 'Ces Burkinabè oubliés', ['dcterms:date' => [new FakeValue('2001-02-20')]]),
     new FakeItem(123, 'Identified', ['dcterms:date' => [new FakeValue('1980')]] + $identified('iwac-article-0000123')),
     new FakeItem(456, 'Upper-cased link', ['dcterms:date' => [new FakeValue('1990')]] + $identified('iwac-article-0000456')),
-]);
-$matrixCards = Sources::cards($matrix, $matrixApi, 'en');
+];
+$matrixApi = new FakeApi($matrixItems);
+$matrixBatch = new FakeBatch($matrixItems);
+$matrixCards = Sources::cards($matrix, $matrixApi, 'en', null, $matrixBatch);
 check(array_column($matrixCards, 'id') === [6738, 123, 456, 8377],
     'every resolvable form must make a card, and an unknown identifier must drop out: ' . json_encode(array_column($matrixCards, 'id')));
 check($matrixCards[1]['events'] === ['s-ident', 'again'],
     'an item cited by identifier and by number must be one card carrying both events');
-check(count($matrixApi->queries) === 2 && array_column($matrixApi->queries[0][1]['property'], 'text')
-        === ['iwac-article-0000123', 'IWAC-ARTICLE-0000456', 'iwac-article-9999999', 'iwac-article-8888888']
-    && array_column($matrixApi->queries[0][1]['property'], 'property') === array_fill(0, 4, 'dcterms:identifier')
-    && array_slice(array_column($matrixApi->queries[0][1]['property'], 'joiner'), 1) === ['or', 'or', 'or'],
-    'the identifiers must be resolved in one dcterms:identifier search: ' . json_encode($matrixApi->queries));
-check($matrixApi->queries[1] === ['items', ['id' => [6738, 8377]]],
-    'an item the identifier search returned must not be read again: ' . json_encode($matrixApi->queries[1]));
-$identOnly = new FakeApi([new FakeItem(123, 'Identified', $identified('iwac-article-0000123'))]);
-check(array_column(Sources::cards(['events' => [$matrix['events'][2]]], $identOnly, 'en'), 'id') === [123]
-    && count($identOnly->queries) === 1, 'captions citing only identifiers need the identifier search alone');
+check($matrixBatch->calls === [
+    ['itemIdsByIdentifier', ['iwac-article-0000123', 'IWAC-ARTICLE-0000456', 'iwac-article-9999999', 'iwac-article-8888888']],
+    ['itemValues', [6738, 8377, 123, 456]],
+], 'the identifiers must be resolved, and the values of the readable items loaded, in one call each: ' . json_encode($matrixBatch->calls));
+check($matrixApi->queries === [['items', ['id' => [6738, 8377, 123, 456]]]],
+    'every cited item must be read in one API search by id: ' . json_encode($matrixApi->queries));
+check(array_column(Sources::cards($matrix, new FakeApi($matrixItems), 'en'), 'id') === [6738, 123, 8377],
+    'without the batch reads the numeric links must still make their cards');
 // A reference a caption cites by identifier is listed with the sources only.
-$identRefApi = new FakeApi([new FakeItem(123, 'Identified', $identified('iwac-article-0000123')), new FakeItem(77, 'Other')]);
-$identRefs = Sources::lists(['events' => [$matrix['events'][2]], 'references' => [123, 77]], $identRefApi, 'en');
+$identRefItems = [new FakeItem(123, 'Identified', $identified('iwac-article-0000123')), new FakeItem(77, 'Other')];
+$identRefs = Sources::lists(['events' => [$matrix['events'][2]], 'references' => [123, 77]],
+    new FakeApi($identRefItems), 'en', null, new FakeBatch($identRefItems));
 check(array_column($identRefs['sources'], 'id') === [123] && array_column($identRefs['references'], 'id') === [77],
     'a reference cited by identifier must not be listed twice: ' . json_encode($identRefs));
 // Scientific references: authored item ids, minus any a caption already cites.

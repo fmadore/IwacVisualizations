@@ -18,8 +18,13 @@
 
     function buildTopSubjects(dataA, dataB) {
         var panel = P.el('div', 'iwac-vis-panel iwac-vis-panel--wide');
-        panel.appendChild(P.el('h4', null, P.t('Top subjects (combined top 15)')));
+        panel.appendChild(P.el('h2', null, P.t('Top subjects (combined top 15)')));
         panel.appendChild(P.el('p', 'iwac-vis-panel-desc', P.t('compare.subjects_desc')));
+        var counts = CN.tagCounts(dataA, dataB, 'subjects');
+        if (!counts.exact) {
+            panel.appendChild(P.el('p', 'iwac-vis-panel-desc iwac-vis-panel-desc--footnote',
+                P.t('compare.subjects_unknown')));
+        }
         var host = P.el('div', 'iwac-vis-chart');
         panel.appendChild(host);
 
@@ -27,17 +32,13 @@
         // the callback, and both corpus colours differ between light and dark.
         var colorA, colorB;
 
-        var mapA = {}, mapB = {};
-        (dataA.subjects || []).forEach(function (e) { mapA[e.name] = e.count; });
-        (dataB.subjects || []).forEach(function (e) { mapB[e.name] = e.count; });
-
         var names = {};
-        Object.keys(mapA).forEach(function (n) { names[n] = true; });
-        Object.keys(mapB).forEach(function (n) { names[n] = true; });
-        var allNames = Object.keys(names);
-        allNames.sort(function (a, b) {
-            return ((mapB[b] || 0) + (mapA[b] || 0)) - ((mapB[a] || 0) + (mapA[a] || 0));
+        [dataA, dataB].forEach(function (d) {
+            (d.subjects || []).forEach(function (e) { names[e.name] = true; });
         });
+        function combined(n) { return (counts.a(n) || 0) + (counts.b(n) || 0); }
+        var allNames = Object.keys(names);
+        allNames.sort(function (a, b) { return combined(b) - combined(a); });
         var top = allNames.slice(0, 15).reverse();
 
         ns.registerChart(host, function (el, instance) {
@@ -45,6 +46,8 @@
             colorA = cc.a;
             colorB = cc.b;
             instance.setOption({
+                // Two bars and a name to a row, under the legend.
+                iwacMinHeight: ns.chartOptions.barRowsHeight(top.length) + 28,
                 grid: { left: 8, right: 48, top: 36, bottom: 8, containLabel: true },
                 tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } },
                 legend: { top: 4, itemWidth: 14, itemHeight: 10 },
@@ -53,20 +56,22 @@
                     type: 'category',
                     data: top,
                     axisTick: { show: false },
-                    axisLabel: { width: 160, overflow: 'truncate' }
+                    // Every bar named: ECharts drops every other label on
+                    // a phone, where the chart is shorter.
+                    axisLabel: { interval: 0, width: 160, overflow: 'truncate' }
                 },
                 series: [
                     {
                         name: dataA.name,
                         type: 'bar',
                         itemStyle: { color: colorA, borderRadius: 0 },
-                        data: top.map(function (n) { return mapA[n] || 0; })
+                        data: top.map(counts.a)
                     },
                     {
                         name: dataB.name,
                         type: 'bar',
                         itemStyle: { color: colorB, borderRadius: 0 },
-                        data: top.map(function (n) { return mapB[n] || 0; })
+                        data: top.map(counts.b)
                     }
                 ]
             });

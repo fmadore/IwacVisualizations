@@ -26,7 +26,8 @@ IwacVisualizations/
 │   │   ├── omeka-integration.yml
 │   │   ├── regenerate-data.yml
 │   │   ├── release.yml
-│   │   └── theme-contract.yml
+│   │   ├── theme-contract.yml
+│   │   └── webkit.yml
 │   └── dependabot.yml
 ├── asset/
 │   ├── css/
@@ -149,6 +150,7 @@ IwacVisualizations/
 │   │   ├── corpus.py
 │   │   ├── entities.json
 │   │   ├── generator.py
+│   │   ├── genre_overrides.json
 │   │   ├── glosses.json
 │   │   ├── layers.py
 │   │   ├── lexicon.py
@@ -228,6 +230,7 @@ IwacVisualizations/
 │   ├── iwac_embeddings.py
 │   ├── iwac_frames.py                   # The FrameStore run_all installs
 │   ├── iwac_geo.py                      # Countries, coordinates, the Partie de walk
+│   ├── iwac_landscape.py
 │   ├── iwac_lda.py                      # Topic ids, mixtures, prevalence
 │   ├── iwac_sentiment.py                # Sentiment model registry and column resolver
 │   ├── iwac_stats.py
@@ -264,6 +267,7 @@ IwacVisualizations/
 │   │   │   └── Admin/
 │   │   │       └── DataControllerFactory.php
 │   │   └── ViewHelper/
+│   │       ├── BatchReadsFactory.php
 │   │       └── TimelineDataFactory.php
 │   ├── Site/
 │   │   ├── BlockLayout/                 # 26 files — one `const SLUG` each; BlockRegistry.php is the truth
@@ -282,21 +286,25 @@ IwacVisualizations/
 │   │   └── Sources.php
 │   └── View/
 │       └── Helper/
+│           ├── BatchReads.php
 │           └── TimelineData.php
 ├── tests/
-│   ├── browser/                         # 86 files — Playwright specs
+│   ├── browser/                         # 93 files — Playwright specs
 │   ├── fixtures/
 │   │   ├── albani/
 │   │   │   ├── current-format.txt
 │   │   │   └── legacy-format.txt
 │   │   └── timeline.json
-│   ├── golden/                          # 127 files — generator output on the synthetic corpus; UPDATE_GOLDEN=1 rewrites it
+│   ├── golden/                          # 179 files — generator output on the synthetic corpus; UPDATE_GOLDEN=1 rewrites it
 │   ├── integration/
+│   │   ├── admin_data.php
 │   │   ├── block_assets.php
+│   │   ├── module_lifecycle.php
 │   │   ├── omeka_boot.php
 │   │   ├── sync_form.php
+│   │   ├── timeline_sources.php
 │   │   └── timeline.php
-│   ├── js/                              # 50 files — node:test units
+│   ├── js/                              # 62 files — node:test units
 │   ├── lib/
 │   │   ├── fake-items.php
 │   │   └── strict-errors.php
@@ -320,9 +328,12 @@ IwacVisualizations/
 │       ├── test_laicite_methodology.py
 │       ├── test_linked_joins.py
 │       ├── test_on_this_day.py
+│       ├── test_pair_bundles.py
 │       ├── test_public_projection.py
 │       ├── test_publication.py
+│       ├── test_scary_terms.py
 │       ├── test_sentiment_atlas.py
+│       ├── test_spatial_exploration.py
 │       └── test_timeline.py
 ├── view/
 │   ├── common/
@@ -477,8 +488,8 @@ PHP box:
    `generations/<manifest-sha256>/`. One Omeka setting activates the directory.
    The permanent lock serializes workers; deployment recovery preserves usable
    legacy backups only while no `generations/` exists, after which the work-dir
-   sweep removes them like any orphan. Retention keeps the previous and all
-   generations younger than 30 days. Logs appear in **Admin → Jobs**. The live
+   sweep removes them like any orphan. Retention keeps the previous
+   generation and at most two others younger than 30 days. Logs appear in **Admin → Jobs**. The live
    root, the work sibling (`iwac-visualizations.tmp/`) and the lock all derive
    from `Data\Deployment::forStore()`, for the job and the admin controller
    alike. "Retry an interrupted sync" on the admin page closes the stale job

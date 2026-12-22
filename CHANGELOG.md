@@ -13,6 +13,67 @@ for how it is put together, and the [consolidated roadmap](https://github.com/fm
 for current maintenance status and decisions. Audit references in older entries
 link to the historical documents preserved in Git.
 
+### Unreleased — full review: truer figures, phone layouts, Omeka S 4.3
+
+**Before you compare figures:** items marked † change published numbers or lists once the data has been regenerated and pulled. Everything else applies as soon as the module is updated.
+
+**Figures**
+
+- **Alarmist vocabulary counts fewer, truer matches.** † "Extrême" is no longer counted at all: it matched "extrême pauvreté" and "extrême nord". "Radical" counts only beside a religious or ideological noun such as "islam" or "prédicateur". "Extrémisme" and "extrémiste" are counted as before. The totals for *extrémisme* and *radicalisation* fall.
+- **Person and entity pages count audiovisual recordings and archival documents** † beside articles, publications and references, and show items without a country as "No country recorded" instead of leaving them out.
+- **Compare Newspapers no longer reports a subject as absent when it is only outside the top list.** † Counts come from the whole selection, the map can compare shares, a selection's own country no longer hides the others, and newspapers with the same name stay apart.
+- **Maps no longer place a country in one of its regions.** † A tag naming only "Togo" counted for the region at Togo's centre. Spatial Exploration now says how many mentions name the whole country.
+- **Related articles are ranked by how rare their shared names are,** † so sharing a country or "Islam" no longer decides the list.
+- **Press Reprints lists every pair found** † (the list stopped at 500), and says whether each was found by near-identical text or by shared wording.
+- **Word clouds and Term Trends drop leftover French function words,** † and "état" and "etat" are one word.
+- **The language count is exact,** † languages are named in the reader's language, and people who share a name are kept apart in the Keyword Explorer.
+- **Distinctive Vocabulary says "only here"** for a word found in one group alone, instead of printing a score as if it were a ratio.
+- **Years without items stay on the axis.** Charts by year or month closed the gap, so distant years looked adjacent. Topic and term shares are left blank for years with fewer than five articles, where one article could draw a peak.
+- **On This Day counts years from the last time the day came round,** in both calendars.
+
+- Compare Newspapers' difference map gives its figures in points, not as a percentage.
+
+**Charts**
+
+- **Every bar is named,** and a chart grows to fit its rows; names are no longer cut at the left edge. Matrices name their columns, and event names on annotated timelines no longer overlap.
+- Networks and maps say they are being drawn, a network stays in view while it settles, and clicking a pinned node no longer unpins it. If country shapes fail to load, the map keeps its bubbles and says so.
+- A filter that finds nothing says there is no data instead of leaving a blank chart.
+- Tables and CSV files keep entries with the same name apart, print years without a thousands separator, and guard against spreadsheet formulas.
+- A slow connection no longer loads the chart library twice.
+
+**On a phone**
+
+- Donut charts list their shares in the legend, and axis names no longer overlap the figures.
+- The co-occurrence circle keeps its names on the chart on phones and tablets, whatever the font; long ones end in "…", and the tooltip has them in full.
+- An article's further reading is a compact list; articles without a scan no longer show an empty picture box.
+- Compare Newspapers, Laïcité, the organisations matrix and the toolbars fit the screen. Charts that had collapsed to half their height are back to full size.
+
+**Reading and sharing**
+
+- "Copy link to this view" keeps the filters of Laïcité, Alarmist vocabulary, On This Day and Entity Networks, and switching between light and dark no longer resets a filter.
+- Entity Networks opens on a readable link strength instead of every link, and offers "Try again" when the places network does not load.
+- Alarmist vocabulary opens on the finished ranking; Play starts it from the first year.
+- Audiovisual coverage is shown as percentages, and the Sentiment Atlas states its AI caveat once instead of in every panel.
+- French labels put the space before the colon, timelines write "1er", and the embed credit reads "Source :".
+
+**Accessibility**
+
+- Panels are proper page sections, tables name every column, and the Spatial Exploration list has a name. Periodicals' themes can be chosen from a list, not only by clicking a bar. Timelines tell screen readers which language each part is in.
+
+**Administration**
+
+- **Only global administrators can open the data page or start a pull.** Site administrators could too.
+- Pulling again repairs a damaged copy, and brief network or server errors are retried. The page shows the disk space used, warns before an archive limit is reached, and says when the data was built for another version of the module. At most two older builds are kept beside the active and previous ones.
+- A timeline citing dozens of items by identifier no longer breaks its page.
+- A deactivated module can be uninstalled.
+- **Tested on Omeka S 4.3.0,** which needs PHP 8.2 or later, beside 4.0.0 and 4.2.1.
+
+**Development**
+
+- A smoke test renders every block from the generators' golden output, on a desktop and a phone; the same test runs weekly in WebKit. Thirty generators now have golden output.
+- The data build stops when a source column disappears or a dashboard section comes out empty.
+- The weekly theme-contract check opens a pull request with the synced files instead of only failing.
+
 ### v2.19.1 — intro collage no longer stretches the timeline (2026-12-21)
 
 - **Timeline events no longer sit above a screenful of blank space.** On screens 768px and wider, every slide was sized to the tallest one so the page below would stay still, and the tallest was the introduction with its collage of documents. On the hajj timeline that left 500–800px of empty page under an ordinary event. The introduction no longer counts once you leave it, so events are now sized to the longest event. The page moves once, between the introduction and the first event, and still holds still from one event to the next.

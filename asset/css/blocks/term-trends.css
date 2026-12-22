@@ -46,6 +46,13 @@
     border-bottom: 0;
 }
 
+/* Why a pick did nothing (the term limit). A live region, so it stays in the
+   tree when empty: no margin, no height, rather than display: none. */
+.iwac-vis-ngram-notice {
+    margin: 0;
+    font-size: var(--text-sm, 0.9375rem);
+}
+
 /* Selected-term chips row */
 
 .iwac-vis-ngram-chips {

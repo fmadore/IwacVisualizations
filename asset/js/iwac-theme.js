@@ -556,10 +556,9 @@
      * or 18 step — exactly the sizes ECharts falls back to for axis labels
      * and legends (12), tooltips (14) and titles (18) — so the theme object
      * below states them, and canvas or per-builder text names these rather
-     * than a literal. `P.AXIS_FONT_SM` (panels.js) is the same 11 for the
+     * than a literal. The 11 is `P.AXIS_FONT_SM` (panels.js), for the
      * compact axes.
      */
-    ns.CHART_FONT_SM = 11;      // --text-2xs
     ns.CHART_FONT = 13;         // --text-xs
     ns.CHART_FONT_TITLE = 19;   // --text-lg
 
@@ -621,7 +620,19 @@
                 // label someone reads to switch it back on, and --border sat
                 // at 1.49:1 on the panel. --muted clears 4.5:1 in both themes
                 // and stays a clear step lighter than the live entries.
-                inactiveColor: tokens.muted
+                inactiveColor: tokens.muted,
+                // The "All" / "Inverse" buttons (C._legend `selector`), drawn
+                // as the module's other small controls are: ECharts rounds
+                // them into pills with a grey of its own.
+                selectorLabel: {
+                    color: tokens.inkLight,
+                    borderColor: tokens.border,
+                    borderRadius: 0,
+                    fontFamily: tokens.fontCondensed,
+                    fontWeight: 500,
+                    fontSize: ns.CHART_FONT
+                },
+                emphasis: { selectorLabel: { color: tokens.ink } }
             },
             tooltip: {
                 backgroundColor: tooltipBg,
@@ -685,7 +696,7 @@
                 nameTextStyle: { fontFamily: tokens.fontCondensed, fontWeight: 500, fontSize: ns.CHART_FONT },
                 axisLine:  { show: false },
                 axisTick:  { show: false },
-                axisLabel: { show: true,  color: tokens.inkLight, fontFamily: tokens.fontCondensed, fontWeight: 500, formatter: axisNumber, fontSize: ns.CHART_FONT },
+                axisLabel: { show: true,  color: tokens.inkLight, fontFamily: tokens.fontCondensed, fontWeight: 500, formatter: axisNumber, fontSize: ns.CHART_FONT, hideOverlap: true },
                 splitLine: { show: true,  lineStyle: { color: [tokens.borderLight] } },
                 splitArea: { show: false }
             },
@@ -693,7 +704,7 @@
                 nameTextStyle: { fontFamily: tokens.fontCondensed, fontWeight: 500, fontSize: ns.CHART_FONT },
                 axisLine:  { show: false },
                 axisTick:  { show: false },
-                axisLabel: { show: true,  color: tokens.inkLight, fontFamily: tokens.fontCondensed, fontWeight: 500, formatter: axisNumber, fontSize: ns.CHART_FONT },
+                axisLabel: { show: true,  color: tokens.inkLight, fontFamily: tokens.fontCondensed, fontWeight: 500, formatter: axisNumber, fontSize: ns.CHART_FONT, hideOverlap: true },
                 splitLine: { show: true,  lineStyle: { color: [tokens.borderLight] } }
             },
             timeAxis: {

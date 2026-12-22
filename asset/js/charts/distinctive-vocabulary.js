@@ -49,17 +49,26 @@
      */
     function keynessOption(slice) {
         var terms = (slice && slice.terms) || [];
+        // No ratio means the word never occurs outside the slice, so there
+        // is nothing to divide by. The bar still has a (smoothed) log₂
+        // length, but printing that beside "×3.2" read as "11.8 times more".
+        function figure(term) {
+            return term.rate_ratio != null
+                ? '×' + P.formatDecimal(term.rate_ratio, term.rate_ratio < 10 ? 1 : 0)
+                : P.t('keyness_only_here');
+        }
         return {
-            grid: C._grid({ left: 8, top: 8, bottom: 40, right: 56 }),
+            iwacMinHeight: C.barRowsHeight(terms.length) + 24,
+            grid: C._grid({ left: 8, top: 8, bottom: 40, right: C._valueLabelGutter(terms.map(figure)) }),
             // The theme's <body> tooltip: this panel has no fullscreen control.
             tooltip: {
                 trigger: 'item',
                 formatter: function (p) {
                     var term = terms[p.dataIndex] || {};
                     var lines = ['<strong>' + P.escapeHtml(term.token || '') + '</strong>'];
-                    if (term.rate_ratio != null) {
-                        lines.push(P.t('keyness_tooltip_ratio', { ratio: P.formatDecimal(term.rate_ratio, 2) }));
-                    }
+                    lines.push(term.rate_ratio != null
+                        ? P.t('keyness_tooltip_ratio', { ratio: P.formatDecimal(term.rate_ratio, 2) })
+                        : P.t('keyness_tooltip_only'));
                     lines.push(P.t('keyness_tooltip_count', {
                         count: term.count || 0,
                         slice: P.escapeHtml(slice.name || '')
@@ -81,7 +90,7 @@
                 type: 'category',
                 inverse: true,
                 axisTick: { show: false },
-                axisLabel: { width: 160, overflow: 'truncate' },
+                axisLabel: { interval: 0, width: 160, overflow: 'truncate' },
                 data: terms.map(function (t) { return t.token; })
             },
             series: [{
@@ -92,16 +101,34 @@
                 label: {
                     show: true,
                     position: 'right',
-                    formatter: function (p) {
-                        var term = terms[p.dataIndex] || {};
-                        return term.rate_ratio != null
-                            ? '×' + term.rate_ratio
-                            : String(p.value);
-                    }
+                    formatter: function (p) { return figure(terms[p.dataIndex] || {}); }
                 }
-            }]
+            }],
+            // The multiplier and the counts, not the bare log₂ length.
+            iwacRows: function () {
+                return {
+                    columns: [
+                        { label: P.t('keyness_col_word'), numeric: false },
+                        { label: P.t('keyness_col_ratio'), numeric: false },
+                        { label: P.t('keyness_col_count'), numeric: true },
+                        { label: P.t('keyness_axis'), numeric: true }
+                    ],
+                    rows: terms.map(function (term) {
+                        return [
+                            term.token,
+                            term.rate_ratio != null
+                                ? '×' + P.formatDecimal(term.rate_ratio, 2)
+                                : P.t('keyness_only_here'),
+                            term.count || 0,
+                            term.log_ratio
+                        ];
+                    })
+                };
+            }
         };
     }
+    // The option builder, for tests/js (the block itself boots below).
+    ns.distinctiveVocabulary = { keynessOption: keynessOption };
 
     /** q-values run to 1e-40 — show an order of magnitude, not 40 zeros. */
     function formatQ(q) {

@@ -1,0 +1,541 @@
+{
+    "blocks": {
+        "audiovisual-overview": {
+            "blockClass": "iwac-vis-audiovisual-overview",
+            "loadingClass": "iwac-vis-loading",
+            "css": [],
+            "echarts": true,
+            "maplibre": false,
+            "d3": false,
+            "scripts": [
+                {
+                    "en": "js/dist/shared-core.en.min.js",
+                    "fr": "js/dist/shared-core.fr.min.js"
+                },
+                "js/dist/shared-charts.min.js",
+                "js/dist/shared-ui.min.js",
+                {
+                    "en": "js/dist/blocks/audiovisual-overview.en.min.js",
+                    "fr": "js/dist/blocks/audiovisual-overview.fr.min.js"
+                }
+            ]
+        },
+        "collection-overview": {
+            "blockClass": "iwac-vis-overview",
+            "loadingClass": "iwac-vis-loading",
+            "css": [
+                "iwac-maplibre",
+                "blocks/collection-overview"
+            ],
+            "echarts": true,
+            "maplibre": true,
+            "d3": false,
+            "scripts": [
+                {
+                    "en": "js/dist/shared-core.en.min.js",
+                    "fr": "js/dist/shared-core.fr.min.js"
+                },
+                "js/dist/shared-charts.min.js",
+                "js/dist/shared-ui.min.js",
+                "js/dist/shared-map.min.js",
+                {
+                    "en": "js/dist/blocks/collection-overview.en.min.js",
+                    "fr": "js/dist/blocks/collection-overview.fr.min.js"
+                }
+            ]
+        },
+        "compare-newspapers": {
+            "blockClass": "iwac-vis-compare-newspapers",
+            "loadingClass": "iwac-vis-loading",
+            "css": [
+                "iwac-maplibre",
+                "blocks/compare-newspapers"
+            ],
+            "echarts": true,
+            "maplibre": true,
+            "d3": false,
+            "scripts": [
+                {
+                    "en": "js/dist/shared-core.en.min.js",
+                    "fr": "js/dist/shared-core.fr.min.js"
+                },
+                "js/dist/shared-charts.min.js",
+                "js/dist/shared-map.min.js",
+                {
+                    "en": "js/dist/blocks/compare-newspapers.en.min.js",
+                    "fr": "js/dist/blocks/compare-newspapers.fr.min.js"
+                }
+            ]
+        },
+        "distinctive-vocabulary": {
+            "blockClass": "iwac-vis-keyness",
+            "loadingClass": "iwac-vis-loading",
+            "css": [
+                "blocks/distinctive-vocabulary"
+            ],
+            "echarts": true,
+            "maplibre": false,
+            "d3": false,
+            "scripts": [
+                {
+                    "en": "js/dist/shared-core.en.min.js",
+                    "fr": "js/dist/shared-core.fr.min.js"
+                },
+                "js/dist/shared-charts.min.js",
+                "js/dist/shared-ui.min.js",
+                {
+                    "en": "js/dist/blocks/distinctive-vocabulary.en.min.js",
+                    "fr": "js/dist/blocks/distinctive-vocabulary.fr.min.js"
+                }
+            ]
+        },
+        "entity-networks": {
+            "blockClass": "iwac-vis-networks",
+            "loadingClass": "iwac-vis-loading",
+            "css": [
+                "iwac-maplibre",
+                "blocks/entity-networks"
+            ],
+            "echarts": false,
+            "maplibre": true,
+            "d3": true,
+            "scripts": [
+                {
+                    "en": "js/dist/shared-core.en.min.js",
+                    "fr": "js/dist/shared-core.fr.min.js"
+                },
+                "js/dist/shared-ui.min.js",
+                "js/dist/shared-map.min.js",
+                "js/dist/shared-d3.min.js",
+                {
+                    "en": "js/dist/blocks/entity-networks.en.min.js",
+                    "fr": "js/dist/blocks/entity-networks.fr.min.js"
+                }
+            ]
+        },
+        "index-overview": {
+            "blockClass": "iwac-vis-index-overview",
+            "loadingClass": "iwac-vis-loading",
+            "css": [
+                "iwac-maplibre",
+                "blocks/index-overview"
+            ],
+            "echarts": true,
+            "maplibre": true,
+            "d3": false,
+            "scripts": [
+                {
+                    "en": "js/dist/shared-core.en.min.js",
+                    "fr": "js/dist/shared-core.fr.min.js"
+                },
+                "js/dist/shared-charts.min.js",
+                "js/dist/shared-ui.min.js",
+                "js/dist/shared-map.min.js",
+                {
+                    "en": "js/dist/blocks/index-overview.en.min.js",
+                    "fr": "js/dist/blocks/index-overview.fr.min.js"
+                }
+            ]
+        },
+        "laicite": {
+            "blockClass": "iwac-vis-laicite",
+            "loadingClass": "iwac-vis-loading",
+            "css": [
+                "iwac-maplibre",
+                "blocks/laicite-shell",
+                "blocks/laicite-overview",
+                "blocks/laicite-concordance",
+                "blocks/laicite-lexicon",
+                "blocks/laicite-context"
+            ],
+            "echarts": true,
+            "maplibre": true,
+            "d3": false,
+            "scripts": [
+                {
+                    "en": "js/dist/shared-core.en.min.js",
+                    "fr": "js/dist/shared-core.fr.min.js"
+                },
+                "js/dist/shared-charts.min.js",
+                "js/dist/shared-ui.min.js",
+                "js/dist/shared-map.min.js",
+                {
+                    "en": "js/dist/blocks/laicite.en.min.js",
+                    "fr": "js/dist/blocks/laicite.fr.min.js"
+                }
+            ]
+        },
+        "lexical-metrics": {
+            "blockClass": "iwac-vis-lexical-metrics",
+            "loadingClass": "iwac-vis-loading",
+            "css": [],
+            "echarts": true,
+            "maplibre": false,
+            "d3": false,
+            "scripts": [
+                {
+                    "en": "js/dist/shared-core.en.min.js",
+                    "fr": "js/dist/shared-core.fr.min.js"
+                },
+                "js/dist/shared-charts.min.js",
+                {
+                    "en": "js/dist/blocks/lexical-metrics.en.min.js",
+                    "fr": "js/dist/blocks/lexical-metrics.fr.min.js"
+                }
+            ]
+        },
+        "org-cooccurrence": {
+            "blockClass": "iwac-vis-orgcooc",
+            "loadingClass": "iwac-vis-loading",
+            "css": [
+                "blocks/org-cooccurrence"
+            ],
+            "echarts": true,
+            "maplibre": false,
+            "d3": false,
+            "scripts": [
+                {
+                    "en": "js/dist/shared-core.en.min.js",
+                    "fr": "js/dist/shared-core.fr.min.js"
+                },
+                "js/dist/shared-charts.min.js",
+                {
+                    "en": "js/dist/blocks/org-cooccurrence.en.min.js",
+                    "fr": "js/dist/blocks/org-cooccurrence.fr.min.js"
+                }
+            ]
+        },
+        "periodicals-landscape": {
+            "blockClass": "iwac-vis-periodicals-landscape",
+            "loadingClass": "iwac-vis-loading",
+            "css": [],
+            "echarts": true,
+            "maplibre": false,
+            "d3": false,
+            "scripts": [
+                {
+                    "en": "js/dist/shared-core.en.min.js",
+                    "fr": "js/dist/shared-core.fr.min.js"
+                },
+                "js/dist/shared-charts.min.js",
+                "js/dist/shared-ui.min.js",
+                {
+                    "en": "js/dist/blocks/semantic-landscape.en.min.js",
+                    "fr": "js/dist/blocks/semantic-landscape.fr.min.js"
+                }
+            ]
+        },
+        "periodicals-overview": {
+            "blockClass": "iwac-vis-periodicals-overview",
+            "loadingClass": "iwac-vis-loading",
+            "css": [
+                "blocks/periodicals-overview"
+            ],
+            "echarts": true,
+            "maplibre": false,
+            "d3": false,
+            "scripts": [
+                {
+                    "en": "js/dist/shared-core.en.min.js",
+                    "fr": "js/dist/shared-core.fr.min.js"
+                },
+                "js/dist/shared-charts.min.js",
+                {
+                    "en": "js/dist/blocks/periodicals-overview.en.min.js",
+                    "fr": "js/dist/blocks/periodicals-overview.fr.min.js"
+                }
+            ]
+        },
+        "press-bylines": {
+            "blockClass": "iwac-vis-press-bylines",
+            "loadingClass": "iwac-vis-loading",
+            "css": [
+                "blocks/press-bylines"
+            ],
+            "echarts": true,
+            "maplibre": false,
+            "d3": false,
+            "scripts": [
+                {
+                    "en": "js/dist/shared-core.en.min.js",
+                    "fr": "js/dist/shared-core.fr.min.js"
+                },
+                "js/dist/shared-charts.min.js",
+                {
+                    "en": "js/dist/blocks/press-bylines.en.min.js",
+                    "fr": "js/dist/blocks/press-bylines.fr.min.js"
+                }
+            ]
+        },
+        "press-reprints": {
+            "blockClass": "iwac-vis-reprints",
+            "loadingClass": "iwac-vis-loading",
+            "css": [
+                "blocks/press-reprints"
+            ],
+            "echarts": true,
+            "maplibre": false,
+            "d3": false,
+            "scripts": [
+                {
+                    "en": "js/dist/shared-core.en.min.js",
+                    "fr": "js/dist/shared-core.fr.min.js"
+                },
+                "js/dist/shared-charts.min.js",
+                "js/dist/shared-ui.min.js",
+                {
+                    "en": "js/dist/blocks/press-reprints.en.min.js",
+                    "fr": "js/dist/blocks/press-reprints.fr.min.js"
+                }
+            ]
+        },
+        "references-overview": {
+            "blockClass": "iwac-vis-references-overview",
+            "loadingClass": "iwac-vis-loading",
+            "css": [
+                "iwac-maplibre"
+            ],
+            "echarts": true,
+            "maplibre": true,
+            "d3": true,
+            "scripts": [
+                {
+                    "en": "js/dist/shared-core.en.min.js",
+                    "fr": "js/dist/shared-core.fr.min.js"
+                },
+                "js/dist/shared-charts.min.js",
+                "js/dist/shared-ui.min.js",
+                "js/dist/shared-map.min.js",
+                "js/dist/shared-d3.min.js",
+                {
+                    "en": "js/dist/blocks/references-overview.en.min.js",
+                    "fr": "js/dist/blocks/references-overview.fr.min.js"
+                }
+            ]
+        },
+        "scary-terms": {
+            "blockClass": "iwac-vis-scary",
+            "loadingClass": "iwac-vis-loading",
+            "css": [
+                "iwac-maplibre",
+                "blocks/scary-terms"
+            ],
+            "echarts": true,
+            "maplibre": true,
+            "d3": false,
+            "scripts": [
+                {
+                    "en": "js/dist/shared-core.en.min.js",
+                    "fr": "js/dist/shared-core.fr.min.js"
+                },
+                "js/dist/shared-charts.min.js",
+                "js/dist/shared-ui.min.js",
+                "js/dist/shared-map.min.js",
+                {
+                    "en": "js/dist/blocks/scary-terms.en.min.js",
+                    "fr": "js/dist/blocks/scary-terms.fr.min.js"
+                }
+            ]
+        },
+        "semantic-landscape": {
+            "blockClass": "iwac-vis-semantic-landscape",
+            "loadingClass": "iwac-vis-loading",
+            "css": [],
+            "echarts": true,
+            "maplibre": false,
+            "d3": false,
+            "scripts": [
+                {
+                    "en": "js/dist/shared-core.en.min.js",
+                    "fr": "js/dist/shared-core.fr.min.js"
+                },
+                "js/dist/shared-charts.min.js",
+                "js/dist/shared-ui.min.js",
+                {
+                    "en": "js/dist/blocks/semantic-landscape.en.min.js",
+                    "fr": "js/dist/blocks/semantic-landscape.fr.min.js"
+                }
+            ]
+        },
+        "sentiment-atlas": {
+            "blockClass": "iwac-vis-sentiment-atlas",
+            "loadingClass": "iwac-vis-loading",
+            "css": [
+                "iwac-maplibre"
+            ],
+            "echarts": true,
+            "maplibre": true,
+            "d3": false,
+            "scripts": [
+                {
+                    "en": "js/dist/shared-core.en.min.js",
+                    "fr": "js/dist/shared-core.fr.min.js"
+                },
+                "js/dist/shared-charts.min.js",
+                "js/dist/shared-ui.min.js",
+                "js/dist/shared-map.min.js",
+                {
+                    "en": "js/dist/blocks/sentiment-atlas.en.min.js",
+                    "fr": "js/dist/blocks/sentiment-atlas.fr.min.js"
+                }
+            ]
+        },
+        "spatial-exploration": {
+            "blockClass": "iwac-vis-spatial",
+            "loadingClass": "iwac-vis-loading",
+            "css": [
+                "iwac-maplibre",
+                "blocks/spatial-exploration"
+            ],
+            "echarts": false,
+            "maplibre": true,
+            "d3": false,
+            "scripts": [
+                {
+                    "en": "js/dist/shared-core.en.min.js",
+                    "fr": "js/dist/shared-core.fr.min.js"
+                },
+                "js/dist/shared-map.min.js",
+                {
+                    "en": "js/dist/blocks/spatial-exploration.en.min.js",
+                    "fr": "js/dist/blocks/spatial-exploration.fr.min.js"
+                }
+            ]
+        },
+        "term-trends": {
+            "blockClass": "iwac-vis-ngram",
+            "loadingClass": "iwac-vis-loading",
+            "css": [
+                "blocks/term-trends"
+            ],
+            "echarts": true,
+            "maplibre": false,
+            "d3": false,
+            "scripts": [
+                {
+                    "en": "js/dist/shared-core.en.min.js",
+                    "fr": "js/dist/shared-core.fr.min.js"
+                },
+                "js/dist/shared-charts.min.js",
+                {
+                    "en": "js/dist/blocks/term-trends.en.min.js",
+                    "fr": "js/dist/blocks/term-trends.fr.min.js"
+                }
+            ]
+        },
+        "topic-explorer": {
+            "blockClass": "iwac-vis-topic-explorer",
+            "loadingClass": "iwac-vis-loading iwac-vis-topic-explorer__loading",
+            "css": [
+                "blocks/topic-explorer"
+            ],
+            "echarts": true,
+            "maplibre": false,
+            "d3": false,
+            "scripts": [
+                {
+                    "en": "js/dist/shared-core.en.min.js",
+                    "fr": "js/dist/shared-core.fr.min.js"
+                },
+                "js/dist/shared-charts.min.js",
+                "js/dist/shared-ui.min.js",
+                "js/dist/shared-layout.min.js",
+                {
+                    "en": "js/dist/blocks/topic-explorer.en.min.js",
+                    "fr": "js/dist/blocks/topic-explorer.fr.min.js"
+                }
+            ]
+        }
+    },
+    "dashboards": {
+        "person": {
+            "blockClass": "iwac-vis-person",
+            "loadingClass": "iwac-vis-loading iwac-vis-person__loading",
+            "css": [
+                "iwac-maplibre",
+                "blocks/person-dashboard"
+            ],
+            "echarts": true,
+            "maplibre": true,
+            "d3": true,
+            "scripts": [
+                {
+                    "en": "js/dist/shared-core.en.min.js",
+                    "fr": "js/dist/shared-core.fr.min.js"
+                },
+                "js/dist/shared-charts.min.js",
+                "js/dist/shared-ui.min.js",
+                "js/dist/shared-layout.min.js",
+                "js/dist/shared-map.min.js",
+                "js/dist/shared-d3.min.js",
+                "js/dist/panels/person.min.js",
+                "js/dist/blocks/person-dashboard.min.js"
+            ]
+        },
+        "entity": {
+            "blockClass": "iwac-vis-entity",
+            "loadingClass": "iwac-vis-loading iwac-vis-entity__loading",
+            "css": [
+                "iwac-maplibre",
+                "blocks/person-dashboard"
+            ],
+            "echarts": true,
+            "maplibre": true,
+            "d3": true,
+            "scripts": [
+                {
+                    "en": "js/dist/shared-core.en.min.js",
+                    "fr": "js/dist/shared-core.fr.min.js"
+                },
+                "js/dist/shared-charts.min.js",
+                "js/dist/shared-ui.min.js",
+                "js/dist/shared-layout.min.js",
+                "js/dist/shared-map.min.js",
+                "js/dist/shared-d3.min.js",
+                "js/dist/panels/person.min.js",
+                "js/dist/blocks/entity-dashboard.min.js"
+            ]
+        },
+        "publication": {
+            "blockClass": "iwac-vis-publication",
+            "loadingClass": "iwac-vis-loading iwac-vis-publication__loading",
+            "css": [],
+            "echarts": true,
+            "maplibre": false,
+            "d3": false,
+            "scripts": [
+                {
+                    "en": "js/dist/shared-core.en.min.js",
+                    "fr": "js/dist/shared-core.fr.min.js"
+                },
+                "js/dist/shared-charts.min.js",
+                "js/dist/shared-layout.min.js",
+                {
+                    "en": "js/dist/blocks/publication-dashboard.en.min.js",
+                    "fr": "js/dist/blocks/publication-dashboard.fr.min.js"
+                }
+            ]
+        },
+        "reference": {
+            "blockClass": "iwac-vis-reference",
+            "loadingClass": "iwac-vis-loading iwac-vis-reference__loading",
+            "css": [
+                "blocks/reference-dashboard"
+            ],
+            "echarts": false,
+            "maplibre": false,
+            "d3": false,
+            "scripts": [
+                {
+                    "en": "js/dist/shared-core.en.min.js",
+                    "fr": "js/dist/shared-core.fr.min.js"
+                },
+                "js/dist/shared-layout.min.js",
+                {
+                    "en": "js/dist/blocks/reference-dashboard.en.min.js",
+                    "fr": "js/dist/blocks/reference-dashboard.fr.min.js"
+                }
+            ]
+        }
+    }
+}

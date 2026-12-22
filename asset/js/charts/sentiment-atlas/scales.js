@@ -21,6 +21,58 @@
     var C = ns.chartOptions;
     var S = ns.sentimentAtlas = ns.sentimentAtlas || {};
 
+    /**
+     * The bundle on a continuous year axis. Its `years` are the ones that
+     * hold an article, and every yearly series is parallel to them; plotted
+     * as they come, a silent year vanishes and its neighbours close up. A
+     * count is 0 there, a mean is null. Returns the bundle itself when no
+     * year is missing, a shallow copy otherwise.
+     */
+    S.withEveryYear = function (data) {
+        var years = data.years || [];
+        var filled = P.fillYears(years, []);
+        if (!filled.filled) return data;
+        function counts(byKey) { return byKey && P.fillYears(years, byKey).columns; }
+        function assign(target, changes) { return Object.assign({}, target, changes); }
+
+        var models = {};
+        Object.keys(data.models || {}).forEach(function (key) {
+            var model = data.models[key];
+            var subj = model.subjectivity_by_year;
+            models[key] = assign(model, {
+                polarity_by_year: counts(model.polarity_by_year),
+                centrality_by_year: counts(model.centrality_by_year),
+                subjectivity_by_year: subj && assign(subj, {
+                    mean: P.fillYears(years, [subj.mean || []], null).columns[0],
+                    n: P.fillYears(years, [subj.n || []]).columns[0]
+                }),
+                // [countryIdx, yearIdx, mean, n]: the year moves with its axis.
+                centrality_heatmap: (model.centrality_heatmap || []).map(function (c) {
+                    return [c[0], filled.periods.indexOf(years[c[1]]), c[2], c[3]];
+                })
+            });
+        });
+        var trends = data.trends;
+        if (trends) {
+            trends = assign(trends, {});
+            ['common', 'available'].forEach(function (cohort) {
+                if (!trends[cohort]) return;
+                var targets = {};
+                Object.keys(trends[cohort]).forEach(function (target) {
+                    var block = trends[cohort][target];
+                    targets[target] = assign(block, {
+                        n: Array.isArray(block.n)
+                            ? P.fillYears(years, [block.n]).columns[0]
+                            : counts(block.n),
+                        k: counts(block.k)
+                    });
+                });
+                trends[cohort] = targets;
+            });
+        }
+        return assign(data, { years: filled.periods, models: models, trends: trends });
+    };
+
     S.NOT_APPLICABLE = 'Non applicable';
     S.DIMENSIONS = ['polarity', 'centrality', 'subjectivity'];
 

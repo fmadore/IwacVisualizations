@@ -63,6 +63,39 @@
     }
 
 
+    /**
+     * How many links a network can open on and still show its structure. A
+     * property of the canvas, not of the corpus: about this many hairlines
+     * over ~800 × 580 px leave the clusters visible, where the 135,515 of
+     * 2026-12 drew one grey disc. Which minimum reaches it is read out of
+     * each payload's own weights.
+     */
+    var READABLE_LINKS = 4000;
+    var STEPS = [3, 4, 5, 7, 10, 15, 20, 30, 50, 75, 100, 200, 500, 1000];
+
+    function linksAtLeast(data, min) {
+        return data.edges.reduce(function (n, e) { return n + (e[2] >= min ? 1 : 0); }, 0);
+    }
+
+    /** The minimums worth offering: all links, then the steps that keep some. */
+    function weightSteps(data) {
+        return [data.weightMin].concat(STEPS.filter(function (step) {
+            return step > data.weightMin && linksAtLeast(data, step) > 0;
+        }));
+    }
+
+    /** The lowest step at which the network is readable, else the highest. */
+    function defaultMin(data) {
+        var steps = weightSteps(data);
+        for (var i = 0; i < steps.length; i++) {
+            if (linksAtLeast(data, steps[i]) <= READABLE_LINKS) return steps[i];
+        }
+        return steps[steps.length - 1];
+    }
+
+    EN.weightSteps = weightSteps;
+    EN.defaultMin = defaultMin;
+
     function build(container, ctx, base, globalData) {
         container.innerHTML = '';
         var root = P.el('div', 'iwac-vis-networks-root');
@@ -85,7 +118,10 @@
         var graphPanel = P.buildPanel(
             'iwac-vis-panel iwac-vis-panel--wide iwac-vis-networks-graph-panel',
             P.t('Co-occurrence network'),
-            P.t('networks_description')
+            P.t('networks_description'),
+            // The block's only panel, straight under the page's <h1>: a
+            // section of the page, like Collection Overview's panels.
+            { heading: 'h2' }
         );
         main.appendChild(graphPanel.panel);
 
@@ -105,7 +141,7 @@
         var egoBack = P.el('button', 'iwac-vis-btn iwac-vis-networks-ego__back',
             P.t('Back to the full network'));
         egoBack.type = 'button';
-        var egoTitle = P.el('h5', 'iwac-vis-networks-ego__title');
+        var egoTitle = P.el('h3', 'iwac-vis-networks-ego__title');
         egoBar.appendChild(egoBack);
         egoBar.appendChild(egoTitle);
         var egoCaption = P.el('p', 'iwac-vis-muted iwac-vis-networks-ego__caption');
@@ -134,12 +170,20 @@
             onToggleEgo: function (on) { setEgo(on); }
         });
 
+        // What the sidebar says is what the map draws: the links left at the
+        // current minimum, out of the links there are.
         function overviewFor(data, isGeo) {
-            var stats = P.t(isGeo ? 'network_stats_places' : 'network_stats_entities', {
+            if (!data) { details.setOverview('', ''); return; }
+            var min = currentMin(data);
+            var shown = linksAtLeast(data, min);
+            var all = shown === data.edges.length;
+            var stats = P.t((isGeo ? 'network_stats_places' : 'network_stats_entities')
+                + (all ? '' : '_shown'), {
                 nodes: P.formatNumber(data.nodes.length),
-                links: P.formatNumber(data.edges.length)
+                links: P.formatNumber(data.edges.length),
+                shown: P.formatNumber(shown)
             });
-            var note = P.t('network_links_note', { count: data.weightMin });
+            var note = P.t(all ? 'network_links_note' : 'network_links_note_min', { count: min });
             details.setOverview(stats, note);
         }
 
@@ -147,7 +191,32 @@
         /*  Graphs (abstract eager, geo lazy)                            */
         /* ----------------------------------------------------------- */
 
-        var mode = 'entities';
+        // The view and its minimum link strength, in the address
+        // (`?net.view=places&net.min=10`). `min` is null until the reader
+        // (or the address) picks one: the network then opens on the minimum
+        // `defaultMin` reads out of the data.
+        var store = P.createStore({ mode: 'entities', min: null }, {
+            reduce: function (state, touched) {
+                // A minimum belongs to one network's scale of weights.
+                return touched.indexOf('mode') !== -1 && touched.indexOf('min') === -1
+                    ? { min: null } : null;
+            }
+        });
+        P.bindUrlState(store, {
+            prefix: 'net',
+            root: container,
+            keys: [
+                { key: 'mode', param: 'view', values: ['entities', 'places'] },
+                { key: 'min', parse: function (raw) { return parseInt(raw, 10); },
+                  validate: function (n) { return n >= 1 && n <= 9999; } }
+            ]
+        });
+        var mode = store.state.mode;
+
+        function currentMin(data) {
+            return Math.max(data.weightMin, store.state.min || defaultMin(data));
+        }
+
         var spatialData = null;
         var spatialPromise = null;
 
@@ -156,7 +225,10 @@
 
         function showDetails() {
             var data = activeData();
-            details.showSelection(selected, data && data.types, { ego: egoActive });
+            details.showSelection(selected, data && data.types, {
+                ego: egoActive,
+                min: activeGraph().getWeightMin()
+            });
             if (!selected) overviewFor(data, mode === 'places');
         }
 
@@ -237,7 +309,7 @@
         var geoGraph = null;
 
         abstractGraph.setData(globalData);
-        overviewFor(globalData, false);
+        abstractGraph.setWeightMin(currentMin(globalData));
 
         function activeGraph() {
             return mode === 'places' && geoGraph ? geoGraph : abstractGraph;
@@ -311,6 +383,22 @@
             if (P.panelRowsChanged) P.panelRowsChanged(graphPanel.panel);
         }
 
+        // The Places network failed to load: said in its place, with a way
+        // to try again. It used to be a console message, and the reader was
+        // left looking at the entities under a pressed "Places" button.
+        var placesError = null;
+        function setPlacesError(err) {
+            if (placesError) { placesError.remove(); placesError = null; }
+            if (!err) return;
+            abstractWrap.style.display = 'none';
+            placesError = P.buildFetchErrorState(err, null, function () {
+                setPlacesError(null);
+                abstractWrap.style.display = '';
+                showPlaces();
+            });
+            graphPanel.chart.appendChild(placesError);
+        }
+
         function showPlaces() {
             if (spatialData) {
                 geoWrap.style.display = '';
@@ -325,11 +413,12 @@
                     geoGraph.resize();
                 }
                 retargetDownload(geoWrap);
-                overviewFor(spatialData, true);
                 syncToolbar();
                 rowsChanged();
                 return;
             }
+            overviewFor(null);
+            chipsWrap.style.display = 'none';
             if (!spatialPromise) {
                 graphPanel.chart.classList.add('iwac-vis-networks-loading');
                 spatialPromise = P.fetchJSON(base + 'entity-networks-spatial.json')
@@ -342,16 +431,17 @@
                         console.error('IWACVis entity networks (spatial):', err);
                         graphPanel.chart.classList.remove('iwac-vis-networks-loading');
                         spatialPromise = null;
+                        if (mode === 'places') setPlacesError(err);
                     });
             }
         }
 
         function showEntities() {
+            setPlacesError(null);
             abstractWrap.style.display = '';
             geoWrap.style.display = 'none';
             abstractGraph.resize();
             retargetDownload(abstractWrap);
-            overviewFor(globalData, false);
             syncToolbar();
             rowsChanged();
         }
@@ -365,12 +455,13 @@
                 { key: 'entities', label: P.t('Entities') },
                 { key: 'places', label: P.t('Places') }
             ],
-            activeKey: 'entities',
+            activeKey: mode,
             onChange: function (evt) {
                 if (evt.facet === mode) return;
                 setEgo(false);
                 selected = null;
                 mode = evt.facet;
+                store.set('mode', mode);
                 details.showSelection(null, null);
                 if (mode === 'places') {
                     showPlaces();
@@ -423,6 +514,10 @@
             chipsWrap.appendChild(chip);
         });
         toolbar.appendChild(chipsWrap);
+        // The two single-line controls wrap as one row: apart, a narrow
+        // column put the search box alone under the other two.
+        var tools = P.el('div', 'iwac-vis-networks-tools');
+        toolbar.appendChild(tools);
 
         function paintChips() {
             chipButtons.forEach(function (chip, idx) {
@@ -445,24 +540,32 @@
             labelClass: 'iwac-vis-networks-toolbar__label',
             selectClass: 'iwac-vis-networks-toolbar__select',
             onChange: function (value) {
-                activeGraph().setWeightMin(parseInt(value, 10) || 0);
+                store.set('min', parseInt(value, 10) || null);
             }
         });
-        var weightSelect = weightGroup.control;
-        toolbar.appendChild(weightGroup);
+        tools.appendChild(weightGroup);
+
+        function applyMin() {
+            var data = activeData();
+            if (!data) return;
+            activeGraph().setWeightMin(currentMin(data));
+            if (!selected) overviewFor(data, mode === 'places');
+        }
 
         function fillWeightOptions() {
             var data = activeData() || globalData;
-            var baseMin = data.weightMin;
-            var values = [baseMin, 3, 5, 10, 20].filter(function (v, i, arr) {
-                return v >= baseMin && arr.indexOf(v) === i;
-            });
-            weightGroup.setOptions(values.map(function (value) {
+            var current = currentMin(data);
+            var steps = weightSteps(data);
+            // A minimum from the address need not be one of the steps.
+            if (steps.indexOf(current) === -1) {
+                steps = steps.concat(current).sort(function (a, b) { return a - b; });
+            }
+            weightGroup.setOptions(steps.map(function (value) {
                 return {
                     value: String(value),
-                    label: value === baseMin ? P.t('All links') : '≥ ' + value
+                    label: value === data.weightMin ? P.t('All links') : '≥ ' + P.formatNumber(value)
                 };
-            }), String(baseMin));
+            }), String(current));
         }
 
         // --- Node search (shared debounced dropdown) ---------------------
@@ -504,18 +607,24 @@
                 activeGraph().focusNode(m.index);
             }
         });
-        toolbar.appendChild(search.root);
+        tools.appendChild(search.root);
 
         function syncToolbar() {
             chipsWrap.style.display = mode === 'entities' ? '' : 'none';
             fillWeightOptions();
-            // The select was just reset to the base weight — keep the
-            // newly shown graph honest about it.
-            activeGraph().setWeightMin(parseInt(weightSelect.value, 10) || 0);
+            applyMin();
             search.clear();
         }
 
         fillWeightOptions();
+        overviewFor(globalData, false);
+        if (mode === 'places') showPlaces();
+        // Back and Forward change the state under the controls.
+        store.subscribe(function () {
+            if (store.state.mode !== mode) { facetBar.setActive(store.state.mode); return; }
+            fillWeightOptions();
+            applyMin();
+        });
         if (P.setPanelRows) P.setPanelRows(graphPanel.panel, tableRows);
     }
 

@@ -44,18 +44,6 @@
         return;
     }
 
-    /** Inline SVG document icon used when no thumbnail is available. */
-    function buildThumbPlaceholder() {
-        var ph = P.el('div', 'iwac-vis-article-card__placeholder');
-        ph.setAttribute('aria-hidden', 'true');
-        ph.innerHTML =
-            '<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor"' +
-            ' stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">' +
-            '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>' +
-            '<path d="M14 2v6h6"/></svg>';
-        return ph;
-    }
-
     /**
      * The dataset's `thumbnail` is Omeka's `medium` derivative: 200px on its
      * long side. The card is at least 220 CSS px wide and a full phone width
@@ -76,9 +64,10 @@
     }
 
     /**
-     * Build one card. `badge` is rendered as-is inside the thumbnail's
-     * top-right overlay and carries variant-specific CSS (orange accent
-     * for similarity, blue accent for shared tags). `metaParts` overrides
+     * Build one card. `badge` is the first line of the text and carries
+     * variant-specific CSS (one accent for similarity, another for shared
+     * tags). Web articles have no scan: their card is text only, and so is
+     * one whose image fails to load. `metaParts` overrides
      * the meta line — a scholarly work's line is authors · type · year,
      * not newspaper · country · date.
      */
@@ -87,8 +76,8 @@
         card.className = 'iwac-vis-article-card';
         card.href = P.itemUrl(siteBase, article.o_id);
 
-        var thumb = P.el('div', 'iwac-vis-article-card__thumb');
         if (article.thumbnail) {
+            var thumb = P.el('div', 'iwac-vis-article-card__thumb');
             var img = document.createElement('img');
             img.loading = 'lazy';
             img.alt = '';
@@ -96,16 +85,14 @@
             setThumbSources(img, article.thumbnail);
             img.src = article.thumbnail;
             img.addEventListener('error', function () {
-                img.replaceWith(buildThumbPlaceholder());
+                thumb.remove();
             });
             thumb.appendChild(img);
-        } else {
-            thumb.appendChild(buildThumbPlaceholder());
+            card.appendChild(thumb);
         }
-        if (badge) thumb.appendChild(badge);
-        card.appendChild(thumb);
 
         var body = P.el('div', 'iwac-vis-article-card__body');
+        if (badge) body.appendChild(badge);
         var title = P.el('div', 'iwac-vis-article-card__title');
         title.textContent = article.title || ('#' + article.o_id);
         body.appendChild(title);
@@ -138,7 +125,7 @@
                 var names = (r.shared || [])
                     .map(function (id) { return entityTitleMap[id]; })
                     .filter(Boolean);
-                if (names.length) badge.title = P.t('Shares') + ': ' + names.join(', ');
+                if (names.length) badge.title = P.labelled(P.t('Shares'), names.join(', '));
             }
             gridHost.appendChild(buildCard(r, badge, siteBase));
         });

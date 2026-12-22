@@ -55,8 +55,11 @@ Usage
 from __future__ import annotations
 
 import argparse
+import heapq
 import logging
+import math
 from collections import Counter
+from datetime import date
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Sequence, Set, Tuple
 
@@ -82,6 +85,7 @@ from iwac_utils import (
     first_country,
     ids_column,
     iter_records,
+    lda_topic_id,
     load_dataset_safe,
     parse_pipe_separated,
     resolve_linked,
@@ -124,7 +128,7 @@ DEFAULT_TOP_K_RELATED = 20
 DEFAULT_TOP_K_SEMANTIC = 10
 
 # Scholarly works surfaced per article. Kept smaller than the semantic
-# neighbour list: only ~442 of 867 references have an abstract, so the
+# neighbour list: only 727 of 1,241 references have an abstract, so the
 # candidate pool is two orders of magnitude smaller than the article pool
 # and a long list would pad itself with weak matches.
 DEFAULT_TOP_K_SCHOLARSHIP = 5
@@ -203,6 +207,7 @@ class ArticleDashboardGenerator:
         self.article_meta: Dict[int, Dict[str, Any]] = {}
         self.article_entities: Dict[int, Set[int]] = {}
         self.entity_articles: Dict[int, Set[int]] = {}
+        self._idf: Optional[Dict[int, int]] = None      # built on first use
 
         # Article-o_id -> row index in self.articles_df, used to slice
         # into the embedding matrix for kNN.
@@ -234,10 +239,10 @@ class ArticleDashboardGenerator:
     def load_references(self) -> None:
         """Load the bibliography's embeddings for the cross-corpus lookup.
 
-        Optional by design: a missing subset, a missing column or a pipeline
-        that has not embedded the references yet all degrade to "no
-        scholarship suggestions" rather than failing the whole 12k-file
-        generation run.
+        A run started by hand degrades to "no scholarship suggestions" when
+        the subset or the column is missing. The full run does not: it loads
+        strictly (``set_strict_loads``), and ``validate_data.py`` holds the
+        share of articles with suggestions to a floor.
         """
         logger.info("Loading references subset for cross-corpus scholarship links...")
         df = load_dataset_safe(
@@ -324,6 +329,7 @@ class ArticleDashboardGenerator:
         lisibilite_col= find_column(df, ["Lisibilite_OCR", "readability"])
         nb_pages_col  = find_column(df, ["nb_pages", "pages"])
         lda_label_col = find_column(df, ["lda_topic_label", "lda_topic"])
+        lda_id_col    = find_column(df, ["lda_topic_id"])
         thumbnail_col = find_column(df, ["thumbnail"])
 
         if not id_col:
@@ -352,7 +358,14 @@ class ArticleDashboardGenerator:
                 "lexical_richness":  self._coerce_float(row.get(richesse_col)) if richesse_col else None,
                 "readability":       self._coerce_float(row.get(lisibilite_col)) if lisibilite_col else None,
                 "nb_pages":          self._coerce_int(row.get(nb_pages_col)) if nb_pages_col else None,
-                "lda_label":         clean_str(row.get(lda_label_col)) if lda_label_col else "",
+                # Gated on the topic id, as on the entity dashboards: a null
+                # or negative id names no topic.
+                "lda_label":         (
+                    clean_str(row.get(lda_label_col))
+                    if lda_label_col and (
+                        lda_id_col is None or lda_topic_id(row.get(lda_id_col)) is not None
+                    ) else ""
+                ),
                 # Medium-size thumbnail URL (public on islam.zmo.de) —
                 # used by the related + semantic cards on the front-end.
                 "thumbnail":         clean_str(row.get(thumbnail_col)) if thumbnail_col else "",
@@ -780,34 +793,74 @@ class ArticleDashboardGenerator:
     # Related-by-shared-entities
     # ------------------------------------------------------------------
 
-    def compute_related_articles(self, article_id: int) -> List[Dict[str, Any]]:
-        """Top K other articles ranked by number of entities they share
-        with ``article_id``. Each result carries the shared count plus
-        up to ``SHARED_ENTITIES_SAMPLE_SIZE`` shared-entity o_ids so the
-        UI tooltip can list "shares: X, Y, Z".
+    def _entity_weights(self) -> Dict[int, int]:
+        """IDF of each entity over the articles, in millionths.
+
+        Integers, so two articles sharing the same entities tie exactly
+        whatever order the sum was taken in.
         """
-        entities_here = self.article_entities.get(article_id, set())
-        if not entities_here:
+        if self._idf is None:
+            n = len(self.article_meta)
+            self._idf = {
+                entity_id: round(math.log(n / len(articles)) * 1_000_000)
+                for entity_id, articles in self.entity_articles.items()
+            }
+        return self._idf
+
+    def _day(self, article_id: int) -> Optional[int]:
+        """Publication date as a day number; a partial date counts as its start."""
+        parts = self.article_meta.get(article_id, {}).get("pub_date", "").split("-")
+        try:
+            year, month, day = (*map(int, parts), 1, 1)[:3]
+            return date(year, month, day).toordinal()
+        except ValueError:
+            return None
+
+    def compute_related_articles(self, article_id: int) -> List[Dict[str, Any]]:
+        """Top K other articles by the entities they share with this one.
+
+        Shared entities are weighted by IDF: a raw count made "Islam" and
+        "Burkina Faso" worth as much as a named imam, and with a third of the
+        corpus sharing the same two tags the cut-off fell inside a tie on 96%
+        of the live articles, settled by set order. Ties on weight go to the
+        article nearest in time, then to the lower id.
+
+        Each result carries the plain shared count, plus up to
+        ``SHARED_ENTITIES_SAMPLE_SIZE`` shared-entity o_ids, rarest first, so
+        the UI tooltip can list "shares: X, Y, Z".
+        """
+        idf = self._entity_weights()
+        entities_here = sorted(self.article_entities.get(article_id, ()),
+                               key=lambda e: (-idf[e], e))
+        weights: Dict[int, int] = {}
+        shared_entities: Dict[int, List[int]] = {}
+        # The most expensive step in the generator, but still
+        # O(Σ_e |articles_for_e|) ≈ linear in total mentions.
+        for entity_id in entities_here:
+            weight = idf[entity_id]
+            for other_id in self.entity_articles.get(entity_id, ()):
+                if other_id in weights:
+                    weights[other_id] += weight
+                    shared_entities[other_id].append(entity_id)
+                else:
+                    weights[other_id] = weight
+                    shared_entities[other_id] = [entity_id]
+        weights.pop(article_id, None)
+        if not weights or self.top_k_related <= 0:
             return []
 
-        # For each entity of this article, every OTHER article mentioning
-        # that entity gets one "share point". Most expensive step in the
-        # generator but still O(Σ_e |articles_for_e|) ≈ linear in total
-        # mentions, which is bounded.
-        shared_counter: Counter = Counter()
-        shared_entities: Dict[int, List[int]] = {}
-        for entity_id in entities_here:
-            for other_id in self.entity_articles.get(entity_id, ()):
-                if other_id == article_id:
-                    continue
-                shared_counter[other_id] += 1
-                bucket = shared_entities.setdefault(other_id, [])
-                if len(bucket) < SHARED_ENTITIES_SAMPLE_SIZE:
-                    bucket.append(entity_id)
+        here = self._day(article_id)
 
-        top = shared_counter.most_common(self.top_k_related)
+        def rank(other_id: int) -> Tuple[int, float, int]:
+            there = self._day(other_id)
+            gap = abs(there - here) if here is not None and there is not None else math.inf
+            return -weights[other_id], gap, other_id
+
+        # Only the articles at or above the K-th weight need the full key.
+        cutoff = heapq.nlargest(self.top_k_related, weights.values())[-1]
+        top = sorted((o for o, w in weights.items() if w >= cutoff), key=rank)[:self.top_k_related]
         results: List[Dict[str, Any]] = []
-        for other_id, count in top:
+        for other_id in top:
             meta = self.article_meta.get(other_id)
             if not meta:
                 continue
@@ -818,8 +871,8 @@ class ArticleDashboardGenerator:
                 "country":      meta.get("country", ""),
                 "date":         meta.get("pub_date", ""),
                 "thumbnail":    meta.get("thumbnail", ""),
-                "shared_count": int(count),
-                "shared":       shared_entities.get(other_id, []),
+                "shared_count": len(shared_entities[other_id]),
+                "shared":       shared_entities[other_id][:SHARED_ENTITIES_SAMPLE_SIZE],
             })
         return results
 

@@ -25,7 +25,13 @@
     /*  Stacked timeline (bar) — year × category                          */
     /* ----------------------------------------------------------------- */
 
+    /** The series the generators file records without a country under. */
+    var NO_COUNTRY = 'No country recorded';
+
     /**
+     * Years nothing falls in are put back, empty, so the axis is a time
+     * scale and a silence shows as one.
+     *
      * @param {Object} timeline
      * @param {Array<number>} timeline.years
      * @param {Array<string>} timeline.countries   // or any category
@@ -40,23 +46,32 @@
         opts = opts || {};
         var filter = opts.filterUnknown !== false;
         var categories = (timeline.categories || timeline.countries || []);
-        if (filter) categories = categories.filter(function (c) { return !P.isUnknown(c); });
-        var years = timeline.years || [];
+        // Records with no country are a series of their own: left out, the
+        // stack would fall short of the total printed beside it.
+        if (filter) {
+            categories = categories.filter(function (c) {
+                return c === NO_COUNTRY || !P.isUnknown(c);
+            });
+        }
+        var filled = P.fillYears(timeline.years || [], timeline.series || {});
+        var years = filled.periods;
+        var muted = ((ns.getChartTokens && ns.getChartTokens()) || {}).muted;
 
         var barDef = C._barDefaults('vertical');
         var useCountryColors = opts.useCountryColors !== false;
         var series = categories.map(function (cat) {
             var itemStyle = { borderRadius: barDef.borderRadius.slice() };
-            if (useCountryColors) itemStyle.color = C._countryColor(cat);
+            if (cat === NO_COUNTRY) itemStyle.color = muted;
+            else if (useCountryColors) itemStyle.color = C._countryColor(cat);
             return {
-                name: cat,
+                name: cat === NO_COUNTRY ? t(NO_COUNTRY) : cat,
                 type: 'bar',
                 stack: 'total',
                 barMaxWidth: barDef.barMaxWidth,
                 emphasis: { focus: 'series' },
                 blur: { itemStyle: { opacity: 0.5 } },
                 itemStyle: itemStyle,
-                data: (timeline.series && timeline.series[cat]) || []
+                data: filled.columns[cat] || []
             };
         });
 
@@ -76,7 +91,9 @@
                 nameLocation: 'middle',
                 nameGap: useZoom ? 34 : 26
             },
-            yAxis: Object.assign({ type: 'value' }, C._valueAxisName(opts.valueName || t('Count'))),
+            // Whole ticks: there is no half article.
+            yAxis: Object.assign({ type: 'value', minInterval: 1 },
+                C._valueAxisName(opts.valueName || t('Count'))),
             dataZoom: dataZoom,
             series: series
         };
@@ -153,8 +170,14 @@
             series: series
         };
 
+        // A few named categories (countries) are all named on a phone too,
+        // slanted; level, ECharts drops every second one.
+        var named = categories.length <= 12 && categories.some(function (c) { return !/^\d+$/.test(String(c)); });
         return R && R.withMedia
-            ? R.withMedia(base, R.valueChartMedia({ hasZoom: useZoom }))
+            ? R.withMedia(base, R.valueChartMedia({ hasZoom: useZoom }), named ? [{
+                query: { maxWidth: R.below('sm') },
+                option: { xAxis: { axisLabel: { interval: 0, rotate: 35 } } }
+            }] : [])
             : base;
     };
 })();

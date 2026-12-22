@@ -129,6 +129,9 @@
             return a - b;
         });
         if (!axis.length) return P.emptyChartOption();
+        // Every year from the first to the last, with a gap where a corpus
+        // has none: the listed years alone set 1922 next to 1941.
+        axis = P.fillYears(axis, [], null).periods;
 
         var palette = (ns.getPalette && ns.getPalette()) || [];
         var series = L.SUBSETS.filter(function (k) { return subsets[k]; })
@@ -138,7 +141,10 @@
                     name: L.subsetLabel(k),
                     type: 'line',
                     smooth: false,
-                    showSymbol: false,
+                    // A year between two gaps has no line to belong to, and
+                    // without a symbol it is not drawn at all.
+                    showSymbol: true,
+                    symbolSize: 5,
                     connectNulls: false,
                     lineStyle: { width: 2 },
                     itemStyle: {

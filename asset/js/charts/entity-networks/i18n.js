@@ -20,6 +20,10 @@
     ns.addTranslations('en', {
         'network_stats_entities':    '{nodes} entities · {links} links',
         'network_stats_places':      '{nodes} places · {links} links',
+        'network_stats_entities_shown': '{nodes} entities · {shown} of {links} links shown',
+        'network_stats_places_shown':   '{nodes} places · {shown} of {links} links shown',
+        'network_links_note_min':    'A line joins two entries recorded together on at least {count} items. Lower “Min. link strength” to see weaker links.',
+        'network_none_at_min':       'No link of this entry reaches {count} shared items. Lower “Min. link strength” to see the weaker ones.',
         'networks_description':      'Each point represents a person, organisation, place, subject or event in the catalogue. Lines join entries recorded on the same items. The layout helps reveal groups of connections, but distances are approximate. Shared records do not by themselves establish a social relationship. Click a point to inspect its connections.',
         'network_select_hint':       'Click a point to see the entries sharing the most items with it; click the background to clear the selection.',
         'network_links_note':        'A line joins two entries recorded together on at least {count} items.',
@@ -38,6 +42,10 @@
     ns.addTranslations('fr', {
         'network_stats_entities':    '{nodes} entités · {links} liens',
         'network_stats_places':      '{nodes} lieux · {links} liens',
+        'network_stats_entities_shown': '{nodes} entités · {shown} liens affichés sur {links}',
+        'network_stats_places_shown':   '{nodes} lieux · {shown} liens affichés sur {links}',
+        'network_links_note_min':    'Une ligne relie deux entrées associées à au moins {count} documents communs. Baissez la «\u00a0Force min. des liens\u00a0» pour voir les liens plus faibles.',
+        'network_none_at_min':       'Aucun lien de cette entrée n’atteint {count} documents communs. Baissez la «\u00a0Force min. des liens\u00a0» pour voir les plus faibles.',
         'Entities': 'Entit\u00e9s',
         'Co-occurrence network':     'R\u00e9seau de cooccurrences',
         'networks_description':      'Chaque point représente une personne, une organisation, un lieu, un sujet ou un événement du catalogue. Les lignes relient les entrées associées aux mêmes documents. La disposition aide à repérer des groupes de liens, mais les distances sont approximatives. Des notices communes ne suffisent pas à établir une relation sociale. Cliquez sur un point pour examiner ses liens.',

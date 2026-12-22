@@ -178,6 +178,19 @@ test('further reading switches between tags, content and scholarship', async ({ 
     await expect(cards.nth(1).locator('.iwac-vis-article-card__meta')).toHaveText('Madore, Frédérick · Journal article · 2016');
 });
 
+test('a card without a scan is text, and a phone keeps the list compact', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await ready(page);
+    const cards = page.locator('.iwac-vis-further__grid .iwac-vis-article-card');
+    await expect(cards).toHaveCount(4);
+    // Only the third article has an image; the others reserve no box for one.
+    await expect(page.locator('.iwac-vis-article-card__thumb')).toHaveCount(1);
+    await expect(cards.nth(2).locator('.iwac-vis-article-card__thumb')).toHaveCount(1);
+    for (let i = 0; i < 4; i++) {
+        expect((await cards.nth(i).boundingBox()).height).toBeLessThan(180);
+    }
+});
+
 test('the map tabulates its places and opens a pin’s record', async ({ page }) => {
     await ready(page);
     const panel = page.locator('.iwac-vis-panel').filter({ has: page.locator('.iwac-vis-map') });

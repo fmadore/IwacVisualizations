@@ -140,11 +140,11 @@
                 var lines = [
                     '<strong>' + P.escapeHtml(labels[p.value[1]] || '') + ' × '
                         + P.escapeHtml(labels[p.value[0]] || '') + '</strong>',
-                    P.t('sentiment.metric_exact') + ': ' + pctText(entry.exact)
+                    P.labelled(P.t('sentiment.metric_exact'), pctText(entry.exact))
                 ];
-                if (entry.kappa != null) lines.push(P.t('sentiment.metric_kappa') + ': ' + kappaText(entry.kappa));
+                if (entry.kappa != null) lines.push(P.labelled(P.t('sentiment.metric_kappa'), kappaText(entry.kappa)));
                 if (entry.weighted_kappa != null) {
-                    lines.push(P.t('sentiment.metric_weighted_kappa') + ': ' + kappaText(entry.weighted_kappa));
+                    lines.push(P.labelled(P.t('sentiment.metric_weighted_kappa'), kappaText(entry.weighted_kappa)));
                 }
                 lines.push(P.t('sentiment.co_rated', { count: entry.n || 0 }));
                 return lines.join('<br>');
@@ -295,11 +295,11 @@
                     var lines = ['<strong>' + P.escapeHtml(row.label || '') + '</strong>'];
                     params.forEach(function (p) {
                         var key = order[p.seriesIndex];
-                        lines.push(p.marker + ' ' + P.escapeHtml(p.seriesName) + ': '
-                            + P.t('sentiment.share_of', {
+                        lines.push(p.marker + ' ' + P.labelled(P.escapeHtml(p.seriesName),
+                            P.t('sentiment.share_of', {
                                 pct: P.formatNumber(p.value),
                                 count: (row.counts || {})[key] || 0
-                            }));
+                            })));
                     });
                     lines.push(P.t('sentiment.rated_n', { count: row.total || 0 }));
                     return lines.join('<br>');

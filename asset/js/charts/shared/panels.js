@@ -63,12 +63,6 @@
     };
 
     /**
-     * A control's label with its colon: `Country:` in English, `Pays :` in
-     * French, where typography puts a space before a two-part punctuation
-     * mark. Two call sites concatenated `label + ':'` and got the English
-     * form on both sites.
-     */
-    /**
      * The display label of a raw IWAC index type ("Personnes", "Lieux",
      * "Organisations", "Sujets", "Événements"): People / Places /
      * Organisations / Subjects / Events in English, the catalogue's own words
@@ -89,8 +83,118 @@
         return label === key ? raw : label;
     };
 
+    /**
+     * A control's label with its colon: `Country:` in English, `Pays :` in
+     * French, where typography puts a space before a two-part punctuation
+     * mark. Two call sites concatenated `label + ':'` and got the English
+     * form on both sites.
+     */
     P.labelColon = function (label) {
         return String(label == null ? '' : label) + (ns.locale === 'fr' ? ' :' : ':');
+    };
+
+    /**
+     * `Source: Le Temps` / `Source : Le Temps` — a label, its colon and its
+     * value, as one string. Use this rather than `label + ': ' + value`, which
+     * prints the English form on the French site. Escapes nothing: a caller
+     * building tooltip HTML escapes both parts first.
+     */
+    P.labelled = function (label, value) {
+        return P.labelColon(label) + ' ' + (value == null ? '' : value);
+    };
+
+    /**
+     * A decade as a reader writes it: `1990s` / `années 1990`. Takes the
+     * number or the generators' own `"1990s"` key; anything else comes back
+     * unchanged.
+     */
+    P.decadeLabel = function (decade) {
+        var match = /^(\d{4})s?$/.exec(String(decade == null ? '' : decade).trim());
+        if (!match) return String(decade == null ? '' : decade);
+        return ns.locale === 'fr' ? 'années ' + match[1] : match[1] + 's';
+    };
+
+    /* ----------------------------------------------------------------- */
+    /*  Continuous time axes                                              */
+    /* ----------------------------------------------------------------- */
+
+    /**
+     * The generators list the periods that hold something; a category axis
+     * gives every listed period the same width. Plotted as they come, 1912,
+     * 1922 and 1941 sit side by side and a silent decade vanishes. These two
+     * put the empty periods back.
+     *
+     * `columns` is an array (or a keyed object) of arrays parallel to the
+     * periods. `missing` is what an empty period holds: 0 for a count (the
+     * default), `null` for a mean, a rate or a share, which has no value
+     * where there is nothing to measure.
+     *
+     * Periods that do not parse, or a span no catalogue can have (a mistyped
+     * year), leave the input as it is: a wrong axis is better than ten
+     * thousand columns.
+     *
+     * @returns {{periods: Array, columns: (Array|Object), filled: boolean}}
+     */
+    var MAX_PERIODS = 3000;
+
+    function fillPeriods(periods, columns, missing, parse, format) {
+        var source = periods || [];
+        var empty = missing === undefined ? 0 : missing;
+        var ordinals = source.map(parse);
+        var unchanged = { periods: source, columns: columns, filled: false };
+        if (source.length < 2) return unchanged;
+        var at = {};
+        var lo = Infinity;
+        var hi = -Infinity;
+        for (var i = 0; i < ordinals.length; i++) {
+            if (ordinals[i] == null || at[ordinals[i]] !== undefined) return unchanged;
+            at[ordinals[i]] = i;
+            lo = Math.min(lo, ordinals[i]);
+            hi = Math.max(hi, ordinals[i]);
+        }
+        if (hi - lo + 1 > MAX_PERIODS) return unchanged;
+        if (hi - lo + 1 === source.length && ordinals[0] === lo
+            && ordinals.every(function (o, k) { return o === lo + k; })) return unchanged;
+
+        var out = [];
+        for (var o = lo; o <= hi; o++) {
+            out.push(at[o] === undefined ? format(o, source[0]) : source[at[o]]);
+        }
+        function fill(column) {
+            if (!Array.isArray(column)) return column;
+            var filled = [];
+            for (var p = lo; p <= hi; p++) {
+                filled.push(at[p] === undefined ? empty : column[at[p]]);
+            }
+            return filled;
+        }
+        var result;
+        if (Array.isArray(columns)) {
+            result = columns.map(fill);
+        } else {
+            result = {};
+            Object.keys(columns || {}).forEach(function (key) { result[key] = fill(columns[key]); });
+        }
+        return { periods: out, columns: result, filled: true };
+    }
+
+    /** Every year from the first listed to the last. Years keep their type (number or string). */
+    P.fillYears = function (years, columns, missing) {
+        return fillPeriods(years, columns, missing, function (year) {
+            return /^\d{1,4}$/.test(String(year)) ? Number(year) : null;
+        }, function (ordinal, sample) {
+            return typeof sample === 'number' ? ordinal : String(ordinal);
+        });
+    };
+
+    /** Every `YYYY-MM` month from the first listed to the last. */
+    P.fillMonths = function (months, columns, missing) {
+        return fillPeriods(months, columns, missing, function (month) {
+            var m = /^(\d{4})-(0[1-9]|1[0-2])$/.exec(String(month));
+            return m ? Number(m[1]) * 12 + Number(m[2]) - 1 : null;
+        }, function (ordinal) {
+            return Math.floor(ordinal / 12) + '-' + String(ordinal % 12 + 101).slice(1);
+        });
     };
 
     /**
@@ -606,7 +710,8 @@
     };
 
     P.topicShortLabel = function (label, id) {
-        var name = String(label || '').split(' - ').slice(0, 2).join(' · ').trim();
+        var name = String(label || '').split(' - ').slice(0, 2)
+            .map(P.topicTerm).filter(Boolean).join(' · ');
         if (name) return name;
         return id != null ? (P.t('Topic') + ' ' + id) : '';
     };

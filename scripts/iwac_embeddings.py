@@ -25,15 +25,10 @@ articles is about 0.91 — so a raw score reads as "very similar" almost
 everywhere; rank within a list, never the percentage, is what a reader
 can use.
 
-Extracted per REFACTORING.md Tier 4 —
-the coerce → normalize → batched-cosine stack was copy-pasted across
-``generate_article_dashboards.py``, ``generate_publication_dashboards.py``,
-``generate_semantic_landscape.py`` and ``generate_periodicals_landscape.py``;
-new embedding consumers (first: ``generate_reprints.py``) should import
-from here. The article and publication dashboards moved onto
-``build_normalized_matrix`` in 2026-11; the semantic and periodicals
-landscapes (and ``laicite/semantic.py``) still normalise in float32 on
-purpose — moving them would change UMAP input in the last bits.
+The article and publication dashboards read their vectors through
+``build_normalized_matrix``; ``iwac_landscape.py`` and ``laicite/semantic.py``
+normalise in float32 on purpose, as moving them would change UMAP's input in
+the last bits.
 
 Functions
 ---------

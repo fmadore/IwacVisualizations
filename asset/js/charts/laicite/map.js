@@ -145,7 +145,7 @@
                         return L.frameLabel(cfg.metadata || {}, frame);
                     });
                 if (topFrames.length) {
-                    lines.push(P.t('laicite.map_top_frames') + ': ' + topFrames.join(', '));
+                    lines.push(P.labelled(P.t('laicite.map_top_frames'), topFrames.join(', ')));
                 }
                 if (place.first_year && place.last_year) {
                     lines.push(place.first_year + ' – ' + place.last_year);

@@ -161,15 +161,21 @@
             };
         });
 
+        var eventsByYear = {};
         if (cfg.events && cfg.showEvents) {
             var visible = P.visibleTimelineEvents(cfg.events, cfg.country, {
                 includeAllCountries: cfg.includeAllCountries
+            });
+            visible.points.forEach(function (e) {
+                (eventsByYear[e.year] = eventsByYear[e.year] || []).push(P.timelineEventLabel(e));
             });
             if (visible.points.length || visible.periods.length) {
                 chartSeries.push(buildAnnotationSeries(
                     P.orderTimelineEvents(visible), {
                         compact: cfg.compact,
                         numbered: !!cfg.numberedEvents,
+                        lastYear: Number(years[years.length - 1]),
+                        minGap: Math.ceil(shownSpan(years, cfg.focusRange) / LABELS_ACROSS),
                         muted: mutedResolved,
                         border: borderResolved,
                         surface: surfaceResolved,
@@ -203,17 +209,27 @@
             grid: (ns.chartOptions && ns.chartOptions._grid)
                 ? ns.chartOptions._grid({ left: 64, top: 56, bottom: 56 })
                 : { left: 64, right: 24, top: 56, bottom: 56, containLabel: true },
-            legend: { type: 'scroll', top: 4, itemWidth: 14, itemHeight: 3 },
+            // Listed by name: left to itself the legend also offers the
+            // annotation series, under its internal name.
+            legend: {
+                type: 'scroll', top: 4, itemWidth: 14, itemHeight: 3,
+                data: names.map(function (name) { return labelFor(name); })
+            },
             tooltip: {
                 trigger: 'axis',
                 confine: true,
                 axisPointer: { type: 'line' },
+                // Also where an event reads in full when its label is
+                // shortened, or left out beside a neighbour's.
                 formatter: (ns.chartOptions && ns.chartOptions.sortedAxisTooltip)
                     ? ns.chartOptions.sortedAxisTooltip({
                         skip: function (p) { return !p.value; },
                         row: function (p) {
-                            return p.marker + ' ' + P.escapeHtml(p.seriesName)
-                                + ': <strong>' + P.formatNumber(p.value) + '</strong>';
+                            return p.marker + ' ' + P.labelled(P.escapeHtml(p.seriesName),
+                                '<strong>' + P.formatNumber(p.value) + '</strong>');
+                        },
+                        footer: function (i) {
+                            return (eventsByYear[years[i]] || []).map(P.escapeHtml).join('<br>');
                         }
                     })
                     : undefined
@@ -241,11 +257,25 @@
     };
 
     /**
+     * Upright event names a plot holds side by side: one takes about 17px
+     * with its padding, and the panels these charts sit in give the plot
+     * 700px or more (below 600 the labels are off altogether).
+     */
+    var LABELS_ACROSS = 40;
+
+    /** Years the axis opens on: the focus range when there is one. */
+    function shownSpan(years, focus) {
+        var lo = focus && focus.length === 2 ? focus[0] : years[0];
+        var hi = focus && focus.length === 2 ? focus[1] : years[years.length - 1];
+        return Math.max(1, Number(hi) - Number(lo) || 1);
+    }
+
+    /**
      * The annotation series carries no data — it exists purely for its
      * markLine (point events) and markArea (period events). Periods render
      * UNDER the data lines (z: 0), point markers above (markLine z: 10).
-     * Label positions alternate top/bottom across adjacent events so
-     * closely-spaced years (2015/2016/2017) don't stack labels.
+     * Names of closely-spaced years (2015/2016/2017) go left and right of
+     * their lines, and are left out where neither side is free.
      *
      * In numbered mode the label is a badge carrying the event's number and
      * the name lives in the list below; otherwise it is the (truncated) name
@@ -258,8 +288,7 @@
      * events sharing a year collapse into a single marker whose badge carries
      * both numbers ("3·4").
      *
-     * Text labels alternate top and bottom so closely-spaced years don't
-     * stack. Badges do not: they sit in one row just inside the top of the
+     * Badges sit in one row just inside the top of the
      * grid, because the alternate anchor lands outside it and prints over the
      * legend, and because a badge is small enough that adjacent years clear
      * each other. What a badge cannot survive is two events in the SAME year
@@ -268,14 +297,26 @@
      */
     function markLineData(points, style) {
         if (!style.numbered) {
-            return points.map(function (row, i) {
+            // A name runs along its line, on the left (`insideEndTop`) when
+            // the last one leaves room there, else on the right, else not at
+            // all: the line stays, and the name is on hover, in the year's
+            // tooltip and in the list below the chart.
+            var takenTo = -Infinity;
+            return points.map(function (row) {
+                var year = Number(row.event.year);
+                var label = { show: false };
+                if (year - style.minGap >= takenTo) {
+                    label = { position: 'insideEndTop' };
+                    takenTo = year;
+                } else if (year >= takenTo && year + style.minGap <= style.lastYear) {
+                    label = { position: 'insideEndBottom' };
+                    takenTo = year + style.minGap;
+                }
                 return {
                     xAxis: String(row.event.year),
                     iwacLabel: P.timelineEventLabel(row.event),
                     iwacNumber: row.n,
-                    label: {
-                        position: i % 2 === 0 ? 'insideEndTop' : 'insideEndBottom'
-                    }
+                    label: label
                 };
             });
         }
@@ -328,6 +369,8 @@
         } : {};
         return {
             name: '__events__',
+            // Not data: the table and the chart's description skip it.
+            iwacAnnotation: true,
             type: 'line',
             data: [],
             silent: true,

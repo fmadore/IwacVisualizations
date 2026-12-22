@@ -295,6 +295,32 @@ test('push mode creates history entries and follows popstate', async () => {
     assert.equal(store.state.topic, '7', 'Forward onto the last pushed address is followed');
 });
 
+test('Back onto an address the block rewrites does not push a new entry', async () => {
+    const win = fakeWindow('https://x.test/p');
+    const { P } = load({ window: win });
+    const store = P.createStore({ topic: 'a', year: '1990' });
+    P.bindUrlState(store, {
+        prefix: 'b',
+        keys: [{ key: 'topic', values: ['a', 'b'] }, { key: 'year', values: ['1990', '2000'] }],
+        push: () => true,
+    });
+    store.patch({ topic: 'b' });
+    await tick();
+    assert.equal(win.history.writes.length, 1);
+
+    // The entry gone back to carries a value the block no longer offers.
+    win.location.href = 'https://x.test/p?b.topic=a&b.year=1066';
+    win.listeners.popstate.forEach((fn) => fn());
+    await tick();
+    assert.equal(store.state.topic, 'a');
+    assert.deepEqual(win.history.writes.slice(1).map((w) => w[0]), ['replace']);
+
+    // The reader's next change is a new entry again.
+    store.patch({ topic: 'b' });
+    await tick();
+    assert.equal(win.history.writes.at(-1)[0], 'push');
+});
+
 test('a frame that cannot write its address degrades silently', async () => {
     const win = fakeWindow('https://x.test/p');
     win.history.replaceState = () => { throw new Error('SecurityError'); };

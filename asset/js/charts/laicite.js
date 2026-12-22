@@ -38,9 +38,8 @@
  * State lives in one P.createStore; the controls row patches it and the
  * subscriptions at the foot of render() turn a change into a remount, a
  * sync or a redraw. Its cross-field rules are `L.laiciteReducer`
- * (controls.js). The view, the trends scope and outlet, the coverage
- * grouping and the concordance corpus / frame / query are URL-addressable
- * (`?laicite.view=…`) through P.bindUrlState.
+ * (controls.js). Everything the reader picks in the controls is
+ * URL-addressable (`?laicite.view=…`) through P.bindUrlState.
  *
  * Dependencies (in load order before this file):
  *   echarts → iwac-i18n.js → iwac-theme.js → dashboard-core.js → panels.js →
@@ -230,6 +229,9 @@
             reduce: L.laiciteReducer(metadata.countries)
         });
 
+        /** A plausible key of a bundle not loaded yet. */
+        function isKey(value) { return typeof value === 'string' && value.length < 80; }
+
         // The citable state is addressable: `?laicite.view=trends&
         // laicite.country=Togo`, `?laicite.view=concordance&laicite.q=école`.
         var url = P.bindUrlState ? P.bindUrlState(store, {
@@ -251,7 +253,26 @@
                 { key: 'kwicSubset', param: 'corpus', values: available },
                 { key: 'kwicFrame', param: 'frame', values: frames },
                 { key: 'kwicQuery', param: 'q' },
-                { key: 'kwicStrict', param: 'strict', values: [false, true] }
+                { key: 'kwicStrict', param: 'strict', values: [false, true] },
+                { key: 'showEvents', param: 'events', values: [false, true] },
+                { key: 'seasonSubset', param: 'season', values: L.SUBSETS },
+                { key: 'colScope', param: 'scope', values: L.COLLOCATE_SCOPES },
+                { key: 'colSlice', param: 'slice', validate: isKey },
+                { key: 'actorType', param: 'actors', values: [''].concat(L.ACTOR_TYPES) },
+                // The models and the work types are named by bundles that
+                // are not here yet: an unknown one is dropped when its
+                // picker is built. The first model is the default, so it
+                // stays out of the address.
+                {
+                    key: 'sentModel', param: 'model', validate: isKey,
+                    serialize: function (value) {
+                        var models = L.sentimentModels(lazy && lazy.get('sentiment')) || [];
+                        return value === models[0] ? null : value;
+                    }
+                },
+                { key: 'mapFrame', param: 'mapframe', values: [''].concat(frames) },
+                { key: 'semanticFacet', param: 'colour', values: ['', 'frame', 'country', 'decade'] },
+                { key: 'refType', param: 'work', validate: isKey }
             ]
         }) : null;
 

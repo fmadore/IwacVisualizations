@@ -148,8 +148,8 @@
             ]));
             if (org.year_range && org.year_range.length === 2) {
                 var span = P.el('p', 'iwac-vis-overview-subtitle',
-                    P.t('orgcooc.card_span') + ': ' + org.year_range[0]
-                        + ' – ' + org.year_range[1]);
+                    P.labelled(P.t('orgcooc.card_span'), org.year_range[0]
+                        + ' – ' + org.year_range[1]));
                 cardsHost.appendChild(span);
             }
 

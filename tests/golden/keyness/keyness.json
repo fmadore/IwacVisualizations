@@ -1,5 +1,5 @@
 {
- "totalRecords": 24,
+ "totalRecords": 43,
  "dataSource": "fmadore/islam-west-africa-collection-full",
  "generatedAt": "2026-01-01T00:00:00Z",
  "script": "generate_keyness.py",
@@ -18,33 +18,67 @@
   "country": [
    {
     "name": "Burkina Faso",
-    "docs": 5,
-    "tokens": 410,
+    "docs": 9,
+    "tokens": 746,
     "terms": []
    },
    {
     "name": "Bénin",
-    "docs": 5,
-    "tokens": 345,
+    "docs": 9,
+    "tokens": 640,
     "terms": []
    },
    {
     "name": "Côte d'Ivoire",
-    "docs": 5,
-    "tokens": 430,
+    "docs": 8,
+    "tokens": 744,
     "terms": []
    },
    {
     "name": "Niger",
-    "docs": 5,
-    "tokens": 495,
-    "terms": []
+    "docs": 9,
+    "tokens": 910,
+    "terms": [
+     {
+      "token": "port",
+      "log_ratio": 4.905,
+      "g2": 11.74,
+      "q": 0.00949436996,
+      "count": 4,
+      "rate_ratio": null
+     },
+     {
+      "token": "voile",
+      "log_ratio": 4.905,
+      "g2": 11.74,
+      "q": 0.00949436996,
+      "count": 4,
+      "rate_ratio": null
+     }
+    ]
    },
    {
     "name": "Togo",
-    "docs": 4,
-    "tokens": 430,
-    "terms": []
+    "docs": 8,
+    "tokens": 900,
+    "terms": [
+     {
+      "token": "code",
+      "log_ratio": 4.926,
+      "g2": 11.83,
+      "q": 0.00905309805,
+      "count": 4,
+      "rate_ratio": null
+     },
+     {
+      "token": "famille",
+      "log_ratio": 4.926,
+      "g2": 11.83,
+      "q": 0.00905309805,
+      "count": 4,
+      "rate_ratio": null
+     }
+    ]
    }
   ],
   "decade": [
@@ -62,80 +96,56 @@
    },
    {
     "name": "2010s",
-    "docs": 9,
-    "tokens": 760,
+    "docs": 28,
+    "tokens": 2590,
     "terms": [
      {
-      "token": "communauté",
-      "log_ratio": 0.829,
-      "g2": 6.25,
-      "q": 0.0257470787,
-      "count": 37,
-      "rate_ratio": 1.78
+      "token": "culte",
+      "log_ratio": 3.584,
+      "g2": 9.25,
+      "q": 0.0230166951,
+      "count": 11,
+      "rate_ratio": null
      },
      {
-      "token": "jeûne",
-      "log_ratio": 0.829,
-      "g2": 6.25,
-      "q": 0.0257470787,
-      "count": 37,
-      "rate_ratio": 1.78
+      "token": "liberté",
+      "log_ratio": 3.584,
+      "g2": 9.25,
+      "q": 0.0230166951,
+      "count": 11,
+      "rate_ratio": null
+     },
+     {
+      "token": "neutralité",
+      "log_ratio": 3.584,
+      "g2": 9.25,
+      "q": 0.0230166951,
+      "count": 11,
+      "rate_ratio": null
+     },
+     {
+      "token": "médersas",
+      "log_ratio": 3.452,
+      "g2": 8.4,
+      "q": 0.02433958,
+      "count": 10,
+      "rate_ratio": null
+     },
+     {
+      "token": "publique",
+      "log_ratio": 3.452,
+      "g2": 8.4,
+      "q": 0.02433958,
+      "count": 10,
+      "rate_ratio": null
      },
      {
       "token": "laïcité",
-      "log_ratio": 0.829,
-      "g2": 6.25,
-      "q": 0.0257470787,
-      "count": 37,
-      "rate_ratio": 1.78
-     },
-     {
-      "token": "paix",
-      "log_ratio": 0.829,
-      "g2": 6.25,
-      "q": 0.0257470787,
-      "count": 37,
-      "rate_ratio": 1.78
-     },
-     {
-      "token": "dialogue",
-      "log_ratio": 0.792,
-      "g2": 5.93,
-      "q": 0.0286633902,
-      "count": 38,
-      "rate_ratio": 1.73
-     },
-     {
-      "token": "terrorisme",
-      "log_ratio": 0.754,
-      "g2": 5.29,
-      "q": 0.0386279405,
-      "count": 37,
-      "rate_ratio": 1.69
-     },
-     {
-      "token": "mosquée",
-      "log_ratio": 0.752,
-      "g2": 5.12,
-      "q": 0.0400017125,
-      "count": 36,
-      "rate_ratio": 1.68
-     },
-     {
-      "token": "jeunesse",
-      "log_ratio": 0.715,
-      "g2": 4.67,
-      "q": 0.0459090472,
-      "count": 36,
-      "rate_ratio": 1.64
-     },
-     {
-      "token": "union",
-      "log_ratio": 0.69,
-      "g2": 4.76,
-      "q": 0.0459090472,
-      "count": 39,
-      "rate_ratio": 1.61
+      "log_ratio": 0.87,
+      "g2": 12.53,
+      "q": 0.0156282554,
+      "count": 131,
+      "rate_ratio": 1.85
      }
     ]
    },
@@ -145,76 +155,76 @@
     "tokens": 90,
     "terms": [
      {
-      "token": "prière",
-      "log_ratio": 1.701,
-      "g2": 9.08,
-      "q": 0.00386832138,
+      "token": "fidèles",
+      "log_ratio": 1.708,
+      "g2": 9.39,
+      "q": 0.00364338432,
       "count": 10,
       "rate_ratio": 3.12
      },
      {
-      "token": "fidèles",
-      "log_ratio": 1.681,
-      "g2": 8.9,
-      "q": 0.00386832138,
+      "token": "jihad",
+      "log_ratio": 1.708,
+      "g2": 9.39,
+      "q": 0.00364338432,
       "count": 10,
-      "rate_ratio": 3.07
+      "rate_ratio": 3.12
      },
      {
       "token": "pèlerinage",
-      "log_ratio": 1.681,
-      "g2": 8.9,
-      "q": 0.00386832138,
+      "log_ratio": 1.708,
+      "g2": 9.39,
+      "q": 0.00364338432,
       "count": 10,
-      "rate_ratio": 3.07
-     },
-     {
-      "token": "école",
-      "log_ratio": 1.681,
-      "g2": 8.9,
-      "q": 0.00386832138,
-      "count": 10,
-      "rate_ratio": 3.07
-     },
-     {
-      "token": "état",
-      "log_ratio": 1.681,
-      "g2": 8.9,
-      "q": 0.00386832138,
-      "count": 10,
-      "rate_ratio": 3.07
+      "rate_ratio": 3.12
      },
      {
       "token": "femmes",
-      "log_ratio": 1.661,
-      "g2": 8.73,
-      "q": 0.00386832138,
+      "log_ratio": 1.697,
+      "g2": 9.29,
+      "q": 0.00364338432,
       "count": 10,
-      "rate_ratio": 3.03
+      "rate_ratio": 3.1
      },
      {
-      "token": "jihad",
-      "log_ratio": 1.661,
-      "g2": 8.73,
-      "q": 0.00386832138,
+      "token": "prière",
+      "log_ratio": 1.697,
+      "g2": 9.29,
+      "q": 0.00364338432,
       "count": 10,
-      "rate_ratio": 3.03
+      "rate_ratio": 3.1
      },
      {
       "token": "tolérance",
-      "log_ratio": 1.642,
-      "g2": 8.56,
-      "q": 0.00386832138,
+      "log_ratio": 1.687,
+      "g2": 9.19,
+      "q": 0.00364338432,
       "count": 10,
-      "rate_ratio": 2.99
+      "rate_ratio": 3.08
+     },
+     {
+      "token": "école",
+      "log_ratio": 1.597,
+      "g2": 8.36,
+      "q": 0.00430378703,
+      "count": 10,
+      "rate_ratio": 2.89
+     },
+     {
+      "token": "état",
+      "log_ratio": 1.597,
+      "g2": 8.36,
+      "q": 0.00430378703,
+      "count": 10,
+      "rate_ratio": 2.89
      },
      {
       "token": "conseil",
-      "log_ratio": 1.532,
-      "g2": 7.6,
-      "q": 0.00585277201,
+      "log_ratio": 1.558,
+      "g2": 8.02,
+      "q": 0.0046273992,
       "count": 10,
-      "rate_ratio": 2.77
+      "rate_ratio": 2.81
      }
     ]
    }
@@ -263,21 +273,182 @@
    1,
    1,
    1,
-   1,
-   1,
-   1,
-   1,
-   1,
+   6,
+   6,
+   6,
+   6,
    1,
    1,
    1,
    0,
+   0,
    1,
    1
   ],
-  "subjects": [],
-  "tested": 13,
+  "subjects": [
+   {
+    "subject": "Arabe",
+    "total": 5,
+    "peak": 2011,
+    "counts": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     5,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "bursts": [
+     {
+      "start": 2011,
+      "end": 2011,
+      "weight": 5.19,
+      "mentions": 5
+     }
+    ]
+   },
+   {
+    "subject": "Médias",
+    "total": 5,
+    "peak": 2013,
+    "counts": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     5,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "bursts": [
+     {
+      "start": 2013,
+      "end": 2013,
+      "weight": 5.19,
+      "mentions": 5
+     }
+    ]
+   },
+   {
+    "subject": "Prédication",
+    "total": 5,
+    "peak": 2012,
+    "counts": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     5,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "bursts": [
+     {
+      "start": 2012,
+      "end": 2012,
+      "weight": 5.19,
+      "mentions": 5
+     }
+    ]
+   },
+   {
+    "subject": "Zakat",
+    "total": 5,
+    "peak": 2010,
+    "counts": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     5,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "bursts": [
+     {
+      "start": 2010,
+      "end": 2010,
+      "weight": 5.19,
+      "mentions": 5
+     }
+    ]
+   }
+  ],
+  "tested": 24,
   "onset_dropped": 0,
-  "with_bursts": 0
+  "with_bursts": 4
  }
 }

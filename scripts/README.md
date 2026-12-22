@@ -84,10 +84,22 @@ public-OCR permissions and output receipts. Per-item generators declare their
 eligible targets before writing. Partial `--only`/`--skip` runs and custom
 arguments remain useful locally but do not produce publication evidence.
 
+`--strict` (CI) makes a failed subset load fatal, and an absent column too: a
+generator that names a column in `load_dataset_safe(columns=…)` stops the run
+when the subset lacks it, where it used to log a warning and publish an empty
+panel. A column a generator can do without goes in `optional=` (today the
+laïcité scan's sentiment columns).
+
 Run `python scripts/validate_data.py --write-manifest` after the complete run.
 It refuses missing/unexpected files, malformed JSON, incompatible aggregate
 containers, mismatched per-item filenames, unknown exported item links and
-private OCR excerpts in the public concordance/calendar outputs. The required
+private OCR excerpts in the public concordance/calendar outputs. It also
+refuses data that is well-formed and empty: a required container holding
+nothing (`check_content`), a per-item directory with fewer files than its
+floor (`REQUIRED_FANOUT`, about 85% of the 2026-12 build), and a dashboard
+section filled in too few of its files (`COVERAGE`: 90% of articles must have
+semantic neighbours, for example). Raise the floors as the collection grows;
+lower one only when the source really lost the field. The required
 aggregate list lives in the Python validator; CI reuses it without a second
 shell-maintained copy. Calendar and term shards declare their expected files
 before writing, alongside the five dashboard generators. The manifest records hashes, source revisions,
@@ -104,7 +116,7 @@ JavaScript ignores needs no bump. See ARCHITECTURE.md, "The data contract".
 
 ## Golden output
 
-`tests/python/test_golden.py` runs 25 generators exactly as `run_all.py` does
+`tests/python/test_golden.py` runs 30 generators exactly as `run_all.py` does
 (`run_one`, their own CLI) on `tests/python/golden_corpus.py`, a small
 synthetic dataset with the real column names and types, and compares every
 JSON file they write with `tests/golden/<generator>/`. It is offline (a frame
@@ -119,11 +131,12 @@ review the diff in the commit:
 UPDATE_GOLDEN=1 python -m unittest tests/python/test_golden.py
 ```
 
-Covered: every generator that runs on the numeric stack alone. The four that
-need umap-learn or networkx (the semantic, periodicals and references
-landscapes, entity networks) and the three with their own pipelines
-(Laïcité, Albani, timelines) have tests of their own; `on_this_day` is left
-out because it writes a file for every day of the year. The thresholds sized
+Covered: all but Albani, the timelines (other sources) and `on_this_day` (a
+file for every day of the year), which have tests and browser fixtures of
+their own. UMAP and ForceAtlas2 are replaced by fixed positions
+(`stand_ins`), so neither library is needed and no iterative layout has to
+agree between platforms. The files carry their published names, so the
+browser suite can render blocks from them. The thresholds sized
 for the real collection (15 articles per newspaper, 25 per term…) are lowered
 through each generator's own flags in `COVERED`, so the small corpus still
 fills every section.
@@ -214,7 +227,7 @@ python3 scripts/generate_collection_overview.py --minify     # compact JSON
     "top_n": 10
   },
   "summary": {
-    "articles": 12287, "publications": 1501, "documents": 26,
+    "articles": 16715, "publications": 1501, "documents": 28,
     "audiovisual": 1146, "references": 864, "index_entries": 4697,
     "total_content": 13859, "total_words": 12345678,
     "audiovisual_minutes": 16412, "video_channels": 4,
@@ -232,10 +245,12 @@ python3 scripts/generate_collection_overview.py --minify     # compact JSON
       "articles": 4000, "publications": 500, "documents": 0, "audiovisual": 0 },
     ...
   ],
-  "languages": [
-    { "name": "Français", "count": 11000 },
-    ...
-  ],
+  "languages": {
+    "global": [{ "name": "Français", "count": 11000 }, ...],
+    "by_type": { "articles": [...], ... },
+    "by_country": { "Bénin": [...], ... },
+    "total": 13
+  },
   "top_entities": {
     "Personnes":     [{ "o_id": 1234, "title": "...", "frequency": 287,
                         "countries": ["Burkina Faso"],
@@ -258,7 +273,8 @@ python3 scripts/generate_collection_overview.py --minify     # compact JSON
   multiple countries). Totals are per subset so the JS can render
   stacked country bars if desired later.
 - `languages` parses `language` as pipe-separated, counted across all
-  content subsets.
+  content subsets. The lists hold the top 10; `languages.total` and
+  `summary.languages` count every language.
 - `top_entities` is `iwac_utils.compute_top_entities`, shared with the
   index overview: `frequency` is the number of content items (all six
   subsets) whose `subject` or `spatial` field links the entry — tag
@@ -302,9 +318,11 @@ python3 scripts/generate_article_dashboards.py --top-k-related 20     # default
    upstream push that clears the column and the `related_articles.py
    --push` that refills it. The matrix is built either way: the
    scholarship pass needs it
-5. **Related-by-entities**: for each article, counter-union its
-   entities' article sets, take `most_common(top_k_related)`; record
-   up to 3 shared-entity ids inline so the UI tooltip can name them
+5. **Related-by-entities**: score each article by the sum of
+   `log(N / df)` over the entities it shares, so one rare name outweighs a
+   country and "Islam". Ties go to the nearest date, then the lower o:id.
+   `shared` holds up to 3 entity ids, rarest first; `shared_count` is still
+   the plain number shared
 6. Write one JSON per article (minified)
 
 Sentiment is deliberately **not** precomputed here: since v0.11.0 the
@@ -343,6 +361,10 @@ python3 scripts/generate_spatial_exploration.py --no-minify -v
   generators in the same refresh cycle.
 - `country_counts` — items per canonical country across all five
   content subsets (choropleth fill in collection mode).
+- `country_level` — `{country: mentions}` for places recorded as the
+  country itself ("Bénin"). Those items are in no region or prefecture:
+  `country_focus` leaves them out, where it used to file them under whichever
+  region holds the country's centre point.
 - `country_bounds` — `[w, s, e, n]` per IWAC country, read from the
   committed `asset/geo/iwac-countries.geojson`.
 - `country_focus` — administrative Country Focus data ported into the
@@ -444,6 +466,12 @@ annotation sidecar is **committed**, not generated (gitignore
 exception, like `laicite-events.json`). Extra flags: `--max-words`
 (200), `--min-frequency` (5), `--min-place-articles` (3).
 
+The adjectives *extrême(s)* are not counted: they matched "extrême
+importance" and "l'Extrême-Nord". *Radical / radicale / radicaux / radicales*
+count only beside one of `RADICAL_NOUNS` ("islam radical", "imams radicaux"),
+not in "changement radical". `scary-terms-metadata.json` publishes the rule
+under `rules`, keyed by family.
+
 ### `generate_org_cooccurrence.py`
 
 Writes `asset/data/org-cooccurrence.json` (~22 KB) for the Islamic
@@ -461,6 +489,8 @@ The Term Trends ("Ngram viewer") data: `term-trends-index.json`
 (frequency-sorted search index + per-year article totals) plus lazy
 per-letter shards `term-trends/{a..z,0}.json` with per-year document
 frequency over `lemma_nostop` via the shared `tokenize` vocabulary.
+A share needs its denominator: `totals` in the index is the number of articles
+per year, aligned to `years`.
 The ASCII-folded `shard_key` logic is mirrored client-side in
 `asset/js/charts/term-trends.js`. Extra flags: `--max-terms` (5000),
 `--min-total` (25).
@@ -473,7 +503,9 @@ batched upper-triangle cosine scan over `embedding_OCR` (via
 cross-newspaper pairs that either reach `--threshold` (0.97) or share
 wording — word-trigram Jaccard ≥ `--min-jaccard` (0.45) over the OCR,
 mirroring upstream's `analyses/reprint_candidates.py` — capped at
-`--max-pairs` (500). Each pair carries its `lexical_jaccard` and the `test`
+`--max-pairs` (2000). `network` and `stats` describe every pair found
+(`stats.pairs_found`, `pairs_semantic`, `pairs_lexical`), whatever the cap
+leaves in the list. Each pair carries its `lexical_jaccard` and the `test`
 that admitted it. Both thresholds are upstream's calibration of the
 EmbeddingGemma 2 space (0.91 passes 97.6 % of held-out lexical
 duplicates; 0.97 is 94 % lexically confirmed), not the Gemini-era
@@ -582,6 +614,11 @@ heuristic, scopes, the rights boundary).
   validates: every seed with its counts, forms and public example windows,
   then candidate collocates and PPMI-SVD neighbours. It quotes public
   transcripts; write it under the gitignored `.test-tmp/`, never into git.
+- **Genres** come from the title's own words (`classify_genre`). A title the
+  pattern misreads goes in `albani/genre_overrides.json`, o:id → genre.
+- **Capped lists are spread:** when a term has more lines than its cap,
+  `spread_rows` takes them from every recording and from the whole length of
+  each, not from the first ones met.
 - **Rights:** aggregates cover every transcript; KWIC lines only rows whose
   `OCR_is_public` is true, and no aggregate string is longer than three words.
   `check_rights` tests both on the payloads before anything is written.
@@ -616,14 +653,11 @@ The coerce → normalize → batched-cosine stack ([historical audit, Tier 4](ht
 `pairs_above_threshold`, plus `word_shingles` / `shingle_jaccard` for
 lexical confirmation and `EMBEDDING_COLUMNS` — the subset → vector column
 map (references read `embedding_abstract`; their `embedding_OCR` no longer
-exists). `parse_related` reads upstream's `related_articles` cells
+exists). `iwac_landscape.py` holds the article and periodicals UMAP maps.
+`parse_related` reads upstream's `related_articles` cells
 (`RELATED_COLUMN`), and `rank_neighbours` (or `top_k_cosine(…,
 tie_keys=…)`) ranks with upstream's tie rule, so a list computed for an
-empty cell matches the ones upstream wrote. First consumer: `generate_reprints.py`; the
-four older embedding generators (`article_dashboards`,
-`publication_dashboards`, `semantic_landscape`,
-`periodicals_landscape`) still carry local copies and should migrate
-one at a time with output-diff checks.
+empty cell matches the ones upstream wrote.
 
 ## Shared helpers — `iwac_utils.py`
 
@@ -647,7 +681,7 @@ classic `"lat, lng"` form.
 
 | Function | What it does |
 |---|---|
-| `load_dataset_safe(config_name, repo_id, token, columns, required, raw)` | Fetch a HF subset as a pandas DataFrame. The heavyweight `datasets` client is imported only when this function is called; errors are logged and return `None`. Unless `raw=True`, the frame comes back with the **public projection** applied (`apply_public_projection`, issue #55): rows whose `item_is_public` is not a real True are dropped, every cell a row's `private_fields` names is blanked, and `"OCR"` there forces `OCR_is_public` to False (the content columns `OCR` / `lemma_*` stay, for aggregate use). `raw=True` is for counts about the mirror itself (`generate_corpus_health`, `run_all`'s privacy evidence); `validate_data.py --write-manifest` then refuses a published id of a non-public row or a string equal to a withheld cell. |
+| `load_dataset_safe(config_name, repo_id, token, columns, required, raw, optional)` | Fetch a HF subset as a pandas DataFrame. The heavyweight `datasets` client is imported only when this function is called; errors are logged and return `None`. Unless `raw=True`, the frame comes back with the **public projection** applied (`apply_public_projection`, issue #55): rows whose `item_is_public` is not a real True are dropped, every cell a row's `private_fields` names is blanked, and `"OCR"` there forces `OCR_is_public` to False (the content columns `OCR` / `lemma_*` stay, for aggregate use). `raw=True` is for counts about the mirror itself (`generate_corpus_health`, `run_all`'s privacy evidence). Rows are renumbered after the drop, so a label is again a position. Under `--strict` a name in `columns` that the subset lacks raises, unless it is in `optional`; `validate_data.py --write-manifest` then refuses a published id of a non-public row or a string equal to a withheld cell. |
 | `canonical_country(name)` | Apply IWAC display overrides on top of `str.title()` — handles apostrophes ("Côte d'Ivoire") and accents. |
 | `canonicalize_country_field(value)` | `pandas.Series.apply()`-ready helper: maps a `country` cell to its canonical form, handling None/NaN, plain strings, and pipe-separated strings. Promoted from duplicates in 3 generators. |
 | `normalize_country(value, ...)` | Strip, title-case, handle `\|,;/` separators, `None` → `"Unknown"`. |
@@ -663,6 +697,7 @@ classic `"lat, lng"` form.
 | `extract_month_num(date_str)` | Pull a 1–12 month number out of an ISO-ish `YYYY-MM[-DD]` date. `None` for bare years or unparseable input. |
 | `parse_coordinates(value)` | `"lat, lng"` / `"lat lng"` / `(lat, lng)` tuple / `[lat, lng]` list → `(float, float)` with range validation. |
 | `parse_pipe_separated(value)` | Trimmed list from pipe-separated string or list. |
+| `tokenize(text)` | The word list behind every cloud and Term Trends. Drops `STOPWORDS` with or without their accents, plus `FUNCTION_WORDS` (French function words the published `STOPWORDS` leaves out), and joins "etat" to "état" and its like (`CAPITAL_E_WORDS`: OCR drops the accent of a capital É). Never add a term of the corpus itself to either list. |
 | `clean_str(value)` | Strip-and-cast a DataFrame cell, treating NaN/None as `""`. |
 | `clean_float(value)` | Cast a DataFrame cell to float, or `None` for NaN / missing / garbage. |
 | `parse_duration_seconds(value)` | ISO 8601 (`PT2M34S`, `PT571M`), `HH:MM:SS` / `MM:SS`, or a bare number → whole **seconds**; `None` when unparseable. A bare number is read as seconds, deliberately: the earlier per-generator copy left units to a "median > 500 ⇒ seconds" guess, which reads a corpus of three-minute videos as three-hour ones. Know your column's unit and convert it yourself rather than routing a numeric through here. |
@@ -710,7 +745,11 @@ countries, network, locations, topics, sentiment, heatmap,
 cooccurrence), so the whole pipeline — HF loading, the normalized-name
 → index entity lookup, per-item metadata/reference resolution, the
 TF-IDF document-frequency pass, and the ten `compute_*` aggregators —
-lives once in `DashboardAggregator`. The two generators subclass it
+lives once in `DashboardAggregator`. It reads all five content subsets
+(`CONTENT_SUBSETS`: articles, publications, references, audiovisual,
+documents). An item with no country is counted under `NO_COUNTRY` ("No country
+recorded"), stacked last, so the bars add up to `timeline.totals`. The two
+generators subclass it
 and only override where they genuinely diverge:
 
 - `_role_slices()` — **the main override point.** Persons yield four
@@ -724,10 +763,7 @@ and only override where they genuinely diverge:
 - `_is_target()` / `_target_label()` / `_cache_header_columns()` —
   target selection and the person header columns.
 
-The refactor is output-stable: regenerated per-item JSON is
-byte-identical to the pre-refactor output (verified on `--limit 5`
-samples with the `generated_at` timestamp masked). When adding a new
-per-resource dashboard generator, subclass `DashboardAggregator`
+When adding a new per-resource dashboard generator, subclass `DashboardAggregator`
 instead of copying either script.
 
 ## CLI conventions
@@ -756,7 +792,7 @@ Block-specific extras (partial list):
 | `--max-words`, `--min-frequency`, `--min-place-articles` | `scary-terms` | Word-cloud slice cap (200) / document-frequency floor (5) / map place floor (3) for the issue #2–#4 bundles. |
 | `--window-size`, `--top-n-terms`, `--min-cooccurrence`, `--targets` | `org-cooccurrence` | Sliding-window half-width (50), matrix vocabulary (30), weak-pair floor (2), sidecar path. |
 | `--max-terms`, `--min-total` | `term-trends` | Ngram vocabulary cap (5000) and total-document-frequency floor (25). |
-| `--threshold`, `--scan-threshold`, `--min-jaccard`, `--max-pairs` | `reprints` | Cosine-only cut-off (0.97), cosine prefilter and histogram floor (0.91), trigram Jaccard that admits a pair below the cut-off (0.45), published-pair cap (500). |
+| `--threshold`, `--scan-threshold`, `--min-jaccard`, `--max-pairs` | `reprints` | Cosine-only cut-off (0.97), cosine prefilter and histogram floor (0.91), trigram Jaccard that admits a pair below the cut-off (0.45), published-pair cap (2000). |
 
 ## Adding a new generator
 
@@ -824,10 +860,9 @@ item totals, and sparse `[year, count]` series for every entity reachable
 through the mixed or type-specific top 50. Counts are at item level, so a
 repeated metadata value cannot inflate a year.
 
-The generator joins back into content subsets via string-match on
-`subject` (role: `subject`) and `author` (role: `creator`) fields
-using the same Unicode normalization as
-`iwac-dashboard/scripts/generate_entity_spatial.py`. The aggregation
+The generator joins back into the content subsets on `subject` (role:
+`subject`) and `author` or `creator` (role: `creator`) through their `*_ids`
+(`resolve_linked`). The aggregation
 pipeline itself is shared with the entity generator — see
 `dashboard_aggregator.py` above; this script only adds the role
 buckets and the person header fields.

@@ -32,6 +32,11 @@ behind the "Spatial Exploration" page block:
       places) and Nigeria (0) out of a control that would zoom to an
       empty map. Add a country to ``COUNTRY_FOCUS_ADMIN`` — not just to
       ``FOCUS_COUNTRIES`` — to make it focusable.
+    * ``country_level`` — mentions per focus country of the country's own
+      record ("Togo" as a place tag). They name no district, so they are
+      left out of ``country_focus`` and stated here instead: by its
+      coordinates alone, "Togo" made the prefecture around the country's
+      centre point one of the most mentioned.
 
 Usage
 -----
@@ -325,11 +330,30 @@ def _find_admin_unit(
     return None
 
 
+def is_country_record(row: List[Any]) -> bool:
+    """Whether a ``locations`` row is a focus country's own index record."""
+    return row[5] >= 0 and (
+        normalize_location_name(row[1]) == normalize_location_name(FOCUS_COUNTRIES[row[5]])
+    )
+
+
+def build_country_level(locations: List[List[Any]]) -> Dict[str, int]:
+    """Mentions tagged with the country itself, per focus country."""
+    totals: Counter = Counter()
+    for row in locations:
+        if is_country_record(row):
+            totals[FOCUS_COUNTRIES[row[5]]] += _safe_int(row[4])
+    return {country: int(totals[country]) for country in FOCUS_COUNTRIES if totals[country]}
+
+
 def build_country_focus(
     locations: List[List[Any]],
     geojson_dir: Path,
 ) -> Dict[str, Any]:
-    """Build compact administrative choropleth counts from geocoded places."""
+    """Build compact administrative choropleth counts from geocoded places.
+
+    A country's own record is skipped: see ``country_level``.
+    """
     countries: List[Dict[str, Any]] = []
     counts: Dict[str, Dict[str, Any]] = {}
     maps: Dict[str, Dict[str, str]] = {}
@@ -337,7 +361,7 @@ def build_country_focus(
 
     by_country_index: Dict[int, List[List[Any]]] = {}
     for row in locations:
-        if len(row) < 6 or row[5] < 0:
+        if len(row) < 6 or row[5] < 0 or is_country_record(row):
             continue
         by_country_index.setdefault(int(row[5]), []).append(row)
 
@@ -429,6 +453,7 @@ def main() -> None:
         "country_counts": country_counts,
         "country_bounds": country_bounds,
         "country_focus": country_focus,
+        "country_level": build_country_level(payload["locations"]),
     }
 
     output = Path(args.output)

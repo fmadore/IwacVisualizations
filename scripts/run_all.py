@@ -160,7 +160,7 @@ def privacy_evidence() -> dict:
         if named:
             frame = iwac_utils.load_dataset_safe(
                 subset, columns=["o:id", *iwac_utils.VISIBILITY_COLUMNS, *sorted(named)],
-                required=True, raw=True)
+                required=True, raw=True, optional=named)
         frames[subset] = frame
     index = validate_data.build_privacy_index(frames)
     logging.getLogger("run_all").info(
@@ -262,7 +262,9 @@ def main() -> int:
     try:
         if publication:
             for subset in iwac_utils.SUBSETS:
-                frame = iwac_utils.load_dataset_safe(subset, columns=["o:id", "OCR_is_public"], required=True)
+                frame = iwac_utils.load_dataset_safe(
+                    subset, columns=["o:id", "OCR_is_public"], required=True,
+                    optional=["OCR_is_public"])      # images and index carry no text
                 ids = frame["o:id"].astype(str)
                 # The one rule for the flag (iwac_utils.is_public_flag):
                 # a real boolean True, anything else — NaN, 1, "True" — is

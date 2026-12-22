@@ -5,6 +5,7 @@ namespace IwacVisualizations\Site\BlockLayout;
 
 use IwacVisualizations\Site\Locale;
 use IwacVisualizations\Timeline\Sources;
+use IwacVisualizations\View\Helper\BatchReads;
 use Laminas\Form\Element\MultiCheckbox;
 use Laminas\View\Renderer\PhpRenderer;
 use Omeka\Api\Representation\SitePageBlockRepresentation;
@@ -21,7 +22,7 @@ use Omeka\Api\Representation\SiteRepresentation;
  * existed renders as it always did.
  *
  * A block showing only some sections also learns where the others are: it
- * reads every page of its site for Albani blocks and hands the template a
+ * finds the pages of its site with an Albani block and hands the template a
  * list of pages and the sections each shows. The contents, the "How this
  * was made" link and the previous/next links at the foot use it, so an
  * editor only places blocks and never types a link. Ticking "Landing
@@ -203,7 +204,10 @@ class AlbaniSermons extends AbstractIwacBlockLayout
             return [];
         }
         try {
-            $pages = $view->api()->search('site_pages', ['site_id' => $current->site()->id()])->getContent();
+            $batch = $view->getHelperPluginManager()->get('iwacBatchReads');
+            $pages = $batch instanceof BatchReads
+                ? $batch->pagesWithBlocks((int) $current->site()->id(), self::LAYOUTS)
+                : [];
         } catch (\Throwable $e) {
             return [];
         }
@@ -215,14 +219,12 @@ class AlbaniSermons extends AbstractIwacBlockLayout
                     $sections[] = self::sectionsOf($other);
                 }
             }
-            if ($sections !== []) {
-                $found[] = [
-                    'url'      => $page->siteUrl(),
-                    'title'    => $page->title(),
-                    'current'  => $page->id() === $current->id(),
-                    'sections' => $sections,
-                ];
-            }
+            $found[] = [
+                'url'      => $page->siteUrl(),
+                'title'    => $page->title(),
+                'current'  => $page->id() === $current->id(),
+                'sections' => $sections,
+            ];
         }
         return self::pageMap($found);
     }
@@ -330,7 +332,7 @@ class AlbaniSermons extends AbstractIwacBlockLayout
         try {
             return Sources::referenceCards(['references' => self::REFERENCES], $view->api(),
                 Locale::language($helpers->get('siteSetting')('locale'), $helpers->get('setting')('locale')),
-                $language);
+                $language, $helpers->get('iwacBatchReads'));
         } catch (\Throwable $e) {
             return [];
         }

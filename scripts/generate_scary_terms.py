@@ -30,7 +30,9 @@ Derived from ``iwac-dashboard/scripts/generate_scary_terms.py`` and ported
 to the shared ``iwac_utils`` helpers. The ``fondamentalisme`` family
 deliberately **excludes** ``fondamental`` / ``fondamentale`` — those are the
 ordinary adjectives ("basic / essential"), which produce thousands of false
-positives unrelated to religious fundamentalism.
+positives unrelated to religious fundamentalism. ``extrême`` is left out of
+``extrémisme`` for the same reason, and ``radical`` counts only beside one of
+the nouns in ``RADICAL_NOUNS``.
 
 Usage
 -----
@@ -84,13 +86,20 @@ from iwac_utils import (
 # or ``fondamentale`` here. They are the ordinary adjectives ("basic /
 # essential") and produce thousands of false positives unrelated to the
 # religious fundamentalism sense the block is meant to surface.
+#
+# The same reasoning removed two forms in 2026-12. ``extrême`` ("extrême
+# pauvreté", "à l'extrême nord") was the only match in over a quarter of the
+# articles its family reached on the public corpus, and does not mean
+# extremism on its own. ``radical`` ("changement radical", "l'opposition
+# radicale") moved to RADICAL_NOUNS below: it counts beside a noun that gives
+# it the sense meant here, and nowhere else.
 SCARY_TERMS: Dict[str, List[str]] = {
     "radicalisation": [
-        "radical", "radicaliser", "radicalisation", "radicalisme",
+        "radicaliser", "radicalisation", "radicalisme",
         "radicalisé", "radicalisée", "radicalisant", "radicalité",
     ],
     "extrémisme": [
-        "extrême", "extrémisme", "extrémiste", "extrémistes",
+        "extrémisme", "extrémiste", "extrémistes",
     ],
     "intégrisme": [
         "intégrisme", "intégriste", "intégristes",
@@ -127,6 +136,30 @@ SCARY_TERMS: Dict[str, List[str]] = {
     ],
 }
 
+# Nouns (and nouns used as adjectives: "courant islamiste radical") that make
+# ``radical`` belong to the radicalisation family. Read off the public corpus.
+# Singular forms: the text matched is ``lemma_text``, and the pattern below
+# also takes the plural and feminine endings spaCy leaves. Political
+# "opposition", "position", "aile" and the neutral "solution", "changement",
+# "choix", "terrorisme" are left out on purpose.
+RADICAL_NOUNS: List[str] = [
+    "islam", "islamisme", "islamiste", "islamique", "musulman", "religieux",
+    "salafisme", "salafiste", "wahhabisme", "wahhabite",
+    "prédicateur", "prêcheur", "imam", "prêche",
+    "mouvement", "groupe", "courant", "cellule", "idéologie", "discours",
+]
+_RADICAL = r"radica(?:l|le|les|ux)"
+RADICAL_PATTERN = (
+    r"\b(?:" + "|".join(RADICAL_NOUNS) + r")(?:e|s|es)?\s+" + _RADICAL + r"\b"
+    r"|\b" + _RADICAL + r"\s+(?:islamiste|islamique)s?\b"
+)
+
+# Rules a list of forms cannot express, published in the metadata bundle.
+TERM_RULES: Dict[str, str] = {
+    "radicalisation": "radical / radicale / radicaux / radicales only beside: "
+                      + ", ".join(RADICAL_NOUNS),
+}
+
 # 5-year buckets for the word-cloud "by period" facet. Floor-based:
 # 1960–1964, 1965–1969, … keeps the arithmetic trivial on both sides.
 YEAR_BUCKET_SIZE = 5
@@ -137,7 +170,8 @@ YEAR_BUCKET_SIZE = 5
 # =============================================================================
 
 def _compile_patterns(families: Dict[str, List[str]]) -> Dict[str, re.Pattern]:
-    """Pre-compile one case-insensitive whole-word regex per family.
+    """Pre-compile one case-insensitive whole-word regex per family, with
+    ``RADICAL_PATTERN`` added to the radicalisation one.
 
     Compiling once and re-using across ~12 000 articles is ~20× faster than
     building a fresh ``re.findall`` pattern per (article, family) pair.
@@ -145,7 +179,10 @@ def _compile_patterns(families: Dict[str, List[str]]) -> Dict[str, re.Pattern]:
     patterns = {}
     for family, variants in families.items():
         alternation = "|".join(re.escape(v.lower()) for v in variants)
-        patterns[family] = re.compile(r"\b(?:" + alternation + r")\b", re.IGNORECASE)
+        pattern = r"\b(?:" + alternation + r")\b"
+        if family == "radicalisation":
+            pattern += "|" + RADICAL_PATTERN
+        patterns[family] = re.compile(pattern, re.IGNORECASE)
     return patterns
 
 
@@ -204,7 +241,7 @@ class ScaryTermsGenerator:
         # would otherwise just echo the selectors back.
         self.variant_tokens: Set[str] = {
             v.lower() for variants in SCARY_TERMS.values() for v in variants
-        } | set(SCARY_TERMS.keys())
+        } | set(SCARY_TERMS.keys()) | {"radical", "radicale", "radicales", "radicaux"}
         self.df: pd.DataFrame | None = None
         self.scans: List[ArticleScan] | None = None
         self.logger = logging.getLogger(__name__)
@@ -800,6 +837,7 @@ class ScaryTermsGenerator:
                 "places":       "Geocoded place mentions of matching articles",
             },
             "term_definitions": {k: list(v) for k, v in SCARY_TERMS.items()},
+            "rules": dict(TERM_RULES),
         }
         save_json(metadata, self.output_dir / "scary-terms-metadata.json", minify=self.minify)
 

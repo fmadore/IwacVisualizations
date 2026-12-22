@@ -19,32 +19,32 @@
 
     var DEFAULT_TOP_OVERLAP = 12;
 
-    function computeOverlap(listA, listB, topN) {
-        var mapA = {};
-        var mapB = {};
-        (listA || []).forEach(function (e) { mapA[e.name] = e; });
-        (listB || []).forEach(function (e) { mapB[e.name] = e; });
+    /**
+     * The names of both top lists, sorted into shared / A alone / B alone by
+     * the counts `CN.tagCounts` can vouch for. With the full counts, "alone"
+     * means the other corpus never uses the tag. With an older bundle's
+     * lists it can only mean "outside the other's list", and the panel says
+     * that instead (`counts.exact`).
+     */
+    function computeOverlap(listA, listB, counts, topN) {
+        var ids = {};
+        (listA || []).concat(listB || []).forEach(function (e) {
+            ids[e.name] = ids[e.name] || e.o_id || null;
+        });
 
         var shared = [];
         var onlyA = [];
         var onlyB = [];
 
-        Object.keys(mapA).forEach(function (name) {
-            if (Object.prototype.hasOwnProperty.call(mapB, name)) {
-                shared.push({
-                    name: name,
-                    countA: mapA[name].count,
-                    countB: mapB[name].count,
-                    combined: mapA[name].count + mapB[name].count,
-                    o_id: mapA[name].o_id || mapB[name].o_id
-                });
-            } else {
-                onlyA.push({ name: name, count: mapA[name].count, o_id: mapA[name].o_id });
-            }
-        });
-        Object.keys(mapB).forEach(function (name) {
-            if (!Object.prototype.hasOwnProperty.call(mapA, name)) {
-                onlyB.push({ name: name, count: mapB[name].count, o_id: mapB[name].o_id });
+        Object.keys(ids).forEach(function (name) {
+            var a = counts.a(name);
+            var b = counts.b(name);
+            if (a && b) {
+                shared.push({ name: name, countA: a, countB: b, combined: a + b, o_id: ids[name] });
+            } else if (a) {
+                onlyA.push({ name: name, count: a, o_id: ids[name] });
+            } else if (b) {
+                onlyB.push({ name: name, count: b, o_id: ids[name] });
             }
         });
 
@@ -78,10 +78,10 @@
             }
             tag.appendChild(P.el('strong', null, item.name));
             if (kind === 'shared') {
-                tag.appendChild(P.el('span', null, ' \u00b7 '
+                tag.appendChild(P.el('span', null, ' \u00b7\u00a0'
                     + P.formatNumber(item.countA) + ' / ' + P.formatNumber(item.countB)));
             } else {
-                tag.appendChild(P.el('span', null, ' \u00b7 ' + P.formatNumber(item.count)));
+                tag.appendChild(P.el('span', null, ' \u00b7\u00a0' + P.formatNumber(item.count)));
             }
             if (tag.tagName.toLowerCase() === 'a') {
                 var li = P.el('li');
@@ -96,24 +96,28 @@
         return ul;
     }
 
-    function buildOverlapPanel(titleKey, listA, listB, dataA, dataB, ctx) {
+    /** @param {'subjects'|'spatial'} listKey  which tags the panel compares */
+    function buildOverlapPanel(titleKey, listKey, dataA, dataB, ctx) {
         var panel = P.el('div', 'iwac-vis-panel iwac-vis-panel--wide');
-        panel.appendChild(P.el('h4', null, P.t(titleKey)));
-        panel.appendChild(P.el('p', 'iwac-vis-panel-desc', P.t('compare.overlap_desc')));
+        panel.appendChild(P.el('h2', null, P.t(titleKey)));
+        var counts = CN.tagCounts(dataA, dataB, listKey);
+        panel.appendChild(P.el('p', 'iwac-vis-panel-desc',
+            P.t(counts.exact ? 'compare.overlap_desc' : 'compare.overlap_desc_lists')));
         var grid = P.el('div', 'iwac-vis-compare-overlap');
         panel.appendChild(grid);
 
-        var overlap = computeOverlap(listA, listB, DEFAULT_TOP_OVERLAP);
+        var overlap = computeOverlap(dataA[listKey], dataB[listKey], counts, DEFAULT_TOP_OVERLAP);
 
         function makeCol(kind, titleText, total, items) {
             var col = P.el('div', 'iwac-vis-compare-overlap__col');
             col.dataset.kind = kind;
             var title = P.el('div', 'iwac-vis-eyebrow iwac-vis-compare-overlap__title', titleText);
             title.appendChild(P.el('span', 'iwac-vis-compare-overlap__count',
-                ' \u00b7 ' + P.formatNumber(total)));
+                ' \u00b7\u00a0' + P.formatNumber(total)));
             col.appendChild(title);
             if (items.length === 0) {
-                col.appendChild(P.el('div', 'iwac-vis-compare-overlap__empty', P.t('No overlap')));
+                col.appendChild(P.el('div', 'iwac-vis-compare-overlap__empty',
+                    P.t(kind === 'shared' ? 'No overlap' : 'compare.none_alone')));
             } else {
                 col.appendChild(buildOverlapList(items, kind, ctx));
             }
@@ -121,16 +125,17 @@
         }
 
         grid.appendChild(makeCol('only-a',
-            P.t('Only in A', { name: dataA.name }),
+            P.t(counts.exact ? 'compare.only_in' : 'compare.only_list', { name: dataA.name }),
             overlap.onlyATotal, overlap.onlyA));
         grid.appendChild(makeCol('shared',
             P.t('Shared'), overlap.sharedTotal, overlap.shared));
         grid.appendChild(makeCol('only-b',
-            P.t('Only in B', { name: dataB.name }),
+            P.t(counts.exact ? 'compare.only_in' : 'compare.only_list', { name: dataB.name }),
             overlap.onlyBTotal, overlap.onlyB));
 
         return panel;
     }
 
+    CN.computeOverlap = computeOverlap;
     CN.buildOverlapPanel = buildOverlapPanel;
 })();

@@ -69,6 +69,32 @@ test('a series shorter than the axis is placed by name, not by position', () => 
     assert.deepEqual(plain(table.rows), [['a', 1], ['b', null], ['c', 9]]);
 });
 
+test('two rows sharing a title keep their own figures', () => {
+    // By name alone, the second "Mosquée centrale" repeated the first's count.
+    const P = load();
+    const table = P.optionToRows({
+        xAxis: { type: 'value' },
+        yAxis: { type: 'category', data: ['Mosquée centrale', 'Mosquée centrale', 'constructor'] },
+        series: [{ type: 'bar', data: [
+            { name: 'Mosquée centrale', value: 40 }, { name: 'Mosquée centrale', value: 3 },
+        ] }],
+    });
+    assert.deepEqual(plain(table.rows), [['Mosquée centrale', 40], ['Mosquée centrale', 3], ['constructor', null]]);
+});
+
+test('the event markers of an annotated timeline are not a column', () => {
+    const P = load();
+    const table = P.optionToRows({
+        xAxis: { type: 'category', data: ['1991'] },
+        series: [{ name: 'Bénin', type: 'line', data: [4] },
+            { name: '__events__', type: 'line', data: [], iwacAnnotation: true }],
+    });
+    assert.deepEqual(plain(table), {
+        columns: [{ label: 'Category', numeric: false }, { label: 'Bénin', numeric: true }],
+        rows: [['1991', 4]],
+    });
+});
+
 test('the withMedia form is read through its baseOption', () => {
     const P = load();
     const table = P.optionToRows({
@@ -167,6 +193,8 @@ test('CSV: BOM, CRLF, quoting, raw numbers, link cells by their text, formulas n
             ['Say "hi"', null],
             ['=SUM(A1)', -3],
             ['-3 not a formula', 0],
+            ['-1+cmd|\' /C calc\'!A0', '-3,5'],
+            ['\t=1+1', '\r=1+1'],
         ],
     });
     assert.ok(csv.startsWith('\uFEFF'), 'a BOM so a spreadsheet reads the accents');
@@ -175,7 +203,11 @@ test('CSV: BOM, CRLF, quoting, raw numbers, link cells by their text, formulas n
         'Cotonou,1234.5',
         '"Say ""hi""",',
         '\'=SUM(A1),-3',
-        '-3 not a formula,0',
+        // Only a complete number passes unquoted: a digit after the minus is
+        // also how "-1+cmd|…" starts (this row used to go out bare).
+        '\'-3 not a formula,0',
+        '\'-1+cmd|\' /C calc\'!A0,"-3,5"',
+        '\'\t=1+1,"\'\r=1+1"',
         '',
     ]);
 });

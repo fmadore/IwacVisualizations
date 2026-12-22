@@ -71,14 +71,11 @@
 }
 
 .iwac-vis-article-card__thumb {
-    position: relative;
     aspect-ratio: 4 / 3;
     /*  Neutral, like every other thumbnail well in the module: a primary wash
      *  here turned a row of articles without scans into a row of pink blocks. */
     background: var(--surface-sunken, #f4f1ef);
     overflow: hidden;
-    /* Stacking context for the similarity / shared-entity badges */
-    isolation: isolate;
 }
 .iwac-vis-article-card__thumb img {
     width: 100%;
@@ -86,24 +83,27 @@
     object-fit: cover;
     display: block;
 }
-.iwac-vis-article-card__placeholder {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 100%;
-    height: 100%;
-    color: color-mix(in oklab, var(--ink, #13161c) 35%, transparent);
+
+/*  On a phone a card is a row: a full-width scan per card made the panel
+ *  twenty screens tall. */
+@media (max-width: 599px) { /* sm */
+    .iwac-vis-article-card {
+        flex-direction: row;
+    }
+    .iwac-vis-article-card__thumb {
+        flex: 0 0 6rem;
+        aspect-ratio: auto;
+    }
 }
 
 /* --------------------------------------------------------------------
- * Card badges — top-right overlay on the thumbnail.
+ * Card badges — first line of the card's text, so a card with no scan
+ * keeps its badge and a scan is never covered by one.
  * Two variants so the two panels read as different signals.
  * ------------------------------------------------------------------ */
 .iwac-vis-article-card__sim,
 .iwac-vis-article-card__shared {
-    position: absolute;
-    top: var(--space-2, 0.5rem);
-    right: var(--space-2, 0.5rem);
+    align-self: flex-start;
     padding: 0.2rem var(--space-2, 0.5rem);
     font-size: var(--text-xs, 0.8125rem);
     font-weight: 600;

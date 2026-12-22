@@ -1,6 +1,6 @@
 {
  "metadata": {
-  "totalRecords": 24,
+  "totalRecords": 43,
   "dataSource": "fmadore/islam-west-africa-collection-full",
   "generatedAt": "2026-01-01T00:00:00Z",
   "script": "generate_lexical_metrics.py",
@@ -8,15 +8,15 @@
   "minArticlesPerNewspaper": 3
  },
  "summary": {
-  "articles": 24,
+  "articles": 43,
   "year_min": 1996,
   "year_max": 2020,
-  "readability_mean": 51.6,
-  "readability_n": 24,
-  "richness_mean": 0.659,
-  "richness_n": 24,
-  "words_mean": 89,
-  "words_n": 24
+  "readability_mean": 52.4,
+  "readability_n": 43,
+  "richness_mean": 0.665,
+  "richness_n": 43,
+  "words_mean": 96,
+  "words_n": 43
  },
  "by_year": {
   "years": [
@@ -41,7 +41,6 @@
    2014,
    2015,
    2016,
-   2017,
    2019,
    2020
   ],
@@ -60,11 +59,10 @@
    1,
    1,
    1,
-   1,
-   1,
-   1,
-   1,
-   1,
+   6,
+   6,
+   6,
+   6,
    1,
    1,
    1,
@@ -86,14 +84,13 @@
    42.5,
    50.0,
    65.0,
-   45.0,
    52.5,
-   40.0,
-   47.5,
+   51.2,
+   51.2,
+   54.6,
    55.0,
    42.5,
    50.0,
-   57.5,
    52.5,
    60.0
   ],
@@ -112,14 +109,13 @@
    0.64,
    0.67,
    0.64,
-   0.67,
+   0.65,
+   0.68,
    0.7,
-   0.67,
-   0.7,
+   0.685,
    0.73,
    0.7,
    0.73,
-   0.76,
    0.76,
    0.79
   ],
@@ -138,95 +134,94 @@
    97,
    100,
    104,
-   107,
-   77,
-   80,
+   101,
+   108,
+   98,
    100,
    87,
    90,
    77,
-   80,
    70,
    90
   ]
  },
  "newspapers": [
   {
-   "name": "L'Écho d'Abidjan",
-   "country": "Côte d'Ivoire",
-   "count": 5,
-   "readability": 48.0,
-   "richness": 0.694,
-   "words": 87
-  },
-  {
    "name": "La Gazette du Golfe",
    "country": "Bénin",
-   "count": 5,
-   "readability": 54.0,
-   "richness": 0.634,
-   "words": 70
+   "count": 9,
+   "readability": 53.3,
+   "richness": 0.67,
+   "words": 75
   },
   {
    "name": "Le Courrier du Sahel",
    "country": "Niger",
-   "count": 5,
-   "readability": 50.5,
+   "count": 9,
+   "readability": 51.7,
    "richness": 0.67,
-   "words": 100
+   "words": 105
   },
   {
    "name": "Le Quotidien du Faso",
    "country": "Burkina Faso",
-   "count": 5,
-   "readability": 51.0,
-   "richness": 0.664,
-   "words": 84
+   "count": 9,
+   "readability": 52.8,
+   "richness": 0.67,
+   "words": 87
+  },
+  {
+   "name": "L'Écho d'Abidjan",
+   "country": "Côte d'Ivoire",
+   "count": 8,
+   "readability": 51.6,
+   "richness": 0.659,
+   "words": 99
   },
   {
    "name": "La Voix de Lomé",
    "country": "Togo",
-   "count": 4,
-   "readability": 55.0,
-   "richness": 0.625,
-   "words": 108
+   "count": 8,
+   "readability": 52.5,
+   "richness": 0.655,
+   "words": 118
   }
  ],
  "countries": [
   {
    "name": "Bénin",
-   "count": 5,
-   "readability": 54.0,
-   "richness": 0.634,
-   "words": 70
+   "count": 9,
+   "readability": 53.3,
+   "richness": 0.67,
+   "words": 75
   },
   {
    "name": "Burkina Faso",
-   "count": 5,
-   "readability": 51.0,
-   "richness": 0.664,
-   "words": 84
-  },
-  {
-   "name": "Côte d'Ivoire",
-   "count": 5,
-   "readability": 48.0,
-   "richness": 0.694,
+   "count": 9,
+   "readability": 52.8,
+   "richness": 0.67,
    "words": 87
   },
   {
    "name": "Niger",
-   "count": 5,
-   "readability": 50.5,
+   "count": 9,
+   "readability": 51.7,
    "richness": 0.67,
-   "words": 100
+   "words": 105
+  },
+  {
+   "name": "Côte d'Ivoire",
+   "count": 8,
+   "readability": 51.6,
+   "richness": 0.659,
+   "words": 99
   },
   {
    "name": "Togo",
-   "count": 4,
-   "readability": 55.0,
-   "richness": 0.625,
-   "words": 108
+   "count": 8,
+   "readability": 52.5,
+   "richness": 0.655,
+   "words": 118
   }
  ]
 }

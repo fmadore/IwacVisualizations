@@ -30,6 +30,11 @@
 
     var MAX_SELECTED = 8;
     var SUGGESTION_LIMIT = 12;
+    // A share of one to four articles is noise drawn at the scale of a trend
+    // (1964 reached 100 % on three articles): under this many articles a year
+    // is a gap in share mode, as in Press Language (issue #56). Counts are
+    // drawn whatever their base.
+    var MIN_ARTICLES_PER_YEAR = 5;
     // Default picks for the empty state — the first of these present in
     // the vocabulary are preselected so the block never opens blank.
     var DEFAULT_TERMS = ['islam', 'musulman', 'religion'];
@@ -42,6 +47,10 @@
             'ngram.no_matches':      'No matching term',
             'ngram.selected':        'Terms (up to {max})',
             'ngram.clear':           'Clear',
+            'ngram.remove':          'Remove {term}',
+            'ngram.limit':           'You can chart up to {max} terms. Remove one to add “{term}”.',
+            'ngram.gap_note':        'In shares, a year with fewer than {min} articles is left as a gap.',
+            'ngram.too_few':         'Too few articles to show a share ({total}; the minimum is {min})',
             'ngram.mode_label':      'Measure',
             'ngram.mode_share':      'Share of articles',
             'ngram.mode_count':      'Article count',
@@ -60,6 +69,10 @@
             'ngram.no_matches':      'Aucun terme correspondant',
             'ngram.selected':        'Termes (jusqu’à {max})',
             'ngram.clear':           'Effacer',
+            'ngram.remove':          'Retirer {term}',
+            'ngram.limit':           'Le graphique accepte {max} termes au plus. Retirez-en un pour ajouter «\u00a0{term}\u00a0».',
+            'ngram.gap_note':        'En part des articles, une année comptant moins de {min} articles reste vide.',
+            'ngram.too_few':         'Trop peu d’articles pour afficher une part ({total}\u202f; le minimum est de {min})',
             'ngram.mode_label':      'Mesure',
             'ngram.mode_share':      'Part des articles',
             'ngram.mode_count':      'Nombre d’articles',
@@ -73,9 +86,6 @@
         });
     }
 
-    /** Client-side twin of generate_term_trends.py::shard_key. NFD puts
-     *  the base letter first, so the accent-folded initial is simply the
-     *  first char of the decomposition — no combining-mark stripping. */
     /**
      * The picker's suggestions for an accent-folded query: prefix matches
      * first, then substring matches, each most-frequent-first (the index is
@@ -94,8 +104,18 @@
         }
         return prefix.concat(infix).slice(0, limit);
     }
-    ns.termTrends = { matchTerms: matchTerms };
 
+    /** Each year's share of its articles, in %, thin years left as gaps. */
+    function shareSeries(counts, totals) {
+        return C.maskThinPoints(counts.map(function (count, i) {
+            return totals[i] ? Math.round(10000 * count / totals[i]) / 100 : null;
+        }), totals, MIN_ARTICLES_PER_YEAR);
+    }
+    ns.termTrends = { matchTerms: matchTerms, shareSeries: shareSeries };
+
+    /** Client-side twin of generate_term_trends.py::shard_key. NFD puts
+     *  the base letter first, so the accent-folded initial is simply the
+     *  first char of the decomposition — no combining-mark stripping. */
     function shardKey(term) {
         if (!term) return '0';
         var c = term.charAt(0).normalize('NFD').charAt(0).toLowerCase();
@@ -115,9 +135,10 @@
         container.appendChild(root);
 
         var header = P.el('div', 'iwac-vis-block-header iwac-vis-ngram-header');
-        header.appendChild(P.el('h3', 'iwac-vis-block-header__title', P.t('ngram.title')));
+        header.appendChild(P.el('h2', 'iwac-vis-block-header__title', P.t('ngram.title')));
         header.appendChild(P.el('p', 'iwac-vis-block-header__desc',
-            P.t('ngram.description', { n: P.formatNumber(terms.length) })));
+            P.t('ngram.description', { n: P.formatNumber(terms.length) })
+                + ' ' + P.t('ngram.gap_note', { min: MIN_ARTICLES_PER_YEAR })));
         root.appendChild(header);
 
         var state = {
@@ -209,6 +230,13 @@
         var chipsRow = P.el('div', 'iwac-vis-ngram-chips');
         root.appendChild(chipsRow);
 
+        // Says why a ninth pick did nothing. Its own node, outside the chips
+        // row: a live region that is rebuilt with its text already in it is
+        // not announced.
+        var notice = P.el('p', 'iwac-vis-muted iwac-vis-ngram-notice');
+        notice.setAttribute('role', 'status');
+        root.appendChild(notice);
+
         // --- Chart panel --------------------------------------------------
         var panel = P.el('div', 'iwac-vis-panel iwac-vis-ngram-panel');
         var chartEl = P.el('div', 'iwac-vis-chart iwac-vis-ngram-chart');
@@ -254,7 +282,10 @@
 
         function addTerm(term) {
             if (state.selected.indexOf(term) !== -1) return;
-            if (state.selected.length >= MAX_SELECTED) return;
+            if (state.selected.length >= MAX_SELECTED) {
+                notice.textContent = P.t('ngram.limit', { max: MAX_SELECTED, term: term });
+                return;
+            }
             store.patch({ selected: state.selected.concat([term]) });
             ensureLoaded(term);
         }
@@ -266,6 +297,12 @@
 
         // --- Chips -----------------------------------------------------------
         function renderChips() {
+            // Pressing a chip removes the chip that has the focus. Hand it to
+            // the one that takes its place, or to the search box when the
+            // row empties, instead of dropping it on <body>.
+            var before = Array.prototype.slice.call(chipsRow.querySelectorAll('button'));
+            var focusedAt = before.indexOf(document.activeElement);
+            notice.textContent = '';
             chipsRow.innerHTML = '';
             chipsRow.appendChild(P.el('span', 'iwac-vis-ngram-chips__label',
                 P.t('ngram.selected', { max: MAX_SELECTED })));
@@ -273,7 +310,7 @@
                 var chip = P.el('button', 'iwac-vis-chip', term);
                 chip.appendChild(P.icon('x'));
                 chip.type = 'button';
-                chip.setAttribute('aria-label', term);
+                chip.setAttribute('aria-label', P.t('ngram.remove', { term: term }));
                 chip.addEventListener('click', function () { removeTerm(term); });
                 chipsRow.appendChild(chip);
             });
@@ -286,6 +323,11 @@
                     store.patch({ selected: [] });
                 });
                 chipsRow.appendChild(clear);
+            }
+            if (focusedAt !== -1) {
+                var chips = chipsRow.querySelectorAll('.iwac-vis-chip');
+                (chips[Math.min(focusedAt, chips.length - 1)] || search.input)
+                    .focus({ preventScroll: true });
             }
         }
 
@@ -301,11 +343,7 @@
             var share = state.mode === 'share';
             var series = ready.map(function (term) {
                 var counts = seriesCache[term] || [];
-                var data = counts.map(function (c, i) {
-                    if (!share) return c;
-                    var total = totals[i] || 0;
-                    return total ? Math.round(10000 * c / total) / 100 : null;
-                });
+                var data = share ? shareSeries(counts, totals) : counts;
                 return {
                     name: term,
                     type: 'line',
@@ -331,13 +369,18 @@
                     formatter: C.sortedAxisTooltip({
                         row: function (p, i) {
                             var total = totals[i] || 0;
-                            return p.marker + ' ' + P.escapeHtml(p.seriesName) + ': '
-                                + (share
-                                    ? P.t('ngram.tip_share', {
-                                        pct: P.formatDecimal(p.value, 1), total: P.formatNumber(total) })
-                                    : P.t('ngram.tip_count', {
-                                        count: p.value || 0,
-                                        total: P.formatNumber(total) }));
+                            return p.marker + ' ' + P.labelled(P.escapeHtml(p.seriesName), share
+                                ? P.t('ngram.tip_share', {
+                                    pct: P.formatDecimal(p.value, 1), total: P.formatNumber(total) })
+                                : P.t('ngram.tip_count', {
+                                    count: p.value || 0,
+                                    total: P.formatNumber(total) }));
+                        },
+                        footer: function (i) {
+                            var total = totals[i] || 0;
+                            return share && total < MIN_ARTICLES_PER_YEAR
+                                ? P.t('ngram.too_few', { total: total, min: MIN_ARTICLES_PER_YEAR })
+                                : '';
                         }
                     })
                 },

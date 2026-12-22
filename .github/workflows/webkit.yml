@@ -1,0 +1,40 @@
+name: WebKit smoke
+
+# Every block drawn once in the engine iPhones use. The browser suite that
+# gates pull requests and releases runs Chromium only; this one tells us
+# within a week when a block breaks in Safari, and blocks nothing.
+
+on:
+  schedule:
+    - cron: "0 5 * * 3"   # 05:00 UTC on Wednesdays
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: webkit-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install pinned build tooling
+        run: npm ci
+
+      - name: Install WebKit
+        run: npx playwright install --with-deps webkit
+
+      - name: Every block draws whole in WebKit
+        run: npx playwright test -c tests/browser/webkit.config.js

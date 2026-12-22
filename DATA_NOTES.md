@@ -20,13 +20,13 @@ ds = load_dataset("fmadore/islam-west-africa-collection-full", name="articles") 
 |---|---:|:---:|:---:|:---:|---|
 | `articles` | **16,715** | ✓ | ✓ `embedding_OCR` (768; 16,668 rows) + `related_articles` | ✓ (six-model panel) | Digitized newspaper articles — richest subset |
 | `publications` | **1,501** | ✓ | ✓ `embedding_tableOfContents` (768; the 603 issues with a ToC) | — | Books, pamphlets, periodicals (Islamic publications) |
-| `index` | **5,072** | — | — | — | Authority records (persons/places/orgs/events/subjects) with pre-computed frequency stats |
-| `references` | **867** | ✓ (digitised rows only) | ✓ `embedding_abstract` (768; the 442 with an abstract) | — | Bibliographic citations |
+| `index` | **7,397** | — | — | — | Authority records (persons/places/orgs/events/subjects) with pre-computed frequency stats |
+| `references` | **1,241** | ✓ (digitised rows only) | ✓ `embedding_abstract` (768; the 727 with an abstract) | — | Bibliographic citations |
 | `audiovisual` | **1,805**† | ✓ (transcription, sparse) | — | — | Two populations on one class: recordings deposited on physical media (Nigeria, Benin) and videos ingested from public YouTube channels (Burkina Faso). Split on `source_type`, never on `medium`. |
-| `documents` | 26 | ✓ | ✓ `embedding_OCR` (768) + `related_articles` | — | Archival materials, non-periodical |
+| `documents` | 28 | ✓ | ✓ `embedding_OCR` (768) + `related_articles` | — | Archival materials, non-periodical |
 | `images` | 30 | — | ✓ `embedding_image` (768, the photograph itself) | — | Photographs (metadata + `image_url`) |
 
-Row counts measured 2026-10-13.
+Row counts measured 2026-10-13; `index`, `references` and `documents` on 2026-12-22.
 
 † `audiovisual` was 47 rows until 2026-08-12, when the YouTube ingest
 ([IWAC-automation `Audiovisual/youtube_sync.py`](https://github.com/fmadore/IWAC-automation/tree/master/Audiovisual))

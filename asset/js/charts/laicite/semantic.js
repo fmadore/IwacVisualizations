@@ -89,6 +89,7 @@
             var idx = column[i];
             var name = (idx >= 0 && table[idx] != null) ? table[idx] : unclassified;
             if (facet === 'frame' && idx >= 0) name = frameLabel(name);
+            if (facet === 'decade' && idx >= 0) name = P.decadeLabel(name);
             if (!groups[name]) { groups[name] = []; order.push(name); }
             groups[name].push(i);
         }
@@ -206,6 +207,7 @@
                     renderAs: 'buttons'
                 }],
                 activeKey: 'facet',
+                activeSubKey: active,
                 onChange: function (evt) {
                     var f = evt.subFacet || facets[0];
                     if (facets.indexOf(f) === -1) f = facets[0];

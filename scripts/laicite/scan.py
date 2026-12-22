@@ -51,6 +51,10 @@ SUBSET_FIELDS: Dict[str, List[Tuple[str, bool]]] = {
     "references":   [("title", True), ("OCR", False)],
 }
 
+SENTIMENT_COLUMNS: List[str] = [
+    c for m in SENTIMENT_MODELS for f in SENTIMENT_FIELD_SUFFIXES for c in sentiment_columns(m, f)
+]
+
 # Columns pulled per subset. Deliberately narrow: the 768-dim embedding
 # columns and the sentiment justifications are never materialized (the
 # pandas conversion, not the download, is where the memory goes).
@@ -66,12 +70,10 @@ SUBSET_COLUMNS: Dict[str, List[str]] = {
         # lexical richness, both precomputed upstream. Two floats per row,
         # so no meaningful memory cost next to the columns above.
         "Lisibilite_OCR", "Richesse_Lexicale_OCR",
-        # The per-model AI sentiment (view 9). load_dataset_safe keeps
-        # whichever of these exist and logs the rest, so a snapshot that
-        # predates a model swap still projects. `articles` is the only
-        # subset carrying these columns.
-        *[c for m in SENTIMENT_MODELS for f in SENTIMENT_FIELD_SUFFIXES
-          for c in sentiment_columns(m, f)],
+        # The per-model AI sentiment (view 9), optional at load, so a
+        # snapshot that predates a model swap still projects. `articles` is
+        # the only subset carrying these columns.
+        *SENTIMENT_COLUMNS,
     ],
     "publications": [
         "o:id", "title", "newspaper", "country", "pub_date", "subject", "spatial",
@@ -373,7 +375,9 @@ class ScanMixin:
         tag_folded = fold_plain(self.lex.authority.get("subject_label", "Laïcité"))
         for subset, fields in SUBSET_FIELDS.items():
             df = load_dataset_safe(
-                subset, repo_id=self.repo_id, columns=SUBSET_COLUMNS[subset]
+                subset, repo_id=self.repo_id, columns=SUBSET_COLUMNS[subset],
+                # A model named here before its columns are uploaded.
+                optional=SENTIMENT_COLUMNS,
             )
             if df is None:
                 raise RuntimeError(f"Failed to load '{subset}' subset")

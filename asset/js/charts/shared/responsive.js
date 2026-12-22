@@ -56,11 +56,14 @@
      * (C._valueLabelGutter). gridMedia's `right: 12` clipped the longest
      * bar's figure exactly where the canvas is narrowest. */
     R.barGridMedia = function (right) {
+        // Fewer figures along the value axis: five of them ran together as
+        // "120015001800" in the 160px a phone leaves the bars.
         return R.gridMedia.map(function (rule) {
             var grid = {};
             Object.keys(rule.option.grid).forEach(function (key) { grid[key] = rule.option.grid[key]; });
+            grid.left = 8;
             grid.right = right;
-            return { query: rule.query, option: { grid: grid } };
+            return { query: rule.query, option: { grid: grid, xAxis: { splitNumber: 3 } } };
         });
     };
 

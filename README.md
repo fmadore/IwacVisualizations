@@ -341,7 +341,7 @@ the new archive format; unsigned or manifest-free archives are rejected.
 
 New data lives under `files/iwac-visualizations/generations/<manifest-sha256>/`.
 Page markup records its generation so subsequent sidecar requests use the same
-snapshot. The previous generation, and any that stopped serving within the last 30 days, remain available;
+snapshot. The previous generation remains available, with at most two older ones that stopped serving within the last 30 days;
 the old legacy tree is preserved during migration. Very old open tabs should be
 reloaded after that retention window. Never delete `sync.lock` to clear a stuck
 job: use the explicit recovery checkbox in the admin screen, which checks the
@@ -377,7 +377,7 @@ The committed `asset/js/dist/` bundles and `.min.css` sheets mean a fresh clone 
 
 ### Requirements
 
-- **Omeka S 4.0+** (declared in `config/module.ini`; CI boots both the literal Omeka S 4.0.0 floor on PHP 8.1 and the production target, Omeka S 4.2.1 on PHP 8.5)
+- **Omeka S 4.0+** (declared in `config/module.ini`; CI boots the literal Omeka S 4.0.0 floor on PHP 8.1, the production target, Omeka S 4.2.1 on PHP 8.5, and the current release, Omeka S 4.3.0 on PHP 8.5; Omeka S 4.3 itself needs PHP 8.2 or later)
 - **Node 24.15+** (`engines` in package.json; CI runs Node 24) — only needed when rebuilding minified JS bundles or running Playwright (dev/CI step)
 - **Python 3.12** — only needed when running the CI-equivalent Python precompute generators. Direct requirements live in `scripts/requirements.txt`; the workflow installs the hash-verified `scripts/requirements.lock`.
 - **Theme:** [IWAC theme](https://github.com/fmadore/IWAC-theme). The module works without it (CSS fallback values + ECharts theme fallback constants), but chart colors will look generic and the dark-mode toggle will only follow the OS preference.

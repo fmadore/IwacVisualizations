@@ -171,6 +171,24 @@ test('a dataZoom window is announced with its keyboard hint', () => {
     );
 });
 
+test('event markers are not counted, and an empty state is read out', () => {
+    const { ns } = loadCore();
+    const options = [
+        { series: [{ data: [1, 2] }, { iwacAnnotation: true, data: [] }] },
+        { title: { text: 'No data available' } },
+    ];
+    const instance = ns.registerChart(element(), (host, chart) => {
+        options.forEach((option) => chart.setOption(option, true));
+    });
+    const said = instance.calls.map((call) => call[0].aria.label.description);
+    assert.equal(said[0], 'chart_aria_single:{"title":"Chart","count":2}');
+    // On a panel with a heading the title is the heading; the message on the
+    // canvas reached nobody using a screen reader.
+    const panel = element({ closest: () => ({ children: [{ tagName: 'H4', textContent: 'Topics' }] }) });
+    const empty = ns.registerChart(panel, (host, chart) => chart.setOption(options[1], true));
+    assert.equal(empty.calls[0][0].aria.label.description, 'chart_aria_plain:{"title":"Topics"} No data available.');
+});
+
 test('disposeWithin releases the charts of a discarded subtree and nothing else', () => {
     const { ns } = loadCore();
     const inside = element();
@@ -415,4 +433,63 @@ test('an x-axis name at the axis end gets a right gutter wide enough to print', 
     ns.reserveAxisNameRoom(two);
     assert.equal(two.grid[0].right, 24);
     assert.equal(two.grid[1].right, 46);
+});
+
+test('a chart gets the height its option asks for, and gives it back', () => {
+    const { ns } = loadCore();
+    let stylesheet = 320;
+    const el = element({ style: { minHeight: '' } });
+    Object.defineProperty(el, 'clientHeight', {
+        get: () => Math.max(stylesheet, parseInt(el.style.minHeight, 10) || 0),
+    });
+    const rows = (n) => ({ iwacMinHeight: n, series: [{ type: 'bar', data: [1] }] });
+    let drawn = 320;
+    const chart = ns.registerChart(el, (_host, instance) => {
+        instance.getHeight = () => drawn;
+        instance.getWidth = () => 500;
+        instance.resize = () => { drawn = el.clientHeight; };
+        instance.setOption(rows(490), true);
+    });
+    assert.equal(el.style.minHeight, '490px');
+    assert.equal(drawn, 490, 'resized before it is painted');
+
+    chart.setOption({ legend: { show: true } });
+    assert.equal(el.style.minHeight, '490px', 'a nudge is not a repaint');
+    chart.setOption(rows((width) => (width < 600 ? 700 : 0)), true);
+    assert.equal(el.style.minHeight, '700px');
+    chart.setOption(rows(200), true);
+    assert.equal(el.style.minHeight, '', 'the stylesheet already gives more');
+    chart.setOption(rows(400), true);
+    chart.setOption({ title: { text: 'No data' } }, true);
+    assert.equal(el.style.minHeight, '');
+
+    el.style.minHeight = '600px';
+    chart.setOption(rows(900), true);
+    assert.equal(el.style.minHeight, '600px', 'a height the block set is the block’s');
+});
+
+test('an option with media rules beside its keys is rebuilt, not merged', () => {
+    const { ns } = loadCore();
+    const instance = ns.registerChart(element(), () => {});
+    const option = () => ({ xAxis: {}, series: [{ data: [1] }], media: [{ query: { maxWidth: 599 }, option: {} }] });
+    instance.getOption = () => ({});
+    ns.repaint(instance, option());
+    assert.equal(ns.repaint(instance, option()), false);
+    assert.equal(instance.calls[instance.calls.length - 1][1].notMerge, true);
+});
+
+test('containLabel becomes the label bounds, in the base option and in every media rule', () => {
+    const { ns } = loadCore();
+    const own = { left: 176, containLabel: false };
+    const option = {
+        baseOption: { grid: [{ left: 8, containLabel: true }, own], xAxis: {}, series: [{ data: [1] }] },
+        media: [{ query: { maxWidth: 599 }, option: { grid: { left: 4, containLabel: true } } }, { option: {} }],
+    };
+    ns.registerChart(element(), (_host, chart) => chart.setOption(option, true));
+    for (const grid of [option.baseOption.grid[0], option.media[0].option.grid]) {
+        assert.equal(grid.containLabel, false);
+        assert.equal(grid.outerBoundsMode, 'same');
+        assert.equal(grid.outerBoundsContain, 'axisLabel');
+    }
+    assert.deepEqual(own, { left: 176, containLabel: false });
 });

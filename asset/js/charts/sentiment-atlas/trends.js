@@ -102,7 +102,7 @@
                         } else {
                             value = n ? P.t('sentiment.trend_too_few', { count: n }) : '—';
                         }
-                        lines.push(p.marker + ' ' + P.escapeHtml(p.seriesName) + ': ' + value);
+                        lines.push(p.marker + ' ' + P.labelled(P.escapeHtml(p.seriesName), value));
                     });
                     return lines.join('<br>');
                 }
@@ -284,7 +284,7 @@
                                 k: P.formatNumber(built.k[m.key][i]),
                                 count: n
                             });
-                        lines.push(p.marker + ' ' + P.escapeHtml(m.label) + ': ' + text);
+                        lines.push(p.marker + ' ' + P.labelled(P.escapeHtml(m.label), text));
                     });
                     return lines.join('<br>');
                 }

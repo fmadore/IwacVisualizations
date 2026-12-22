@@ -3,87 +3,87 @@
  "dataset": "fmadore/islam-west-africa-collection-full",
  "subsets": {
   "articles": {
-   "total": 24,
+   "total": 44,
    "metrics": [
     {
      "label": "OCR text",
-     "covered": 24,
-     "total": 24
+     "covered": 44,
+     "total": 44
     },
     {
      "label": "Lemmatised",
-     "covered": 24,
-     "total": 24
+     "covered": 44,
+     "total": 44
     },
     {
      "label": "Text embeddings",
-     "covered": 24,
-     "total": 24
+     "covered": 44,
+     "total": 44
     },
     {
      "label": "Precomputed neighbours",
-     "covered": 18,
-     "total": 24
+     "covered": 33,
+     "total": 44
     },
     {
      "label": "Sentiment — GPT-5.6 Luna",
-     "covered": 22,
-     "total": 24
+     "covered": 40,
+     "total": 44
     },
     {
      "label": "Sentiment — Mistral Small 4",
-     "covered": 23,
-     "total": 24
+     "covered": 41,
+     "total": 44
     },
     {
      "label": "Sentiment — DeepSeek V4 Flash",
-     "covered": 23,
-     "total": 24
+     "covered": 41,
+     "total": 44
     },
     {
      "label": "Sentiment — Gemma 4 31B",
-     "covered": 22,
-     "total": 24
+     "covered": 41,
+     "total": 44
     },
     {
      "label": "Sentiment — Qwen3.8 27B",
-     "covered": 22,
-     "total": 24
+     "covered": 41,
+     "total": 44
     },
     {
      "label": "Sentiment — Claude Haiku 5.5",
-     "covered": 22,
-     "total": 24
+     "covered": 41,
+     "total": 44
     },
     {
      "label": "LDA topic assigned",
-     "covered": 22,
-     "total": 24
+     "covered": 40,
+     "total": 44
     },
     {
      "label": "LDA top-k distribution",
-     "covered": 24,
-     "total": 24
+     "covered": 44,
+     "total": 44
     },
     {
      "label": "Byline (author)",
-     "covered": 24,
-     "total": 24
+     "covered": 44,
+     "total": 44
     },
     {
      "label": "Spatial tags",
-     "covered": 24,
-     "total": 24
+     "covered": 44,
+     "total": 44
     },
     {
      "label": "Full dates (YYYY-MM-DD)",
-     "covered": 24,
-     "total": 24
+     "covered": 44,
+     "total": 44
     },
     {
      "label": "Text public on islam.zmo.de",
-     "covered": 20,
-     "total": 24
+     "covered": 37,
+     "total": 44
     }
    ]
   },
@@ -123,32 +123,32 @@
    ]
   },
   "index": {
-   "total": 31,
+   "total": 36,
    "metrics": [
+    {
+     "label": "Type: Sujets",
+     "covered": 14,
+     "total": 36
+    },
     {
      "label": "Type: Lieux",
      "covered": 11,
-     "total": 31
-    },
-    {
-     "label": "Type: Sujets",
-     "covered": 10,
-     "total": 31
+     "total": 36
     },
     {
      "label": "Type: Personnes",
-     "covered": 5,
-     "total": 31
+     "covered": 6,
+     "total": 36
     },
     {
      "label": "Type: Organisations",
      "covered": 4,
-     "total": 31
+     "total": 36
     },
     {
      "label": "Type: Événements",
      "covered": 1,
-     "total": 31
+     "total": 36
     },
     {
      "label": "Lieux geocoded",

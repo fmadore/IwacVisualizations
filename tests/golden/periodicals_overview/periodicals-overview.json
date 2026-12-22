@@ -1,20 +1,20 @@
 {
  "metadata": {
-  "totalRecords": 8,
+  "totalRecords": 7,
   "dataSource": "fmadore/islam-west-africa-collection-full",
   "generatedAt": "2026-01-01T00:00:00Z",
   "script": "generate_periodicals_overview.py",
   "script_version": "0.4.0"
  },
  "summary": {
-  "total": 8,
+  "total": 7,
   "periodicals": 2,
   "countries": 2,
   "languages": 1,
   "year_min": 2001,
   "year_max": 2022,
-  "total_pages": 124,
-  "total_words": 640
+  "total_pages": 110,
+  "total_words": 560
  },
  "runs": [
   {
@@ -22,7 +22,7 @@
    "country": "Burkina Faso",
    "year_min": 2001,
    "year_max": 2019,
-   "total": 4
+   "total": 3
   },
   {
    "name": "Al-Hikma",
@@ -88,11 +88,6 @@
     1
    ],
    [
-    6,
-    0,
-    1
-   ],
-   [
     12,
     0,
     1
@@ -108,7 +103,6 @@
   "years": [
    2001,
    2004,
-   2007,
    2010,
    2013,
    2016,
@@ -116,36 +110,34 @@
    2022
   ],
   "countries": [
-   "Burkina Faso",
-   "Bénin"
+   "Bénin",
+   "Burkina Faso"
   ],
   "series": {
-   "Burkina Faso": [
-    1,
-    0,
-    1,
-    0,
-    1,
-    0,
-    1,
-    0
-   ],
    "Bénin": [
     0,
     1,
-    0,
     1,
     0,
     1,
     0,
     1
+   ],
+   "Burkina Faso": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    1,
+    0
    ]
   }
  },
  "languages": [
   {
    "name": "Français",
-   "count": 8
+   "count": 7
   }
  ],
  "top_subjects": [
@@ -162,10 +154,6 @@
    "count": 2
   },
   {
-   "name": "Islam",
-   "count": 2
-  },
-  {
    "name": "Femmes",
    "count": 2
   },
@@ -178,7 +166,7 @@
    "count": 1
   },
   {
-   "name": "Éducation",
+   "name": "Islam",
    "count": 1
   },
   {
@@ -192,12 +180,12 @@
  ],
  "countries": [
   {
-   "name": "Burkina Faso",
+   "name": "Bénin",
    "count": 4
   },
   {
-   "name": "Bénin",
-   "count": 4
+   "name": "Burkina Faso",
+   "count": 3
   }
  ],
  "wordcloud": [
@@ -274,40 +262,40 @@
    26
   ],
   [
-   "paix",
-   18
-  ],
-  [
-   "jeunesse",
-   18
-  ],
-  [
-   "terrorisme",
-   18
-  ],
-  [
-   "dialogue",
-   18
-  ],
-  [
-   "union",
-   18
-  ],
-  [
-   "mosquée",
-   18
-  ],
-  [
    "jeûne",
-   18
-  ],
-  [
-   "communauté",
-   17
+   9
   ],
   [
    "laïcité",
-   17
+   9
+  ],
+  [
+   "paix",
+   9
+  ],
+  [
+   "jeunesse",
+   9
+  ],
+  [
+   "terrorisme",
+   9
+  ],
+  [
+   "dialogue",
+   9
+  ],
+  [
+   "union",
+   9
+  ],
+  [
+   "mosquée",
+   9
+  ],
+  [
+   "communauté",
+   8
   ]
  ],
  "topics": {
@@ -323,7 +311,7 @@
      "mosquée prière fidèle imam"
     ],
     "mass": 1.1,
-    "mean_mass": 0.1375,
+    "mean_mass": 0.1571,
     "issues": 4,
     "dominant_count": 2,
     "periodicals": 2,
@@ -381,7 +369,7 @@
      "école enseignement élève franco-arabe"
     ],
     "mass": 1.1,
-    "mean_mass": 0.1375,
+    "mean_mass": 0.1571,
     "issues": 4,
     "dominant_count": 2,
     "periodicals": 2,
@@ -433,28 +421,64 @@
     ]
    },
    {
+    "id": 3,
+    "label": "sécurité terrorisme attaque armée",
+    "words": [
+     "sécurité terrorisme attaque armée"
+    ],
+    "mass": 0.9,
+    "mean_mass": 0.1286,
+    "issues": 3,
+    "dominant_count": 2,
+    "periodicals": 2,
+    "items": [
+     {
+      "o_id": "6003",
+      "title": "Al-Hikma, numéro 4",
+      "newspaper": "Al-Hikma",
+      "issue": "4",
+      "date": "2010-04-22",
+      "year": 2010,
+      "thumbnail": "https://islam.zmo.de/files/medium/6003.jpg",
+      "share": 0.35,
+      "is_dominant": true
+     },
+     {
+      "o_id": "6007",
+      "title": "Al-Hikma, numéro 8",
+      "newspaper": "Al-Hikma",
+      "issue": "8",
+      "date": "2022-12-23",
+      "year": 2022,
+      "thumbnail": "https://islam.zmo.de/files/medium/6007.jpg",
+      "share": 0.35,
+      "is_dominant": true
+     },
+     {
+      "o_id": "6006",
+      "title": "Le Croissant, numéro 7",
+      "newspaper": "Le Croissant",
+      "issue": "7",
+      "date": "2019-07-16",
+      "year": 2019,
+      "thumbnail": "https://islam.zmo.de/files/medium/6006.jpg",
+      "share": 0.2,
+      "is_dominant": false
+     }
+    ]
+   },
+   {
     "id": 2,
     "label": "pèlerinage mecque hadj voyage",
     "words": [
      "pèlerinage mecque hadj voyage"
     ],
-    "mass": 1.1,
-    "mean_mass": 0.1375,
-    "issues": 4,
-    "dominant_count": 2,
+    "mass": 0.75,
+    "mean_mass": 0.1071,
+    "issues": 3,
+    "dominant_count": 1,
     "periodicals": 2,
     "items": [
-     {
-      "o_id": "6002",
-      "title": "Le Croissant, numéro 3",
-      "newspaper": "Le Croissant",
-      "issue": "3",
-      "date": "2007-11-15",
-      "year": 2007,
-      "thumbnail": "https://islam.zmo.de/files/medium/6002.jpg",
-      "share": 0.35,
-      "is_dominant": true
-     },
      {
       "o_id": "6006",
       "title": "Le Croissant, numéro 7",
@@ -489,71 +513,12 @@
       "is_dominant": false
      }
     ]
-   },
-   {
-    "id": 3,
-    "label": "sécurité terrorisme attaque armée",
-    "words": [
-     "sécurité terrorisme attaque armée"
-    ],
-    "mass": 1.1,
-    "mean_mass": 0.1375,
-    "issues": 4,
-    "dominant_count": 2,
-    "periodicals": 2,
-    "items": [
-     {
-      "o_id": "6003",
-      "title": "Al-Hikma, numéro 4",
-      "newspaper": "Al-Hikma",
-      "issue": "4",
-      "date": "2010-04-22",
-      "year": 2010,
-      "thumbnail": "https://islam.zmo.de/files/medium/6003.jpg",
-      "share": 0.35,
-      "is_dominant": true
-     },
-     {
-      "o_id": "6007",
-      "title": "Al-Hikma, numéro 8",
-      "newspaper": "Al-Hikma",
-      "issue": "8",
-      "date": "2022-12-23",
-      "year": 2022,
-      "thumbnail": "https://islam.zmo.de/files/medium/6007.jpg",
-      "share": 0.35,
-      "is_dominant": true
-     },
-     {
-      "o_id": "6002",
-      "title": "Le Croissant, numéro 3",
-      "newspaper": "Le Croissant",
-      "issue": "3",
-      "date": "2007-11-15",
-      "year": 2007,
-      "thumbnail": "https://islam.zmo.de/files/medium/6002.jpg",
-      "share": 0.2,
-      "is_dominant": false
-     },
-     {
-      "o_id": "6006",
-      "title": "Le Croissant, numéro 7",
-      "newspaper": "Le Croissant",
-      "issue": "7",
-      "date": "2019-07-16",
-      "year": 2019,
-      "thumbnail": "https://islam.zmo.de/files/medium/6006.jpg",
-      "share": 0.2,
-      "is_dominant": false
-     }
-    ]
    }
   ],
   "prevalence": {
    "years": [
     2001,
     2004,
-    2007,
     2010,
     2013,
     2016,
@@ -561,7 +526,6 @@
     2022
    ],
    "n_docs": [
-    1,
     1,
     1,
     1,
@@ -577,17 +541,15 @@
     0.55,
     0.55,
     0.55,
-    0.55,
     0.55
    ],
    "series": [
     {
      "id": 0,
      "label": "mosquée prière fidèle imam",
-     "mean": 0.1375,
+     "mean": 0.1571,
      "values": [
       0.35,
-      0.0,
       0.0,
       0.2,
       0.35,
@@ -599,58 +561,55 @@
     {
      "id": 1,
      "label": "école enseignement élève franco-arabe",
-     "mean": 0.1375,
+     "mean": 0.1571,
      "values": [
       0.2,
       0.35,
       0.0,
-      0.0,
       0.2,
       0.35,
       0.0,
-      0.0
-     ]
-    },
-    {
-     "id": 2,
-     "label": "pèlerinage mecque hadj voyage",
-     "mean": 0.1375,
-     "values": [
-      0.0,
-      0.2,
-      0.35,
-      0.0,
-      0.0,
-      0.2,
-      0.35,
       0.0
      ]
     },
     {
      "id": 3,
      "label": "sécurité terrorisme attaque armée",
-     "mean": 0.1375,
+     "mean": 0.1286,
      "values": [
       0.0,
       0.0,
-      0.2,
       0.35,
       0.0,
       0.0,
       0.2,
       0.35
      ]
+    },
+    {
+     "id": 2,
+     "label": "pèlerinage mecque hadj voyage",
+     "mean": 0.1071,
+     "values": [
+      0.0,
+      0.2,
+      0.0,
+      0.0,
+      0.2,
+      0.35,
+      0.0
+     ]
     }
    ],
    "k_max": 2,
-   "docs": 8,
+   "docs": 7,
    "mean_captured_mass": 0.55
   },
   "mean_dominant_prob": 0.35,
   "captured_mass": 0.55,
   "coverage": {
-   "modelled": 8,
-   "total": 8,
+   "modelled": 7,
+   "total": 7,
    "share": 1.0,
    "reason": ""
   },

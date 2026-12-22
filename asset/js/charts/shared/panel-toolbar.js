@@ -209,9 +209,13 @@
                 }
             }
         }
-        if (current && lines.length < maxLines) lines.push(current);
-        // If we ran out of lines but still had words, ellipsize the last.
-        if (lines.length === maxLines && i < words.length) {
+        if (current && lines.length < maxLines) {
+            lines.push(current);
+            current = '';
+        }
+        // If we ran out of lines but still had words — `current` holds one
+        // that the last line had no room for — ellipsize the last.
+        if (lines.length === maxLines && (current || i < words.length)) {
             var last = lines[maxLines - 1];
             while (last && ctx.measureText(last + '…').width > maxWidth) {
                 last = last.slice(0, -1);
@@ -675,7 +679,8 @@
      * Register the rows a panel's table and CSV are built from, for a
      * panel whose data is not an ECharts option — the map panels. The
      * provider is called at open time and after every `P.panelRowsChanged`,
-     * and returns `{ columns: [{label, numeric}], rows: [[cell…]] }` or null.
+     * and returns `{ columns: [{label, numeric, year}], rows: [[cell…]] }` or
+     * null (`year: true` prints a year without a thousands separator).
      * A cell may be `{ text, href }` for a link, which is how a place row
      * reaches the place's item page without a pointer.
      *
@@ -789,7 +794,8 @@
                         td.textContent = cell.text != null ? String(cell.text) : '';
                     }
                 } else if (typeof cell === 'number') {
-                    td.textContent = P.formatNumber(cell);
+                    td.textContent = table.columns[i] && table.columns[i].year
+                        ? String(cell) : P.formatNumber(cell);
                 } else {
                     td.textContent = cell == null ? '' : String(cell);
                 }

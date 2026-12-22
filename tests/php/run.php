@@ -709,6 +709,10 @@ namespace {
             && str_replace("\r\n", "\n", $fresh) === str_replace("\r\n", "\n", (string) file_get_contents($fixture)),
             "pipeline-explainer.$locale.html is stale — php tests/browser/render-pipeline-explainer.php $locale > tests/browser/fixtures/pipeline-explainer.$locale.html");
     }
+    $fresh = shell_exec(escapeshellarg(PHP_BINARY) . ' ' . escapeshellarg($root . '/tests/browser/render-block-smoke.php'));
+    check(is_string($fresh) && json_decode($fresh, true) !== null
+        && json_decode($fresh, true) === json_decode((string) @file_get_contents($root . '/tests/browser/fixtures/block-smoke.json'), true),
+        'block-smoke.json is stale — php tests/browser/render-block-smoke.php > tests/browser/fixtures/block-smoke.json');
     // Collection Introduction: every string reaches the translator, each
     // chapter names a figure the component draws, the heading level is
     // whitelisted, and the block embeds whole without a parameter.
@@ -1245,6 +1249,11 @@ namespace {
     rmdir($themeRoot . '/asset');
     rmdir($themeRoot);
     $embedLayout = (string) file_get_contents($root . '/view/iwac-visualizations/layout/embed.phtml');
+    // French puts a no-break space before the colon, so the colon is part of the
+    // sentence the catalogue translates, not glued on after it.
+    check(strpos($embedLayout, "translate('Source: %s')") !== false
+        && strpos((string) file_get_contents($root . '/language/fr.po'), "msgid \"Source: %s\"\nmsgstr \"Source\u{00A0}: %s\"") !== false,
+        'the embed footer\'s "Source:" is not one translatable sentence');
     check(strpos($embedLayout, 'fonts.bunny.net') === false && strpos($embedLayout, 'WEBFONT_') === false,
         'the embed layout must make no third-party font request');
 

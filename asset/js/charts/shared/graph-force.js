@@ -172,6 +172,7 @@
         var labelsAll = false;
         var edgeLabels = false;
         var frozen = false;
+        var following = false;    // the view tracks the layout while it settles
         var hiddenCats = {};      // category index → true when toggled off
         var onPinChangeCb = null;
         var onThemeCbs = [];      // chrome that repaints with the canvas (legend swatches)
@@ -252,6 +253,10 @@
             if (paintQueued) return;
             paintQueued = true;
             requestAnimationFrame(function () { paintQueued = false; gc.paint(scene()); });
+        }
+
+        function follow() {
+            if (following && !gc.isUserAdjusted() && gc.width() && gc.height()) gc.fit(visibleNodes());
         }
 
         function resize() {
@@ -357,13 +362,20 @@
                 .force('y', d3.forceY(0).strength(0.032))
                 .stop();
 
-            sim.on('tick', requestPaint);
+            // Keep the whole graph in view while it spreads: fitted once to
+            // the warmed-up layout, the nodes that drifted outwards after it
+            // ended up cut by the canvas edge. Stops when the layout rests or
+            // the reader takes hold of the view.
+            following = !gc.isUserAdjusted();
+            sim.on('tick', function () { follow(); requestPaint(); });
+            sim.on('end', function () { following = false; });
 
             // Warm start: step without painting so the graph appears already
             // organised rather than exploding out of one point. Under
             // prefers-reduced-motion, settle it fully and never animate.
             var warmup = reduced ? 400 : (warm ? 34 : 78);
             for (var i = 0; i < warmup; i++) sim.tick();
+            follow();
             if (!reduced && !frozen) {
                 if (warm) sim.alpha(0.32);
                 sim.restart();
@@ -407,6 +419,7 @@
 
         var pointers = {};        // active pointerId → {x, y}
         var dragNode = null;
+        var dragFrom = null;      // {fx, fy} the pressed node had before the press
         var panning = false;
         var pressStart = null;    // {x, y, time, alt}
         var pinchStart = null;    // {dist, k, cx, cy}
@@ -443,6 +456,8 @@
             pressStart = { x: p.x, y: p.y, time: performance.now(), alt: ev.altKey };
             if (hit) {
                 dragNode = hit;
+                dragFrom = { fx: hit.fx, fy: hit.fy };
+                following = false;
                 hit.fx = hit.x; hit.fy = hit.y;
                 if (!frozen && !reduced) sim.alphaTarget(0.22).restart();
             } else {
@@ -506,10 +521,15 @@
             if (!dragNode) return;
             if (keepPin) {
                 dragNode.pinned = true;
-            } else if (!dragNode.isCenter) {
-                dragNode.fx = null; dragNode.fy = null;
+            } else {
+                // A click, or a second finger: back to what held the node
+                // before the press. Clearing it let a pinned node drift off
+                // while its ring still said it was pinned.
+                dragNode.fx = dragFrom.fx; dragNode.fy = dragFrom.fy;
+                if (dragNode.fx != null) { dragNode.x = dragNode.fx; dragNode.y = dragNode.fy; }
             }
             dragNode = null;
+            dragFrom = null;
             if (!frozen && !reduced) sim.alphaTarget(0);
             firePinChange();
         }
@@ -614,6 +634,8 @@
             var order = keyboardOrder();
             if (!order.length) return;
             var idx = focusId ? order.findIndex(function (n) { return n.id === focusId; }) : -1;
+            // Nothing focused yet: backwards starts from the last node.
+            if (idx < 0 && (ev.key === 'ArrowLeft' || ev.key === 'ArrowUp')) idx = 0;
             var next;
 
             if (ev.key === 'ArrowRight' || ev.key === 'ArrowLeft') {
@@ -719,6 +741,13 @@
                 if (visible) delete hiddenCats[i]; else hiddenCats[i] = true;
                 invalidateVisible();
                 hideTooltip();
+                // Let go of anything just hidden: a selected node that is no
+                // longer drawn kept the rest dimmed around nothing.
+                hoverLink = null;
+                if (hoverId && !isVisible(byId[hoverId])) hoverId = null;
+                if (focusId && !isVisible(byId[focusId])) { focusId = null; announce(null); }
+                if (hubId && !isVisible(byId[hubId])) { hubId = null; neighbourCursor = -1; }
+                if (selectedId && !isVisible(byId[selectedId])) select(null);
                 requestPaint();
             },
             isCategoryVisible: function (i) { return !hiddenCats[i]; },

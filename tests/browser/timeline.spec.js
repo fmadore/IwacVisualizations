@@ -232,11 +232,11 @@ test('mobile targets, swipe, reduced motion and no horizontal page overflow', as
     expect(await root.locator('[data-timeline-marker="later"]').evaluate(node => parseFloat(getComputedStyle(node).transitionDuration))).toBeLessThanOrEqual(0.001);
 });
 
-test('complete reading view and native links work with JavaScript disabled', async ({ browser }) => {
-    const context = await browser.newContext({ javaScriptEnabled: false });
+test('complete reading view and native links work with JavaScript disabled', async ({ browser, baseURL }) => {
+    const context = await browser.newContext({ javaScriptEnabled: false, baseURL });
     const page = await context.newPage();
     await page.route('https://example.org/**', route => route.abort());
-    await page.goto('http://127.0.0.1:4187' + URL);
+    await page.goto(URL);
     const root = page.locator('[data-instance="block-1"]');
     await expect(root.locator('[data-event-id]:visible')).toHaveCount(5);
     await expect(root.locator('.iwac-vis-timeline__controls')).toHaveCount(0);

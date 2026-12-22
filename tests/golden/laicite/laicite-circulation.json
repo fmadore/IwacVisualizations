@@ -1,0 +1,270 @@
+{
+ "generated_at": "2026-01-01T00:00:00Z",
+ "threshold": 0.97,
+ "scanned": 30,
+ "listed": 8,
+ "total_pairs": 8,
+ "reprinted_items": 12,
+ "median_year_gap": 6,
+ "by_decade": {
+  "1990s": 1,
+  "2000s": 3,
+  "2010s": 8
+ },
+ "newspapers": [
+  {
+   "name": "La Gazette du Golfe",
+   "pairs": 4
+  },
+  {
+   "name": "La Voix de Lomé",
+   "pairs": 4
+  },
+  {
+   "name": "Le Courrier du Sahel",
+   "pairs": 4
+  },
+  {
+   "name": "Le Quotidien du Faso",
+   "pairs": 3
+  },
+  {
+   "name": "L'Écho d'Abidjan",
+   "pairs": 1
+  }
+ ],
+ "links": [
+  [
+   "La Gazette du Golfe",
+   "Le Quotidien du Faso",
+   3
+  ],
+  [
+   "La Voix de Lomé",
+   "Le Courrier du Sahel",
+   3
+  ],
+  [
+   "L'Écho d'Abidjan",
+   "Le Courrier du Sahel",
+   1
+  ],
+  [
+   "La Gazette du Golfe",
+   "La Voix de Lomé",
+   1
+  ]
+ ],
+ "pairs": [
+  {
+   "similarity": 0.9986,
+   "a": {
+    "o_id": "5001",
+    "title": "Article de synthèse numéro 2",
+    "newspaper": "Le Quotidien du Faso",
+    "country": "Burkina Faso",
+    "year": 1999
+   },
+   "b": {
+    "o_id": "5040",
+    "title": "Article de synthèse numéro 41",
+    "newspaper": "La Gazette du Golfe",
+    "country": "Bénin",
+    "year": 2010
+   },
+   "year_gap": 11,
+   "text_check": {
+    "status": "compared",
+    "words_a": 87,
+    "words_b": 73,
+    "sequence_ratio": 0.75,
+    "fivegram_jaccard": 0.2903,
+    "excerpt_a": "jeûne laïcité paix jeunesse terrorisme dialogue union mosquée communauté jeûne laïcité paix jeunesse terrorisme dialogue union mosquée communauté jeûne laïcité paix jeunesse terrorisme dialogue union mosquée communauté jeûne laïcité paix jeunesse terrorisme dialogue union mosquée communauté jeûne laïcité paix jeunesse terrorisme dialogue union mosquée communauté jeûne laïcité paix jeunesse terrorisme dialogue union mosquée communauté jeûne laïcité paix jeunesse terrorisme dialogue union mosquée communauté jeûne laïcité paix jeunesse terrorisme dialogue union union des musulmans du togo jeunesse terrorisme dialogue union mosquée communauté jeûne laïcité paix jeunesse terrorisme dialogue",
+    "excerpt_b": "la laïcité et la neutralité de l'État laïcité et liberté de culte laïcité paix jeunesse terrorisme dialogue union mosquée communauté jeûne laïcité paix jeunesse terrorisme dialogue union mosquée communauté jeûne laïcité paix jeunesse terrorisme dialogue union mosquée communauté jeûne laïcité paix jeunesse terrorisme dialogue union mosquée communauté jeûne laïcité paix jeunesse terrorisme dialogue union mosquée communauté jeûne laïcité paix jeunesse terrorisme dialogue union mosquée communauté jeûne laïcité paix jeunesse terrorisme dialogue union"
+   }
+  },
+  {
+   "similarity": 0.9986,
+   "a": {
+    "o_id": "5004",
+    "title": "Article de synthèse numéro 5",
+    "newspaper": "La Voix de Lomé",
+    "country": "Togo",
+    "year": 2008
+   },
+   "b": {
+    "o_id": "5043",
+    "title": "Article de synthèse numéro 44",
+    "newspaper": "Le Courrier du Sahel",
+    "country": "Niger",
+    "year": 2013
+   },
+   "year_gap": 5,
+   "text_check": {
+    "status": "compared",
+    "words_a": 100,
+    "words_b": 100,
+    "sequence_ratio": 0.9,
+    "fivegram_jaccard": 0.4737,
+    "excerpt_a": "mosquée communauté jeûne laïcité paix jeunesse terrorisme dialogue union mosquée communauté jeûne laïcité paix jeunesse terrorisme dialogue union mosquée communauté jeûne laïcité paix jeunesse terrorisme dialogue union mosquée communauté jeûne laïcité paix jeunesse terrorisme dialogue union mosquée communauté jeûne laïcité paix jeunesse terrorisme dialogue union mosquée communauté jeûne laïcité paix jeunesse terrorisme dialogue union mosquée communauté jeûne laïcité paix jeunesse terrorisme dialogue union mosquée communauté jeûne laïcité paix jeunesse terrorisme dialogue union mosquée communauté jeûne laïcité paix jeunesse terrorisme dialogue union mosquée communauté jeûne laïcité paix jeune",
+    "excerpt_b": "port du voile et laïcité laïcité et liberté de culte communauté jeûne laïcité paix jeunesse terrorisme dialogue union mosquée communauté jeûne laïcité paix jeunesse terrorisme dialogue union mosquée communauté jeûne laïcité paix jeunesse terrorisme dialogue union mosquée communauté jeûne laïcité paix jeunesse terrorisme dialogue union mosquée communauté jeûne laïcité paix jeunesse terrorisme dialogue union mosquée communauté jeûne laïcité paix jeunesse terrorisme dialogue union mosquée communauté jeûne laïcité paix jeunesse terrorisme dialogue union mosquée communauté jeûne laïcité paix jeunesse terrorisme dialogue union mosquée communauté jeûne laïcité paix jeunesse terrorisme dialogue unio"
+   }
+  },
+  {
+   "similarity": 0.9925,
+   "a": {
+    "o_id": "5001",
+    "title": "Article de synthèse numéro 2",
+    "newspaper": "Le Quotidien du Faso",
+    "country": "Burkina Faso",
+    "year": 1999
+   },
+   "b": {
+    "o_id": "5030",
+    "title": "Article de synthèse numéro 31",
+    "newspaper": "La Gazette du Golfe",
+    "country": "Bénin",
+    "year": 2012
+   },
+   "year_gap": 13,
+   "text_check": {
+    "status": "compared",
+    "words_a": 87,
+    "words_b": 93,
+    "sequence_ratio": 0.0444,
+    "fivegram_jaccard": 0.0,
+    "excerpt_a": "jeûne laïcité paix jeunesse terrorisme dialogue union mosquée communauté jeûne laïcité paix jeunesse terrorisme dialogue union mosquée communauté jeûne laïcité paix jeunesse terrorisme dialogue union mosquée communauté jeûne laïcité paix jeunesse terrorisme dialogue union mosquée communauté jeûne laïcité paix jeunesse terrorisme dialogue union mosquée communauté jeûne laïcité paix jeunesse terrorisme dialogue union mosquée communauté jeûne laïcité paix jeunesse terrorisme dialogue union mosquée communauté jeûne laïcité paix jeunesse terrorisme dialogue union union des musulmans du togo jeunesse terrorisme dialogue union mosquée communauté jeûne laïcité paix jeunesse terrorisme dialogue",
+    "excerpt_b": "la laïcité et la neutralité de l'État la laïcité et la neutralité de l'État charia association musulmans imam ramadan enseignement religion mecque islamisme charia association musulmans imam ramadan enseignement religion mecque islamisme charia association musulmans imam ramadan enseignement religion mecque islamisme charia association musulmans imam ramadan enseignement religion mecque islamisme charia association musulmans imam ramadan enseignement religion mecque islamisme charia association musulmans imam ramadan enseignement religion mecque islamisme charia association musulmans imam ramadan enseignement le conseil islamique du bénin prière fidèles école état pèlerinage femmes jihad tol"
+   }
+  },
+  {
+   "similarity": 0.9925,
+   "a": {
+    "o_id": "5004",
+    "title": "Article de synthèse numéro 5",
+    "newspaper": "La Voix de Lomé",
+    "country": "Togo",
+    "year": 2008
+   },
+   "b": {
+    "o_id": "5033",
+    "title": "Article de synthèse numéro 34",
+    "newspaper": "Le Courrier du Sahel",
+    "country": "Niger",
+    "year": 2011
+   },
+   "year_gap": 3,
+   "text_check": {
+    "status": "compared",
+    "words_a": 100,
+    "words_b": 137,
+    "sequence_ratio": 0.0169,
+    "fivegram_jaccard": 0.0,
+    "excerpt_a": "mosquée communauté jeûne laïcité paix jeunesse terrorisme dialogue union mosquée communauté jeûne laïcité paix jeunesse terrorisme dialogue union mosquée communauté jeûne laïcité paix jeunesse terrorisme dialogue union mosquée communauté jeûne laïcité paix jeunesse terrorisme dialogue union mosquée communauté jeûne laïcité paix jeunesse terrorisme dialogue union mosquée communauté jeûne laïcité paix jeunesse terrorisme dialogue union mosquée communauté jeûne laïcité paix jeunesse terrorisme dialogue union mosquée communauté jeûne laïcité paix jeunesse terrorisme dialogue union mosquée communauté jeûne laïcité paix jeunesse terrorisme dialogue union mosquée communauté jeûne laïcité paix jeune",
+    "excerpt_b": "port du voile et laïcité la laïcité et la neutralité de l'État mecque islamisme charia association musulmans imam ramadan enseignement religion mecque islamisme charia association musulmans imam ramadan enseignement religion mecque islamisme charia association musulmans imam ramadan enseignement religion mecque islamisme charia association musulmans imam ramadan enseignement religion mecque islamisme charia association musulmans imam ramadan enseignement religion mecque islamisme charia association musulmans imam ramadan enseignement religion mecque islamisme charia association musulmans imam ramadan enseignement religion mecque islamisme charia association musulmans imam ramadan enseignemen"
+   }
+  },
+  {
+   "similarity": 0.9925,
+   "a": {
+    "o_id": "5010",
+    "title": "Article de synthèse numéro 11",
+    "newspaper": "La Gazette du Golfe",
+    "country": "Bénin",
+    "year": 2001
+   },
+   "b": {
+    "o_id": "5039",
+    "title": "Article de synthèse numéro 40",
+    "newspaper": "La Voix de Lomé",
+    "country": "Togo",
+    "year": 2013
+   },
+   "year_gap": 12,
+   "text_check": {
+    "status": "compared",
+    "words_a": 60,
+    "words_b": 133,
+    "sequence_ratio": 0.0207,
+    "fivegram_jaccard": 0.0,
+    "excerpt_a": "jeunesse terrorisme dialogue union mosquée communauté jeûne laïcité paix jeunesse terrorisme dialogue union mosquée communauté jeûne laïcité paix jeunesse terrorisme dialogue union mosquée communauté jeûne laïcité paix jeunesse terrorisme dialogue union mosquée communauté jeûne laïcité paix jeunesse terrorisme dialogue union mosquée communauté jeûne laïcité paix jeunesse terrorisme dialogue union mosquée communauté jeûne laïcité paix jeunesse terrorisme dialogue union mosquée communauté",
+    "excerpt_b": "la laïcité dans le code de la famille la laïcité et la neutralité de l'État imam ramadan enseignement religion mecque islamisme charia association musulmans imam ramadan enseignement religion mecque islamisme charia association musulmans imam ramadan enseignement religion mecque islamisme charia association musulmans imam ramadan enseignement religion mecque islamisme charia association musulmans imam ramadan enseignement religion mecque islamisme charia association musulmans imam ramadan enseignement religion mecque islamisme charia association musulmans imam ramadan enseignement religion mecque islamisme charia association musulmans imam ramadan enseignement religion mecque islamisme chari"
+   }
+  },
+  {
+   "similarity": 0.9925,
+   "a": {
+    "o_id": "5011",
+    "title": "Article de synthèse numéro 12",
+    "newspaper": "Le Quotidien du Faso",
+    "country": "Burkina Faso",
+    "year": 2004
+   },
+   "b": {
+    "o_id": "5040",
+    "title": "Article de synthèse numéro 41",
+    "newspaper": "La Gazette du Golfe",
+    "country": "Bénin",
+    "year": 2010
+   },
+   "year_gap": 6,
+   "text_check": {
+    "status": "not_public"
+   }
+  },
+  {
+   "similarity": 0.9925,
+   "a": {
+    "o_id": "5013",
+    "title": "Article de synthèse numéro 14",
+    "newspaper": "Le Courrier du Sahel",
+    "country": "Niger",
+    "year": 2010
+   },
+   "b": {
+    "o_id": "5042",
+    "title": "Article de synthèse numéro 43",
+    "newspaper": "L'Écho d'Abidjan",
+    "country": "Côte d'Ivoire",
+    "year": 2012
+   },
+   "year_gap": 2,
+   "text_check": {
+    "status": "compared",
+    "words_a": 107,
+    "words_b": 115,
+    "sequence_ratio": 0.036,
+    "fivegram_jaccard": 0.0,
+    "excerpt_a": "laïcité paix jeunesse terrorisme dialogue union mosquée communauté jeûne laïcité paix jeunesse terrorisme dialogue union mosquée communauté jeûne laïcité paix jeunesse terrorisme dialogue union mosquée communauté jeûne laïcité paix jeunesse terrorisme dialogue union mosquée communauté jeûne laïcité paix jeunesse terrorisme dialogue union mosquée communauté jeûne laïcité paix jeunesse terrorisme dialogue union mosquée communauté jeûne laïcité paix jeunesse terrorisme dialogue union mosquée communauté jeûne laïcité paix jeunesse terrorisme dialogue union mosquée communauté jeûne laïcité paix jeunesse terrorisme dialogue union mosquée communauté jeûne laïcité paix jeunesse terrorisme dialogue u",
+    "excerpt_b": "la laïcité à l'école publique et dans les médersas la laïcité et la neutralité de l'État association musulmans imam ramadan enseignement religion mecque islamisme charia association musulmans imam ramadan enseignement religion mecque islamisme charia association musulmans imam ramadan enseignement religion mecque islamisme charia association musulmans imam ramadan enseignement religion mecque islamisme charia association musulmans imam ramadan enseignement religion mecque islamisme charia association musulmans imam ramadan enseignement religion mecque islamisme charia association musulmans imam ramadan enseignement religion mecque islamisme charia association musulmans imam ramadan enseignem"
+   }
+  },
+  {
+   "similarity": 0.9925,
+   "a": {
+    "o_id": "5014",
+    "title": "Article de synthèse numéro 15",
+    "newspaper": "La Voix de Lomé",
+    "country": "Togo",
+    "year": 2013
+   },
+   "b": {
+    "o_id": "5043",
+    "title": "Article de synthèse numéro 44",
+    "newspaper": "Le Courrier du Sahel",
+    "country": "Niger",
+    "year": 2013
+   },
+   "year_gap": 0,
+   "text_check": {
+    "status": "compared",
+    "words_a": 100,
+    "words_b": 100,
+    "sequence_ratio": 0.0,
+    "fivegram_jaccard": 0.0,
+    "excerpt_a": "femmes jihad tolérance conseil prière fidèles école état pèlerinage femmes jihad tolérance conseil prière fidèles école état pèlerinage femmes jihad tolérance conseil prière fidèles école état pèlerinage femmes jihad tolérance conseil prière fidèles école état pèlerinage femmes jihad tolérance conseil prière fidèles école état pèlerinage femmes jihad tolérance conseil prière fidèles école état pèlerinage femmes jihad tolérance conseil prière fidèles école état pèlerinage femmes jihad tolérance conseil prière fidèles école état pèlerinage femmes jihad tolérance conseil prière fidèles école état pèlerinage femmes jihad tolérance conseil prière fidèles école état pèlerinage femmes jihad toléran",
+    "excerpt_b": "port du voile et laïcité laïcité et liberté de culte communauté jeûne laïcité paix jeunesse terrorisme dialogue union mosquée communauté jeûne laïcité paix jeunesse terrorisme dialogue union mosquée communauté jeûne laïcité paix jeunesse terrorisme dialogue union mosquée communauté jeûne laïcité paix jeunesse terrorisme dialogue union mosquée communauté jeûne laïcité paix jeunesse terrorisme dialogue union mosquée communauté jeûne laïcité paix jeunesse terrorisme dialogue union mosquée communauté jeûne laïcité paix jeunesse terrorisme dialogue union mosquée communauté jeûne laïcité paix jeunesse terrorisme dialogue union mosquée communauté jeûne laïcité paix jeunesse terrorisme dialogue unio"
+   }
+  }
+ ]
+}

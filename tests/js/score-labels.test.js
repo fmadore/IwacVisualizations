@@ -37,8 +37,17 @@ function fakeEl(tag, cls, text) {
     };
 }
 
+/** shared/panels.js itself, for its pure helpers (labels, year filling). */
+const REAL = (() => {
+    const window = { IWACVis: { t: (k) => k, formatNumber: String, locale: 'en' } };
+    vm.runInNewContext(read('charts', 'shared', 'panels.js'), { window, document: {}, console, setTimeout, clearTimeout });
+    return window.IWACVis.panels;
+})();
+
 function stubPanels(extra) {
     return Object.assign({
+        labelled: REAL.labelled,
+        fillYears: REAL.fillYears,
         t: (key, params) => (params ? `${key}:${JSON.stringify(params)}` : key),
         formatNumber: (n, opts) => (opts && opts.minimumFractionDigits != null
             ? Number(n).toFixed(opts.minimumFractionDigits) : String(n)),
@@ -167,11 +176,15 @@ test('the Press Language trend lines are straight, gapped under the floor, and t
     const line = option.series[0];
     assert.equal(line.smooth, false);
     assert.equal(line.connectNulls, false);
-    assert.deepEqual(plain(line.data), [null, 55.5, 54.1]);
+    // 1962–1969 hold nothing: they keep their place on the axis, as a gap.
+    assert.equal(option.xAxis.data.length, 11);
+    assert.deepEqual(plain(option.xAxis.data.slice(-2)), [1970, 1971]);
+    assert.deepEqual(plain(line.data), [...Array(9).fill(null), 55.5, 54.1]);
 
     const tip = option.tooltip.formatter([{ axisValue: '1961', dataIndex: 0, value: null }]);
     assert.match(tip, /lexical\.too_few:\{"count":1,"min":5\}/);
     assert.deepEqual(plain(option.iwacRows()).rows[0], ['1961', 41.2, 1]);
+    assert.deepEqual(plain(option.iwacRows()).rows[1], ['1962', '', 0]);
 });
 
 /* ----------------------------------------------------------------- */

@@ -33,6 +33,7 @@
         'av.source_youtube':              'Published on the web',
         'av.source_deposited':            'Deposited with the collection',
         'av.source_unknown':              'Source not recorded',
+        'av.origin':                      'Origin',
 
         // The headline panel. The measure toggle is the finding: item counts
         // and runtime rank the sources differently, and a reader who only
@@ -75,7 +76,9 @@
         'av.coverage_language':           'Language',
         'av.coverage_creator':            'Creator',
         'av.coverage_subject':            'Subject',
-        'av.coverage_tip':                '{present} of {total} recordings ({percent}%)',
+        'av.coverage_tip':                '{present} of {total} recordings ({percent})',
+        'av.coverage_field':              'Catalogue field',
+        'av.coverage_share':              'Share (%)',
 
         'av.recent_title':                'Most recent',
         'av.recent_desc':                 'The newest recordings in the collection.',
@@ -92,6 +95,7 @@
         'av.source_youtube':              'Publié sur le web',
         'av.source_deposited':            'Déposé dans la collection',
         'av.source_unknown':              'Source non renseignée',
+        'av.origin':                      'Provenance',
 
         'av.channels_title':              'Sources',
         'av.channels_desc':               'Sources classées par nombre d’enregistrements collectés ou par durée cumulée. Changez de mesure pour comparer le nombre d’enregistrements au temps d’écoute ou de visionnage. Les totaux portent sur les documents de la collection.',
@@ -127,7 +131,9 @@
         'av.coverage_language':           'Langue',
         'av.coverage_creator':            'Créateur',
         'av.coverage_subject':            'Sujet',
-        'av.coverage_tip':                '{present} enregistrements sur {total} ({percent}\u202f%)',
+        'av.coverage_tip':                '{present} enregistrements sur {total} ({percent})',
+        'av.coverage_field':              'Champ du catalogue',
+        'av.coverage_share':              'Part (%)',
 
         'av.recent_title':                'Les plus récents',
         'av.recent_desc':                 'Les enregistrements les plus récents de la collection.',

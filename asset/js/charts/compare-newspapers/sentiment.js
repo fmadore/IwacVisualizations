@@ -178,7 +178,7 @@
         if (!sentimentModels.length) return null;
 
         var panel = P.el('div', 'iwac-vis-panel iwac-vis-panel--wide');
-        panel.appendChild(P.el('h4', null, P.t('AI sentiment comparison')));
+        panel.appendChild(P.el('h2', null, P.t('AI sentiment comparison')));
         panel.appendChild(P.el('p', 'iwac-vis-panel-desc',
             P.t('cmp_sentiment_desc')));
 

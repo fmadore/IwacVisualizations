@@ -37,11 +37,12 @@
 
     /**
      * Display label for one slice key. Corpus and source-type keys are
-     * translated; decades and country names are already display-ready.
+     * translated; country names are already display-ready.
      */
     L.collocateSliceLabel = function (scope, key) {
         if (scope === 'by_subset') return L.subsetLabel(key);
         if (scope === 'by_source_type') return P.t('laicite.source_' + key);
+        if (scope === 'by_decade') return P.decadeLabel(key);
         return key;
     };
 

@@ -357,6 +357,50 @@
         return topic.label || (P.t('Topic') + ' ' + topic.id);
     }
 
+    /**
+     * Below this many classified articles a year's shares say nothing: the
+     * nine articles of 1961-1964 drew full-height spikes beside years holding
+     * hundreds. Same floor as Lexical Metrics' yearly means.
+     */
+    var MIN_ARTICLES_PER_YEAR = 5;
+
+    /**
+     * A river's years and bands, continuous from the first year that holds
+     * enough articles to the last. A thinner year in between keeps its place
+     * on the axis and stays blank. Null when fewer than two years qualify.
+     *
+     * @param {Array} years
+     * @param {number[]} counts  classified articles per year
+     * @param {Array<{values: number[]}>} defs
+     */
+    function continuousRiver(years, counts, defs) {
+        var filled = P.fillYears(years.map(String), [counts]);
+        var totals = filled.columns[0];
+        var enough = totals.map(function (n) { return n >= MIN_ARTICLES_PER_YEAR; });
+        var from = enough.indexOf(true);
+        var to = enough.lastIndexOf(true) + 1;
+        if (to - from < 2) return null;
+        return {
+            years: filled.periods.slice(from, to),
+            totals: totals.slice(from, to),
+            defs: defs.map(function (d) {
+                var values = P.fillYears(years.map(String), [d.values], null).columns[0]
+                    .map(function (v, i) { return enough[i] ? v : null; });
+                return Object.assign({}, d, { values: values.slice(from, to) });
+            })
+        };
+    }
+
+    /** "312 articles" under a river tooltip; says so when they were too few to draw. */
+    function riverFooter(totals) {
+        return function (i) {
+            var n = totals[i] || 0;
+            return n < MIN_ARTICLES_PER_YEAR
+                ? P.t('topics_over_time_too_few', { count: n, min: MIN_ARTICLES_PER_YEAR })
+                : P.t('articles_count', { count: n });
+        };
+    }
+
     /** Dominant-topic view: article counts per year, per topic. */
     function dominantView(data) {
         var topics = (data.topics || []).slice()
@@ -382,16 +426,18 @@
         defs = C.foldTopicTail(defs, years.length);
 
         // Share of the year's classified total, so every year sums to 100%.
-        var totals = years.map(function (_, i) {
+        var river = continuousRiver(years, years.map(function (_, i) {
             return defs.reduce(function (s, d) { return s + d.values[i]; }, 0);
-        });
+        }), defs);
+        if (!river) return null;
         return {
             key: 'dominant',
-            years: years,
-            defs: defs,
+            years: river.years,
+            defs: river.defs,
+            footer: riverFooter(river.totals),
             max: 100,
             plot: function (d, i) {
-                return totals[i] ? Math.round(1000 * d.values[i] / totals[i]) / 10 : 0;
+                return d.values[i] == null ? null : Math.round(1000 * d.values[i] / river.totals[i]) / 10;
             },
             rowSuffix: function (d, i) { return ' (' + P.formatNumber(d.values[i]) + ')'; }
         };
@@ -416,16 +462,21 @@
             };
         });
         defs = C.foldTopicTail(defs, years.length);
+        var river = continuousRiver(years, prev.n_docs || [], defs);
+        if (!river) return null;
 
         return {
             key: 'weighted',
-            years: years,
-            defs: defs,
+            years: river.years,
+            defs: river.defs,
+            footer: riverFooter(river.totals),
             // Headroom above the captured mass is the point — leave the
             // axis at 100% so the truncation is visible rather than
             // rescaled away.
             max: 100,
-            plot: function (d, i) { return Math.round(1000 * d.values[i]) / 10; },
+            plot: function (d, i) {
+                return d.values[i] == null ? null : Math.round(1000 * d.values[i]) / 10;
+            },
             rowSuffix: function () { return ''; }
         };
     }
@@ -458,11 +509,13 @@
         var note = P.el('p', 'iwac-vis-panel-desc');
 
         function noteText() {
-            if (active !== 'weighted') return P.t('topics_over_time_dominant_note');
-            return P.t('topics_over_time_weighted_note', {
-                k:    meta.prevalence_k || 3,
-                mass: Math.round((meta.prevalence_mean_captured_mass || 0) * 100)
-            });
+            var weighting = active !== 'weighted'
+                ? P.t('topics_over_time_dominant_note')
+                : P.t('topics_over_time_weighted_note', {
+                    k:    meta.prevalence_k || 3,
+                    mass: Math.round((meta.prevalence_mean_captured_mass || 0) * 100)
+                });
+            return weighting + ' ' + P.t('topics_over_time_min_note', { min: MIN_ARTICLES_PER_YEAR });
         }
 
         function draw() {
@@ -483,6 +536,7 @@
                 defs:      view.defs,
                 plot:      view.plot,
                 rowSuffix: view.rowSuffix,
+                footer:    view.footer,
                 max:       view.max,
                 // Thirty LDA topics — the legend the selector is for.
                 legend:    C._legend({ top: 0, selector: true })
@@ -685,7 +739,7 @@
         }
         bits.forEach(function (b) {
             var span = P.el('span');
-            span.appendChild(P.el('strong', null, P.t(b.label) + ': '));
+            span.appendChild(P.el('strong', null, P.labelled(P.t(b.label), '')));
             span.appendChild(document.createTextNode(b.value));
             meta.appendChild(span);
         });

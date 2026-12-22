@@ -26,7 +26,15 @@
         var byRole = (data && data.topics && data.topics.by_role) || {};
         P.buildFacetedChart(panelEl, {
             facet: facet,
-            getData: function () { return (byRole[facet.role] || []).slice(0, 12); },
+            getData: function () {
+                // "grand_prière - fidèle_musulman" is the model's own spelling.
+                return (byRole[facet.role] || []).slice(0, 12).map(function (entry) {
+                    return Object.assign({}, entry, {
+                        label: String(entry.label || '').split(' - ')
+                            .map(P.topicTerm).filter(Boolean).join(' \u00b7 ')
+                    });
+                });
+            },
             hasData: function (entries) { return entries.length > 0; },
             buildOption: function (entries) {
                 return C.horizontalBar(entries, {

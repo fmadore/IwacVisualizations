@@ -277,7 +277,7 @@
                 type: 'category',
                 inverse: true,
                 axisTick: { show: false },
-                axisLabel: { width: 180, overflow: 'truncate' },
+                axisLabel: { interval: 0, width: 180, overflow: 'truncate' },
                 data: list.map(function (e) { return translateType(e.name); })
             },
             series: [{
@@ -307,13 +307,15 @@
         var list = topics || [];
         function pct(t) { return Math.round((t.share || 0) * 1000) / 10; }
         return {
+            iwacMinHeight: C.barRowsHeight(list.length),
             grid: C._grid ? C._grid({ left: 8, top: 8, bottom: 8, right: 48 }) : undefined,
             // The theme's <body> tooltip: this panel has no fullscreen control.
             tooltip: {
                 trigger: 'item',
                 formatter: function (p) {
                     var topic = list[p.dataIndex] || {};
-                    var lines = ['<strong>' + P.escapeHtml(topic.label || '') + '</strong>'];
+                    var lines = ['<strong>' + P.escapeHtml(
+                        P.topicTerm(topic.label) || P.topicShortLabel('', topic.topic_id)) + '</strong>'];
                     lines.push(P.t('references_topic_tooltip', {
                         pct:      P.formatPercent(pct(topic), 1),
                         docs:     topic.docs || 0,
@@ -325,14 +327,14 @@
                     return lines.join('<br>');
                 }
             },
-            xAxis: { type: 'value' },
+            xAxis: { type: 'value', axisLabel: C._percentAxisLabel() },
             yAxis: {
                 type: 'category',
                 inverse: true,
                 axisTick: { show: false },
-                axisLabel: { width: 200, overflow: 'truncate' },
+                axisLabel: { interval: 0, width: 200, overflow: 'truncate' },
                 data: list.map(function (t) {
-                    return (P.topicShortLabel && P.topicShortLabel(t.label)) || t.label || ('#' + t.topic_id);
+                    return P.topicShortLabel(t.label, t.topic_id);
                 })
             },
             series: [{
@@ -455,6 +457,7 @@
             var idx = column[i];
             var name = idx >= 0 && table[idx] != null ? table[idx] : other;
             if (facet === 'type') name = translateType(name);
+            if (facet === 'decade') name = P.decadeLabel(name);
             if (!groups[name]) { groups[name] = []; order.push(name); }
             groups[name].push(i);
         }
@@ -689,7 +692,10 @@
                         { label: P.t('references_lifeline_first'), numeric: true },
                         { label: P.t('references_lifeline_last'), numeric: true }
                     ],
-                    rows: authors.map(function (a) { return [a.name, a.count, a.first, a.last]; })
+                    // Years go as text: a number would be grouped, "1 990".
+                    rows: authors.map(function (a) {
+                        return [a.name, a.count, String(a.first), String(a.last)];
+                    })
                 };
             }
         };
@@ -918,7 +924,7 @@
         // key its permalink is its position, which this layout just changed.
         function panel(key, wide, title, desc) {
             return P.buildPanel('iwac-vis-panel' + (wide ? ' iwac-vis-panel--wide' : ''),
-                title, desc, { key: key });
+                title, desc, { key: key, heading: 'h2' });
         }
 
         var timelinePanel   = panel('timeline', true, P.t('References by type over time'), P.t('references.timeline_desc'));
@@ -1015,10 +1021,11 @@
         (timeline.countries || []).forEach(function (rawType, i) {
             translatedSeries[translatedTypes[i]] = timeline.series[rawType] || [];
         });
+        var filled = P.fillYears(timeline.years || [], translatedSeries);
         var localizedTimeline = {
-            years:     timeline.years || [],
+            years:     filled.periods,
             countries: translatedTypes,
-            series:    translatedSeries
+            series:    filled.columns
         };
 
         return {

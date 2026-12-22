@@ -68,7 +68,9 @@
         });
 
         return {
-            grid: C._grid({ left: 48, right: 24, top: 36, bottom: 48 }),
+            // Room above the plot for the axis name under the legend: at 36 the
+            // two printed on top of each other in a phone-width panel.
+            grid: C._grid({ left: 48, right: 24, top: 56, bottom: 48 }),
             legend: C._legend(),
             tooltip: {
                 trigger: 'item',

@@ -46,7 +46,7 @@ Each file carries:
                              a review of a book the collection does not
                              hold still says what it reviews.
 
-Coverage is partial by nature (~442 of 867 references have an abstract,
+Coverage is partial by nature (727 of 1,241 references have an abstract,
 and so a vector), so every block is independently omittable and the
 front-end elides the slots it doesn't get.
 
@@ -95,7 +95,7 @@ ARTICLES_SUBSET = "articles"
 REFERENCES_EMBEDDING = EMBEDDING_COLUMNS[REFERENCES_SUBSET]
 ARTICLES_EMBEDDING = EMBEDDING_COLUMNS[ARTICLES_SUBSET]
 
-# Neighbour caps. The bibliography is small (867 rows, ~442 embedded), so
+# Neighbour caps. The bibliography is small (1,241 rows, 727 embedded), so
 # ten scholarly neighbours already reaches into weak matches; the press
 # side has 12k candidates and can afford the same.
 DEFAULT_TOP_K_SEMANTIC = 10
@@ -376,7 +376,7 @@ class ReferenceDashboardGenerator:
         thumb_col = find_column(self.articles_df, ["thumbnail"])
 
         K = min(self.top_k_press, A.shape[0])
-        sims = R @ A.T                     # (refs, articles) — ~442 × 16.7k
+        sims = R @ A.T                     # (refs, articles) — 727 × 16.7k
         k_eff = min(K, sims.shape[1])
         part_idx = np.argpartition(-sims, k_eff - 1, axis=1)[:, :k_eff]
         part_sims = np.take_along_axis(sims, part_idx, axis=1)
