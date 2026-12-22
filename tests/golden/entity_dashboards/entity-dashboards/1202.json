@@ -8,7 +8,7 @@
  "summary": {
   "by_role": {
    "all": {
-    "total_mentions": 6,
+    "total_mentions": 10,
     "year_min": 1999,
     "year_max": 2019,
     "newspapers_count": 2,
@@ -24,6 +24,10 @@
      2004,
      2007,
      2009,
+     2010,
+     2011,
+     2012,
+     2013,
      2014,
      2019
     ],
@@ -38,6 +42,10 @@
       1,
       1,
       1,
+      1,
+      1,
+      1,
+      1,
       1
      ],
      "Niger": [
@@ -46,10 +54,18 @@
       1,
       0,
       0,
+      0,
+      0,
+      0,
+      0,
       0
      ]
     },
     "totals": [
+     1,
+     1,
+     1,
+     1,
      1,
      1,
      1,
@@ -65,8 +81,8 @@
    "all": [
     {
      "name": "Le Quotidien du Faso",
-     "total": 5,
-     "articles": 5,
+     "total": 9,
+     "articles": 9,
      "publications": 0,
      "references": 0,
      "audiovisual": 0,
@@ -95,7 +111,7 @@
    "all": [
     {
      "name": "Burkina Faso",
-     "count": 6
+     "count": 10
     },
     {
      "name": "Niger",
@@ -116,101 +132,192 @@
       "score": null
      },
      {
-      "o_id": 1302,
-      "title": "Tabaski",
-      "type": "Sujets",
-      "cooc": 4,
-      "score": 2.7726
-     },
-     {
       "o_id": 1003,
       "title": "Moussa Koné",
       "type": "Personnes",
-      "cooc": 2,
-      "score": 2.6244
+      "cooc": 4,
+      "score": 4.0132
+     },
+     {
+      "o_id": 1302,
+      "title": "Tabaski",
+      "type": "Sujets",
+      "cooc": 6,
+      "score": 3.065
      },
      {
       "o_id": 1305,
       "title": "Laïcité",
       "type": "Sujets",
-      "cooc": 3,
-      "score": 2.3196
+      "cooc": 5,
+      "score": 2.5541
      },
      {
       "o_id": 1307,
       "title": "Islam",
       "type": "Sujets",
-      "cooc": 3,
-      "score": 2.0794
+      "cooc": 5,
+      "score": 2.0273
      },
      {
       "o_id": 1310,
       "title": "Radicalisation",
       "type": "Sujets",
+      "cooc": 4,
+      "score": 1.6219
+     },
+     {
+      "o_id": 1212,
+      "title": "Ouagadougou",
+      "type": "Lieux",
       "cooc": 2,
-      "score": 1.3863
+      "score": 1.136
+     },
+     {
+      "o_id": 1216,
+      "title": "Bobo-Dioulasso",
+      "type": "Lieux",
+      "cooc": 2,
+      "score": 1.136
+     },
+     {
+      "o_id": 1211,
+      "title": "Cotonou",
+      "type": "Lieux",
+      "cooc": 2,
+      "score": 0.8109
      }
     ],
     "edges": [
      {
       "source": 1202,
-      "target": 1302,
-      "weight": 2.7726,
+      "target": 1003,
+      "weight": 4.0132,
       "cooc": 4,
       "kind": "ego"
      },
      {
       "source": 1202,
-      "target": 1003,
-      "weight": 2.6244,
-      "cooc": 2,
+      "target": 1302,
+      "weight": 3.065,
+      "cooc": 6,
       "kind": "ego"
      },
      {
       "source": 1202,
       "target": 1305,
-      "weight": 2.3196,
-      "cooc": 3,
+      "weight": 2.5541,
+      "cooc": 5,
       "kind": "ego"
      },
      {
       "source": 1202,
       "target": 1307,
-      "weight": 2.0794,
-      "cooc": 3,
+      "weight": 2.0273,
+      "cooc": 5,
       "kind": "ego"
      },
      {
       "source": 1202,
       "target": 1310,
-      "weight": 1.3863,
+      "weight": 1.6219,
+      "cooc": 4,
+      "kind": "ego"
+     },
+     {
+      "source": 1202,
+      "target": 1212,
+      "weight": 1.136,
+      "cooc": 2,
+      "kind": "ego"
+     },
+     {
+      "source": 1202,
+      "target": 1216,
+      "weight": 1.136,
+      "cooc": 2,
+      "kind": "ego"
+     },
+     {
+      "source": 1202,
+      "target": 1211,
+      "weight": 0.8109,
       "cooc": 2,
       "kind": "ego"
      },
      {
       "source": 1302,
       "target": 1305,
-      "weight": 3,
-      "cooc": 3,
+      "weight": 5,
+      "cooc": 5,
       "kind": "cross"
      },
      {
       "source": 1003,
+      "target": 1307,
+      "weight": 4,
+      "cooc": 4,
+      "kind": "cross"
+     },
+     {
+      "source": 1003,
+      "target": 1310,
+      "weight": 4,
+      "cooc": 4,
+      "kind": "cross"
+     },
+     {
+      "source": 1307,
+      "target": 1310,
+      "weight": 4,
+      "cooc": 4,
+      "kind": "cross"
+     },
+     {
+      "source": 1003,
+      "target": 1211,
+      "weight": 2,
+      "cooc": 2,
+      "kind": "cross"
+     },
+     {
+      "source": 1211,
       "target": 1307,
       "weight": 2,
       "cooc": 2,
       "kind": "cross"
      },
      {
-      "source": 1003,
+      "source": 1211,
       "target": 1310,
       "weight": 2,
       "cooc": 2,
       "kind": "cross"
      },
      {
-      "source": 1307,
-      "target": 1310,
+      "source": 1212,
+      "target": 1302,
+      "weight": 2,
+      "cooc": 2,
+      "kind": "cross"
+     },
+     {
+      "source": 1212,
+      "target": 1305,
+      "weight": 2,
+      "cooc": 2,
+      "kind": "cross"
+     },
+     {
+      "source": 1216,
+      "target": 1302,
+      "weight": 2,
+      "cooc": 2,
+      "kind": "cross"
+     },
+     {
+      "source": 1216,
+      "target": 1305,
       "weight": 2,
       "cooc": 2,
       "kind": "cross"
@@ -230,16 +337,16 @@
         "o_id": 1003,
         "title": "Moussa Koné",
         "type": "Personnes",
-        "cooc": 2,
-        "score": 2.6244
+        "cooc": 4,
+        "score": 4.0132
        }
       ],
       "edges": [
        {
         "source": 1202,
         "target": 1003,
-        "weight": 2.6244,
-        "cooc": 2,
+        "weight": 4.0132,
+        "cooc": 4,
         "kind": "ego"
        }
       ]
@@ -264,9 +371,52 @@
         "type": "center",
         "cooc": null,
         "score": null
+       },
+       {
+        "o_id": 1212,
+        "title": "Ouagadougou",
+        "type": "Lieux",
+        "cooc": 2,
+        "score": 1.136
+       },
+       {
+        "o_id": 1216,
+        "title": "Bobo-Dioulasso",
+        "type": "Lieux",
+        "cooc": 2,
+        "score": 1.136
+       },
+       {
+        "o_id": 1211,
+        "title": "Cotonou",
+        "type": "Lieux",
+        "cooc": 2,
+        "score": 0.8109
        }
       ],
-      "edges": []
+      "edges": [
+       {
+        "source": 1202,
+        "target": 1212,
+        "weight": 1.136,
+        "cooc": 2,
+        "kind": "ego"
+       },
+       {
+        "source": 1202,
+        "target": 1216,
+        "weight": 1.136,
+        "cooc": 2,
+        "kind": "ego"
+       },
+       {
+        "source": 1202,
+        "target": 1211,
+        "weight": 0.8109,
+        "cooc": 2,
+        "kind": "ego"
+       }
+      ]
      },
      "Sujets": {
       "nodes": [
@@ -281,72 +431,72 @@
         "o_id": 1302,
         "title": "Tabaski",
         "type": "Sujets",
-        "cooc": 4,
-        "score": 2.7726
+        "cooc": 6,
+        "score": 3.065
        },
        {
         "o_id": 1305,
         "title": "Laïcité",
         "type": "Sujets",
-        "cooc": 3,
-        "score": 2.3196
+        "cooc": 5,
+        "score": 2.5541
        },
        {
         "o_id": 1307,
         "title": "Islam",
         "type": "Sujets",
-        "cooc": 3,
-        "score": 2.0794
+        "cooc": 5,
+        "score": 2.0273
        },
        {
         "o_id": 1310,
         "title": "Radicalisation",
         "type": "Sujets",
-        "cooc": 2,
-        "score": 1.3863
+        "cooc": 4,
+        "score": 1.6219
        }
       ],
       "edges": [
        {
         "source": 1202,
         "target": 1302,
-        "weight": 2.7726,
-        "cooc": 4,
+        "weight": 3.065,
+        "cooc": 6,
         "kind": "ego"
        },
        {
         "source": 1202,
         "target": 1305,
-        "weight": 2.3196,
-        "cooc": 3,
+        "weight": 2.5541,
+        "cooc": 5,
         "kind": "ego"
        },
        {
         "source": 1202,
         "target": 1307,
-        "weight": 2.0794,
-        "cooc": 3,
+        "weight": 2.0273,
+        "cooc": 5,
         "kind": "ego"
        },
        {
         "source": 1202,
         "target": 1310,
-        "weight": 1.3863,
-        "cooc": 2,
+        "weight": 1.6219,
+        "cooc": 4,
         "kind": "ego"
        },
        {
         "source": 1302,
         "target": 1305,
-        "weight": 3,
-        "cooc": 3,
+        "weight": 5,
+        "cooc": 5,
         "kind": "cross"
        },
        {
         "source": 1307,
         "target": 1310,
-        "weight": 2,
-        "cooc": 2,
+        "weight": 4,
+        "cooc": 4,
         "kind": "cross"
        }
       ]
@@ -367,9 +517,27 @@
     "over_time": {
      "year_min": 1999,
      "year_max": 2019,
-     "dated_items": 6,
+     "dated_items": 10,
      "undated_items": 0,
      "entities": {
+      "1003": [
+       [
+        2010,
+        1
+       ],
+       [
+        2012,
+        1
+       ],
+       [
+        2014,
+        1
+       ],
+       [
+        2019,
+        1
+       ]
+      ],
       "1302": [
        [
         1999,
@@ -386,15 +554,13 @@
        [
         2009,
         1
-       ]
-      ],
-      "1003": [
+       ],
        [
-        2014,
+        2011,
         1
        ],
        [
-        2019,
+        2013,
         1
        ]
       ],
@@ -410,11 +576,27 @@
        [
         2009,
         1
+       ],
+       [
+        2011,
+        1
+       ],
+       [
+        2013,
+        1
        ]
       ],
       "1307": [
        [
         2007,
+        1
+       ],
+       [
+        2010,
+        1
+       ],
+       [
+        2012,
         1
        ],
        [
@@ -428,11 +610,49 @@
       ],
       "1310": [
        [
+        2010,
+        1
+       ],
+       [
+        2012,
+        1
+       ],
+       [
         2014,
         1
        ],
        [
         2019,
+        1
+       ]
+      ],
+      "1212": [
+       [
+        1999,
+        1
+       ],
+       [
+        2013,
+        1
+       ]
+      ],
+      "1216": [
+       [
+        2004,
+        1
+       ],
+       [
+        2011,
+        1
+       ]
+      ],
+      "1211": [
+       [
+        2010,
+        1
+       ],
+       [
+        2014,
         1
        ]
       ]
@@ -449,7 +669,7 @@
      "name": "Burkina Faso",
      "lat": 12.24,
      "lng": -1.56,
-     "count": 6,
+     "count": 10,
      "articles": [
       {
        "o_id": 5016,
@@ -464,6 +684,34 @@
        "title": "Article de synthèse numéro 7",
        "publisher": "Le Quotidien du Faso",
        "date": "2014-07-16"
+      },
+      {
+       "o_id": 5031,
+       "subset": "articles",
+       "title": "Article de synthèse numéro 32",
+       "publisher": "Le Quotidien du Faso",
+       "date": "2013-12-02"
+      },
+      {
+       "o_id": 5026,
+       "subset": "articles",
+       "title": "Article de synthèse numéro 27",
+       "publisher": "Le Quotidien du Faso",
+       "date": "2012-11-21"
+      },
+      {
+       "o_id": 5041,
+       "subset": "articles",
+       "title": "Article de synthèse numéro 42",
+       "publisher": "Le Quotidien du Faso",
+       "date": "2011-02-18"
+      },
+      {
+       "o_id": 5036,
+       "subset": "articles",
+       "title": "Article de synthèse numéro 37",
+       "publisher": "Le Quotidien du Faso",
+       "date": "2010-01-10"
       },
       {
        "o_id": 5021,
@@ -500,8 +748,15 @@
      "name": "Ouagadougou",
      "lat": 12.37,
      "lng": -1.52,
-     "count": 1,
+     "count": 2,
      "articles": [
+      {
+       "o_id": 5031,
+       "subset": "articles",
+       "title": "Article de synthèse numéro 32",
+       "publisher": "Le Quotidien du Faso",
+       "date": "2013-12-02"
+      },
       {
        "o_id": 5001,
        "subset": "articles",
@@ -516,7 +771,7 @@
      "name": "Cotonou",
      "lat": 6.37,
      "lng": 2.39,
-     "count": 1,
+     "count": 2,
      "articles": [
       {
        "o_id": 5006,
@@ -524,6 +779,13 @@
        "title": "Article de synthèse numéro 7",
        "publisher": "Le Quotidien du Faso",
        "date": "2014-07-16"
+      },
+      {
+       "o_id": 5036,
+       "subset": "articles",
+       "title": "Article de synthèse numéro 37",
+       "publisher": "Le Quotidien du Faso",
+       "date": "2010-01-10"
       }
      ]
     },
@@ -532,8 +794,15 @@
      "name": "Bobo-Dioulasso",
      "lat": 11.18,
      "lng": -4.3,
-     "count": 1,
+     "count": 2,
      "articles": [
+      {
+       "o_id": 5041,
+       "subset": "articles",
+       "title": "Article de synthèse numéro 42",
+       "publisher": "Le Quotidien du Faso",
+       "date": "2011-02-18"
+      },
       {
        "o_id": 5011,
        "subset": "articles",
@@ -574,6 +843,22 @@
        "date": "2009-10-13"
       }
      ]
+    },
+    {
+     "o_id": 1213,
+     "name": "Abidjan",
+     "lat": 5.35,
+     "lng": -4.01,
+     "count": 1,
+     "articles": [
+      {
+       "o_id": 5026,
+       "subset": "articles",
+       "title": "Article de synthèse numéro 27",
+       "publisher": "Le Quotidien du Faso",
+       "date": "2012-11-21"
+      }
+     ]
     }
    ]
   }
@@ -583,19 +868,19 @@
    "all": [
     {
      "label": "école enseignement élève franco-arabe",
-     "count": 2
+     "count": 3
     },
     {
      "label": "pèlerinage mecque hadj voyage",
-     "count": 1
+     "count": 2
     },
     {
      "label": "sécurité terrorisme attaque armée",
-     "count": 1
+     "count": 2
     },
     {
      "label": "mosquée prière fidèle imam",
-     "count": 1
+     "count": 2
     }
    ]
   }
@@ -616,7 +901,7 @@
       "polarite": [
        {
         "name": "Très positif",
-        "count": 2
+        "count": 3
        },
        {
         "name": "Positif",
@@ -624,7 +909,7 @@
        },
        {
         "name": "Neutre",
-        "count": 2
+        "count": 3
        },
        {
         "name": "Négatif",
@@ -632,7 +917,7 @@
        },
        {
         "name": "Très négatif",
-        "count": 1
+        "count": 2
        }
       ],
       "centralite": [
@@ -642,7 +927,7 @@
        },
        {
         "name": "Central",
-        "count": 5
+        "count": 8
        }
       ],
       "subjectivite": [
@@ -652,7 +937,7 @@
        },
        {
         "name": "2",
-        "count": 5
+        "count": 8
        },
        {
         "name": "3",
@@ -668,7 +953,7 @@
        }
       ],
       "subjectivite_avg": 2.0,
-      "rated_articles": 5
+      "rated_articles": 8
      },
      "mistral_small_2603": {
       "polarite": [
@@ -678,7 +963,7 @@
        },
        {
         "name": "Positif",
-        "count": 2
+        "count": 3
        },
        {
         "name": "Neutre",
@@ -686,7 +971,7 @@
        },
        {
         "name": "Négatif",
-        "count": 2
+        "count": 3
        },
        {
         "name": "Très négatif",
@@ -694,7 +979,7 @@
        },
        {
         "name": "Non applicable",
-        "count": 1
+        "count": 3
        }
       ],
       "centralite": [
@@ -708,7 +993,7 @@
        },
        {
         "name": "Secondaire",
-        "count": 5
+        "count": 9
        }
       ],
       "subjectivite": [
@@ -726,7 +1011,7 @@
        },
        {
         "name": "4",
-        "count": 5
+        "count": 9
        },
        {
         "name": "5",
@@ -734,13 +1019,13 @@
        }
       ],
       "subjectivite_avg": 4.0,
-      "rated_articles": 5
+      "rated_articles": 9
      },
      "deepseek_v4_flash_0731": {
       "polarite": [
        {
         "name": "Très positif",
-        "count": 0
+        "count": 2
        },
        {
         "name": "Positif",
@@ -748,7 +1033,7 @@
        },
        {
         "name": "Neutre",
-        "count": 2
+        "count": 3
        },
        {
         "name": "Négatif",
@@ -756,7 +1041,7 @@
        },
        {
         "name": "Très négatif",
-        "count": 2
+        "count": 3
        }
       ],
       "centralite": [
@@ -774,13 +1059,13 @@
        },
        {
         "name": "Marginal",
-        "count": 4
+        "count": 8
        }
       ],
       "subjectivite": [
        {
         "name": "1",
-        "count": 4
+        "count": 8
        },
        {
         "name": "2",
@@ -800,7 +1085,7 @@
        }
       ],
       "subjectivite_avg": 1.0,
-      "rated_articles": 4
+      "rated_articles": 8
      },
      "gemma_4_31b_it": {
       "polarite": [
@@ -810,7 +1095,7 @@
        },
        {
         "name": "Positif",
-        "count": 1
+        "count": 3
        },
        {
         "name": "Neutre",
@@ -826,7 +1111,7 @@
        },
        {
         "name": "Non applicable",
-        "count": 2
+        "count": 3
        }
       ],
       "centralite": [
@@ -848,7 +1133,7 @@
        },
        {
         "name": "Non abordé",
-        "count": 5
+        "count": 8
        }
       ],
       "subjectivite": [
@@ -862,7 +1147,7 @@
        },
        {
         "name": "3",
-        "count": 5
+        "count": 8
        },
        {
         "name": "4",
@@ -874,13 +1159,13 @@
        }
       ],
       "subjectivite_avg": 3.0,
-      "rated_articles": 5
+      "rated_articles": 8
      },
      "qwen3_8_27b": {
       "polarite": [
        {
         "name": "Très positif",
-        "count": 2
+        "count": 3
        },
        {
         "name": "Positif",
@@ -888,7 +1173,7 @@
        },
        {
         "name": "Neutre",
-        "count": 1
+        "count": 3
        },
        {
         "name": "Négatif",
@@ -896,13 +1181,13 @@
        },
        {
         "name": "Très négatif",
-        "count": 2
+        "count": 3
        }
       ],
       "centralite": [
        {
         "name": "Très central",
-        "count": 5
+        "count": 9
        }
       ],
       "subjectivite": [
@@ -924,11 +1209,11 @@
        },
        {
         "name": "5",
-        "count": 5
+        "count": 9
        }
       ],
       "subjectivite_avg": 5.0,
-      "rated_articles": 5
+      "rated_articles": 9
      },
      "claude_haiku_5_5": {
       "polarite": [
@@ -938,7 +1223,7 @@
        },
        {
         "name": "Positif",
-        "count": 2
+        "count": 3
        },
        {
         "name": "Neutre",
@@ -946,7 +1231,7 @@
        },
        {
         "name": "Négatif",
-        "count": 1
+        "count": 3
        },
        {
         "name": "Très négatif",
@@ -954,7 +1239,7 @@
        },
        {
         "name": "Non applicable",
-        "count": 1
+        "count": 2
        }
       ],
       "centralite": [
@@ -964,7 +1249,7 @@
        },
        {
         "name": "Central",
-        "count": 4
+        "count": 8
        }
       ],
       "subjectivite": [
@@ -974,7 +1259,7 @@
        },
        {
         "name": "2",
-        "count": 4
+        "count": 8
        },
        {
         "name": "3",
@@ -990,10 +1275,10 @@
        }
       ],
       "subjectivite_avg": 2.0,
-      "rated_articles": 4
+      "rated_articles": 8
      }
     },
-    "articles_total": 5
+    "articles_total": 9
    }
   }
  },
@@ -1054,6 +1339,26 @@
       1
      ],
      [
+      11,
+      0,
+      1
+     ],
+     [
+      12,
+      1,
+      1
+     ],
+     [
+      13,
+      10,
+      1
+     ],
+     [
+      14,
+      11,
+      1
+     ],
+     [
       15,
       6,
       1
@@ -1064,7 +1369,7 @@
       1
      ]
     ],
-    "items": 5,
+    "items": 9,
     "hijri": {
      "years": [
       1419,
@@ -1110,6 +1415,16 @@
        1
       ],
       [
+       0,
+       8,
+       1
+      ],
+      [
+       5,
+       0,
+       1
+      ],
+      [
        5,
        8,
        1
@@ -1125,12 +1440,22 @@
        1
       ],
       [
+       15,
+       4,
+       1
+      ],
+      [
        20,
        4,
        1
+      ],
+      [
+       20,
+       8,
+       1
       ]
      ],
-     "items": 5
+     "items": 9
     }
    }
   }
@@ -1146,23 +1471,61 @@
      "Radicalisation",
      "Ouagadougou",
      "Cotonou",
-     "Conseil islamique du Bénin",
      "Bobo-Dioulasso",
+     "Conseil islamique du Bénin",
      "Congrès islamique de 2004",
      "Lomé",
      "Union des musulmans du Togo",
-     "Niamey"
+     "Niamey",
+     "Prédication",
+     "Abidjan"
     ],
     "matrix": [
      [
       0,
-      3,
+      5,
       1,
       0,
       0,
+      2,
+      0,
+      2,
+      0,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0
+     ],
+     [
+      5,
+      0,
+      0,
+      0,
+      0,
+      2,
+      0,
+      2,
+      0,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0
+     ],
+     [
       1,
       0,
       0,
+      4,
+      4,
+      0,
+      2,
+      0,
+      1,
+      1,
       1,
       0,
       0,
@@ -1170,14 +1533,16 @@
       1
      ],
      [
-      3,
       0,
       0,
+      4,
       0,
+      4,
+      0,
+      2,
       0,
       1,
-      0,
-      0,
+      1,
       1,
       0,
       0,
@@ -1185,53 +1550,27 @@
       1
      ],
      [
-      1,
       0,
       0,
-      2,
-      2,
-      0,
-      1,
-      1,
-      0,
-      1,
-      1,
-      0,
-      0
-     ],
-     [
+      4,
+      4,
       0,
       0,
       2,
       0,
-      2,
-      0,
       1,
-      1,
-      0,
       1,
       1,
       0,
-      0
+      0,
+      1,
+      1
      ],
      [
-      0,
-      0,
       2,
       2,
       0,
       0,
-      1,
-      1,
-      0,
-      1,
-      1,
-      0,
-      0
-     ],
-     [
-      1,
-      1,
       0,
       0,
       0,
@@ -1247,12 +1586,31 @@
      [
       0,
       0,
-      1,
-      1,
+      2,
+      2,
+      2,
+      0,
+      0,
+      0,
       1,
       0,
       0,
-      1,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      2,
+      2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
       0,
       0,
       0,
@@ -1267,19 +1625,6 @@
       1,
       0,
       1,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0
-     ],
-     [
-      1,
-      1,
-      0,
-      0,
-      0,
       0,
       0,
       0,
@@ -1302,6 +1647,59 @@
       0,
       1,
       0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0
+     ],
+     [
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
       0
      ],
      [
@@ -1310,19 +1708,6 @@
       1,
       1,
       1,
-      0,
-      0,
-      0,
-      0,
-      1,
-      0,
-      0,
-      0
-     ],
-     [
-      1,
-      1,
-      0,
       0,
       0,
       0,
@@ -1335,9 +1720,11 @@
       1
      ],
      [
-      1,
-      1,
       0,
+      0,
+      1,
+      1,
+      1,
       0,
       0,
       0,

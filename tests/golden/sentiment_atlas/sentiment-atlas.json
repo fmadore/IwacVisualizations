@@ -1,6 +1,6 @@
 {
  "metadata": {
-  "totalRecords": 23,
+  "totalRecords": 43,
   "dataSource": "fmadore/islam-west-africa-collection-full",
   "generatedAt": "2026-01-01T00:00:00Z",
   "script": "generate_sentiment_atlas.py",
@@ -8,33 +8,33 @@
   "excludedNoYear": 0
  },
  "summary": {
-  "total": 23,
+  "total": 43,
   "year_min": 1996,
   "year_max": 2020,
   "models": {
    "gpt_5_6_luna": {
-    "rated": 21,
+    "rated": 39,
     "not_applicable": 0
    },
    "mistral_small_2603": {
-    "rated": 22,
-    "not_applicable": 8
+    "rated": 40,
+    "not_applicable": 13
    },
    "deepseek_v4_flash_0731": {
-    "rated": 22,
+    "rated": 40,
     "not_applicable": 0
    },
    "gemma_4_31b_it": {
-    "rated": 21,
-    "not_applicable": 6
+    "rated": 40,
+    "not_applicable": 13
    },
    "qwen3_8_27b": {
-    "rated": 21,
+    "rated": 40,
     "not_applicable": 0
    },
    "claude_haiku_5_5": {
-    "rated": 21,
-    "not_applicable": 7
+    "rated": 40,
+    "not_applicable": 14
    }
   }
  },
@@ -97,8 +97,8 @@
   "Bénin",
   "Burkina Faso",
   "Niger",
-  "Togo",
-  "Côte d'Ivoire"
+  "Côte d'Ivoire",
+  "Togo"
  ],
  "topics": [
   {
@@ -122,7 +122,7 @@
  "newspaper_min": 50,
  "models": {
   "gpt_5_6_luna": {
-   "rated": 21,
+   "rated": 39,
    "not_applicable": 0,
    "polarity_by_year": {
     "Très positif": [
@@ -140,10 +140,10 @@
      1,
      0,
      1,
-     0,
-     0,
-     0,
-     0,
+     2,
+     1,
+     2,
+     1,
      1,
      0,
      1,
@@ -190,10 +190,10 @@
      0,
      1,
      0,
-     0,
-     0,
-     1,
-     0,
+     2,
+     2,
+     2,
+     2,
      0,
      0,
      0,
@@ -240,10 +240,10 @@
      0,
      0,
      0,
-     0,
      1,
-     0,
+     3,
      1,
+     2,
      0,
      1,
      0,
@@ -292,10 +292,10 @@
      0,
      0,
      0,
-     0,
      1,
-     0,
-     0,
+     2,
+     1,
+     1,
      0,
      0,
      1,
@@ -317,10 +317,10 @@
      0,
      0,
      1,
+     1,
+     1,
      0,
-     0,
-     0,
-     0,
+     1,
      1,
      0,
      0,
@@ -342,10 +342,10 @@
      1,
      0,
      0,
-     0,
-     0,
      1,
-     0,
+     1,
+     2,
+     1,
      0,
      0,
      0,
@@ -367,10 +367,10 @@
      0,
      0,
      0,
-     0,
-     0,
-     0,
-     0,
+     1,
+     1,
+     1,
+     1,
      0,
      1,
      0,
@@ -392,9 +392,9 @@
      0,
      1,
      0,
-     0,
-     0,
-     0,
+     1,
+     1,
+     1,
      1,
      0,
      0,
@@ -405,11 +405,11 @@
    },
    "polarity_by_country": {
     "Très positif": [
-     1,
      2,
-     2,
-     1,
-     1
+     3,
+     3,
+     3,
+     2
     ],
     "Positif": [
      0,
@@ -419,11 +419,11 @@
      0
     ],
     "Neutre": [
-     1,
+     3,
+     3,
      2,
-     0,
      2,
-     1
+     3
     ],
     "Négatif": [
      0,
@@ -433,10 +433,10 @@
      0
     ],
     "Très négatif": [
+     3,
      2,
-     1,
-     2,
-     1,
+     3,
+     3,
      2
     ],
     "Non applicable": [
@@ -449,10 +449,10 @@
    },
    "polarity_by_topic": {
     "Très positif": [
-     1,
+     3,
+     4,
      2,
-     1,
-     2
+     3
     ],
     "Positif": [
      0,
@@ -461,10 +461,10 @@
      0
     ],
     "Neutre": [
-     2,
-     2,
-     1,
-     0
+     4,
+     3,
+     3,
+     2
     ],
     "Négatif": [
      0,
@@ -473,10 +473,10 @@
      0
     ],
     "Très négatif": [
-     2,
-     2,
-     2,
-     2
+     3,
+     3,
+     3,
+     3
     ],
     "Non applicable": [
      0,
@@ -509,10 +509,10 @@
      3.0,
      5.0,
      2.0,
-     null,
-     1.0,
      3.0,
-     5.0,
+     2.67,
+     3.2,
+     3.0,
      2.0,
      4.0,
      1.0,
@@ -534,10 +534,10 @@
      1,
      1,
      1,
-     0,
-     1,
-     1,
-     1,
+     5,
+     6,
+     5,
+     5,
      1,
      1,
      1,
@@ -547,11 +547,11 @@
    },
    "correlation": {
     "Très positif": [
-     1,
      2,
-     1,
-     2,
-     1
+     3,
+     3,
+     3,
+     2
     ],
     "Positif": [
      0,
@@ -561,11 +561,11 @@
      0
     ],
     "Neutre": [
-     1,
+     3,
+     3,
      2,
-     1,
-     0,
-     2
+     2,
+     3
     ],
     "Négatif": [
      0,
@@ -575,11 +575,11 @@
      0
     ],
     "Très négatif": [
+     3,
      2,
-     1,
-     2,
-     2,
-     1
+     3,
+     3,
+     2
     ]
    },
    "centrality_heatmap": [
@@ -597,7 +597,25 @@
     ],
     [
      0,
+     14,
+     5.0,
+     1
+    ],
+    [
+     0,
      15,
+     5.0,
+     2
+    ],
+    [
+     0,
+     16,
+     5.0,
+     1
+    ],
+    [
+     0,
+     17,
      5.0,
      1
     ],
@@ -627,6 +645,24 @@
     ],
     [
      1,
+     14,
+     4.0,
+     1
+    ],
+    [
+     1,
+     15,
+     4.0,
+     1
+    ],
+    [
+     1,
+     17,
+     4.0,
+     1
+    ],
+    [
+     1,
      18,
      4.0,
      1
@@ -651,6 +687,30 @@
     ],
     [
      2,
+     14,
+     2.0,
+     1
+    ],
+    [
+     2,
+     15,
+     2.0,
+     1
+    ],
+    [
+     2,
+     16,
+     2.0,
+     1
+    ],
+    [
+     2,
+     17,
+     2.0,
+     1
+    ],
+    [
+     2,
      19,
      2.0,
      1
@@ -663,95 +723,151 @@
     ],
     [
      3,
-     2,
-     1.0,
-     1
-    ],
-    [
-     3,
-     7,
-     1.0,
-     1
-    ],
-    [
-     3,
-     12,
-     1.0,
-     1
-    ],
-    [
-     3,
-     17,
-     1.0,
-     1
-    ],
-    [
-     4,
      1,
      3.0,
      1
     ],
     [
-     4,
+     3,
      6,
      3.0,
      1
     ],
     [
-     4,
+     3,
      11,
      3.0,
      1
     ],
     [
-     4,
+     3,
+     14,
+     3.0,
+     1
+    ],
+    [
+     3,
+     15,
+     3.0,
+     1
+    ],
+    [
+     3,
      16,
      3.0,
+     2
+    ],
+    [
+     3,
+     17,
+     3.0,
+     1
+    ],
+    [
+     4,
+     2,
+     1.0,
+     1
+    ],
+    [
+     4,
+     7,
+     1.0,
+     1
+    ],
+    [
+     4,
+     12,
+     1.0,
+     1
+    ],
+    [
+     4,
+     14,
+     1.0,
+     1
+    ],
+    [
+     4,
+     15,
+     1.0,
+     1
+    ],
+    [
+     4,
+     16,
+     1.0,
+     1
+    ],
+    [
+     4,
+     17,
+     1.0,
      1
     ]
    ],
    "extremes": {
     "subjectivity_high": {
-     "n": 8,
+     "n": 15,
      "subject": [
       [
        "Éducation",
-       2
+       4
       ],
       [
        "Islam",
-       2
+       4
       ],
       [
        "Laïcité",
-       2
+       4
       ],
       [
        "Femmes",
-       2
+       4
       ],
       [
        "Amadou Diallo",
-       2
+       4
       ],
       [
        "Jeunesse",
-       2
+       4
       ],
       [
        "Tabaski",
-       2
+       4
       ],
       [
        "Issa Sow",
-       2
+       4
       ],
       [
        "Radicalisation",
-       2
+       3
       ],
       [
        "Mosquées",
+       3
+      ],
+      [
+       "Congrès islamique de 2004",
+       2
+      ],
+      [
+       "Union des musulmans du Togo",
+       2
+      ],
+      [
+       "Zakat",
+       2
+      ],
+      [
+       "Arabe",
+       2
+      ],
+      [
+       "Prédication",
        2
       ],
       [
@@ -759,141 +875,161 @@
        1
       ],
       [
-       "Congrès islamique de 2004",
-       1
-      ],
-      [
-       "Union des musulmans du Togo",
-       1
-      ],
-      [
        "Conseil islamique du Bénin",
+       1
+      ],
+      [
+       "Association des élèves musulmans",
+       1
+      ],
+      [
+       "Médias",
        1
       ]
      ],
      "spatial": [
       [
        "Niger",
-       4
+       8
       ],
       [
        "Togo",
-       4
+       7
       ],
       [
        "Niamey",
-       2
-      ],
-      [
-       "Abidjan",
-       2
+       3
       ],
       [
        "Lomé",
-       1
+       3
+      ],
+      [
+       "Abidjan",
+       3
       ],
       [
        "Cotonou",
-       1
+       2
       ],
       [
        "Ouagadougou",
-       1
+       2
       ],
       [
        "Bobo-Dioulasso",
-       1
+       2
       ]
      ]
     },
     "subjectivity_low": {
-     "n": 9,
+     "n": 16,
      "subject": [
       [
        "Tabaski",
-       3
+       5
       ],
       [
        "Laïcité",
-       3
+       5
       ],
       [
        "Pèlerinage",
-       2
+       4
       ],
       [
        "Jeunesse",
-       2
-      ],
-      [
-       "Islam",
-       2
-      ],
-      [
-       "Radicalisation",
-       2
-      ],
-      [
-       "Moussa Koné",
-       2
+       4
       ],
       [
        "Ramadan",
-       2
+       4
       ],
       [
        "Éducation",
-       2
+       4
       ],
       [
        "Fatimata Ouédraogo",
-       2
+       4
+      ],
+      [
+       "Islam",
+       3
+      ],
+      [
+       "Radicalisation",
+       3
+      ],
+      [
+       "Moussa Koné",
+       3
       ],
       [
        "Conseil islamique du Bénin",
-       1
+       2
+      ],
+      [
+       "Congrès islamique de 2004",
+       2
+      ],
+      [
+       "Arabe",
+       2
+      ],
+      [
+       "Médias",
+       2
+      ],
+      [
+       "Zakat",
+       2
       ],
       [
        "Communauté musulmane du Faso",
        1
       ],
       [
-       "Congrès islamique de 2004",
+       "Union des musulmans du Togo",
        1
       ],
       [
-       "Union des musulmans du Togo",
+       "Prédication",
+       1
+      ],
+      [
+       "Association des élèves musulmans",
        1
       ]
      ],
      "spatial": [
       [
        "Burkina Faso",
-       5
+       8
       ],
       [
        "Bénin",
-       4
+       8
       ],
       [
        "Bobo-Dioulasso",
-       2
+       4
+      ],
+      [
+       "Ouagadougou",
+       3
+      ],
+      [
+       "Cotonou",
+       3
       ],
       [
        "Lomé",
-       2
+       3
       ],
       [
        "Niamey",
        2
-      ],
-      [
-       "Ouagadougou",
-       1
-      ],
-      [
-       "Cotonou",
-       1
       ],
       [
        "Abidjan",
@@ -902,22 +1038,38 @@
      ]
     },
     "polarity_very_negative": {
-     "n": 8,
+     "n": 13,
      "subject": [
       [
        "Pèlerinage",
-       2
+       4
       ],
       [
        "Jeunesse",
-       2
+       4
       ],
       [
        "Tabaski",
-       2
+       4
+      ],
+      [
+       "Mosquées",
+       3
       ],
       [
        "Laïcité",
+       3
+      ],
+      [
+       "Aïcha Mama",
+       2
+      ],
+      [
+       "Issa Sow",
+       2
+      ],
+      [
+       "Congrès islamique de 2004",
        2
       ],
       [
@@ -933,20 +1085,8 @@
        2
       ],
       [
-       "Mosquées",
-       1
-      ],
-      [
-       "Aïcha Mama",
-       1
-      ],
-      [
-       "Issa Sow",
-       1
-      ],
-      [
-       "Congrès islamique de 2004",
-       1
+       "Arabe",
+       2
       ],
       [
        "Amadou Diallo",
@@ -959,68 +1099,100 @@
       [
        "Islam",
        1
+      ],
+      [
+       "Radicalisation",
+       1
+      ],
+      [
+       "Zakat",
+       1
+      ],
+      [
+       "Médias",
+       1
+      ],
+      [
+       "Prédication",
+       1
       ]
      ],
      "spatial": [
       [
-       "Abidjan",
-       4
+       "Bobo-Dioulasso",
+       7
       ],
       [
-       "Bobo-Dioulasso",
-       4
+       "Abidjan",
+       6
       ],
       [
        "Côte d'Ivoire",
-       2
+       3
       ],
       [
        "Bénin",
-       2
+       3
       ],
       [
        "Niger",
-       2
+       3
       ],
       [
        "Burkina Faso",
-       1
+       2
       ],
       [
        "Togo",
-       1
+       2
       ]
      ]
     },
     "polarity_very_positive": {
-     "n": 7,
+     "n": 13,
      "subject": [
       [
        "Islam",
-       2
-      ],
-      [
-       "Communauté musulmane du Faso",
-       2
-      ],
-      [
-       "Radicalisation",
-       2
+       4
       ],
       [
        "Conseil islamique du Bénin",
-       2
+       4
+      ],
+      [
+       "Éducation",
+       3
+      ],
+      [
+       "Communauté musulmane du Faso",
+       3
+      ],
+      [
+       "Radicalisation",
+       3
       ],
       [
        "Mosquées",
-       2
+       3
       ],
       [
        "Union des musulmans du Togo",
-       2
+       3
       ],
       [
        "Pèlerinage",
+       3
+      ],
+      [
+       "Association des élèves musulmans",
+       3
+      ],
+      [
+       "Moussa Koné",
+       2
+      ],
+      [
+       "Aïcha Mama",
        2
       ],
       [
@@ -1032,70 +1204,15 @@
        2
       ],
       [
-       "Éducation",
-       1
-      ],
-      [
-       "Moussa Koné",
-       1
-      ],
-      [
-       "Association des élèves musulmans",
-       1
-      ],
-      [
-       "Aïcha Mama",
-       1
-      ],
-      [
-       "Issa Sow",
-       1
-      ],
-      [
        "Laïcité",
-       1
-      ]
-     ],
-     "spatial": [
-      [
-       "Niamey",
-       4
-      ],
-      [
-       "Cotonou",
-       3
-      ],
-      [
-       "Niger",
        2
       ],
       [
-       "Burkina Faso",
+       "Zakat",
        2
       ],
       [
-       "Togo",
-       1
-      ],
-      [
-       "Côte d'Ivoire",
-       1
-      ],
-      [
-       "Bénin",
-       1
-      ]
-     ]
-    },
-    "centrality_very_central": {
-     "n": 4,
-     "subject": [
-      [
-       "Pèlerinage",
-       2
-      ],
-      [
-       "Jeunesse",
+       "Femmes",
        2
       ],
       [
@@ -1103,30 +1220,129 @@
        2
       ],
       [
-       "Éducation",
+       "Prédication",
        2
+      ],
+      [
+       "Issa Sow",
+       1
+      ],
+      [
+       "Amadou Diallo",
+       1
+      ],
+      [
+       "Congrès islamique de 2004",
+       1
+      ],
+      [
+       "Médias",
+       1
       ],
       [
        "Fatimata Ouédraogo",
+       1
+      ],
+      [
+       "Arabe",
+       1
+      ]
+     ],
+     "spatial": [
+      [
+       "Cotonou",
+       7
+      ],
+      [
+       "Niamey",
+       6
+      ],
+      [
+       "Niger",
+       3
+      ],
+      [
+       "Burkina Faso",
+       3
+      ],
+      [
+       "Côte d'Ivoire",
+       3
+      ],
+      [
+       "Togo",
        2
       ],
       [
+       "Bénin",
+       2
+      ]
+     ]
+    },
+    "centrality_very_central": {
+     "n": 8,
+     "subject": [
+      [
+       "Pèlerinage",
+       4
+      ],
+      [
+       "Jeunesse",
+       4
+      ],
+      [
+       "Ramadan",
+       4
+      ],
+      [
+       "Éducation",
+       4
+      ],
+      [
+       "Fatimata Ouédraogo",
+       4
+      ],
+      [
        "Communauté musulmane du Faso",
+       1
+      ],
+      [
+       "Arabe",
+       1
+      ],
+      [
+       "Prédication",
+       1
+      ],
+      [
+       "Conseil islamique du Bénin",
+       1
+      ],
+      [
+       "Médias",
+       1
+      ],
+      [
+       "Zakat",
+       1
+      ],
+      [
+       "Congrès islamique de 2004",
        1
       ]
      ],
      "spatial": [
       [
        "Bénin",
-       4
+       8
       ],
       [
        "Bobo-Dioulasso",
-       1
+       2
       ],
       [
        "Lomé",
-       1
+       2
       ],
       [
        "Niamey",
@@ -1135,31 +1351,39 @@
       [
        "Abidjan",
        1
+      ],
+      [
+       "Ouagadougou",
+       1
+      ],
+      [
+       "Cotonou",
+       1
       ]
      ]
     },
     "centrality_marginal": {
-     "n": 4,
+     "n": 8,
      "subject": [
       [
        "Éducation",
-       2
+       4
       ],
       [
        "Islam",
-       2
+       4
       ],
       [
        "Jeunesse",
-       2
+       4
       ],
       [
        "Tabaski",
-       2
+       4
       ],
       [
        "Issa Sow",
-       2
+       4
       ],
       [
        "Communauté musulmane du Faso",
@@ -1172,20 +1396,40 @@
       [
        "Conseil islamique du Bénin",
        1
+      ],
+      [
+       "Zakat",
+       1
+      ],
+      [
+       "Arabe",
+       1
+      ],
+      [
+       "Union des musulmans du Togo",
+       1
+      ],
+      [
+       "Prédication",
+       1
+      ],
+      [
+       "Médias",
+       1
       ]
      ],
      "spatial": [
       [
        "Niger",
-       4
+       8
       ],
       [
        "Niamey",
-       1
+       2
       ],
       [
        "Abidjan",
-       1
+       2
       ],
       [
        "Cotonou",
@@ -1194,38 +1438,46 @@
       [
        "Bobo-Dioulasso",
        1
+      ],
+      [
+       "Lomé",
+       1
+      ],
+      [
+       "Ouagadougou",
+       1
       ]
      ]
     }
    },
    "distribution": {
     "polarity": [
-     7,
+     13,
      0,
-     6,
+     13,
      0,
-     8,
+     13,
      0
     ],
     "centrality": [
-     4,
-     5,
-     4,
-     4,
-     4
+     8,
+     8,
+     8,
+     8,
+     7
     ],
     "subjectivity": [
-     4,
-     5,
-     4,
-     4,
-     4
+     8,
+     8,
+     8,
+     8,
+     7
     ]
    }
   },
   "mistral_small_2603": {
-   "rated": 22,
-   "not_applicable": 8,
+   "rated": 40,
+   "not_applicable": 13,
    "polarity_by_year": {
     "Très positif": [
      0,
@@ -1267,10 +1519,10 @@
      0,
      0,
      1,
-     0,
-     0,
-     0,
-     0,
+     2,
+     1,
+     2,
+     2,
      1,
      0,
      1,
@@ -1317,10 +1569,10 @@
      0,
      1,
      0,
+     3,
      1,
-     0,
-     1,
-     0,
+     2,
+     2,
      0,
      0,
      0,
@@ -1367,10 +1619,10 @@
      0,
      0,
      0,
-     0,
      1,
-     0,
+     3,
      1,
+     2,
      0,
      1,
      0,
@@ -1394,10 +1646,10 @@
      0,
      1,
      0,
-     0,
-     0,
-     0,
      1,
+     1,
+     1,
+     2,
      0,
      0,
      0,
@@ -1419,10 +1671,10 @@
      0,
      0,
      0,
-     0,
      1,
-     0,
-     0,
+     1,
+     1,
+     1,
      0,
      0,
      1,
@@ -1444,10 +1696,10 @@
      0,
      0,
      1,
-     0,
-     0,
-     0,
-     0,
+     1,
+     1,
+     1,
+     1,
      1,
      0,
      0,
@@ -1469,10 +1721,10 @@
      0,
      0,
      0,
-     0,
-     0,
      1,
-     0,
+     1,
+     2,
+     1,
      0,
      0,
      0,
@@ -1494,10 +1746,10 @@
      0,
      0,
      0,
+     2,
      1,
      0,
-     0,
-     0,
+     1,
      0,
      1,
      0,
@@ -1514,11 +1766,11 @@
      0
     ],
     "Positif": [
+     3,
+     3,
+     3,
      2,
-     2,
-     2,
-     1,
-     0
+     3
     ],
     "Neutre": [
      0,
@@ -1528,11 +1780,11 @@
      0
     ],
     "Négatif": [
-     1,
      2,
-     1,
+     3,
+     3,
      2,
-     1
+     3
     ],
     "Très négatif": [
      0,
@@ -1542,10 +1794,10 @@
      0
     ],
     "Non applicable": [
+     3,
+     3,
      2,
-     1,
-     2,
-     1,
+     3,
      2
     ]
    },
@@ -1557,10 +1809,10 @@
      0
     ],
     "Positif": [
-     1,
+     3,
+     4,
      2,
-     1,
-     2
+     3
     ],
     "Neutre": [
      0,
@@ -1569,10 +1821,10 @@
      0
     ],
     "Négatif": [
-     2,
-     2,
-     2,
-     0
+     4,
+     3,
+     3,
+     2
     ],
     "Très négatif": [
      0,
@@ -1581,10 +1833,10 @@
      0
     ],
     "Non applicable": [
-     2,
-     2,
-     2,
-     2
+     3,
+     3,
+     3,
+     3
     ]
    },
    "polarity_by_newspaper": {
@@ -1611,10 +1863,10 @@
      null,
      2.0,
      4.0,
-     1.0,
+     2.67,
      3.0,
-     5.0,
-     2.0,
+     3.8,
+     2.83,
      4.0,
      1.0,
      3.0,
@@ -1636,10 +1888,10 @@
      0,
      1,
      1,
-     1,
-     1,
-     1,
-     1,
+     6,
+     5,
+     5,
+     6,
      1,
      1,
      1,
@@ -1656,11 +1908,11 @@
      0
     ],
     "Positif": [
-     2,
-     1,
-     2,
-     2,
-     0
+     3,
+     3,
+     3,
+     3,
+     2
     ],
     "Neutre": [
      0,
@@ -1670,11 +1922,11 @@
      0
     ],
     "Négatif": [
-     1,
+     3,
+     3,
      2,
-     1,
-     2,
-     1
+     3,
+     2
     ],
     "Très négatif": [
      0,
@@ -1705,7 +1957,25 @@
     ],
     [
      0,
+     14,
+     4.0,
+     1
+    ],
+    [
+     0,
      15,
+     4.0,
+     1
+    ],
+    [
+     0,
+     16,
+     4.0,
+     1
+    ],
+    [
+     0,
+     17,
      4.0,
      1
     ],
@@ -1730,6 +2000,30 @@
     [
      1,
      13,
+     3.0,
+     1
+    ],
+    [
+     1,
+     14,
+     3.0,
+     1
+    ],
+    [
+     1,
+     15,
+     3.0,
+     1
+    ],
+    [
+     1,
+     16,
+     3.0,
+     1
+    ],
+    [
+     1,
+     17,
      3.0,
      1
     ],
@@ -1761,6 +2055,18 @@
      2,
      14,
      1.0,
+     2
+    ],
+    [
+     2,
+     15,
+     1.0,
+     1
+    ],
+    [
+     2,
+     17,
+     1.0,
      1
     ],
     [
@@ -1777,231 +2083,311 @@
     ],
     [
      3,
-     2,
-     5.0,
-     1
-    ],
-    [
-     3,
-     7,
-     5.0,
-     1
-    ],
-    [
-     3,
-     12,
-     5.0,
-     1
-    ],
-    [
-     3,
-     17,
-     5.0,
-     1
-    ],
-    [
-     4,
      1,
      2.0,
      1
     ],
     [
-     4,
+     3,
      6,
      2.0,
      1
     ],
     [
-     4,
-     16,
+     3,
+     14,
      2.0,
      1
+    ],
+    [
+     3,
+     15,
+     2.0,
+     1
+    ],
+    [
+     3,
+     16,
+     2.0,
+     2
+    ],
+    [
+     3,
+     17,
+     2.0,
+     1
+    ],
+    [
+     4,
+     2,
+     5.0,
+     1
+    ],
+    [
+     4,
+     7,
+     5.0,
+     1
+    ],
+    [
+     4,
+     12,
+     5.0,
+     1
+    ],
+    [
+     4,
+     14,
+     5.0,
+     1
+    ],
+    [
+     4,
+     15,
+     5.0,
+     1
+    ],
+    [
+     4,
+     16,
+     5.0,
+     1
+    ],
+    [
+     4,
+     17,
+     5.0,
+     2
     ]
    ],
    "extremes": {
     "subjectivity_high": {
-     "n": 8,
+     "n": 16,
      "subject": [
       [
        "Tabaski",
-       3
+       5
       ],
       [
        "Laïcité",
-       3
+       5
       ],
       [
        "Mosquées",
-       2
+       4
       ],
       [
        "Pèlerinage",
-       2
+       4
       ],
       [
        "Aïcha Mama",
-       2
+       4
       ],
       [
        "Islam",
-       2
+       4
       ],
       [
        "Radicalisation",
-       2
+       4
       ],
       [
        "Moussa Koné",
-       2
-      ],
-      [
-       "Conseil islamique du Bénin",
-       1
-      ],
-      [
-       "Congrès islamique de 2004",
-       1
+       4
       ],
       [
        "Femmes",
-       1
+       3
       ],
       [
        "Ramadan",
-       1
+       3
+      ],
+      [
+       "Conseil islamique du Bénin",
+       2
+      ],
+      [
+       "Congrès islamique de 2004",
+       2
+      ],
+      [
+       "Prédication",
+       2
+      ],
+      [
+       "Médias",
+       2
+      ],
+      [
+       "Zakat",
+       2
+      ],
+      [
+       "Arabe",
+       2
       ],
       [
        "Union des musulmans du Togo",
        1
-      ]
-     ],
-     "spatial": [
-      [
-       "Burkina Faso",
-       5
-      ],
-      [
-       "Côte d'Ivoire",
-       3
-      ],
-      [
-       "Bobo-Dioulasso",
-       2
-      ],
-      [
-       "Lomé",
-       2
-      ],
-      [
-       "Ouagadougou",
-       1
-      ],
-      [
-       "Abidjan",
-       1
-      ],
-      [
-       "Cotonou",
-       1
-      ],
-      [
-       "Niamey",
-       1
-      ]
-     ]
-    },
-    "subjectivity_low": {
-     "n": 9,
-     "subject": [
-      [
-       "Éducation",
-       3
-      ],
-      [
-       "Islam",
-       3
-      ],
-      [
-       "Laïcité",
-       2
-      ],
-      [
-       "Femmes",
-       2
-      ],
-      [
-       "Amadou Diallo",
-       2
-      ],
-      [
-       "Jeunesse",
-       2
-      ],
-      [
-       "Tabaski",
-       2
-      ],
-      [
-       "Issa Sow",
-       2
-      ],
-      [
-       "Radicalisation",
-       2
-      ],
-      [
-       "Mosquées",
-       2
       ],
       [
        "Communauté musulmane du Faso",
        1
       ],
       [
-       "Congrès islamique de 2004",
+       "Association des élèves musulmans",
        1
+      ]
+     ],
+     "spatial": [
+      [
+       "Burkina Faso",
+       9
+      ],
+      [
+       "Côte d'Ivoire",
+       7
+      ],
+      [
+       "Ouagadougou",
+       3
+      ],
+      [
+       "Abidjan",
+       3
+      ],
+      [
+       "Cotonou",
+       3
+      ],
+      [
+       "Bobo-Dioulasso",
+       3
+      ],
+      [
+       "Lomé",
+       2
+      ],
+      [
+       "Niamey",
+       2
+      ]
+     ]
+    },
+    "subjectivity_low": {
+     "n": 16,
+     "subject": [
+      [
+       "Éducation",
+       5
+      ],
+      [
+       "Islam",
+       5
+      ],
+      [
+       "Laïcité",
+       4
+      ],
+      [
+       "Femmes",
+       4
+      ],
+      [
+       "Amadou Diallo",
+       4
+      ],
+      [
+       "Radicalisation",
+       4
+      ],
+      [
+       "Mosquées",
+       4
+      ],
+      [
+       "Jeunesse",
+       3
+      ],
+      [
+       "Tabaski",
+       3
+      ],
+      [
+       "Issa Sow",
+       3
+      ],
+      [
+       "Communauté musulmane du Faso",
+       2
+      ],
+      [
+       "Congrès islamique de 2004",
+       2
       ],
       [
        "Union des musulmans du Togo",
-       1
+       2
+      ],
+      [
+       "Zakat",
+       2
+      ],
+      [
+       "Arabe",
+       2
+      ],
+      [
+       "Médias",
+       2
       ],
       [
        "Conseil islamique du Bénin",
+       1
+      ],
+      [
+       "Association des élèves musulmans",
+       1
+      ],
+      [
+       "Prédication",
        1
       ]
      ],
      "spatial": [
       [
        "Niger",
-       5
+       8
       ],
       [
        "Togo",
-       4
+       8
       ],
       [
        "Niamey",
-       2
+       4
+      ],
+      [
+       "Lomé",
+       3
+      ],
+      [
+       "Ouagadougou",
+       3
       ],
       [
        "Abidjan",
        2
       ],
       [
-       "Ouagadougou",
+       "Cotonou",
        2
       ],
       [
-       "Lomé",
-       1
-      ],
-      [
-       "Cotonou",
-       1
-      ],
-      [
        "Bobo-Dioulasso",
-       1
+       2
       ]
      ]
     },
@@ -2016,37 +2402,156 @@
      "spatial": []
     },
     "centrality_very_central": {
-     "n": 4,
+     "n": 8,
      "subject": [
       [
        "Laïcité",
-       2
+       4
       ],
       [
        "Femmes",
-       2
+       4
       ],
       [
        "Amadou Diallo",
-       2
+       4
       ],
       [
        "Radicalisation",
-       2
+       4
       ],
       [
        "Mosquées",
-       2
+       4
       ],
       [
        "Union des musulmans du Togo",
+       1
+      ],
+      [
+       "Zakat",
+       1
+      ],
+      [
+       "Association des élèves musulmans",
+       1
+      ],
+      [
+       "Congrès islamique de 2004",
+       1
+      ],
+      [
+       "Arabe",
+       1
+      ],
+      [
+       "Prédication",
+       1
+      ],
+      [
+       "Médias",
+       1
+      ],
+      [
+       "Communauté musulmane du Faso",
        1
       ]
      ],
      "spatial": [
       [
        "Togo",
+       8
+      ],
+      [
+       "Lomé",
+       2
+      ],
+      [
+       "Niamey",
+       2
+      ],
+      [
+       "Abidjan",
+       1
+      ],
+      [
+       "Ouagadougou",
+       1
+      ],
+      [
+       "Cotonou",
+       1
+      ],
+      [
+       "Bobo-Dioulasso",
+       1
+      ]
+     ]
+    },
+    "centrality_marginal": {
+     "n": 7,
+     "subject": [
+      [
+       "Mosquées",
        4
+      ],
+      [
+       "Pèlerinage",
+       4
+      ],
+      [
+       "Aïcha Mama",
+       4
+      ],
+      [
+       "Femmes",
+       3
+      ],
+      [
+       "Ramadan",
+       3
+      ],
+      [
+       "Médias",
+       1
+      ],
+      [
+       "Communauté musulmane du Faso",
+       1
+      ],
+      [
+       "Zakat",
+       1
+      ],
+      [
+       "Congrès islamique de 2004",
+       1
+      ],
+      [
+       "Arabe",
+       1
+      ],
+      [
+       "Prédication",
+       1
+      ],
+      [
+       "Conseil islamique du Bénin",
+       1
+      ]
+     ],
+     "spatial": [
+      [
+       "Côte d'Ivoire",
+       7
+      ],
+      [
+       "Abidjan",
+       2
+      ],
+      [
+       "Bobo-Dioulasso",
+       1
       ],
       [
        "Lomé",
@@ -2057,54 +2562,11 @@
        1
       ],
       [
-       "Abidjan",
-       1
-      ],
-      [
        "Ouagadougou",
        1
-      ]
-     ]
-    },
-    "centrality_marginal": {
-     "n": 3,
-     "subject": [
-      [
-       "Mosquées",
-       2
       ],
       [
-       "Pèlerinage",
-       2
-      ],
-      [
-       "Aïcha Mama",
-       2
-      ],
-      [
-       "Femmes",
-       1
-      ],
-      [
-       "Ramadan",
-       1
-      ]
-     ],
-     "spatial": [
-      [
-       "Côte d'Ivoire",
-       3
-      ],
-      [
-       "Abidjan",
-       1
-      ],
-      [
-       "Bobo-Dioulasso",
-       1
-      ],
-      [
-       "Lomé",
+       "Cotonou",
        1
       ]
      ]
@@ -2113,30 +2575,30 @@
    "distribution": {
     "polarity": [
      0,
-     7,
+     14,
      0,
-     7,
+     13,
      0,
-     8
+     13
     ],
     "centrality": [
-     4,
-     5,
-     5,
-     3,
-     5
+     8,
+     8,
+     9,
+     7,
+     8
     ],
     "subjectivity": [
-     5,
-     4,
-     5,
-     5,
-     3
+     8,
+     8,
+     8,
+     9,
+     7
     ]
    }
   },
   "deepseek_v4_flash_0731": {
-   "rated": 22,
+   "rated": 40,
    "not_applicable": 0,
    "polarity_by_year": {
     "Très positif": [
@@ -2154,10 +2616,10 @@
      0,
      0,
      0,
-     0,
      1,
-     0,
-     1,
+     3,
+     2,
+     2,
      0,
      1,
      0,
@@ -2204,10 +2666,10 @@
      1,
      0,
      1,
-     0,
-     0,
-     0,
-     0,
+     1,
+     1,
+     2,
+     2,
      1,
      0,
      1,
@@ -2254,10 +2716,10 @@
      0,
      1,
      0,
+     3,
      1,
-     0,
-     1,
-     0,
+     2,
+     2,
      0,
      0,
      0,
@@ -2306,10 +2768,10 @@
      0,
      0,
      0,
+     2,
      1,
-     0,
-     0,
-     0,
+     1,
+     1,
      0,
      1,
      0,
@@ -2332,9 +2794,9 @@
      1,
      0,
      0,
-     0,
-     0,
      1,
+     1,
+     2,
      0,
      0,
      0,
@@ -2356,10 +2818,10 @@
      0,
      0,
      0,
-     0,
      1,
-     0,
-     0,
+     2,
+     1,
+     1,
      0,
      0,
      1,
@@ -2381,10 +2843,10 @@
      0,
      0,
      1,
-     0,
-     0,
-     0,
-     0,
+     1,
+     1,
+     1,
+     1,
      1,
      0,
      0,
@@ -2406,10 +2868,10 @@
      1,
      0,
      0,
-     0,
-     0,
      1,
      0,
+     2,
+     1,
      0,
      0,
      0,
@@ -2419,10 +2881,10 @@
    },
    "polarity_by_country": {
     "Très positif": [
+     3,
      2,
-     0,
-     2,
-     1,
+     3,
+     3,
      2
     ],
     "Positif": [
@@ -2433,11 +2895,11 @@
      0
     ],
     "Neutre": [
-     2,
-     2,
-     2,
-     1,
-     1
+     3,
+     3,
+     3,
+     3,
+     2
     ],
     "Négatif": [
      0,
@@ -2447,11 +2909,11 @@
      0
     ],
     "Très négatif": [
+     3,
+     3,
+     3,
      1,
-     2,
-     1,
-     2,
-     1
+     3
     ],
     "Non applicable": [
      0,
@@ -2463,10 +2925,10 @@
    },
    "polarity_by_topic": {
     "Très positif": [
-     2,
-     2,
-     2,
-     1
+     3,
+     4,
+     3,
+     2
     ],
     "Positif": [
      0,
@@ -2475,10 +2937,10 @@
      0
     ],
     "Neutre": [
+     3,
+     4,
      2,
-     2,
-     1,
-     2
+     3
     ],
     "Négatif": [
      0,
@@ -2487,10 +2949,10 @@
      0
     ],
     "Très négatif": [
-     2,
-     2,
-     2,
-     0
+     4,
+     3,
+     3,
+     2
     ],
     "Non applicable": [
      0,
@@ -2523,10 +2985,10 @@
      2.0,
      4.0,
      1.0,
-     3.0,
-     5.0,
-     2.0,
-     4.0,
+     2.8,
+     3.6,
+     2.83,
+     3.17,
      1.0,
      3.0,
      5.0,
@@ -2548,10 +3010,10 @@
      1,
      1,
      1,
-     1,
-     1,
-     1,
-     1,
+     5,
+     5,
+     6,
+     6,
      1,
      1,
      1,
@@ -2561,11 +3023,11 @@
    },
    "correlation": {
     "Très positif": [
-     0,
      2,
+     3,
+     3,
      2,
-     1,
-     2
+     3
     ],
     "Positif": [
      0,
@@ -2575,11 +3037,11 @@
      0
     ],
     "Neutre": [
+     3,
+     3,
+     3,
      2,
-     1,
-     2,
-     1,
-     2
+     3
     ],
     "Négatif": [
      0,
@@ -2589,11 +3051,11 @@
      0
     ],
     "Très négatif": [
-     2,
+     3,
      1,
-     1,
-     2,
-     1
+     3,
+     3,
+     3
     ]
    },
    "centrality_heatmap": [
@@ -2617,7 +3079,25 @@
     ],
     [
      0,
+     14,
+     3.0,
+     1
+    ],
+    [
+     0,
      15,
+     3.0,
+     2
+    ],
+    [
+     0,
+     16,
+     3.0,
+     1
+    ],
+    [
+     0,
+     17,
      3.0,
      1
     ],
@@ -2636,6 +3116,30 @@
     [
      1,
      13,
+     2.0,
+     1
+    ],
+    [
+     1,
+     14,
+     2.0,
+     1
+    ],
+    [
+     1,
+     15,
+     2.0,
+     1
+    ],
+    [
+     1,
+     16,
+     2.0,
+     1
+    ],
+    [
+     1,
+     17,
      2.0,
      1
     ],
@@ -2667,6 +3171,24 @@
      2,
      14,
      5.0,
+     2
+    ],
+    [
+     2,
+     15,
+     5.0,
+     1
+    ],
+    [
+     2,
+     16,
+     5.0,
+     1
+    ],
+    [
+     2,
+     17,
+     5.0,
      1
     ],
     [
@@ -2683,71 +3205,238 @@
     ],
     [
      3,
-     2,
-     4.0,
-     1
-    ],
-    [
-     3,
-     7,
-     4.0,
-     1
-    ],
-    [
-     3,
-     12,
-     4.0,
-     1
-    ],
-    [
-     3,
-     17,
-     4.0,
-     1
-    ],
-    [
-     4,
      1,
      1.0,
      1
     ],
     [
-     4,
+     3,
      6,
      1.0,
      1
     ],
     [
-     4,
+     3,
      11,
      1.0,
      1
     ],
     [
-     4,
-     16,
+     3,
+     14,
      1.0,
      1
+    ],
+    [
+     3,
+     16,
+     1.0,
+     2
+    ],
+    [
+     3,
+     17,
+     1.0,
+     1
+    ],
+    [
+     4,
+     2,
+     4.0,
+     1
+    ],
+    [
+     4,
+     7,
+     4.0,
+     1
+    ],
+    [
+     4,
+     12,
+     4.0,
+     1
+    ],
+    [
+     4,
+     15,
+     4.0,
+     1
+    ],
+    [
+     4,
+     16,
+     4.0,
+     1
+    ],
+    [
+     4,
+     17,
+     4.0,
+     2
     ]
    ],
    "extremes": {
     "subjectivity_high": {
-     "n": 9,
+     "n": 16,
      "subject": [
       [
        "Ramadan",
-       3
+       5
       ],
       [
        "Éducation",
-       3
+       5
       ],
       [
        "Fatimata Ouédraogo",
-       3
+       5
+      ],
+      [
+       "Pèlerinage",
+       4
+      ],
+      [
+       "Jeunesse",
+       4
+      ],
+      [
+       "Radicalisation",
+       4
+      ],
+      [
+       "Mosquées",
+       4
       ],
       [
        "Laïcité",
+       3
+      ],
+      [
+       "Femmes",
+       3
+      ],
+      [
+       "Amadou Diallo",
+       3
+      ],
+      [
+       "Congrès islamique de 2004",
+       2
+      ],
+      [
+       "Communauté musulmane du Faso",
+       2
+      ],
+      [
+       "Arabe",
+       2
+      ],
+      [
+       "Prédication",
+       2
+      ],
+      [
+       "Médias",
+       2
+      ],
+      [
+       "Association des élèves musulmans",
+       1
+      ],
+      [
+       "Union des musulmans du Togo",
+       1
+      ],
+      [
+       "Conseil islamique du Bénin",
+       1
+      ],
+      [
+       "Zakat",
+       1
+      ]
+     ],
+     "spatial": [
+      [
+       "Bénin",
+       9
+      ],
+      [
+       "Togo",
+       7
+      ],
+      [
+       "Lomé",
+       4
+      ],
+      [
+       "Bobo-Dioulasso",
+       3
+      ],
+      [
+       "Niamey",
+       3
+      ],
+      [
+       "Cotonou",
+       2
+      ],
+      [
+       "Abidjan",
+       2
+      ],
+      [
+       "Ouagadougou",
+       2
+      ]
+     ]
+    },
+    "subjectivity_low": {
+     "n": 15,
+     "subject": [
+      [
+       "Mosquées",
+       5
+      ],
+      [
+       "Pèlerinage",
+       5
+      ],
+      [
+       "Aïcha Mama",
+       5
+      ],
+      [
+       "Tabaski",
+       4
+      ],
+      [
+       "Laïcité",
+       4
+      ],
+      [
+       "Islam",
+       4
+      ],
+      [
+       "Radicalisation",
+       4
+      ],
+      [
+       "Moussa Koné",
+       4
+      ],
+      [
+       "Conseil islamique du Bénin",
+       2
+      ],
+      [
+       "Association des élèves musulmans",
+       2
+      ],
+      [
+       "Congrès islamique de 2004",
        2
       ],
       [
@@ -2755,7 +3444,114 @@
        2
       ],
       [
+       "Ramadan",
+       2
+      ],
+      [
+       "Prédication",
+       2
+      ],
+      [
+       "Médias",
+       2
+      ],
+      [
+       "Zakat",
+       2
+      ],
+      [
+       "Union des musulmans du Togo",
+       1
+      ],
+      [
+       "Communauté musulmane du Faso",
+       1
+      ],
+      [
+       "Arabe",
+       1
+      ]
+     ],
+     "spatial": [
+      [
+       "Burkina Faso",
+       8
+      ],
+      [
+       "Côte d'Ivoire",
+       7
+      ],
+      [
+       "Cotonou",
+       4
+      ],
+      [
+       "Abidjan",
+       3
+      ],
+      [
+       "Ouagadougou",
+       2
+      ],
+      [
+       "Lomé",
+       2
+      ],
+      [
+       "Bobo-Dioulasso",
+       2
+      ],
+      [
+       "Niamey",
+       2
+      ]
+     ]
+    },
+    "polarity_very_negative": {
+     "n": 13,
+     "subject": [
+      [
+       "Laïcité",
+       4
+      ],
+      [
+       "Éducation",
+       4
+      ],
+      [
+       "Tabaski",
+       3
+      ],
+      [
+       "Islam",
+       3
+      ],
+      [
+       "Femmes",
+       2
+      ],
+      [
        "Amadou Diallo",
+       2
+      ],
+      [
+       "Ramadan",
+       2
+      ],
+      [
+       "Fatimata Ouédraogo",
+       2
+      ],
+      [
+       "Radicalisation",
+       2
+      ],
+      [
+       "Congrès islamique de 2004",
+       2
+      ],
+      [
+       "Mosquées",
        2
       ],
       [
@@ -2767,244 +3563,58 @@
        2
       ],
       [
-       "Radicalisation",
+       "Zakat",
        2
       ],
       [
-       "Mosquées",
-       2
-      ],
-      [
-       "Association des élèves musulmans",
-       1
-      ],
-      [
-       "Congrès islamique de 2004",
-       1
-      ],
-      [
-       "Union des musulmans du Togo",
-       1
-      ],
-      [
-       "Communauté musulmane du Faso",
-       1
-      ]
-     ],
-     "spatial": [
-      [
-       "Bénin",
-       5
-      ],
-      [
-       "Togo",
-       4
-      ],
-      [
-       "Lomé",
-       2
-      ],
-      [
-       "Niamey",
-       2
-      ],
-      [
-       "Abidjan",
-       2
-      ],
-      [
-       "Cotonou",
-       1
-      ],
-      [
-       "Bobo-Dioulasso",
-       1
-      ],
-      [
-       "Ouagadougou",
-       1
-      ]
-     ]
-    },
-    "subjectivity_low": {
-     "n": 8,
-     "subject": [
-      [
-       "Mosquées",
-       3
-      ],
-      [
-       "Pèlerinage",
-       3
-      ],
-      [
-       "Aïcha Mama",
-       3
-      ],
-      [
-       "Tabaski",
-       2
-      ],
-      [
-       "Laïcité",
-       2
-      ],
-      [
-       "Islam",
-       2
-      ],
-      [
-       "Radicalisation",
+       "Médias",
        2
       ],
       [
        "Moussa Koné",
-       2
-      ],
-      [
-       "Conseil islamique du Bénin",
-       1
-      ],
-      [
-       "Association des élèves musulmans",
-       1
-      ],
-      [
-       "Congrès islamique de 2004",
-       1
-      ],
-      [
-       "Femmes",
-       1
-      ],
-      [
-       "Ramadan",
-       1
-      ],
-      [
-       "Union des musulmans du Togo",
-       1
-      ]
-     ],
-     "spatial": [
-      [
-       "Burkina Faso",
-       4
-      ],
-      [
-       "Côte d'Ivoire",
-       4
-      ],
-      [
-       "Cotonou",
-       2
-      ],
-      [
-       "Lomé",
-       2
-      ],
-      [
-       "Ouagadougou",
-       1
-      ],
-      [
-       "Abidjan",
-       1
-      ],
-      [
-       "Bobo-Dioulasso",
-       1
-      ],
-      [
-       "Niamey",
-       1
-      ]
-     ]
-    },
-    "polarity_very_negative": {
-     "n": 7,
-     "subject": [
-      [
-       "Laïcité",
-       2
-      ],
-      [
-       "Éducation",
-       2
-      ],
-      [
-       "Islam",
-       2
-      ],
-      [
-       "Radicalisation",
-       2
-      ],
-      [
-       "Mosquées",
-       2
-      ],
-      [
-       "Tabaski",
-       1
-      ],
-      [
-       "Femmes",
-       1
-      ],
-      [
-       "Amadou Diallo",
-       1
-      ],
-      [
-       "Ramadan",
-       1
-      ],
-      [
-       "Fatimata Ouédraogo",
-       1
-      ],
-      [
-       "Moussa Koné",
-       1
-      ],
-      [
-       "Congrès islamique de 2004",
-       1
-      ],
-      [
-       "Pèlerinage",
        1
       ],
       [
        "Aïcha Mama",
        1
+      ],
+      [
+       "Arabe",
+       1
+      ],
+      [
+       "Issa Sow",
+       1
+      ],
+      [
+       "Prédication",
+       1
       ]
      ],
      "spatial": [
       [
        "Lomé",
-       4
+       7
       ],
       [
        "Ouagadougou",
-       3
+       6
       ],
       [
        "Burkina Faso",
-       2
+       3
       ],
       [
        "Togo",
-       2
+       3
       ],
       [
        "Bénin",
-       1
+       3
       ],
       [
        "Niger",
-       1
+       3
       ],
       [
        "Côte d'Ivoire",
@@ -3013,14 +3623,38 @@
      ]
     },
     "polarity_very_positive": {
-     "n": 7,
+     "n": 13,
      "subject": [
       [
        "Pèlerinage",
-       2
+       4
       ],
       [
        "Jeunesse",
+       4
+      ],
+      [
+       "Mosquées",
+       3
+      ],
+      [
+       "Tabaski",
+       3
+      ],
+      [
+       "Aïcha Mama",
+       2
+      ],
+      [
+       "Issa Sow",
+       2
+      ],
+      [
+       "Congrès islamique de 2004",
+       2
+      ],
+      [
+       "Laïcité",
        2
       ],
       [
@@ -3036,28 +3670,20 @@
        2
       ],
       [
-       "Mosquées",
-       1
+       "Islam",
+       2
       ],
       [
-       "Aïcha Mama",
-       1
+       "Prédication",
+       2
       ],
       [
-       "Tabaski",
-       1
+       "Radicalisation",
+       2
       ],
       [
-       "Issa Sow",
-       1
-      ],
-      [
-       "Congrès islamique de 2004",
-       1
-      ],
-      [
-       "Laïcité",
-       1
+       "Arabe",
+       2
       ],
       [
        "Amadou Diallo",
@@ -3068,59 +3694,71 @@
        1
       ],
       [
-       "Islam",
+       "Moussa Koné",
+       1
+      ],
+      [
+       "Zakat",
+       1
+      ],
+      [
+       "Médias",
        1
       ]
      ],
      "spatial": [
       [
        "Abidjan",
-       4
+       7
       ],
       [
        "Bobo-Dioulasso",
-       3
+       6
       ],
       [
        "Côte d'Ivoire",
-       2
+       3
       ],
       [
        "Bénin",
-       2
+       3
       ],
       [
        "Niger",
-       2
+       3
       ],
       [
        "Togo",
-       1
+       2
+      ],
+      [
+       "Burkina Faso",
+       2
       ]
      ]
     },
     "centrality_very_central": {
-     "n": 5,
+     "n": 9,
      "subject": [
       [
        "Éducation",
-       3
+       5
       ],
       [
        "Islam",
-       3
+       5
       ],
       [
        "Jeunesse",
-       2
+       4
       ],
       [
        "Tabaski",
-       2
+       4
       ],
       [
        "Issa Sow",
-       2
+       4
       ],
       [
        "Communauté musulmane du Faso",
@@ -3133,24 +3771,44 @@
       [
        "Conseil islamique du Bénin",
        1
+      ],
+      [
+       "Zakat",
+       1
+      ],
+      [
+       "Arabe",
+       1
+      ],
+      [
+       "Union des musulmans du Togo",
+       1
+      ],
+      [
+       "Prédication",
+       1
+      ],
+      [
+       "Médias",
+       1
       ]
      ],
      "spatial": [
       [
        "Niger",
-       5
+       9
       ],
       [
        "Niamey",
-       1
+       2
       ],
       [
        "Abidjan",
-       1
+       2
       ],
       [
        "Ouagadougou",
-       1
+       2
       ],
       [
        "Cotonou",
@@ -3159,31 +3817,35 @@
       [
        "Bobo-Dioulasso",
        1
+      ],
+      [
+       "Lomé",
+       1
       ]
      ]
     },
     "centrality_marginal": {
-     "n": 4,
+     "n": 8,
      "subject": [
       [
        "Tabaski",
-       2
+       4
       ],
       [
        "Laïcité",
-       2
+       4
       ],
       [
        "Islam",
-       2
+       4
       ],
       [
        "Radicalisation",
-       2
+       4
       ],
       [
        "Moussa Koné",
-       2
+       4
       ],
       [
        "Conseil islamique du Bénin",
@@ -3196,20 +3858,40 @@
       [
        "Union des musulmans du Togo",
        1
+      ],
+      [
+       "Prédication",
+       1
+      ],
+      [
+       "Médias",
+       1
+      ],
+      [
+       "Zakat",
+       1
+      ],
+      [
+       "Association des élèves musulmans",
+       1
+      ],
+      [
+       "Arabe",
+       1
       ]
      ],
      "spatial": [
       [
        "Burkina Faso",
-       4
+       8
       ],
       [
        "Ouagadougou",
-       1
+       2
       ],
       [
        "Cotonou",
-       1
+       2
       ],
       [
        "Lomé",
@@ -3218,38 +3900,46 @@
       [
        "Niamey",
        1
+      ],
+      [
+       "Abidjan",
+       1
+      ],
+      [
+       "Bobo-Dioulasso",
+       1
       ]
      ]
     }
    },
    "distribution": {
     "polarity": [
-     7,
+     13,
      0,
-     8,
+     14,
      0,
-     7,
+     13,
      0
     ],
     "centrality": [
-     5,
-     4,
-     5,
-     4,
-     4
+     9,
+     7,
+     9,
+     8,
+     7
     ],
     "subjectivity": [
-     4,
-     4,
-     5,
-     4,
-     5
+     8,
+     7,
+     9,
+     7,
+     9
     ]
    }
   },
   "gemma_4_31b_it": {
-   "rated": 21,
-   "not_applicable": 6,
+   "rated": 40,
+   "not_applicable": 13,
    "polarity_by_year": {
     "Très positif": [
      0,
@@ -3291,10 +3981,10 @@
      0,
      0,
      0,
-     0,
      1,
-     0,
-     1,
+     3,
+     2,
+     2,
      0,
      0,
      0,
@@ -3341,10 +4031,10 @@
      1,
      0,
      1,
-     0,
-     0,
-     0,
-     0,
+     1,
+     1,
+     2,
+     2,
      1,
      0,
      1,
@@ -3391,10 +4081,10 @@
      0,
      1,
      0,
-     1,
-     0,
-     1,
-     0,
+     3,
+     2,
+     2,
+     2,
      0,
      0,
      0,
@@ -3418,10 +4108,10 @@
      1,
      0,
      0,
-     0,
-     0,
      1,
-     0,
+     1,
+     2,
+     1,
      0,
      0,
      0,
@@ -3443,10 +4133,10 @@
      0,
      0,
      0,
+     2,
      1,
-     0,
-     0,
-     0,
+     1,
+     1,
      0,
      0,
      0,
@@ -3468,10 +4158,10 @@
      0,
      1,
      0,
-     0,
-     0,
-     0,
      1,
+     1,
+     1,
+     2,
      0,
      0,
      0,
@@ -3493,10 +4183,10 @@
      0,
      0,
      0,
-     0,
      1,
-     0,
-     0,
+     2,
+     1,
+     1,
      0,
      0,
      1,
@@ -3519,9 +4209,9 @@
      0,
      1,
      0,
-     0,
-     0,
-     0,
+     1,
+     1,
+     1,
      1,
      0,
      0,
@@ -3538,10 +4228,10 @@
      0
     ],
     "Positif": [
+     3,
+     3,
      2,
-     1,
-     1,
-     1,
+     3,
      2
     ],
     "Neutre": [
@@ -3552,11 +4242,11 @@
      0
     ],
     "Négatif": [
+     3,
      2,
-     2,
-     2,
-     1,
-     1
+     3,
+     3,
+     3
     ],
     "Très négatif": [
      0,
@@ -3566,11 +4256,11 @@
      0
     ],
     "Non applicable": [
-     0,
      2,
-     1,
+     3,
+     3,
      2,
-     1
+     3
     ]
    },
    "polarity_by_topic": {
@@ -3581,10 +4271,10 @@
      0
     ],
     "Positif": [
-     2,
-     2,
-     2,
-     1
+     3,
+     4,
+     3,
+     2
     ],
     "Neutre": [
      0,
@@ -3593,10 +4283,10 @@
      0
     ],
     "Négatif": [
+     3,
+     4,
      2,
-     2,
-     1,
-     2
+     3
     ],
     "Très négatif": [
      0,
@@ -3605,10 +4295,10 @@
      0
     ],
     "Non applicable": [
+     4,
      2,
-     1,
-     2,
-     0
+     4,
+     2
     ]
    },
    "polarity_by_newspaper": {
@@ -3635,10 +4325,10 @@
      4.0,
      1.0,
      3.0,
-     5.0,
-     2.0,
-     4.0,
-     1.0,
+     3.4,
+     2.83,
+     3.17,
+     2.67,
      3.0,
      null,
      2.0,
@@ -3660,10 +4350,10 @@
      1,
      1,
      1,
-     1,
-     1,
-     1,
-     1,
+     5,
+     6,
+     6,
+     6,
      1,
      0,
      1,
@@ -3680,11 +4370,11 @@
      0
     ],
     "Positif": [
-     1,
      2,
-     1,
-     2,
-     1
+     3,
+     3,
+     3,
+     2
     ],
     "Neutre": [
      0,
@@ -3694,11 +4384,11 @@
      0
     ],
     "Négatif": [
-     1,
+     3,
+     3,
      2,
-     2,
-     1,
-     2
+     3,
+     3
     ],
     "Très négatif": [
      0,
@@ -3723,7 +4413,25 @@
     ],
     [
      0,
+     14,
+     2.0,
+     1
+    ],
+    [
+     0,
      15,
+     2.0,
+     2
+    ],
+    [
+     0,
+     16,
+     2.0,
+     1
+    ],
+    [
+     0,
+     17,
      2.0,
      1
     ],
@@ -3748,6 +4456,24 @@
     [
      1,
      13,
+     1.0,
+     1
+    ],
+    [
+     1,
+     15,
+     1.0,
+     1
+    ],
+    [
+     1,
+     16,
+     1.0,
+     1
+    ],
+    [
+     1,
+     17,
      1.0,
      1
     ],
@@ -3779,6 +4505,24 @@
      2,
      14,
      4.0,
+     2
+    ],
+    [
+     2,
+     15,
+     4.0,
+     1
+    ],
+    [
+     2,
+     16,
+     4.0,
+     1
+    ],
+    [
+     2,
+     17,
+     4.0,
      1
     ],
     [
@@ -3789,107 +4533,278 @@
     ],
     [
      3,
-     2,
-     3.0,
-     1
-    ],
-    [
-     3,
-     7,
-     3.0,
-     1
-    ],
-    [
-     3,
-     12,
-     3.0,
-     1
-    ],
-    [
-     3,
-     17,
-     3.0,
-     1
-    ],
-    [
-     4,
      1,
      5.0,
      1
     ],
     [
-     4,
+     3,
      6,
      5.0,
      1
     ],
     [
-     4,
+     3,
      11,
      5.0,
      1
     ],
     [
-     4,
-     16,
+     3,
+     14,
      5.0,
      1
+    ],
+    [
+     3,
+     15,
+     5.0,
+     1
+    ],
+    [
+     3,
+     16,
+     5.0,
+     2
+    ],
+    [
+     3,
+     17,
+     5.0,
+     1
+    ],
+    [
+     4,
+     2,
+     3.0,
+     1
+    ],
+    [
+     4,
+     7,
+     3.0,
+     1
+    ],
+    [
+     4,
+     12,
+     3.0,
+     1
+    ],
+    [
+     4,
+     14,
+     3.0,
+     1
+    ],
+    [
+     4,
+     15,
+     3.0,
+     1
+    ],
+    [
+     4,
+     16,
+     3.0,
+     1
+    ],
+    [
+     4,
+     17,
+     3.0,
+     2
     ]
    ],
    "extremes": {
     "subjectivity_high": {
-     "n": 8,
+     "n": 16,
      "subject": [
       [
        "Mosquées",
-       3
+       5
       ],
       [
        "Pèlerinage",
-       3
+       5
       ],
       [
        "Aïcha Mama",
-       3
+       5
       ],
       [
        "Éducation",
-       2
+       4
       ],
       [
        "Islam",
-       2
+       4
       ],
       [
        "Jeunesse",
-       2
+       4
       ],
       [
        "Tabaski",
-       2
+       4
       ],
       [
        "Issa Sow",
-       2
+       4
+      ],
+      [
+       "Femmes",
+       3
+      ],
+      [
+       "Ramadan",
+       3
       ],
       [
        "Communauté musulmane du Faso",
-       1
+       2
       ],
       [
        "Congrès islamique de 2004",
-       1
+       2
+      ],
+      [
+       "Conseil islamique du Bénin",
+       2
+      ],
+      [
+       "Médias",
+       2
+      ],
+      [
+       "Zakat",
+       2
+      ],
+      [
+       "Arabe",
+       2
+      ],
+      [
+       "Prédication",
+       2
       ],
       [
        "Association des élèves musulmans",
        1
       ],
       [
-       "Femmes",
+       "Union des musulmans du Togo",
        1
+      ]
+     ],
+     "spatial": [
+      [
+       "Côte d'Ivoire",
+       8
       ],
       [
+       "Niger",
+       8
+      ],
+      [
+       "Abidjan",
+       4
+      ],
+      [
+       "Niamey",
+       3
+      ],
+      [
+       "Cotonou",
+       3
+      ],
+      [
+       "Ouagadougou",
+       3
+      ],
+      [
+       "Lomé",
+       2
+      ],
+      [
+       "Bobo-Dioulasso",
+       1
+      ]
+     ]
+    },
+    "subjectivity_low": {
+     "n": 16,
+     "subject": [
+      [
        "Ramadan",
+       4
+      ],
+      [
+       "Éducation",
+       4
+      ],
+      [
+       "Fatimata Ouédraogo",
+       4
+      ],
+      [
+       "Laïcité",
+       4
+      ],
+      [
+       "Femmes",
+       4
+      ],
+      [
+       "Amadou Diallo",
+       4
+      ],
+      [
+       "Pèlerinage",
+       4
+      ],
+      [
+       "Jeunesse",
+       4
+      ],
+      [
+       "Radicalisation",
+       4
+      ],
+      [
+       "Mosquées",
+       4
+      ],
+      [
+       "Congrès islamique de 2004",
+       3
+      ],
+      [
+       "Association des élèves musulmans",
+       2
+      ],
+      [
+       "Communauté musulmane du Faso",
+       2
+      ],
+      [
+       "Zakat",
+       2
+      ],
+      [
+       "Arabe",
+       2
+      ],
+      [
+       "Prédication",
+       2
+      ],
+      [
+       "Médias",
+       2
+      ],
+      [
+       "Union des musulmans du Togo",
        1
       ],
       [
@@ -3899,131 +4814,36 @@
      ],
      "spatial": [
       [
-       "Côte d'Ivoire",
-       4
-      ],
-      [
-       "Niger",
-       4
-      ],
-      [
-       "Abidjan",
-       2
-      ],
-      [
-       "Cotonou",
-       2
-      ],
-      [
-       "Niamey",
-       1
-      ],
-      [
-       "Ouagadougou",
-       1
-      ],
-      [
-       "Bobo-Dioulasso",
-       1
-      ],
-      [
-       "Lomé",
-       1
-      ]
-     ]
-    },
-    "subjectivity_low": {
-     "n": 8,
-     "subject": [
-      [
-       "Ramadan",
-       2
-      ],
-      [
-       "Éducation",
-       2
-      ],
-      [
-       "Fatimata Ouédraogo",
-       2
-      ],
-      [
-       "Laïcité",
-       2
-      ],
-      [
-       "Femmes",
-       2
-      ],
-      [
-       "Amadou Diallo",
-       2
-      ],
-      [
-       "Pèlerinage",
-       2
-      ],
-      [
-       "Jeunesse",
-       2
-      ],
-      [
-       "Radicalisation",
-       2
-      ],
-      [
-       "Mosquées",
-       2
-      ],
-      [
-       "Association des élèves musulmans",
-       1
-      ],
-      [
-       "Congrès islamique de 2004",
-       1
-      ],
-      [
-       "Union des musulmans du Togo",
-       1
-      ],
-      [
-       "Communauté musulmane du Faso",
-       1
-      ]
-     ],
-     "spatial": [
-      [
        "Bénin",
-       4
+       8
       ],
       [
        "Togo",
-       4
+       8
+      ],
+      [
+       "Cotonou",
+       3
+      ],
+      [
+       "Lomé",
+       3
+      ],
+      [
+       "Bobo-Dioulasso",
+       3
       ],
       [
        "Niamey",
-       2
+       3
       ],
       [
        "Abidjan",
        2
       ],
       [
-       "Cotonou",
-       1
-      ],
-      [
-       "Lomé",
-       1
-      ],
-      [
-       "Bobo-Dioulasso",
-       1
-      ],
-      [
        "Ouagadougou",
-       1
+       2
       ]
      ]
     },
@@ -4038,18 +4858,26 @@
      "spatial": []
     },
     "centrality_very_central": {
-     "n": 4,
+     "n": 8,
      "subject": [
       [
        "Mosquées",
-       3
+       5
       ],
       [
        "Pèlerinage",
-       3
+       5
       ],
       [
        "Aïcha Mama",
+       5
+      ],
+      [
+       "Femmes",
+       3
+      ],
+      [
+       "Ramadan",
        3
       ],
       [
@@ -4057,26 +4885,46 @@
        1
       ],
       [
-       "Femmes",
+       "Médias",
        1
       ],
       [
-       "Ramadan",
+       "Communauté musulmane du Faso",
+       1
+      ],
+      [
+       "Zakat",
+       1
+      ],
+      [
+       "Congrès islamique de 2004",
+       1
+      ],
+      [
+       "Arabe",
+       1
+      ],
+      [
+       "Prédication",
+       1
+      ],
+      [
+       "Conseil islamique du Bénin",
        1
       ]
      ],
      "spatial": [
       [
        "Côte d'Ivoire",
-       4
+       8
       ],
       [
        "Abidjan",
-       1
+       2
       ],
       [
        "Cotonou",
-       1
+       2
       ],
       [
        "Bobo-Dioulasso",
@@ -4085,30 +4933,42 @@
       [
        "Lomé",
        1
+      ],
+      [
+       "Niamey",
+       1
+      ],
+      [
+       "Ouagadougou",
+       1
       ]
      ]
     },
     "centrality_marginal": {
-     "n": 4,
+     "n": 8,
      "subject": [
       [
        "Ramadan",
-       2
+       4
       ],
       [
        "Éducation",
-       2
+       4
       ],
       [
        "Fatimata Ouédraogo",
-       2
+       4
       ],
       [
        "Pèlerinage",
-       2
+       4
       ],
       [
        "Jeunesse",
+       4
+      ],
+      [
+       "Congrès islamique de 2004",
        2
       ],
       [
@@ -4116,26 +4976,42 @@
        1
       ],
       [
-       "Congrès islamique de 2004",
+       "Communauté musulmane du Faso",
        1
       ],
       [
-       "Communauté musulmane du Faso",
+       "Arabe",
+       1
+      ],
+      [
+       "Prédication",
+       1
+      ],
+      [
+       "Conseil islamique du Bénin",
+       1
+      ],
+      [
+       "Médias",
+       1
+      ],
+      [
+       "Zakat",
        1
       ]
      ],
      "spatial": [
       [
        "Bénin",
-       4
+       8
       ],
       [
        "Cotonou",
-       1
+       2
       ],
       [
        "Bobo-Dioulasso",
-       1
+       2
       ],
       [
        "Niamey",
@@ -4144,6 +5020,14 @@
       [
        "Abidjan",
        1
+      ],
+      [
+       "Ouagadougou",
+       1
+      ],
+      [
+       "Lomé",
+       1
       ]
      ]
     }
@@ -4151,30 +5035,30 @@
    "distribution": {
     "polarity": [
      0,
-     7,
+     13,
      0,
-     8,
+     14,
      0,
-     6
+     13
     ],
     "centrality": [
-     4,
-     4,
-     4,
-     4,
-     5
+     8,
+     8,
+     8,
+     8,
+     8
     ],
     "subjectivity": [
-     4,
-     4,
-     5,
-     4,
-     4
+     8,
+     8,
+     8,
+     8,
+     8
     ]
    }
   },
   "qwen3_8_27b": {
-   "rated": 21,
+   "rated": 40,
    "not_applicable": 0,
    "polarity_by_year": {
     "Très positif": [
@@ -4192,10 +5076,10 @@
      0,
      1,
      0,
+     3,
+     2,
      1,
-     0,
-     0,
-     0,
+     2,
      0,
      0,
      0,
@@ -4242,9 +5126,9 @@
      0,
      0,
      0,
-     0,
      1,
-     0,
+     3,
+     2,
      1,
      0,
      1,
@@ -4292,10 +5176,10 @@
      1,
      0,
      1,
-     0,
-     0,
-     0,
-     0,
+     2,
+     1,
+     2,
+     2,
      1,
      0,
      1,
@@ -4344,10 +5228,10 @@
      0,
      0,
      1,
-     0,
-     0,
-     0,
-     0,
+     1,
+     1,
+     1,
+     1,
      1,
      0,
      0,
@@ -4369,10 +5253,10 @@
      1,
      0,
      0,
-     0,
-     0,
-     0,
-     0,
+     1,
+     1,
+     1,
+     1,
      0,
      0,
      0,
@@ -4394,10 +5278,10 @@
      0,
      0,
      0,
+     2,
      1,
-     0,
-     0,
-     0,
+     1,
+     1,
      0,
      1,
      0,
@@ -4419,10 +5303,10 @@
      0,
      1,
      0,
-     0,
-     0,
-     0,
      1,
+     1,
+     1,
+     2,
      0,
      0,
      0,
@@ -4444,9 +5328,9 @@
      0,
      0,
      0,
-     0,
      1,
-     0,
+     2,
+     1,
      0,
      0,
      0,
@@ -4457,11 +5341,11 @@
    },
    "polarity_by_country": {
     "Très positif": [
+     3,
+     3,
+     3,
      1,
-     2,
-     1,
-     2,
-     0
+     3
     ],
     "Positif": [
      0,
@@ -4472,9 +5356,9 @@
     ],
     "Neutre": [
      2,
-     1,
-     2,
-     1,
+     3,
+     3,
+     3,
      2
     ],
     "Négatif": [
@@ -4485,11 +5369,11 @@
      0
     ],
     "Très négatif": [
-     2,
-     2,
-     2,
-     0,
-     1
+     3,
+     3,
+     3,
+     3,
+     2
     ],
     "Non applicable": [
      0,
@@ -4501,10 +5385,10 @@
    },
    "polarity_by_topic": {
     "Très positif": [
+     4,
      2,
-     1,
-     2,
-     0
+     4,
+     2
     ],
     "Positif": [
      0,
@@ -4513,9 +5397,9 @@
      0
     ],
     "Neutre": [
-     2,
-     2,
-     2,
+     3,
+     4,
+     3,
      2
     ],
     "Négatif": [
@@ -4525,10 +5409,10 @@
      0
     ],
     "Très négatif": [
+     4,
+     4,
      2,
-     2,
-     1,
-     2
+     3
     ],
     "Non applicable": [
      0,
@@ -4561,10 +5445,10 @@
      1.0,
      3.0,
      5.0,
-     2.0,
-     4.0,
-     null,
+     2.83,
+     3.17,
      3.0,
+     2.8,
      5.0,
      2.0,
      4.0,
@@ -4586,10 +5470,10 @@
      1,
      1,
      1,
-     1,
-     1,
-     0,
-     1,
+     6,
+     6,
+     5,
+     5,
      1,
      1,
      1,
@@ -4599,11 +5483,11 @@
    },
    "correlation": {
     "Très positif": [
-     0,
      1,
-     2,
-     1,
-     2
+     3,
+     3,
+     3,
+     3
     ],
     "Positif": [
      0,
@@ -4613,11 +5497,11 @@
      0
     ],
     "Neutre": [
+     3,
+     3,
      2,
      2,
-     1,
-     2,
-     1
+     3
     ],
     "Négatif": [
      0,
@@ -4627,11 +5511,11 @@
      0
     ],
     "Très négatif": [
-     1,
+     3,
+     3,
      2,
-     0,
-     2,
-     2
+     3,
+     3
     ]
    },
    "centrality_heatmap": [
@@ -4655,7 +5539,19 @@
     ],
     [
      0,
+     14,
+     1.0,
+     1
+    ],
+    [
+     0,
      15,
+     1.0,
+     2
+    ],
+    [
+     0,
+     16,
      1.0,
      1
     ],
@@ -4680,6 +5576,30 @@
     [
      1,
      13,
+     5.0,
+     1
+    ],
+    [
+     1,
+     14,
+     5.0,
+     1
+    ],
+    [
+     1,
+     15,
+     5.0,
+     1
+    ],
+    [
+     1,
+     16,
+     5.0,
+     1
+    ],
+    [
+     1,
+     17,
      5.0,
      1
     ],
@@ -4711,6 +5631,24 @@
      2,
      14,
      3.0,
+     2
+    ],
+    [
+     2,
+     15,
+     3.0,
+     1
+    ],
+    [
+     2,
+     16,
+     3.0,
+     1
+    ],
+    [
+     2,
+     17,
+     3.0,
      1
     ],
     [
@@ -4727,96 +5665,150 @@
     ],
     [
      3,
-     7,
-     2.0,
-     1
-    ],
-    [
-     3,
-     12,
-     2.0,
-     1
-    ],
-    [
-     3,
-     17,
-     2.0,
-     1
-    ],
-    [
-     4,
      1,
      4.0,
      1
     ],
     [
-     4,
+     3,
      6,
      4.0,
      1
     ],
     [
-     4,
+     3,
      11,
      4.0,
      1
+    ],
+    [
+     3,
+     14,
+     4.0,
+     1
+    ],
+    [
+     3,
+     15,
+     4.0,
+     1
+    ],
+    [
+     3,
+     16,
+     4.0,
+     1
+    ],
+    [
+     3,
+     17,
+     4.0,
+     1
+    ],
+    [
+     4,
+     7,
+     2.0,
+     1
+    ],
+    [
+     4,
+     12,
+     2.0,
+     1
+    ],
+    [
+     4,
+     14,
+     2.0,
+     1
+    ],
+    [
+     4,
+     15,
+     2.0,
+     1
+    ],
+    [
+     4,
+     16,
+     2.0,
+     1
+    ],
+    [
+     4,
+     17,
+     2.0,
+     2
     ]
    ],
    "extremes": {
     "subjectivity_high": {
-     "n": 10,
+     "n": 17,
      "subject": [
       [
        "Ramadan",
-       3
+       5
       ],
       [
        "Éducation",
-       3
+       5
       ],
       [
        "Fatimata Ouédraogo",
-       3
+       5
       ],
       [
        "Tabaski",
-       3
+       5
       ],
       [
        "Laïcité",
-       3
-      ],
-      [
-       "Congrès islamique de 2004",
-       2
-      ],
-      [
-       "Pèlerinage",
-       2
-      ],
-      [
-       "Jeunesse",
-       2
+       5
       ],
       [
        "Islam",
-       2
+       4
       ],
       [
        "Radicalisation",
-       2
+       4
       ],
       [
        "Moussa Koné",
-       2
+       4
+      ],
+      [
+       "Congrès islamique de 2004",
+       3
+      ],
+      [
+       "Pèlerinage",
+       3
+      ],
+      [
+       "Jeunesse",
+       3
       ],
       [
        "Association des élèves musulmans",
-       1
+       2
       ],
       [
        "Conseil islamique du Bénin",
-       1
+       2
+      ],
+      [
+       "Arabe",
+       2
+      ],
+      [
+       "Prédication",
+       2
+      ],
+      [
+       "Zakat",
+       2
       ],
       [
        "Communauté musulmane du Faso",
@@ -4825,213 +5817,138 @@
       [
        "Union des musulmans du Togo",
        1
+      ],
+      [
+       "Médias",
+       1
       ]
      ],
      "spatial": [
       [
-       "Bénin",
-       5
+       "Burkina Faso",
+       9
       ],
       [
-       "Burkina Faso",
-       5
+       "Bénin",
+       8
       ],
       [
        "Cotonou",
-       2
+       4
+      ],
+      [
+       "Ouagadougou",
+       3
       ],
       [
        "Bobo-Dioulasso",
-       2
+       3
       ],
       [
        "Lomé",
-       2
+       3
       ],
       [
        "Niamey",
        2
       ],
       [
-       "Ouagadougou",
-       1
-      ],
-      [
        "Abidjan",
-       1
+       2
       ]
      ]
     },
     "subjectivity_low": {
-     "n": 8,
+     "n": 16,
      "subject": [
       [
        "Éducation",
-       3
+       5
       ],
       [
        "Islam",
-       3
+       5
       ],
       [
        "Mosquées",
-       2
+       4
       ],
       [
        "Pèlerinage",
-       2
+       4
       ],
       [
        "Aïcha Mama",
-       2
+       4
       ],
       [
        "Jeunesse",
-       2
+       4
       ],
       [
        "Tabaski",
-       2
+       4
       ],
       [
        "Issa Sow",
-       2
+       4
+      ],
+      [
+       "Femmes",
+       3
+      ],
+      [
+       "Ramadan",
+       3
       ],
       [
        "Communauté musulmane du Faso",
-       1
+       2
       ],
       [
        "Congrès islamique de 2004",
-       1
+       2
+      ],
+      [
+       "Conseil islamique du Bénin",
+       2
+      ],
+      [
+       "Médias",
+       2
+      ],
+      [
+       "Zakat",
+       2
+      ],
+      [
+       "Arabe",
+       2
+      ],
+      [
+       "Prédication",
+       2
       ],
       [
        "Association des élèves musulmans",
        1
       ],
       [
-       "Femmes",
-       1
-      ],
-      [
-       "Ramadan",
-       1
-      ],
-      [
-       "Conseil islamique du Bénin",
+       "Union des musulmans du Togo",
        1
       ]
      ],
      "spatial": [
       [
        "Niger",
-       5
+       9
       ],
       [
        "Côte d'Ivoire",
-       3
+       7
       ],
       [
        "Abidjan",
-       2
-      ],
-      [
-       "Cotonou",
-       2
-      ],
-      [
-       "Bobo-Dioulasso",
-       2
-      ],
-      [
-       "Niamey",
-       1
-      ],
-      [
-       "Ouagadougou",
-       1
-      ]
-     ]
-    },
-    "polarity_very_negative": {
-     "n": 7,
-     "subject": [
-      [
-       "Éducation",
-       2
-      ],
-      [
-       "Association des élèves musulmans",
-       2
-      ],
-      [
-       "Islam",
-       2
-      ],
-      [
-       "Communauté musulmane du Faso",
-       2
-      ],
-      [
-       "Conseil islamique du Bénin",
-       2
-      ],
-      [
-       "Pèlerinage",
-       2
-      ],
-      [
-       "Jeunesse",
-       2
-      ],
-      [
-       "Tabaski",
-       2
-      ],
-      [
-       "Ramadan",
-       1
-      ],
-      [
-       "Fatimata Ouédraogo",
-       1
-      ],
-      [
-       "Congrès islamique de 2004",
-       1
-      ],
-      [
-       "Radicalisation",
-       1
-      ],
-      [
-       "Moussa Koné",
-       1
-      ],
-      [
-       "Mosquées",
-       1
-      ],
-      [
-       "Aïcha Mama",
-       1
-      ],
-      [
-       "Issa Sow",
-       1
-      ],
-      [
-       "Laïcité",
-       1
-      ],
-      [
-       "Union des musulmans du Togo",
-       1
-      ]
-     ],
-     "spatial": [
-      [
-       "Cotonou",
        4
       ],
       [
@@ -5039,48 +5956,112 @@
        3
       ],
       [
-       "Bénin",
+       "Cotonou",
+       3
+      ],
+      [
+       "Ouagadougou",
+       3
+      ],
+      [
+       "Bobo-Dioulasso",
        2
       ],
       [
-       "Niger",
-       2
-      ],
-      [
-       "Burkina Faso",
-       2
-      ],
-      [
-       "Côte d'Ivoire",
+       "Lomé",
        1
       ]
      ]
     },
-    "polarity_very_positive": {
-     "n": 6,
+    "polarity_very_negative": {
+     "n": 14,
      "subject": [
+      [
+       "Éducation",
+       4
+      ],
+      [
+       "Association des élèves musulmans",
+       4
+      ],
+      [
+       "Islam",
+       4
+      ],
+      [
+       "Communauté musulmane du Faso",
+       4
+      ],
+      [
+       "Conseil islamique du Bénin",
+       4
+      ],
+      [
+       "Ramadan",
+       3
+      ],
+      [
+       "Radicalisation",
+       3
+      ],
+      [
+       "Mosquées",
+       3
+      ],
+      [
+       "Pèlerinage",
+       3
+      ],
+      [
+       "Fatimata Ouédraogo",
+       2
+      ],
+      [
+       "Congrès islamique de 2004",
+       2
+      ],
+      [
+       "Moussa Koné",
+       2
+      ],
+      [
+       "Aïcha Mama",
+       2
+      ],
+      [
+       "Jeunesse",
+       2
+      ],
+      [
+       "Tabaski",
+       2
+      ],
       [
        "Laïcité",
        2
       ],
       [
-       "Éducation",
+       "Union des musulmans du Togo",
        2
       ],
       [
-       "Islam",
+       "Zakat",
        2
-      ],
-      [
-       "Radicalisation",
-       2
-      ],
-      [
-       "Tabaski",
-       1
       ],
       [
        "Femmes",
+       2
+      ],
+      [
+       "Médias",
+       2
+      ],
+      [
+       "Prédication",
+       2
+      ],
+      [
+       "Issa Sow",
        1
       ],
       [
@@ -5088,66 +6069,74 @@
        1
       ],
       [
-       "Ramadan",
-       1
-      ],
-      [
-       "Fatimata Ouédraogo",
-       1
-      ],
-      [
-       "Moussa Koné",
-       1
-      ],
-      [
-       "Congrès islamique de 2004",
-       1
-      ],
-      [
-       "Mosquées",
+       "Arabe",
        1
       ]
      ],
      "spatial": [
       [
-       "Ouagadougou",
+       "Cotonou",
+       8
+      ],
+      [
+       "Niamey",
+       6
+      ],
+      [
+       "Bénin",
        3
       ],
       [
-       "Lomé",
+       "Niger",
        3
       ],
       [
        "Burkina Faso",
-       2
+       3
+      ],
+      [
+       "Côte d'Ivoire",
+       3
       ],
       [
        "Togo",
        2
-      ],
-      [
-       "Bénin",
-       1
-      ],
-      [
-       "Niger",
-       1
       ]
      ]
     },
-    "centrality_very_central": {
-     "n": 5,
+    "polarity_very_positive": {
+     "n": 13,
      "subject": [
+      [
+       "Laïcité",
+       4
+      ],
+      [
+       "Éducation",
+       4
+      ],
       [
        "Tabaski",
        3
       ],
       [
-       "Laïcité",
+       "Femmes",
+       3
+      ],
+      [
+       "Ramadan",
        3
       ],
       [
        "Islam",
+       3
+      ],
+      [
+       "Amadou Diallo",
+       2
+      ],
+      [
+       "Fatimata Ouédraogo",
        2
       ],
       [
@@ -5155,8 +6144,99 @@
        2
       ],
       [
-       "Moussa Koné",
+       "Congrès islamique de 2004",
        2
+      ],
+      [
+       "Arabe",
+       2
+      ],
+      [
+       "Jeunesse",
+       2
+      ],
+      [
+       "Zakat",
+       2
+      ],
+      [
+       "Médias",
+       2
+      ],
+      [
+       "Moussa Koné",
+       1
+      ],
+      [
+       "Mosquées",
+       1
+      ],
+      [
+       "Pèlerinage",
+       1
+      ],
+      [
+       "Issa Sow",
+       1
+      ],
+      [
+       "Prédication",
+       1
+      ]
+     ],
+     "spatial": [
+      [
+       "Ouagadougou",
+       7
+      ],
+      [
+       "Lomé",
+       6
+      ],
+      [
+       "Burkina Faso",
+       3
+      ],
+      [
+       "Togo",
+       3
+      ],
+      [
+       "Bénin",
+       3
+      ],
+      [
+       "Niger",
+       3
+      ],
+      [
+       "Côte d'Ivoire",
+       1
+      ]
+     ]
+    },
+    "centrality_very_central": {
+     "n": 9,
+     "subject": [
+      [
+       "Tabaski",
+       5
+      ],
+      [
+       "Laïcité",
+       5
+      ],
+      [
+       "Islam",
+       4
+      ],
+      [
+       "Radicalisation",
+       4
+      ],
+      [
+       "Moussa Koné",
+       4
       ],
       [
        "Conseil islamique du Bénin",
@@ -5169,12 +6249,123 @@
       [
        "Union des musulmans du Togo",
        1
+      ],
+      [
+       "Prédication",
+       1
+      ],
+      [
+       "Médias",
+       1
+      ],
+      [
+       "Zakat",
+       1
+      ],
+      [
+       "Association des élèves musulmans",
+       1
+      ],
+      [
+       "Arabe",
+       1
       ]
      ],
      "spatial": [
       [
        "Burkina Faso",
-       5
+       9
+      ],
+      [
+       "Ouagadougou",
+       2
+      ],
+      [
+       "Cotonou",
+       2
+      ],
+      [
+       "Bobo-Dioulasso",
+       2
+      ],
+      [
+       "Lomé",
+       1
+      ],
+      [
+       "Niamey",
+       1
+      ],
+      [
+       "Abidjan",
+       1
+      ]
+     ]
+    },
+    "centrality_marginal": {
+     "n": 7,
+     "subject": [
+      [
+       "Laïcité",
+       4
+      ],
+      [
+       "Femmes",
+       4
+      ],
+      [
+       "Amadou Diallo",
+       4
+      ],
+      [
+       "Radicalisation",
+       3
+      ],
+      [
+       "Mosquées",
+       3
+      ],
+      [
+       "Zakat",
+       1
+      ],
+      [
+       "Association des élèves musulmans",
+       1
+      ],
+      [
+       "Congrès islamique de 2004",
+       1
+      ],
+      [
+       "Arabe",
+       1
+      ],
+      [
+       "Prédication",
+       1
+      ],
+      [
+       "Médias",
+       1
+      ],
+      [
+       "Communauté musulmane du Faso",
+       1
+      ]
+     ],
+     "spatial": [
+      [
+       "Togo",
+       7
+      ],
+      [
+       "Lomé",
+       2
+      ],
+      [
+       "Abidjan",
+       1
       ],
       [
        "Ouagadougou",
@@ -5189,54 +6380,7 @@
        1
       ],
       [
-       "Lomé",
-       1
-      ],
-      [
        "Niamey",
-       1
-      ]
-     ]
-    },
-    "centrality_marginal": {
-     "n": 3,
-     "subject": [
-      [
-       "Laïcité",
-       2
-      ],
-      [
-       "Femmes",
-       2
-      ],
-      [
-       "Amadou Diallo",
-       2
-      ],
-      [
-       "Radicalisation",
-       1
-      ],
-      [
-       "Mosquées",
-       1
-      ]
-     ],
-     "spatial": [
-      [
-       "Togo",
-       3
-      ],
-      [
-       "Lomé",
-       1
-      ],
-      [
-       "Abidjan",
-       1
-      ],
-      [
-       "Ouagadougou",
        1
       ]
      ]
@@ -5244,32 +6388,32 @@
    },
    "distribution": {
     "polarity": [
-     6,
+     13,
      0,
-     8,
+     13,
      0,
-     7,
+     14,
      0
     ],
     "centrality": [
-     5,
-     3,
-     5,
-     3,
-     5
+     9,
+     7,
+     9,
+     7,
+     8
     ],
     "subjectivity": [
-     3,
-     5,
-     3,
-     5,
-     5
+     7,
+     9,
+     7,
+     8,
+     9
     ]
    }
   },
   "claude_haiku_5_5": {
-   "rated": 21,
-   "not_applicable": 7,
+   "rated": 40,
+   "not_applicable": 14,
    "polarity_by_year": {
     "Très positif": [
      0,
@@ -5311,10 +6455,10 @@
      0,
      1,
      0,
+     3,
+     2,
      1,
-     0,
-     1,
-     0,
+     2,
      0,
      0,
      0,
@@ -5361,10 +6505,10 @@
      0,
      0,
      0,
-     0,
      1,
-     0,
-     1,
+     3,
+     2,
+     2,
      0,
      1,
      0,
@@ -5411,10 +6555,10 @@
      1,
      0,
      0,
-     0,
-     0,
-     0,
-     0,
+     2,
+     1,
+     2,
+     2,
      1,
      0,
      1,
@@ -5438,10 +6582,10 @@
      0,
      0,
      0,
-     0,
      1,
-     0,
-     0,
+     2,
+     1,
+     1,
      0,
      0,
      1,
@@ -5463,10 +6607,10 @@
      0,
      0,
      0,
-     0,
-     0,
-     0,
-     0,
+     1,
+     1,
+     1,
+     1,
      1,
      0,
      0,
@@ -5488,10 +6632,10 @@
      1,
      0,
      0,
-     0,
-     0,
      1,
-     0,
+     1,
+     2,
+     1,
      0,
      0,
      0,
@@ -5513,10 +6657,10 @@
      0,
      0,
      0,
+     2,
      1,
-     0,
-     0,
-     0,
+     1,
+     1,
      0,
      1,
      0,
@@ -5538,10 +6682,10 @@
      0,
      1,
      0,
-     0,
-     0,
-     0,
      1,
+     1,
+     0,
+     2,
      0,
      0,
      0,
@@ -5558,11 +6702,11 @@
      0
     ],
     "Positif": [
-     1,
+     3,
+     3,
+     3,
      2,
-     1,
-     2,
-     1
+     2
     ],
     "Neutre": [
      0,
@@ -5572,10 +6716,10 @@
      0
     ],
     "Négatif": [
+     3,
+     3,
      2,
-     1,
-     1,
-     1,
+     3,
      2
     ],
     "Très négatif": [
@@ -5586,11 +6730,11 @@
      0
     ],
     "Non applicable": [
+     3,
      2,
-     1,
-     2,
-     1,
-     1
+     3,
+     3,
+     3
     ]
    },
    "polarity_by_topic": {
@@ -5601,10 +6745,10 @@
      0
     ],
     "Positif": [
+     4,
      2,
-     2,
-     2,
-     0
+     4,
+     2
     ],
     "Neutre": [
      0,
@@ -5613,10 +6757,10 @@
      0
     ],
     "Négatif": [
-     1,
      2,
-     2,
-     2
+     4,
+     3,
+     3
     ],
     "Très négatif": [
      0,
@@ -5625,10 +6769,10 @@
      0
     ],
     "Non applicable": [
-     2,
-     2,
-     0,
-     2
+     4,
+     4,
+     1,
+     3
     ]
    },
    "polarity_by_newspaper": {
@@ -5655,10 +6799,10 @@
      3.0,
      5.0,
      null,
-     4.0,
-     1.0,
-     3.0,
-     5.0,
+     3.17,
+     2.67,
+     2.6,
+     3.33,
      2.0,
      4.0,
      1.0,
@@ -5680,10 +6824,10 @@
      1,
      1,
      0,
-     1,
-     1,
-     1,
-     1,
+     6,
+     6,
+     5,
+     6,
      1,
      1,
      1,
@@ -5700,10 +6844,10 @@
      0
     ],
     "Positif": [
-     1,
+     3,
+     3,
      2,
-     1,
-     1,
+     3,
      2
     ],
     "Neutre": [
@@ -5714,11 +6858,11 @@
      0
     ],
     "Négatif": [
+     3,
+     3,
+     3,
      2,
-     1,
-     2,
-     1,
-     1
+     2
     ],
     "Très négatif": [
      0,
@@ -5749,7 +6893,25 @@
     ],
     [
      0,
+     14,
+     5.0,
+     1
+    ],
+    [
+     0,
      15,
+     5.0,
+     2
+    ],
+    [
+     0,
+     16,
+     5.0,
+     1
+    ],
+    [
+     0,
+     17,
      5.0,
      1
     ],
@@ -5768,6 +6930,30 @@
     [
      1,
      8,
+     4.0,
+     1
+    ],
+    [
+     1,
+     14,
+     4.0,
+     1
+    ],
+    [
+     1,
+     15,
+     4.0,
+     1
+    ],
+    [
+     1,
+     16,
+     4.0,
+     1
+    ],
+    [
+     1,
+     17,
      4.0,
      1
     ],
@@ -5799,6 +6985,24 @@
      2,
      14,
      2.0,
+     2
+    ],
+    [
+     2,
+     15,
+     2.0,
+     1
+    ],
+    [
+     2,
+     16,
+     2.0,
+     1
+    ],
+    [
+     2,
+     17,
+     2.0,
      1
     ],
     [
@@ -5809,199 +7013,269 @@
     ],
     [
      3,
-     2,
-     1.0,
-     1
-    ],
-    [
-     3,
-     7,
-     1.0,
-     1
-    ],
-    [
-     3,
-     12,
-     1.0,
-     1
-    ],
-    [
-     3,
-     17,
-     1.0,
-     1
-    ],
-    [
-     4,
      1,
      3.0,
      1
     ],
     [
-     4,
+     3,
      6,
      3.0,
      1
     ],
     [
-     4,
+     3,
      11,
      3.0,
      1
     ],
     [
-     4,
-     16,
+     3,
+     14,
      3.0,
      1
+    ],
+    [
+     3,
+     15,
+     3.0,
+     1
+    ],
+    [
+     3,
+     16,
+     3.0,
+     2
+    ],
+    [
+     3,
+     17,
+     3.0,
+     1
+    ],
+    [
+     4,
+     2,
+     1.0,
+     1
+    ],
+    [
+     4,
+     7,
+     1.0,
+     1
+    ],
+    [
+     4,
+     12,
+     1.0,
+     1
+    ],
+    [
+     4,
+     14,
+     1.0,
+     1
+    ],
+    [
+     4,
+     15,
+     1.0,
+     1
+    ],
+    [
+     4,
+     17,
+     1.0,
+     2
     ]
    ],
    "extremes": {
     "subjectivity_high": {
-     "n": 8,
+     "n": 15,
      "subject": [
       [
        "Éducation",
-       3
+       5
       ],
       [
        "Islam",
-       3
-      ],
-      [
-       "Laïcité",
-       2
-      ],
-      [
-       "Femmes",
-       2
-      ],
-      [
-       "Amadou Diallo",
-       2
+       5
       ],
       [
        "Radicalisation",
-       2
+       4
       ],
       [
        "Mosquées",
-       2
+       4
       ],
       [
-       "Communauté musulmane du Faso",
-       1
+       "Laïcité",
+       3
       ],
       [
-       "Union des musulmans du Togo",
-       1
+       "Femmes",
+       3
+      ],
+      [
+       "Amadou Diallo",
+       3
       ],
       [
        "Jeunesse",
-       1
+       3
       ],
       [
        "Tabaski",
-       1
+       3
+      ],
+      [
+       "Issa Sow",
+       3
+      ],
+      [
+       "Communauté musulmane du Faso",
+       2
+      ],
+      [
+       "Union des musulmans du Togo",
+       2
+      ],
+      [
+       "Zakat",
+       2
+      ],
+      [
+       "Arabe",
+       2
+      ],
+      [
+       "Médias",
+       2
       ],
       [
        "Conseil islamique du Bénin",
        1
-      ],
-      [
-       "Issa Sow",
-       1
-      ]
-     ],
-     "spatial": [
-      [
-       "Niger",
-       4
-      ],
-      [
-       "Togo",
-       4
-      ],
-      [
-       "Niamey",
-       2
-      ],
-      [
-       "Ouagadougou",
-       2
-      ],
-      [
-       "Lomé",
-       1
-      ],
-      [
-       "Abidjan",
-       1
-      ],
-      [
-       "Cotonou",
-       1
-      ],
-      [
-       "Bobo-Dioulasso",
-       1
-      ]
-     ]
-    },
-    "subjectivity_low": {
-     "n": 9,
-     "subject": [
-      [
-       "Ramadan",
-       3
-      ],
-      [
-       "Éducation",
-       3
-      ],
-      [
-       "Fatimata Ouédraogo",
-       3
-      ],
-      [
-       "Congrès islamique de 2004",
-       2
-      ],
-      [
-       "Tabaski",
-       2
-      ],
-      [
-       "Laïcité",
-       2
-      ],
-      [
-       "Pèlerinage",
-       2
-      ],
-      [
-       "Jeunesse",
-       2
-      ],
-      [
-       "Islam",
-       2
-      ],
-      [
-       "Radicalisation",
-       2
-      ],
-      [
-       "Moussa Koné",
-       2
       ],
       [
        "Association des élèves musulmans",
        1
       ],
       [
-       "Conseil islamique du Bénin",
+       "Congrès islamique de 2004",
        1
+      ],
+      [
+       "Prédication",
+       1
+      ]
+     ],
+     "spatial": [
+      [
+       "Niger",
+       8
+      ],
+      [
+       "Togo",
+       7
+      ],
+      [
+       "Niamey",
+       4
+      ],
+      [
+       "Ouagadougou",
+       3
+      ],
+      [
+       "Lomé",
+       2
+      ],
+      [
+       "Abidjan",
+       2
+      ],
+      [
+       "Cotonou",
+       2
+      ],
+      [
+       "Bobo-Dioulasso",
+       2
+      ]
+     ]
+    },
+    "subjectivity_low": {
+     "n": 17,
+     "subject": [
+      [
+       "Ramadan",
+       5
+      ],
+      [
+       "Éducation",
+       5
+      ],
+      [
+       "Fatimata Ouédraogo",
+       5
+      ],
+      [
+       "Tabaski",
+       4
+      ],
+      [
+       "Laïcité",
+       4
+      ],
+      [
+       "Pèlerinage",
+       4
+      ],
+      [
+       "Jeunesse",
+       4
+      ],
+      [
+       "Islam",
+       4
+      ],
+      [
+       "Radicalisation",
+       4
+      ],
+      [
+       "Moussa Koné",
+       4
+      ],
+      [
+       "Congrès islamique de 2004",
+       3
+      ],
+      [
+       "Association des élèves musulmans",
+       2
+      ],
+      [
+       "Conseil islamique du Bénin",
+       2
+      ],
+      [
+       "Arabe",
+       2
+      ],
+      [
+       "Prédication",
+       2
+      ],
+      [
+       "Médias",
+       2
+      ],
+      [
+       "Zakat",
+       2
       ],
       [
        "Communauté musulmane du Faso",
@@ -6011,34 +7285,34 @@
      "spatial": [
       [
        "Bénin",
-       5
+       9
       ],
       [
        "Burkina Faso",
-       4
+       8
       ],
       [
        "Cotonou",
-       2
+       4
       ],
       [
        "Bobo-Dioulasso",
-       2
-      ],
-      [
-       "Lomé",
-       2
+       4
       ],
       [
        "Ouagadougou",
-       1
+       3
       ],
       [
-       "Niamey",
-       1
+       "Lomé",
+       3
       ],
       [
        "Abidjan",
+       2
+      ],
+      [
+       "Niamey",
        1
       ]
      ]
@@ -6054,26 +7328,30 @@
      "spatial": []
     },
     "centrality_very_central": {
-     "n": 5,
+     "n": 9,
      "subject": [
       [
        "Ramadan",
-       3
+       5
       ],
       [
        "Éducation",
-       3
+       5
       ],
       [
        "Fatimata Ouédraogo",
-       3
+       5
       ],
       [
        "Pèlerinage",
-       2
+       4
       ],
       [
        "Jeunesse",
+       4
+      ],
+      [
+       "Congrès islamique de 2004",
        2
       ],
       [
@@ -6081,18 +7359,125 @@
        1
       ],
       [
-       "Congrès islamique de 2004",
+       "Communauté musulmane du Faso",
        1
       ],
       [
-       "Communauté musulmane du Faso",
+       "Arabe",
+       1
+      ],
+      [
+       "Prédication",
+       1
+      ],
+      [
+       "Conseil islamique du Bénin",
+       1
+      ],
+      [
+       "Médias",
+       1
+      ],
+      [
+       "Zakat",
        1
       ]
      ],
      "spatial": [
       [
        "Bénin",
+       9
+      ],
+      [
+       "Cotonou",
+       2
+      ],
+      [
+       "Bobo-Dioulasso",
+       2
+      ],
+      [
+       "Lomé",
+       2
+      ],
+      [
+       "Niamey",
+       1
+      ],
+      [
+       "Abidjan",
+       1
+      ],
+      [
+       "Ouagadougou",
+       1
+      ]
+     ]
+    },
+    "centrality_marginal": {
+     "n": 8,
+     "subject": [
+      [
+       "Éducation",
        5
+      ],
+      [
+       "Islam",
+       5
+      ],
+      [
+       "Jeunesse",
+       3
+      ],
+      [
+       "Tabaski",
+       3
+      ],
+      [
+       "Issa Sow",
+       3
+      ],
+      [
+       "Communauté musulmane du Faso",
+       1
+      ],
+      [
+       "Conseil islamique du Bénin",
+       1
+      ],
+      [
+       "Zakat",
+       1
+      ],
+      [
+       "Arabe",
+       1
+      ],
+      [
+       "Union des musulmans du Togo",
+       1
+      ],
+      [
+       "Prédication",
+       1
+      ],
+      [
+       "Médias",
+       1
+      ]
+     ],
+     "spatial": [
+      [
+       "Niger",
+       8
+      ],
+      [
+       "Niamey",
+       2
+      ],
+      [
+       "Ouagadougou",
+       2
       ],
       [
        "Cotonou",
@@ -6107,66 +7492,7 @@
        1
       ],
       [
-       "Niamey",
-       1
-      ],
-      [
        "Abidjan",
-       1
-      ]
-     ]
-    },
-    "centrality_marginal": {
-     "n": 4,
-     "subject": [
-      [
-       "Éducation",
-       3
-      ],
-      [
-       "Islam",
-       3
-      ],
-      [
-       "Communauté musulmane du Faso",
-       1
-      ],
-      [
-       "Jeunesse",
-       1
-      ],
-      [
-       "Tabaski",
-       1
-      ],
-      [
-       "Conseil islamique du Bénin",
-       1
-      ],
-      [
-       "Issa Sow",
-       1
-      ]
-     ],
-     "spatial": [
-      [
-       "Niger",
-       4
-      ],
-      [
-       "Niamey",
-       1
-      ],
-      [
-       "Ouagadougou",
-       1
-      ],
-      [
-       "Cotonou",
-       1
-      ],
-      [
-       "Bobo-Dioulasso",
        1
       ]
      ]
@@ -6175,25 +7501,25 @@
    "distribution": {
     "polarity": [
      0,
-     7,
+     13,
      0,
-     7,
+     13,
      0,
-     7
+     14
     ],
     "centrality": [
-     5,
-     4,
-     4,
-     4,
-     4
+     9,
+     8,
+     8,
+     8,
+     7
     ],
     "subjectivity": [
-     5,
-     4,
-     4,
-     4,
-     4
+     9,
+     8,
+     8,
+     8,
+     7
     ]
    }
   }
@@ -6204,12 +7530,12 @@
     "gpt_5_6_luna",
     "mistral_small_2603"
    ],
-   "co_rated": 20,
+   "co_rated": 36,
    "agreement_pct": 0.0,
    "matrix": [
     [
      0,
-     6,
+     12,
      0,
      0,
      0,
@@ -6227,7 +7553,7 @@
      0,
      0,
      0,
-     6,
+     12,
      0,
      0
     ],
@@ -6245,7 +7571,7 @@
      0,
      0,
      0,
-     8
+     12
     ],
     [
      0,
@@ -6262,13 +7588,13 @@
     "gpt_5_6_luna",
     "deepseek_v4_flash_0731"
    ],
-   "co_rated": 20,
+   "co_rated": 36,
    "agreement_pct": 0.0,
    "matrix": [
     [
      0,
      0,
-     7,
+     12,
      0,
      0,
      0
@@ -6286,7 +7612,7 @@
      0,
      0,
      0,
-     6,
+     12,
      0
     ],
     [
@@ -6298,7 +7624,7 @@
      0
     ],
     [
-     7,
+     12,
      0,
      0,
      0,
@@ -6320,14 +7646,14 @@
     "gpt_5_6_luna",
     "gemma_4_31b_it"
    ],
-   "co_rated": 19,
+   "co_rated": 36,
    "agreement_pct": 0.0,
    "matrix": [
     [
      0,
      0,
      0,
-     7,
+     12,
      0,
      0
     ],
@@ -6345,7 +7671,7 @@
      0,
      0,
      0,
-     5
+     12
     ],
     [
      0,
@@ -6357,7 +7683,7 @@
     ],
     [
      0,
-     7,
+     12,
      0,
      0,
      0,
@@ -6378,7 +7704,7 @@
     "gpt_5_6_luna",
     "qwen3_8_27b"
    ],
-   "co_rated": 19,
+   "co_rated": 36,
    "agreement_pct": 0.0,
    "matrix": [
     [
@@ -6386,7 +7712,7 @@
      0,
      0,
      0,
-     6,
+     12,
      0
     ],
     [
@@ -6398,7 +7724,7 @@
      0
     ],
     [
-     5,
+     12,
      0,
      0,
      0,
@@ -6416,7 +7742,7 @@
     [
      0,
      0,
-     8,
+     12,
      0,
      0,
      0
@@ -6436,7 +7762,7 @@
     "gpt_5_6_luna",
     "claude_haiku_5_5"
    ],
-   "co_rated": 19,
+   "co_rated": 36,
    "agreement_pct": 0.0,
    "matrix": [
     [
@@ -6445,7 +7771,7 @@
      0,
      0,
      0,
-     6
+     12
     ],
     [
      0,
@@ -6457,7 +7783,7 @@
     ],
     [
      0,
-     6,
+     12,
      0,
      0,
      0,
@@ -6475,7 +7801,7 @@
      0,
      0,
      0,
-     7,
+     12,
      0,
      0
     ],
@@ -6494,7 +7820,7 @@
     "mistral_small_2603",
     "deepseek_v4_flash_0731"
    ],
-   "co_rated": 21,
+   "co_rated": 37,
    "agreement_pct": 0.0,
    "matrix": [
     [
@@ -6508,7 +7834,7 @@
     [
      0,
      0,
-     7,
+     13,
      0,
      0,
      0
@@ -6526,7 +7852,7 @@
      0,
      0,
      0,
-     7,
+     12,
      0
     ],
     [
@@ -6538,7 +7864,7 @@
      0
     ],
     [
-     7,
+     12,
      0,
      0,
      0,
@@ -6552,7 +7878,7 @@
     "mistral_small_2603",
     "gemma_4_31b_it"
    ],
-   "co_rated": 20,
+   "co_rated": 37,
    "agreement_pct": 0.0,
    "matrix": [
     [
@@ -6567,7 +7893,7 @@
      0,
      0,
      0,
-     7,
+     13,
      0,
      0
     ],
@@ -6585,7 +7911,7 @@
      0,
      0,
      0,
-     6
+     12
     ],
     [
      0,
@@ -6597,7 +7923,7 @@
     ],
     [
      0,
-     7,
+     12,
      0,
      0,
      0,
@@ -6610,7 +7936,7 @@
     "mistral_small_2603",
     "qwen3_8_27b"
    ],
-   "co_rated": 20,
+   "co_rated": 37,
    "agreement_pct": 0.0,
    "matrix": [
     [
@@ -6626,7 +7952,7 @@
      0,
      0,
      0,
-     6,
+     13,
      0
     ],
     [
@@ -6638,7 +7964,7 @@
      0
     ],
     [
-     6,
+     12,
      0,
      0,
      0,
@@ -6656,7 +7982,7 @@
     [
      0,
      0,
-     8,
+     12,
      0,
      0,
      0
@@ -6668,7 +7994,7 @@
     "mistral_small_2603",
     "claude_haiku_5_5"
    ],
-   "co_rated": 20,
+   "co_rated": 37,
    "agreement_pct": 0.0,
    "matrix": [
     [
@@ -6685,7 +8011,7 @@
      0,
      0,
      0,
-     6
+     13
     ],
     [
      0,
@@ -6697,7 +8023,7 @@
     ],
     [
      0,
-     7,
+     12,
      0,
      0,
      0,
@@ -6715,7 +8041,7 @@
      0,
      0,
      0,
-     7,
+     12,
      0,
      0
     ]
@@ -6726,12 +8052,12 @@
     "deepseek_v4_flash_0731",
     "gemma_4_31b_it"
    ],
-   "co_rated": 20,
+   "co_rated": 37,
    "agreement_pct": 0.0,
    "matrix": [
     [
      0,
-     6,
+     12,
      0,
      0,
      0,
@@ -6749,7 +8075,7 @@
      0,
      0,
      0,
-     8,
+     13,
      0,
      0
     ],
@@ -6767,7 +8093,7 @@
      0,
      0,
      0,
-     6
+     12
     ],
     [
      0,
@@ -6784,13 +8110,13 @@
     "deepseek_v4_flash_0731",
     "qwen3_8_27b"
    ],
-   "co_rated": 20,
+   "co_rated": 37,
    "agreement_pct": 0.0,
    "matrix": [
     [
      0,
      0,
-     7,
+     12,
      0,
      0,
      0
@@ -6808,7 +8134,7 @@
      0,
      0,
      0,
-     7,
+     13,
      0
     ],
     [
@@ -6820,7 +8146,7 @@
      0
     ],
     [
-     6,
+     12,
      0,
      0,
      0,
@@ -6842,14 +8168,14 @@
     "deepseek_v4_flash_0731",
     "claude_haiku_5_5"
    ],
-   "co_rated": 20,
+   "co_rated": 37,
    "agreement_pct": 0.0,
    "matrix": [
     [
      0,
      0,
      0,
-     6,
+     12,
      0,
      0
     ],
@@ -6867,7 +8193,7 @@
      0,
      0,
      0,
-     7
+     13
     ],
     [
      0,
@@ -6879,7 +8205,7 @@
     ],
     [
      0,
-     7,
+     12,
      0,
      0,
      0,
@@ -6900,7 +8226,7 @@
     "gemma_4_31b_it",
     "qwen3_8_27b"
    ],
-   "co_rated": 19,
+   "co_rated": 37,
    "agreement_pct": 0.0,
    "matrix": [
     [
@@ -6914,7 +8240,7 @@
     [
      0,
      0,
-     7,
+     12,
      0,
      0,
      0
@@ -6932,7 +8258,7 @@
      0,
      0,
      0,
-     7,
+     13,
      0
     ],
     [
@@ -6944,7 +8270,7 @@
      0
     ],
     [
-     5,
+     12,
      0,
      0,
      0,
@@ -6958,7 +8284,7 @@
     "gemma_4_31b_it",
     "claude_haiku_5_5"
    ],
-   "co_rated": 19,
+   "co_rated": 37,
    "agreement_pct": 0.0,
    "matrix": [
     [
@@ -6973,7 +8299,7 @@
      0,
      0,
      0,
-     6,
+     12,
      0,
      0
     ],
@@ -6991,7 +8317,7 @@
      0,
      0,
      0,
-     7
+     13
     ],
     [
      0,
@@ -7003,7 +8329,7 @@
     ],
     [
      0,
-     6,
+     12,
      0,
      0,
      0,
@@ -7016,12 +8342,12 @@
     "qwen3_8_27b",
     "claude_haiku_5_5"
    ],
-   "co_rated": 19,
+   "co_rated": 37,
    "agreement_pct": 0.0,
    "matrix": [
     [
      0,
-     6,
+     12,
      0,
      0,
      0,
@@ -7039,7 +8365,7 @@
      0,
      0,
      0,
-     7,
+     12,
      0,
      0
     ],
@@ -7057,7 +8383,7 @@
      0,
      0,
      0,
-     6
+     13
     ],
     [
      0,
@@ -7086,16 +8412,16 @@
       "gpt_5_6_luna",
       "mistral_small_2603"
      ],
-     "n": 20,
+     "n": 36,
      "exact": 0.0,
      "kappa": 0.0,
-     "n_ordinal": 12,
+     "n_ordinal": 24,
      "within_one": 100.0,
      "weighted_kappa": 0.667,
      "matrix": [
       [
        0,
-       6,
+       12,
        0,
        0,
        0,
@@ -7113,7 +8439,7 @@
        0,
        0,
        0,
-       6,
+       12,
        0,
        0
       ],
@@ -7131,7 +8457,7 @@
        0,
        0,
        0,
-       8
+       12
       ],
       [
        0,
@@ -7148,17 +8474,17 @@
       "gpt_5_6_luna",
       "deepseek_v4_flash_0731"
      ],
-     "n": 20,
+     "n": 36,
      "exact": 0.0,
-     "kappa": -0.498,
-     "n_ordinal": 20,
+     "kappa": -0.5,
+     "n_ordinal": 36,
      "within_one": 0.0,
-     "weighted_kappa": -0.519,
+     "weighted_kappa": -0.5,
      "matrix": [
       [
        0,
        0,
-       7,
+       12,
        0,
        0,
        0
@@ -7176,7 +8502,7 @@
        0,
        0,
        0,
-       6,
+       12,
        0
       ],
       [
@@ -7188,7 +8514,7 @@
        0
       ],
       [
-       7,
+       12,
        0,
        0,
        0,
@@ -7210,10 +8536,10 @@
       "gpt_5_6_luna",
       "gemma_4_31b_it"
      ],
-     "n": 19,
+     "n": 36,
      "exact": 0.0,
      "kappa": 0.0,
-     "n_ordinal": 14,
+     "n_ordinal": 24,
      "within_one": 0.0,
      "weighted_kappa": -0.8,
      "matrix": [
@@ -7221,7 +8547,7 @@
        0,
        0,
        0,
-       7,
+       12,
        0,
        0
       ],
@@ -7239,7 +8565,7 @@
        0,
        0,
        0,
-       5
+       12
       ],
       [
        0,
@@ -7251,7 +8577,7 @@
       ],
       [
        0,
-       7,
+       12,
        0,
        0,
        0,
@@ -7272,19 +8598,19 @@
       "gpt_5_6_luna",
       "qwen3_8_27b"
      ],
-     "n": 19,
+     "n": 36,
      "exact": 0.0,
-     "kappa": -0.486,
-     "n_ordinal": 19,
+     "kappa": -0.5,
+     "n_ordinal": 36,
      "within_one": 0.0,
-     "weighted_kappa": -0.493,
+     "weighted_kappa": -0.5,
      "matrix": [
       [
        0,
        0,
        0,
        0,
-       6,
+       12,
        0
       ],
       [
@@ -7296,7 +8622,7 @@
        0
       ],
       [
-       5,
+       12,
        0,
        0,
        0,
@@ -7314,7 +8640,7 @@
       [
        0,
        0,
-       8,
+       12,
        0,
        0,
        0
@@ -7334,12 +8660,12 @@
       "gpt_5_6_luna",
       "claude_haiku_5_5"
      ],
-     "n": 19,
+     "n": 36,
      "exact": 0.0,
      "kappa": 0.0,
-     "n_ordinal": 13,
+     "n_ordinal": 24,
      "within_one": 100.0,
-     "weighted_kappa": 0.665,
+     "weighted_kappa": 0.667,
      "matrix": [
       [
        0,
@@ -7347,7 +8673,7 @@
        0,
        0,
        0,
-       6
+       12
       ],
       [
        0,
@@ -7359,7 +8685,7 @@
       ],
       [
        0,
-       6,
+       12,
        0,
        0,
        0,
@@ -7377,7 +8703,7 @@
        0,
        0,
        0,
-       7,
+       12,
        0,
        0
       ],
@@ -7396,12 +8722,12 @@
       "mistral_small_2603",
       "deepseek_v4_flash_0731"
      ],
-     "n": 21,
+     "n": 37,
      "exact": 0.0,
      "kappa": 0.0,
-     "n_ordinal": 14,
+     "n_ordinal": 25,
      "within_one": 100.0,
-     "weighted_kappa": 0.667,
+     "weighted_kappa": 0.666,
      "matrix": [
       [
        0,
@@ -7414,7 +8740,7 @@
       [
        0,
        0,
-       7,
+       13,
        0,
        0,
        0
@@ -7432,7 +8758,7 @@
        0,
        0,
        0,
-       7,
+       12,
        0
       ],
       [
@@ -7444,7 +8770,7 @@
        0
       ],
       [
-       7,
+       12,
        0,
        0,
        0,
@@ -7458,10 +8784,10 @@
       "mistral_small_2603",
       "gemma_4_31b_it"
      ],
-     "n": 20,
+     "n": 37,
      "exact": 0.0,
-     "kappa": -0.498,
-     "n_ordinal": 7,
+     "kappa": -0.499,
+     "n_ordinal": 13,
      "within_one": 0.0,
      "weighted_kappa": 0.0,
      "matrix": [
@@ -7477,7 +8803,7 @@
        0,
        0,
        0,
-       7,
+       13,
        0,
        0
       ],
@@ -7495,7 +8821,7 @@
        0,
        0,
        0,
-       6
+       12
       ],
       [
        0,
@@ -7507,7 +8833,7 @@
       ],
       [
        0,
-       7,
+       12,
        0,
        0,
        0,
@@ -7520,10 +8846,258 @@
       "mistral_small_2603",
       "qwen3_8_27b"
      ],
-     "n": 20,
+     "n": 37,
      "exact": 0.0,
      "kappa": 0.0,
+     "n_ordinal": 25,
+     "within_one": 0.0,
+     "weighted_kappa": -0.798,
+     "matrix": [
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       13,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       12,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       12,
+       0,
+       0,
+       0
+      ]
+     ]
+    },
+    {
+     "models": [
+      "mistral_small_2603",
+      "claude_haiku_5_5"
+     ],
+     "n": 37,
+     "exact": 0.0,
+     "kappa": -0.499,
      "n_ordinal": 12,
+     "within_one": 0.0,
+     "weighted_kappa": 0.0,
+     "matrix": [
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       13
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       12,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       12,
+       0,
+       0
+      ]
+     ]
+    },
+    {
+     "models": [
+      "deepseek_v4_flash_0731",
+      "gemma_4_31b_it"
+     ],
+     "n": 37,
+     "exact": 0.0,
+     "kappa": 0.0,
+     "n_ordinal": 25,
+     "within_one": 100.0,
+     "weighted_kappa": 0.666,
+     "matrix": [
+      [
+       0,
+       12,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       13,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       12
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     ]
+    },
+    {
+     "models": [
+      "deepseek_v4_flash_0731",
+      "qwen3_8_27b"
+     ],
+     "n": 37,
+     "exact": 0.0,
+     "kappa": -0.499,
+     "n_ordinal": 37,
+     "within_one": 0.0,
+     "weighted_kappa": -0.49,
+     "matrix": [
+      [
+       0,
+       0,
+       12,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       13,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       12,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     ]
+    },
+    {
+     "models": [
+      "deepseek_v4_flash_0731",
+      "claude_haiku_5_5"
+     ],
+     "n": 37,
+     "exact": 0.0,
+     "kappa": 0.0,
+     "n_ordinal": 24,
      "within_one": 0.0,
      "weighted_kappa": -0.8,
      "matrix": [
@@ -7531,93 +9105,7 @@
        0,
        0,
        0,
-       0,
-       0,
-       0
-      ],
-      [
-       0,
-       0,
-       0,
-       0,
-       6,
-       0
-      ],
-      [
-       0,
-       0,
-       0,
-       0,
-       0,
-       0
-      ],
-      [
-       6,
-       0,
-       0,
-       0,
-       0,
-       0
-      ],
-      [
-       0,
-       0,
-       0,
-       0,
-       0,
-       0
-      ],
-      [
-       0,
-       0,
-       8,
-       0,
-       0,
-       0
-      ]
-     ]
-    },
-    {
-     "models": [
-      "mistral_small_2603",
-      "claude_haiku_5_5"
-     ],
-     "n": 20,
-     "exact": 0.0,
-     "kappa": -0.498,
-     "n_ordinal": 7,
-     "within_one": 0.0,
-     "weighted_kappa": 0.0,
-     "matrix": [
-      [
-       0,
-       0,
-       0,
-       0,
-       0,
-       0
-      ],
-      [
-       0,
-       0,
-       0,
-       0,
-       0,
-       6
-      ],
-      [
-       0,
-       0,
-       0,
-       0,
-       0,
-       0
-      ],
-      [
-       0,
-       7,
-       0,
-       0,
+       12,
        0,
        0
       ],
@@ -7633,31 +9121,9 @@
        0,
        0,
        0,
-       7,
-       0,
-       0
-      ]
-     ]
-    },
-    {
-     "models": [
-      "deepseek_v4_flash_0731",
-      "gemma_4_31b_it"
-     ],
-     "n": 20,
-     "exact": 0.0,
-     "kappa": -0.0,
-     "n_ordinal": 14,
-     "within_one": 100.0,
-     "weighted_kappa": 0.662,
-     "matrix": [
-      [
-       0,
-       6,
        0,
        0,
-       0,
-       0
+       13
       ],
       [
        0,
@@ -7669,147 +9135,7 @@
       ],
       [
        0,
-       0,
-       0,
-       8,
-       0,
-       0
-      ],
-      [
-       0,
-       0,
-       0,
-       0,
-       0,
-       0
-      ],
-      [
-       0,
-       0,
-       0,
-       0,
-       0,
-       6
-      ],
-      [
-       0,
-       0,
-       0,
-       0,
-       0,
-       0
-      ]
-     ]
-    },
-    {
-     "models": [
-      "deepseek_v4_flash_0731",
-      "qwen3_8_27b"
-     ],
-     "n": 20,
-     "exact": 0.0,
-     "kappa": -0.498,
-     "n_ordinal": 20,
-     "within_one": 0.0,
-     "weighted_kappa": -0.456,
-     "matrix": [
-      [
-       0,
-       0,
-       7,
-       0,
-       0,
-       0
-      ],
-      [
-       0,
-       0,
-       0,
-       0,
-       0,
-       0
-      ],
-      [
-       0,
-       0,
-       0,
-       0,
-       7,
-       0
-      ],
-      [
-       0,
-       0,
-       0,
-       0,
-       0,
-       0
-      ],
-      [
-       6,
-       0,
-       0,
-       0,
-       0,
-       0
-      ],
-      [
-       0,
-       0,
-       0,
-       0,
-       0,
-       0
-      ]
-     ]
-    },
-    {
-     "models": [
-      "deepseek_v4_flash_0731",
-      "claude_haiku_5_5"
-     ],
-     "n": 20,
-     "exact": 0.0,
-     "kappa": 0.0,
-     "n_ordinal": 13,
-     "within_one": 0.0,
-     "weighted_kappa": -0.792,
-     "matrix": [
-      [
-       0,
-       0,
-       0,
-       6,
-       0,
-       0
-      ],
-      [
-       0,
-       0,
-       0,
-       0,
-       0,
-       0
-      ],
-      [
-       0,
-       0,
-       0,
-       0,
-       0,
-       7
-      ],
-      [
-       0,
-       0,
-       0,
-       0,
-       0,
-       0
-      ],
-      [
-       0,
-       7,
+       12,
        0,
        0,
        0,
@@ -7830,12 +9156,12 @@
       "gemma_4_31b_it",
       "qwen3_8_27b"
      ],
-     "n": 19,
+     "n": 37,
      "exact": 0.0,
      "kappa": 0.0,
-     "n_ordinal": 14,
+     "n_ordinal": 25,
      "within_one": 100.0,
-     "weighted_kappa": 0.667,
+     "weighted_kappa": 0.666,
      "matrix": [
       [
        0,
@@ -7848,7 +9174,7 @@
       [
        0,
        0,
-       7,
+       12,
        0,
        0,
        0
@@ -7866,7 +9192,7 @@
        0,
        0,
        0,
-       7,
+       13,
        0
       ],
       [
@@ -7878,7 +9204,7 @@
        0
       ],
       [
-       5,
+       12,
        0,
        0,
        0,
@@ -7892,10 +9218,10 @@
       "gemma_4_31b_it",
       "claude_haiku_5_5"
      ],
-     "n": 19,
+     "n": 37,
      "exact": 0.0,
-     "kappa": -0.498,
-     "n_ordinal": 6,
+     "kappa": -0.499,
+     "n_ordinal": 12,
      "within_one": 0.0,
      "weighted_kappa": 0.0,
      "matrix": [
@@ -7911,7 +9237,7 @@
        0,
        0,
        0,
-       6,
+       12,
        0,
        0
       ],
@@ -7929,7 +9255,7 @@
        0,
        0,
        0,
-       7
+       13
       ],
       [
        0,
@@ -7941,7 +9267,7 @@
       ],
       [
        0,
-       6,
+       12,
        0,
        0,
        0,
@@ -7954,16 +9280,16 @@
       "qwen3_8_27b",
       "claude_haiku_5_5"
      ],
-     "n": 19,
+     "n": 37,
      "exact": 0.0,
      "kappa": 0.0,
-     "n_ordinal": 13,
+     "n_ordinal": 24,
      "within_one": 100.0,
-     "weighted_kappa": 0.665,
+     "weighted_kappa": 0.667,
      "matrix": [
       [
        0,
-       6,
+       12,
        0,
        0,
        0,
@@ -7981,7 +9307,7 @@
        0,
        0,
        0,
-       7,
+       12,
        0,
        0
       ],
@@ -7999,7 +9325,7 @@
        0,
        0,
        0,
-       6
+       13
       ],
       [
        0,
@@ -8013,7 +9339,7 @@
     }
    ],
    "panel": {
-    "n": 13,
+    "n": 24,
     "fleiss_kappa": -0.2,
     "unanimous": 0.0
    }
@@ -8032,16 +9358,16 @@
       "gpt_5_6_luna",
       "mistral_small_2603"
      ],
-     "n": 20,
+     "n": 36,
      "exact": 0.0,
-     "kappa": -0.246,
-     "n_ordinal": 20,
-     "within_one": 80.0,
-     "weighted_kappa": -0.001,
+     "kappa": -0.25,
+     "n_ordinal": 36,
+     "within_one": 80.6,
+     "weighted_kappa": -0.0,
      "matrix": [
       [
        0,
-       4,
+       7,
        0,
        0,
        0
@@ -8049,7 +9375,7 @@
       [
        0,
        0,
-       5,
+       8,
        0,
        0
       ],
@@ -8057,7 +9383,7 @@
        0,
        0,
        0,
-       3,
+       7,
        0
       ],
       [
@@ -8065,10 +9391,10 @@
        0,
        0,
        0,
-       4
+       7
       ],
       [
-       4,
+       7,
        0,
        0,
        0,
@@ -8081,17 +9407,17 @@
       "gpt_5_6_luna",
       "deepseek_v4_flash_0731"
      ],
-     "n": 20,
+     "n": 36,
      "exact": 0.0,
-     "kappa": -0.25,
-     "n_ordinal": 20,
+     "kappa": -0.251,
+     "n_ordinal": 36,
      "within_one": 0.0,
-     "weighted_kappa": -0.5,
+     "weighted_kappa": -0.488,
      "matrix": [
       [
        0,
        0,
-       4,
+       8,
        0,
        0
       ],
@@ -8099,7 +9425,7 @@
        0,
        0,
        0,
-       4,
+       7,
        0
       ],
       [
@@ -8107,10 +9433,10 @@
        0,
        0,
        0,
-       4
+       7
       ],
       [
-       4,
+       8,
        0,
        0,
        0,
@@ -8118,7 +9444,7 @@
       ],
       [
        0,
-       4,
+       6,
        0,
        0,
        0
@@ -8130,18 +9456,18 @@
       "gpt_5_6_luna",
       "gemma_4_31b_it"
      ],
-     "n": 19,
+     "n": 36,
      "exact": 0.0,
-     "kappa": -0.249,
-     "n_ordinal": 19,
+     "kappa": -0.25,
+     "n_ordinal": 36,
      "within_one": 0.0,
-     "weighted_kappa": -0.487,
+     "weighted_kappa": -0.486,
      "matrix": [
       [
        0,
        0,
        0,
-       3,
+       7,
        0
       ],
       [
@@ -8149,10 +9475,10 @@
        0,
        0,
        0,
-       5
+       7
       ],
       [
-       4,
+       8,
        0,
        0,
        0,
@@ -8160,7 +9486,7 @@
       ],
       [
        0,
-       3,
+       7,
        0,
        0,
        0
@@ -8168,7 +9494,7 @@
       [
        0,
        0,
-       4,
+       7,
        0,
        0
       ]
@@ -8179,22 +9505,22 @@
       "gpt_5_6_luna",
       "qwen3_8_27b"
      ],
-     "n": 19,
+     "n": 36,
      "exact": 0.0,
-     "kappa": -0.245,
-     "n_ordinal": 19,
-     "within_one": 78.9,
-     "weighted_kappa": -0.008,
+     "kappa": -0.249,
+     "n_ordinal": 36,
+     "within_one": 80.6,
+     "weighted_kappa": -0.002,
      "matrix": [
       [
        0,
        0,
        0,
        0,
-       4
+       7
       ],
       [
-       5,
+       8,
        0,
        0,
        0,
@@ -8202,7 +9528,7 @@
       ],
       [
        0,
-       3,
+       7,
        0,
        0,
        0
@@ -8210,7 +9536,7 @@
       [
        0,
        0,
-       4,
+       8,
        0,
        0
       ],
@@ -8218,7 +9544,7 @@
        0,
        0,
        0,
-       3,
+       6,
        0
       ]
      ]
@@ -8228,15 +9554,15 @@
       "gpt_5_6_luna",
       "claude_haiku_5_5"
      ],
-     "n": 19,
+     "n": 36,
      "exact": 100.0,
      "kappa": 1.0,
-     "n_ordinal": 19,
+     "n_ordinal": 36,
      "within_one": 100.0,
      "weighted_kappa": 1.0,
      "matrix": [
       [
-       4,
+       8,
        0,
        0,
        0,
@@ -8244,7 +9570,7 @@
       ],
       [
        0,
-       4,
+       7,
        0,
        0,
        0
@@ -8252,7 +9578,7 @@
       [
        0,
        0,
-       4,
+       8,
        0,
        0
       ],
@@ -8260,7 +9586,7 @@
        0,
        0,
        0,
-       3,
+       7,
        0
       ],
       [
@@ -8268,7 +9594,7 @@
        0,
        0,
        0,
-       4
+       6
       ]
      ]
     },
@@ -8277,16 +9603,16 @@
       "mistral_small_2603",
       "deepseek_v4_flash_0731"
      ],
-     "n": 21,
+     "n": 37,
      "exact": 0.0,
-     "kappa": -0.246,
-     "n_ordinal": 21,
-     "within_one": 76.2,
-     "weighted_kappa": -0.143,
+     "kappa": -0.248,
+     "n_ordinal": 37,
+     "within_one": 78.4,
+     "weighted_kappa": -0.083,
      "matrix": [
       [
        0,
-       4,
+       7,
        0,
        0,
        0
@@ -8294,7 +9620,7 @@
       [
        0,
        0,
-       5,
+       8,
        0,
        0
       ],
@@ -8302,7 +9628,7 @@
        0,
        0,
        0,
-       4,
+       8,
        0
       ],
       [
@@ -8310,10 +9636,10 @@
        0,
        0,
        0,
-       3
+       6
       ],
       [
-       5,
+       8,
        0,
        0,
        0,
@@ -8326,17 +9652,17 @@
       "mistral_small_2603",
       "gemma_4_31b_it"
      ],
-     "n": 20,
+     "n": 37,
      "exact": 0.0,
      "kappa": -0.25,
-     "n_ordinal": 20,
+     "n_ordinal": 37,
      "within_one": 0.0,
-     "weighted_kappa": -0.448,
+     "weighted_kappa": -0.471,
      "matrix": [
       [
        0,
        0,
-       4,
+       8,
        0,
        0
       ],
@@ -8344,7 +9670,7 @@
        0,
        0,
        0,
-       4,
+       7,
        0
       ],
       [
@@ -8352,10 +9678,10 @@
        0,
        0,
        0,
-       5
+       8
       ],
       [
-       3,
+       7,
        0,
        0,
        0,
@@ -8363,7 +9689,7 @@
       ],
       [
        0,
-       4,
+       7,
        0,
        0,
        0
@@ -8375,18 +9701,18 @@
       "mistral_small_2603",
       "qwen3_8_27b"
      ],
-     "n": 20,
+     "n": 37,
      "exact": 0.0,
-     "kappa": -0.254,
-     "n_ordinal": 20,
+     "kappa": -0.251,
+     "n_ordinal": 37,
      "within_one": 0.0,
-     "weighted_kappa": -0.43,
+     "weighted_kappa": -0.452,
      "matrix": [
       [
        0,
        0,
        0,
-       3,
+       7,
        0
       ],
       [
@@ -8394,10 +9720,10 @@
        0,
        0,
        0,
-       5
+       7
       ],
       [
-       5,
+       9,
        0,
        0,
        0,
@@ -8405,7 +9731,7 @@
       ],
       [
        0,
-       2,
+       6,
        0,
        0,
        0
@@ -8413,7 +9739,7 @@
       [
        0,
        0,
-       5,
+       8,
        0,
        0
       ]
@@ -8424,22 +9750,22 @@
       "mistral_small_2603",
       "claude_haiku_5_5"
      ],
-     "n": 20,
+     "n": 37,
      "exact": 0.0,
      "kappa": -0.25,
-     "n_ordinal": 20,
-     "within_one": 80.0,
-     "weighted_kappa": 0.043,
+     "n_ordinal": 37,
+     "within_one": 81.1,
+     "weighted_kappa": 0.026,
      "matrix": [
       [
        0,
        0,
        0,
        0,
-       4
+       7
       ],
       [
-       5,
+       8,
        0,
        0,
        0,
@@ -8447,7 +9773,7 @@
       ],
       [
        0,
-       4,
+       8,
        0,
        0,
        0
@@ -8455,7 +9781,7 @@
       [
        0,
        0,
-       3,
+       7,
        0,
        0
       ],
@@ -8463,7 +9789,7 @@
        0,
        0,
        0,
-       4,
+       7,
        0
       ]
      ]
@@ -8473,213 +9799,66 @@
       "deepseek_v4_flash_0731",
       "gemma_4_31b_it"
      ],
-     "n": 20,
-     "exact": 0.0,
-     "kappa": -0.25,
-     "n_ordinal": 20,
-     "within_one": 80.0,
-     "weighted_kappa": 0.0,
-     "matrix": [
-      [
-       0,
-       4,
-       0,
-       0,
-       0
-      ],
-      [
-       0,
-       0,
-       4,
-       0,
-       0
-      ],
-      [
-       0,
-       0,
-       0,
-       4,
-       0
-      ],
-      [
-       0,
-       0,
-       0,
-       0,
-       4
-      ],
-      [
-       4,
-       0,
-       0,
-       0,
-       0
-      ]
-     ]
-    },
-    {
-     "models": [
-      "deepseek_v4_flash_0731",
-      "qwen3_8_27b"
-     ],
-     "n": 20,
-     "exact": 0.0,
-     "kappa": -0.254,
-     "n_ordinal": 20,
-     "within_one": 0.0,
-     "weighted_kappa": -0.409,
-     "matrix": [
-      [
-       0,
-       0,
-       5,
-       0,
-       0
-      ],
-      [
-       0,
-       0,
-       0,
-       3,
-       0
-      ],
-      [
-       0,
-       0,
-       0,
-       0,
-       5
-      ],
-      [
-       4,
-       0,
-       0,
-       0,
-       0
-      ],
-      [
-       0,
-       3,
-       0,
-       0,
-       0
-      ]
-     ]
-    },
-    {
-     "models": [
-      "deepseek_v4_flash_0731",
-      "claude_haiku_5_5"
-     ],
-     "n": 20,
-     "exact": 0.0,
-     "kappa": -0.25,
-     "n_ordinal": 20,
-     "within_one": 0.0,
-     "weighted_kappa": -0.465,
-     "matrix": [
-      [
-       0,
-       0,
-       0,
-       4,
-       0
-      ],
-      [
-       0,
-       0,
-       0,
-       0,
-       4
-      ],
-      [
-       5,
-       0,
-       0,
-       0,
-       0
-      ],
-      [
-       0,
-       3,
-       0,
-       0,
-       0
-      ],
-      [
-       0,
-       0,
-       4,
-       0,
-       0
-      ]
-     ]
-    },
-    {
-     "models": [
-      "gemma_4_31b_it",
-      "qwen3_8_27b"
-     ],
-     "n": 19,
-     "exact": 0.0,
-     "kappa": -0.245,
-     "n_ordinal": 19,
-     "within_one": 73.7,
-     "weighted_kappa": -0.135,
-     "matrix": [
-      [
-       0,
-       3,
-       0,
-       0,
-       0
-      ],
-      [
-       0,
-       0,
-       4,
-       0,
-       0
-      ],
-      [
-       0,
-       0,
-       0,
-       3,
-       0
-      ],
-      [
-       0,
-       0,
-       0,
-       0,
-       4
-      ],
-      [
-       5,
-       0,
-       0,
-       0,
-       0
-      ]
-     ]
-    },
-    {
-     "models": [
-      "gemma_4_31b_it",
-      "claude_haiku_5_5"
-     ],
-     "n": 19,
+     "n": 37,
      "exact": 0.0,
      "kappa": -0.249,
-     "n_ordinal": 19,
+     "n_ordinal": 37,
+     "within_one": 81.1,
+     "weighted_kappa": 0.027,
+     "matrix": [
+      [
+       0,
+       8,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       7,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       8,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       7
+      ],
+      [
+       7,
+       0,
+       0,
+       0,
+       0
+      ]
+     ]
+    },
+    {
+     "models": [
+      "deepseek_v4_flash_0731",
+      "qwen3_8_27b"
+     ],
+     "n": 37,
+     "exact": 0.0,
+     "kappa": -0.253,
+     "n_ordinal": 37,
      "within_one": 0.0,
-     "weighted_kappa": -0.485,
+     "weighted_kappa": -0.453,
      "matrix": [
       [
        0,
        0,
-       4,
+       9,
        0,
        0
       ],
@@ -8687,7 +9866,7 @@
        0,
        0,
        0,
-       3,
+       6,
        0
       ],
       [
@@ -8695,10 +9874,10 @@
        0,
        0,
        0,
-       4
+       8
       ],
       [
-       4,
+       8,
        0,
        0,
        0,
@@ -8706,7 +9885,154 @@
       ],
       [
        0,
-       4,
+       6,
+       0,
+       0,
+       0
+      ]
+     ]
+    },
+    {
+     "models": [
+      "deepseek_v4_flash_0731",
+      "claude_haiku_5_5"
+     ],
+     "n": 37,
+     "exact": 0.0,
+     "kappa": -0.251,
+     "n_ordinal": 37,
+     "within_one": 0.0,
+     "weighted_kappa": -0.476,
+     "matrix": [
+      [
+       0,
+       0,
+       0,
+       8,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       6
+      ],
+      [
+       9,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       7,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       7,
+       0,
+       0
+      ]
+     ]
+    },
+    {
+     "models": [
+      "gemma_4_31b_it",
+      "qwen3_8_27b"
+     ],
+     "n": 37,
+     "exact": 0.0,
+     "kappa": -0.249,
+     "n_ordinal": 37,
+     "within_one": 78.4,
+     "weighted_kappa": -0.053,
+     "matrix": [
+      [
+       0,
+       7,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       8,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       7,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       7
+      ],
+      [
+       8,
+       0,
+       0,
+       0,
+       0
+      ]
+     ]
+    },
+    {
+     "models": [
+      "gemma_4_31b_it",
+      "claude_haiku_5_5"
+     ],
+     "n": 37,
+     "exact": 0.0,
+     "kappa": -0.25,
+     "n_ordinal": 37,
+     "within_one": 0.0,
+     "weighted_kappa": -0.498,
+     "matrix": [
+      [
+       0,
+       0,
+       8,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       7,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       7
+      ],
+      [
+       8,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       7,
        0,
        0,
        0
@@ -8718,16 +10044,16 @@
       "qwen3_8_27b",
       "claude_haiku_5_5"
      ],
-     "n": 19,
+     "n": 37,
      "exact": 0.0,
-     "kappa": -0.245,
-     "n_ordinal": 19,
-     "within_one": 73.7,
-     "weighted_kappa": -0.135,
+     "kappa": -0.248,
+     "n_ordinal": 37,
+     "within_one": 78.4,
+     "weighted_kappa": -0.055,
      "matrix": [
       [
        0,
-       4,
+       8,
        0,
        0,
        0
@@ -8735,7 +10061,7 @@
       [
        0,
        0,
-       3,
+       7,
        0,
        0
       ],
@@ -8743,7 +10069,7 @@
        0,
        0,
        0,
-       4,
+       8,
        0
       ],
       [
@@ -8751,10 +10077,10 @@
        0,
        0,
        0,
-       3
+       6
       ],
       [
-       5,
+       8,
        0,
        0,
        0,
@@ -8764,7 +10090,7 @@
     }
    ],
    "panel": {
-    "n": 13,
+    "n": 24,
     "fleiss_kappa": -0.167,
     "unanimous": 0.0
    }
@@ -8783,17 +10109,17 @@
       "gpt_5_6_luna",
       "mistral_small_2603"
      ],
-     "n": 20,
+     "n": 36,
      "exact": 0.0,
      "kappa": -0.25,
-     "n_ordinal": 20,
+     "n_ordinal": 36,
      "within_one": 0.0,
-     "weighted_kappa": -0.54,
+     "weighted_kappa": -0.506,
      "matrix": [
       [
        0,
        0,
-       4,
+       7,
        0,
        0
       ],
@@ -8801,7 +10127,7 @@
        0,
        0,
        0,
-       5,
+       8,
        0
       ],
       [
@@ -8809,10 +10135,10 @@
        0,
        0,
        0,
-       3
+       7
       ],
       [
-       4,
+       7,
        0,
        0,
        0,
@@ -8820,7 +10146,7 @@
       ],
       [
        0,
-       4,
+       7,
        0,
        0,
        0
@@ -8832,22 +10158,22 @@
       "gpt_5_6_luna",
       "deepseek_v4_flash_0731"
      ],
-     "n": 20,
+     "n": 36,
      "exact": 0.0,
-     "kappa": -0.25,
-     "n_ordinal": 20,
-     "within_one": 80.0,
-     "weighted_kappa": -0.0,
+     "kappa": -0.247,
+     "n_ordinal": 36,
+     "within_one": 77.8,
+     "weighted_kappa": -0.082,
      "matrix": [
       [
        0,
        0,
        0,
        0,
-       4
+       8
       ],
       [
-       4,
+       7,
        0,
        0,
        0,
@@ -8855,7 +10181,7 @@
       ],
       [
        0,
-       4,
+       7,
        0,
        0,
        0
@@ -8863,7 +10189,7 @@
       [
        0,
        0,
-       4,
+       8,
        0,
        0
       ],
@@ -8871,7 +10197,7 @@
        0,
        0,
        0,
-       4,
+       6,
        0
       ]
      ]
@@ -8881,16 +10207,16 @@
       "gpt_5_6_luna",
       "gemma_4_31b_it"
      ],
-     "n": 19,
+     "n": 36,
      "exact": 0.0,
-     "kappa": -0.245,
-     "n_ordinal": 19,
-     "within_one": 78.9,
-     "weighted_kappa": -0.113,
+     "kappa": -0.25,
+     "n_ordinal": 36,
+     "within_one": 80.6,
+     "weighted_kappa": -0.0,
      "matrix": [
       [
        0,
-       3,
+       7,
        0,
        0,
        0
@@ -8898,7 +10224,7 @@
       [
        0,
        0,
-       5,
+       7,
        0,
        0
       ],
@@ -8906,7 +10232,7 @@
        0,
        0,
        0,
-       4,
+       8,
        0
       ],
       [
@@ -8914,10 +10240,10 @@
        0,
        0,
        0,
-       3
+       7
       ],
       [
-       4,
+       7,
        0,
        0,
        0,
@@ -8930,18 +10256,18 @@
       "gpt_5_6_luna",
       "qwen3_8_27b"
      ],
-     "n": 19,
+     "n": 36,
      "exact": 0.0,
-     "kappa": -0.249,
-     "n_ordinal": 19,
+     "kappa": -0.25,
+     "n_ordinal": 36,
      "within_one": 0.0,
-     "weighted_kappa": -0.546,
+     "weighted_kappa": -0.53,
      "matrix": [
       [
        0,
        0,
        0,
-       4,
+       7,
        0
       ],
       [
@@ -8949,10 +10275,10 @@
        0,
        0,
        0,
-       5
+       8
       ],
       [
-       3,
+       7,
        0,
        0,
        0,
@@ -8960,7 +10286,7 @@
       ],
       [
        0,
-       4,
+       8,
        0,
        0,
        0
@@ -8968,7 +10294,7 @@
       [
        0,
        0,
-       3,
+       6,
        0,
        0
       ]
@@ -8979,15 +10305,15 @@
       "gpt_5_6_luna",
       "claude_haiku_5_5"
      ],
-     "n": 19,
+     "n": 36,
      "exact": 100.0,
      "kappa": 1.0,
-     "n_ordinal": 19,
+     "n_ordinal": 36,
      "within_one": 100.0,
      "weighted_kappa": 1.0,
      "matrix": [
       [
-       4,
+       8,
        0,
        0,
        0,
@@ -8995,7 +10321,7 @@
       ],
       [
        0,
-       4,
+       7,
        0,
        0,
        0
@@ -9003,7 +10329,7 @@
       [
        0,
        0,
-       4,
+       8,
        0,
        0
       ],
@@ -9011,7 +10337,7 @@
        0,
        0,
        0,
-       3,
+       7,
        0
       ],
       [
@@ -9019,7 +10345,7 @@
        0,
        0,
        0,
-       4
+       6
       ]
      ]
     },
@@ -9028,17 +10354,17 @@
       "mistral_small_2603",
       "deepseek_v4_flash_0731"
      ],
-     "n": 21,
+     "n": 37,
      "exact": 0.0,
-     "kappa": -0.249,
-     "n_ordinal": 21,
+     "kappa": -0.25,
+     "n_ordinal": 37,
      "within_one": 0.0,
-     "weighted_kappa": -0.414,
+     "weighted_kappa": -0.471,
      "matrix": [
       [
        0,
        0,
-       5,
+       8,
        0,
        0
       ],
@@ -9046,7 +10372,7 @@
        0,
        0,
        0,
-       4,
+       7,
        0
       ],
       [
@@ -9054,10 +10380,10 @@
        0,
        0,
        0,
-       5
+       8
       ],
       [
-       4,
+       8,
        0,
        0,
        0,
@@ -9065,7 +10391,7 @@
       ],
       [
        0,
-       3,
+       6,
        0,
        0,
        0
@@ -9077,11 +10403,207 @@
       "mistral_small_2603",
       "gemma_4_31b_it"
      ],
-     "n": 20,
+     "n": 37,
+     "exact": 0.0,
+     "kappa": -0.249,
+     "n_ordinal": 37,
+     "within_one": 81.1,
+     "weighted_kappa": 0.027,
+     "matrix": [
+      [
+       0,
+       0,
+       0,
+       0,
+       7
+      ],
+      [
+       8,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       7,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       8,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       7,
+       0
+      ]
+     ]
+    },
+    {
+     "models": [
+      "mistral_small_2603",
+      "qwen3_8_27b"
+     ],
+     "n": 37,
      "exact": 0.0,
      "kappa": -0.246,
-     "n_ordinal": 20,
-     "within_one": 80.0,
+     "n_ordinal": 37,
+     "within_one": 83.8,
+     "weighted_kappa": 0.139,
+     "matrix": [
+      [
+       0,
+       8,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       7,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       7,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       9
+      ],
+      [
+       6,
+       0,
+       0,
+       0,
+       0
+      ]
+     ]
+    },
+    {
+     "models": [
+      "mistral_small_2603",
+      "claude_haiku_5_5"
+     ],
+     "n": 37,
+     "exact": 0.0,
+     "kappa": -0.249,
+     "n_ordinal": 37,
+     "within_one": 0.0,
+     "weighted_kappa": -0.491,
+     "matrix": [
+      [
+       0,
+       0,
+       0,
+       7,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       7
+      ],
+      [
+       8,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       8,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       7,
+       0,
+       0
+      ]
+     ]
+    },
+    {
+     "models": [
+      "deepseek_v4_flash_0731",
+      "gemma_4_31b_it"
+     ],
+     "n": 37,
+     "exact": 0.0,
+     "kappa": -0.25,
+     "n_ordinal": 37,
+     "within_one": 0.0,
+     "weighted_kappa": -0.498,
+     "matrix": [
+      [
+       0,
+       0,
+       7,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       7,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       8
+      ],
+      [
+       7,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       8,
+       0,
+       0,
+       0
+      ]
+     ]
+    },
+    {
+     "models": [
+      "deepseek_v4_flash_0731",
+      "qwen3_8_27b"
+     ],
+     "n": 37,
+     "exact": 0.0,
+     "kappa": -0.243,
+     "n_ordinal": 37,
+     "within_one": 78.4,
      "weighted_kappa": -0.054,
      "matrix": [
       [
@@ -9089,10 +10611,10 @@
        0,
        0,
        0,
-       4
+       8
       ],
       [
-       4,
+       6,
        0,
        0,
        0,
@@ -9100,7 +10622,7 @@
       ],
       [
        0,
-       4,
+       9,
        0,
        0,
        0
@@ -9108,7 +10630,7 @@
       [
        0,
        0,
-       5,
+       6,
        0,
        0
       ],
@@ -9116,105 +10638,7 @@
        0,
        0,
        0,
-       3,
-       0
-      ]
-     ]
-    },
-    {
-     "models": [
-      "mistral_small_2603",
-      "qwen3_8_27b"
-     ],
-     "n": 20,
-     "exact": 0.0,
-     "kappa": -0.231,
-     "n_ordinal": 20,
-     "within_one": 90.0,
-     "weighted_kappa": 0.346,
-     "matrix": [
-      [
-       0,
-       5,
-       0,
-       0,
-       0
-      ],
-      [
-       0,
-       0,
-       3,
-       0,
-       0
-      ],
-      [
-       0,
-       0,
-       0,
-       5,
-       0
-      ],
-      [
-       0,
-       0,
-       0,
-       0,
-       5
-      ],
-      [
-       2,
-       0,
-       0,
-       0,
-       0
-      ]
-     ]
-    },
-    {
-     "models": [
-      "mistral_small_2603",
-      "claude_haiku_5_5"
-     ],
-     "n": 20,
-     "exact": 0.0,
-     "kappa": -0.246,
-     "n_ordinal": 20,
-     "within_one": 0.0,
-     "weighted_kappa": -0.508,
-     "matrix": [
-      [
-       0,
-       0,
-       0,
-       4,
-       0
-      ],
-      [
-       0,
-       0,
-       0,
-       0,
-       4
-      ],
-      [
-       5,
-       0,
-       0,
-       0,
-       0
-      ],
-      [
-       0,
-       4,
-       0,
-       0,
-       0
-      ],
-      [
-       0,
-       0,
-       3,
-       0,
+       8,
        0
       ]
      ]
@@ -9222,19 +10646,68 @@
     {
      "models": [
       "deepseek_v4_flash_0731",
-      "gemma_4_31b_it"
+      "claude_haiku_5_5"
      ],
-     "n": 20,
+     "n": 37,
+     "exact": 0.0,
+     "kappa": -0.246,
+     "n_ordinal": 37,
+     "within_one": 75.7,
+     "weighted_kappa": -0.126,
+     "matrix": [
+      [
+       0,
+       7,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       7,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       8,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       6
+      ],
+      [
+       9,
+       0,
+       0,
+       0,
+       0
+      ]
+     ]
+    },
+    {
+     "models": [
+      "gemma_4_31b_it",
+      "qwen3_8_27b"
+     ],
+     "n": 37,
      "exact": 0.0,
      "kappa": -0.25,
-     "n_ordinal": 20,
+     "n_ordinal": 37,
      "within_one": 0.0,
-     "weighted_kappa": -0.5,
+     "weighted_kappa": -0.498,
      "matrix": [
       [
        0,
        0,
-       4,
+       7,
        0,
        0
       ],
@@ -9242,7 +10715,7 @@
        0,
        0,
        0,
-       4,
+       7,
        0
       ],
       [
@@ -9250,10 +10723,10 @@
        0,
        0,
        0,
-       4
+       8
       ],
       [
-       4,
+       7,
        0,
        0,
        0,
@@ -9261,154 +10734,7 @@
       ],
       [
        0,
-       4,
-       0,
-       0,
-       0
-      ]
-     ]
-    },
-    {
-     "models": [
-      "deepseek_v4_flash_0731",
-      "qwen3_8_27b"
-     ],
-     "n": 20,
-     "exact": 0.0,
-     "kappa": -0.238,
-     "n_ordinal": 20,
-     "within_one": 80.0,
-     "weighted_kappa": -0.005,
-     "matrix": [
-      [
-       0,
-       0,
-       0,
-       0,
-       4
-      ],
-      [
-       3,
-       0,
-       0,
-       0,
-       0
-      ],
-      [
-       0,
-       5,
-       0,
-       0,
-       0
-      ],
-      [
-       0,
-       0,
-       3,
-       0,
-       0
-      ],
-      [
-       0,
-       0,
-       0,
-       5,
-       0
-      ]
-     ]
-    },
-    {
-     "models": [
-      "deepseek_v4_flash_0731",
-      "claude_haiku_5_5"
-     ],
-     "n": 20,
-     "exact": 0.0,
-     "kappa": -0.246,
-     "n_ordinal": 20,
-     "within_one": 75.0,
-     "weighted_kappa": -0.139,
-     "matrix": [
-      [
-       0,
-       3,
-       0,
-       0,
-       0
-      ],
-      [
-       0,
-       0,
-       4,
-       0,
-       0
-      ],
-      [
-       0,
-       0,
-       0,
-       4,
-       0
-      ],
-      [
-       0,
-       0,
-       0,
-       0,
-       4
-      ],
-      [
-       5,
-       0,
-       0,
-       0,
-       0
-      ]
-     ]
-    },
-    {
-     "models": [
-      "gemma_4_31b_it",
-      "qwen3_8_27b"
-     ],
-     "n": 19,
-     "exact": 0.0,
-     "kappa": -0.249,
-     "n_ordinal": 19,
-     "within_one": 0.0,
-     "weighted_kappa": -0.488,
-     "matrix": [
-      [
-       0,
-       0,
-       3,
-       0,
-       0
-      ],
-      [
-       0,
-       0,
-       0,
-       4,
-       0
-      ],
-      [
-       0,
-       0,
-       0,
-       0,
-       5
-      ],
-      [
-       3,
-       0,
-       0,
-       0,
-       0
-      ],
-      [
-       0,
-       4,
+       8,
        0,
        0,
        0
@@ -9420,22 +10746,22 @@
       "gemma_4_31b_it",
       "claude_haiku_5_5"
      ],
-     "n": 19,
+     "n": 37,
      "exact": 0.0,
      "kappa": -0.249,
-     "n_ordinal": 19,
-     "within_one": 78.9,
-     "weighted_kappa": -0.056,
+     "n_ordinal": 37,
+     "within_one": 81.1,
+     "weighted_kappa": 0.027,
      "matrix": [
       [
        0,
        0,
        0,
        0,
-       4
+       7
       ],
       [
-       4,
+       8,
        0,
        0,
        0,
@@ -9443,7 +10769,7 @@
       ],
       [
        0,
-       4,
+       7,
        0,
        0,
        0
@@ -9451,7 +10777,7 @@
       [
        0,
        0,
-       4,
+       8,
        0,
        0
       ],
@@ -9459,7 +10785,7 @@
        0,
        0,
        0,
-       3,
+       7,
        0
       ]
      ]
@@ -9469,17 +10795,17 @@
       "qwen3_8_27b",
       "claude_haiku_5_5"
      ],
-     "n": 19,
+     "n": 37,
      "exact": 0.0,
-     "kappa": -0.249,
-     "n_ordinal": 19,
+     "kappa": -0.25,
+     "n_ordinal": 37,
      "within_one": 0.0,
-     "weighted_kappa": -0.546,
+     "weighted_kappa": -0.536,
      "matrix": [
       [
        0,
        0,
-       3,
+       7,
        0,
        0
       ],
@@ -9487,7 +10813,7 @@
        0,
        0,
        0,
-       4,
+       8,
        0
       ],
       [
@@ -9495,10 +10821,10 @@
        0,
        0,
        0,
-       3
+       6
       ],
       [
-       5,
+       8,
        0,
        0,
        0,
@@ -9506,7 +10832,7 @@
       ],
       [
        0,
-       4,
+       8,
        0,
        0,
        0
@@ -9515,7 +10841,7 @@
     }
    ],
    "panel": {
-    "n": 13,
+    "n": 24,
     "fleiss_kappa": -0.167,
     "unanimous": 0.0
    }
@@ -9555,9 +10881,9 @@
    }
   },
   "centrality": {
-   "n": 13,
+   "n": 24,
    "unanimous": 0,
-   "split": 13,
+   "split": 24,
    "spread_mean": 4.0,
    "dissent": {
     "gpt_5_6_luna": {
@@ -9587,9 +10913,9 @@
    }
   },
   "subjectivity": {
-   "n": 13,
+   "n": 24,
    "unanimous": 0,
-   "split": 13,
+   "split": 24,
    "spread_mean": 4.0,
    "dissent": {
     "gpt_5_6_luna": {
@@ -9822,10 +11148,10 @@
      0,
      1,
      0,
-     0,
-     1,
-     0,
-     1,
+     3,
+     4,
+     2,
+     4,
      1,
      0,
      1,
@@ -9848,10 +11174,10 @@
       0,
       0,
       0,
-      0,
       1,
-      0,
-      0,
+      2,
+      1,
+      1,
       1,
       0,
       1,
@@ -9873,9 +11199,9 @@
       0,
       1,
       0,
-      0,
       1,
-      0,
+      2,
+      1,
       1,
       0,
       0,
@@ -9898,10 +11224,10 @@
       0,
       1,
       0,
-      0,
-      0,
-      0,
       1,
+      2,
+      0,
+      2,
       0,
       0,
       0,
@@ -9923,10 +11249,10 @@
       0,
       0,
       0,
-      0,
-      0,
-      0,
-      0,
+      2,
+      1,
+      1,
+      2,
       0,
       0,
       0,
@@ -9948,10 +11274,10 @@
       0,
       0,
       0,
-      0,
-      0,
-      0,
-      0,
+      1,
+      1,
+      1,
+      2,
       1,
       0,
       0,
@@ -9973,10 +11299,10 @@
       0,
       0,
       0,
-      0,
       1,
-      0,
-      0,
+      2,
+      1,
+      1,
       1,
       0,
       1,
@@ -10001,10 +11327,10 @@
      0,
      1,
      0,
-     0,
-     1,
-     0,
-     1,
+     3,
+     4,
+     2,
+     4,
      1,
      0,
      1,
@@ -10027,10 +11353,10 @@
       0,
       1,
       0,
-      0,
-      0,
-      0,
       1,
+      2,
+      0,
+      2,
       0,
       0,
       0,
@@ -10052,10 +11378,10 @@
       0,
       0,
       0,
-      0,
-      0,
-      0,
-      0,
+      1,
+      1,
+      1,
+      2,
       1,
       0,
       0,
@@ -10077,9 +11403,9 @@
       0,
       1,
       0,
-      0,
       1,
-      0,
+      2,
+      1,
       1,
       0,
       0,
@@ -10102,10 +11428,10 @@
       0,
       0,
       0,
-      0,
-      0,
-      0,
-      0,
+      2,
+      1,
+      1,
+      2,
       0,
       0,
       0,
@@ -10127,10 +11453,10 @@
       0,
       0,
       0,
-      0,
       1,
-      0,
-      0,
+      2,
+      1,
+      1,
       1,
       0,
       1,
@@ -10152,10 +11478,10 @@
       0,
       1,
       0,
-      0,
-      0,
-      0,
       1,
+      2,
+      0,
+      2,
       0,
       0,
       0,
@@ -10183,10 +11509,10 @@
       1,
       1,
       1,
-      0,
-      1,
-      1,
-      1,
+      5,
+      6,
+      5,
+      5,
       1,
       1,
       1,
@@ -10208,10 +11534,10 @@
       0,
       1,
       1,
-      1,
-      0,
-      1,
-      0,
+      5,
+      2,
+      4,
+      4,
       1,
       0,
       1,
@@ -10233,10 +11559,10 @@
       1,
       1,
       1,
-      1,
-      1,
-      1,
-      1,
+      5,
+      5,
+      6,
+      6,
       1,
       1,
       1,
@@ -10258,10 +11584,10 @@
       1,
       0,
       1,
-      0,
-      1,
-      0,
-      1,
+      2,
+      4,
+      4,
+      4,
       1,
       0,
       1,
@@ -10283,10 +11609,10 @@
       1,
       1,
       1,
-      1,
-      1,
-      0,
-      1,
+      6,
+      6,
+      5,
+      5,
       1,
       1,
       1,
@@ -10308,10 +11634,10 @@
       0,
       1,
       0,
-      1,
-      1,
-      1,
-      1,
+      4,
+      5,
+      3,
+      4,
       0,
       1,
       0,
@@ -10335,10 +11661,10 @@
       0,
       0,
       0,
-      0,
       1,
-      0,
+      3,
       1,
+      2,
       0,
       1,
       0,
@@ -10360,10 +11686,10 @@
       0,
       1,
       0,
+      3,
       1,
-      0,
-      1,
-      0,
+      2,
+      2,
       0,
       0,
       0,
@@ -10385,10 +11711,10 @@
       0,
       1,
       0,
+      3,
       1,
-      0,
-      1,
-      0,
+      2,
+      2,
       0,
       0,
       0,
@@ -10410,10 +11736,10 @@
       1,
       0,
       1,
-      0,
-      0,
-      0,
-      0,
+      1,
+      1,
+      2,
+      2,
       1,
       0,
       1,
@@ -10435,10 +11761,10 @@
       1,
       0,
       1,
-      0,
-      0,
-      0,
-      0,
+      2,
+      1,
+      2,
+      2,
       1,
       0,
       1,
@@ -10460,10 +11786,10 @@
       0,
       0,
       0,
-      0,
       1,
-      0,
-      1,
+      3,
+      2,
+      2,
       0,
       1,
       0,
@@ -10489,10 +11815,10 @@
       1,
       1,
       1,
-      0,
-      1,
-      1,
-      1,
+      5,
+      6,
+      5,
+      5,
       1,
       1,
       1,
@@ -10514,10 +11840,10 @@
       0,
       1,
       1,
-      1,
-      1,
-      1,
-      1,
+      6,
+      5,
+      5,
+      6,
       1,
       1,
       1,
@@ -10539,10 +11865,10 @@
       1,
       1,
       1,
-      1,
-      1,
-      1,
-      1,
+      5,
+      5,
+      6,
+      6,
       1,
       1,
       1,
@@ -10564,10 +11890,10 @@
       1,
       1,
       1,
-      1,
-      1,
-      1,
-      1,
+      5,
+      6,
+      6,
+      6,
       1,
       0,
       1,
@@ -10589,10 +11915,10 @@
       1,
       1,
       1,
-      1,
-      1,
-      0,
-      1,
+      6,
+      6,
+      5,
+      5,
       1,
       1,
       1,
@@ -10614,10 +11940,10 @@
       1,
       1,
       0,
-      1,
-      1,
-      1,
-      1,
+      6,
+      6,
+      5,
+      6,
       1,
       1,
       1,
@@ -10641,10 +11967,10 @@
       0,
       0,
       1,
-      0,
+      2,
+      3,
       1,
-      0,
-      0,
+      2,
       1,
       0,
       1,
@@ -10666,10 +11992,10 @@
       0,
       1,
       0,
-      0,
-      1,
-      0,
-      1,
+      2,
+      2,
+      2,
+      3,
       0,
       0,
       1,
@@ -10691,10 +12017,10 @@
       0,
       1,
       0,
-      1,
-      0,
-      0,
-      1,
+      2,
+      2,
+      2,
+      3,
       0,
       1,
       0,
@@ -10716,10 +12042,10 @@
       1,
       0,
       0,
-      1,
-      0,
-      1,
-      0,
+      3,
+      2,
+      3,
+      2,
       0,
       0,
       0,
@@ -10741,10 +12067,10 @@
       1,
       0,
       1,
-      0,
-      0,
-      0,
-      0,
+      2,
+      2,
+      2,
+      2,
       1,
       0,
       0,
@@ -10766,10 +12092,10 @@
       0,
       0,
       0,
-      0,
-      1,
-      0,
-      0,
+      2,
+      3,
+      2,
+      2,
       1,
       0,
       1,
@@ -10795,10 +12121,10 @@
       1,
       1,
       1,
-      0,
-      1,
-      1,
-      1,
+      5,
+      6,
+      5,
+      5,
       1,
       1,
       1,
@@ -10820,10 +12146,10 @@
       0,
       1,
       1,
-      1,
-      1,
-      1,
-      1,
+      6,
+      5,
+      5,
+      6,
       1,
       1,
       1,
@@ -10845,10 +12171,10 @@
       1,
       1,
       1,
-      1,
-      1,
-      1,
-      1,
+      5,
+      5,
+      6,
+      6,
       1,
       1,
       1,
@@ -10870,10 +12196,10 @@
       1,
       1,
       1,
-      1,
-      1,
-      1,
-      1,
+      5,
+      6,
+      6,
+      6,
       1,
       0,
       1,
@@ -10895,10 +12221,10 @@
       1,
       1,
       1,
-      1,
-      1,
-      0,
-      1,
+      6,
+      6,
+      5,
+      5,
       1,
       1,
       1,
@@ -10920,10 +12246,10 @@
       1,
       1,
       0,
-      1,
-      1,
-      1,
-      1,
+      6,
+      6,
+      5,
+      6,
       1,
       1,
       1,
@@ -10947,10 +12273,10 @@
       0,
       1,
       0,
-      0,
-      0,
-      0,
-      1,
+      2,
+      2,
+      2,
+      2,
       0,
       1,
       0,
@@ -10972,10 +12298,10 @@
       0,
       0,
       1,
-      0,
-      0,
-      1,
-      0,
+      2,
+      2,
+      3,
+      2,
       1,
       0,
       0,
@@ -10997,10 +12323,10 @@
       0,
       1,
       0,
-      0,
       1,
-      0,
-      1,
+      3,
+      2,
+      3,
       0,
       0,
       1,
@@ -11022,10 +12348,10 @@
       1,
       0,
       0,
-      1,
-      0,
-      1,
-      0,
+      3,
+      2,
+      3,
+      2,
       0,
       0,
       0,
@@ -11047,10 +12373,10 @@
       0,
       0,
       1,
-      0,
+      2,
+      3,
+      2,
       1,
-      0,
-      0,
       1,
       0,
       1,
@@ -11072,10 +12398,10 @@
       0,
       1,
       0,
+      3,
+      2,
       1,
-      0,
-      0,
-      1,
+      3,
       0,
       1,
       0,

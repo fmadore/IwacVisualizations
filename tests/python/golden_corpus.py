@@ -79,6 +79,9 @@ SUBJECTS = (
     (1305, "Laïcité"), (1306, "Pèlerinage"), (1307, "Islam"), (1308, "Femmes"),
     (1309, "Jeunesse"), (1310, "Radicalisation"),
 )
+# Only the articles past CROWDED_FROM carry these: with the ten above, a "top
+# 12" bar has more names than it can show.
+MORE_SUBJECTS = ((1311, "Zakat"), (1312, "Arabe"), (1313, "Prédication"), (1314, "Médias"))
 EVENTS = ((1401, "Congrès islamique de 2004"),)
 
 TOPICS = (
@@ -100,6 +103,19 @@ DIM = 8
 #: More distinct languages than the top-10 lists show.
 RARE_LANGUAGES = ("Haoussa", "Arabe", "Ewé", "Kabyè", "Mooré", "Dendi", "Dioula",
                   "Allemand", "Italien", "Espagnol")
+
+#: The first 24 articles are one a year over 25 years, which no chart with a
+#: minimum sample size draws. The rows from here on fill 2010-2013, so each of
+#: those four years holds at least five.
+CROWDED_FROM = 24
+
+#: One per crowded row in turn: phrases the laïcité lexicon files under
+#: separation, religious freedom, schooling, public space and family law.
+PHRASES = (
+    "la laïcité et la neutralité de l'État", "laïcité et liberté de culte",
+    "la laïcité à l'école publique et dans les médersas", "port du voile et laïcité",
+    "la laïcité dans le code de la famille",
+)
 
 #: Rows Omeka keeps private, one per subset, never the last one: a generator
 #: that confuses row labels with row positions is wrong for every row after it.
@@ -143,7 +159,7 @@ def _common(prefix: str, i: int, oid: int) -> Dict[str, object]:
 
 
 def _title_ids() -> Dict[str, int]:
-    return {entry[1]: entry[0] for group in (PERSONS, ORGANISATIONS, PLACES, SUBJECTS, EVENTS) for entry in group}
+    return {entry[1]: entry[0] for group in (PERSONS, ORGANISATIONS, PLACES, SUBJECTS, MORE_SUBJECTS, EVENTS) for entry in group}
 
 
 def _link(frame: pd.DataFrame, subset: str, fields: Sequence[str]) -> pd.DataFrame:
@@ -176,7 +192,7 @@ def _link(frame: pd.DataFrame, subset: str, fields: Sequence[str]) -> pd.DataFra
     return frame
 
 
-def articles(n: int = 24) -> pd.DataFrame:
+def articles(n: int = CROWDED_FROM + 20) -> pd.DataFrame:
     rows: List[Dict[str, object]] = []
     for i in range(n):
         oid = 5000 + i
@@ -189,6 +205,8 @@ def articles(n: int = 24) -> pd.DataFrame:
             ocr += " le conseil islamique du bénin " + _text(i + 5, 12)
         if i % 4 == 1:
             ocr += " union des musulmans du togo " + _text(i + 9, 12)
+        if i >= CROWDED_FROM:
+            ocr = f"{PHRASES[i % 5]} {PHRASES[i % 3]} {ocr}"
         row = _common("article", i, oid)
         row.update({
             "iiif_manifest": f"https://islam.zmo.de/iiif/{oid}/manifest",
@@ -199,9 +217,10 @@ def articles(n: int = 24) -> pd.DataFrame:
             "author": _pipe(PERSONS[i % len(PERSONS)][1], PERSONS[(i + 2) % len(PERSONS)][1] if i % 4 == 0 else ""),
             "newspaper": paper,
             "country": country,
-            "pub_date": _date(i),
+            "pub_date": _date(i) if i < CROWDED_FROM else f"{2010 + i % 4}{_date(i)[4:]}",
             **_hijri(i),
-            "subject": _pipe(SUBJECTS[i % len(SUBJECTS)][1], SUBJECTS[(i + 3) % len(SUBJECTS)][1],
+            "subject": _pipe(SUBJECTS[i % len(SUBJECTS)][1],
+                             MORE_SUBJECTS[i % len(MORE_SUBJECTS)][1] if i >= CROWDED_FROM else "", SUBJECTS[(i + 3) % len(SUBJECTS)][1],
                              ORGANISATIONS[i % len(ORGANISATIONS)][1] if i % 3 == 0 else "",
                              PERSONS[(i + 1) % len(PERSONS)][1] if i % 2 == 0 else "",
                              EVENTS[0][1] if i % 8 == 0 else ""),
@@ -458,7 +477,7 @@ def index() -> pd.DataFrame:
         [(oid, title, "Personnes", {"Prénom": first, "Nom": last, "Genre": genre}) for oid, title, first, last, genre in (*PERSONS, HOMONYM)]
         + [(oid, title, "Organisations", {}) for oid, title in ORGANISATIONS]
         + [(oid, title, "Lieux", {"Coordonnées": coords, "Partie de": part}) for oid, title, coords, part in PLACES]
-        + [(oid, title, "Sujets", {}) for oid, title in SUBJECTS]
+        + [(oid, title, "Sujets", {}) for oid, title in (*SUBJECTS, *MORE_SUBJECTS)]
         + [(oid, title, "Événements", {}) for oid, title in EVENTS]
     )
     content = [articles(), publications(), references(), audiovisual()]

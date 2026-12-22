@@ -4,28 +4,34 @@
  "scope": "country",
  "name": "Bénin",
  "summary": {
-  "total_items": 5,
-  "total_words": 351,
-  "total_pages": 10,
+  "total_items": 9,
+  "total_words": 679,
+  "total_pages": 18,
   "year_min": 1996,
   "year_max": 2016,
-  "unique_subjects": 8,
-  "unique_spatial": 6,
+  "unique_subjects": 13,
+  "unique_spatial": 7,
   "unique_languages": 1,
   "unique_newspapers": 1,
-  "unique_geocoded_places": 6
+  "unique_geocoded_places": 7
  },
  "timeline": {
   "years": [
    1996,
    2001,
    2006,
+   2010,
    2011,
+   2012,
+   2013,
    2016
   ],
   "counts": [
    1,
    1,
+   1,
+   1,
+   2,
    1,
    1,
    1
@@ -34,28 +40,33 @@
  "subjects": [
   {
    "name": "Ramadan",
-   "count": 3,
+   "count": 5,
    "o_id": 1301
   },
   {
    "name": "Éducation",
-   "count": 3,
+   "count": 5,
    "o_id": 1304
   },
   {
    "name": "Fatimata Ouédraogo",
-   "count": 3,
+   "count": 5,
    "o_id": 1002
   },
   {
    "name": "Pèlerinage",
-   "count": 2,
+   "count": 4,
    "o_id": 1306
   },
   {
    "name": "Jeunesse",
-   "count": 2,
+   "count": 4,
    "o_id": 1309
+  },
+  {
+   "name": "Congrès islamique de 2004",
+   "count": 2,
+   "o_id": 1401
   },
   {
    "name": "Association des élèves musulmans",
@@ -63,35 +74,55 @@
    "o_id": 1101
   },
   {
-   "name": "Congrès islamique de 2004",
-   "count": 1,
-   "o_id": 1401
-  },
-  {
    "name": "Communauté musulmane du Faso",
    "count": 1,
    "o_id": 1104
+  },
+  {
+   "name": "Arabe",
+   "count": 1,
+   "o_id": 1312
+  },
+  {
+   "name": "Prédication",
+   "count": 1,
+   "o_id": 1313
+  },
+  {
+   "name": "Conseil islamique du Bénin",
+   "count": 1,
+   "o_id": 1103
+  },
+  {
+   "name": "Médias",
+   "count": 1,
+   "o_id": 1314
+  },
+  {
+   "name": "Zakat",
+   "count": 1,
+   "o_id": 1311
   }
  ],
  "spatial": [
   {
    "name": "Bénin",
-   "count": 5,
+   "count": 9,
    "o_id": 1201
   },
   {
    "name": "Cotonou",
-   "count": 1,
+   "count": 2,
    "o_id": 1211
   },
   {
    "name": "Bobo-Dioulasso",
-   "count": 1,
+   "count": 2,
    "o_id": 1216
   },
   {
    "name": "Lomé",
-   "count": 1,
+   "count": 2,
    "o_id": 1215
   },
   {
@@ -103,160 +134,187 @@
    "name": "Abidjan",
    "count": 1,
    "o_id": 1213
+  },
+  {
+   "name": "Ouagadougou",
+   "count": 1,
+   "o_id": 1212
   }
  ],
  "subject_counts": {
+  "Arabe": 1,
   "Association des élèves musulmans": 1,
   "Communauté musulmane du Faso": 1,
-  "Congrès islamique de 2004": 1,
-  "Fatimata Ouédraogo": 3,
-  "Jeunesse": 2,
-  "Pèlerinage": 2,
-  "Ramadan": 3,
-  "Éducation": 3
+  "Congrès islamique de 2004": 2,
+  "Conseil islamique du Bénin": 1,
+  "Fatimata Ouédraogo": 5,
+  "Jeunesse": 4,
+  "Médias": 1,
+  "Prédication": 1,
+  "Pèlerinage": 4,
+  "Ramadan": 5,
+  "Zakat": 1,
+  "Éducation": 5
  },
  "place_counts": {
   "Abidjan": 1,
-  "Bobo-Dioulasso": 1,
-  "Bénin": 5,
-  "Cotonou": 1,
-  "Lomé": 1,
-  "Niamey": 1
+  "Bobo-Dioulasso": 2,
+  "Bénin": 9,
+  "Cotonou": 2,
+  "Lomé": 2,
+  "Niamey": 1,
+  "Ouagadougou": 1
  },
  "languages": [
   {
    "name": "Français",
-   "count": 5
+   "count": 9
   }
  ],
  "newspapers": [
   {
    "name": "La Gazette du Golfe",
-   "count": 5
+   "count": 9
   }
  ],
  "wordcloud": [
   [
-   "école",
-   19
-  ],
-  [
    "état",
-   19
+   32
   ],
   [
-   "pèlerinage",
-   18
-  ],
-  [
-   "femmes",
-   18
-  ],
-  [
-   "jihad",
-   18
-  ],
-  [
-   "conseil",
-   17
-  ],
-  [
-   "tolérance",
-   17
-  ],
-  [
-   "fidèles",
-   17
-  ],
-  [
-   "musulmans",
-   15
-  ],
-  [
-   "prière",
-   15
-  ],
-  [
-   "imam",
-   14
-  ],
-  [
-   "ramadan",
-   14
-  ],
-  [
-   "enseignement",
-   14
-  ],
-  [
-   "religion",
-   14
-  ],
-  [
-   "mecque",
-   13
-  ],
-  [
-   "association",
-   13
-  ],
-  [
-   "islamisme",
-   12
-  ],
-  [
-   "charia",
-   12
-  ],
-  [
-   "union",
-   8
-  ],
-  [
-   "jeunesse",
-   7
-  ],
-  [
-   "terrorisme",
-   7
-  ],
-  [
-   "dialogue",
-   7
-  ],
-  [
-   "mosquée",
-   7
-  ],
-  [
-   "communauté",
-   7
-  ],
-  [
-   "jeûne",
-   6
+   "école",
+   29
   ],
   [
    "laïcité",
-   6
+   28
+  ],
+  [
+   "pèlerinage",
+   26
+  ],
+  [
+   "femmes",
+   26
+  ],
+  [
+   "fidèles",
+   26
+  ],
+  [
+   "conseil",
+   25
+  ],
+  [
+   "jihad",
+   25
+  ],
+  [
+   "union",
+   25
+  ],
+  [
+   "tolérance",
+   24
+  ],
+  [
+   "prière",
+   24
+  ],
+  [
+   "musulmans",
+   23
+  ],
+  [
+   "dialogue",
+   23
+  ],
+  [
+   "jeunesse",
+   22
+  ],
+  [
+   "terrorisme",
+   22
+  ],
+  [
+   "mosquée",
+   22
+  ],
+  [
+   "imam",
+   21
+  ],
+  [
+   "ramadan",
+   21
+  ],
+  [
+   "enseignement",
+   21
   ],
   [
    "paix",
-   6
+   21
+  ],
+  [
+   "religion",
+   20
+  ],
+  [
+   "association",
+   20
+  ],
+  [
+   "communauté",
+   20
+  ],
+  [
+   "mecque",
+   19
+  ],
+  [
+   "charia",
+   19
+  ],
+  [
+   "jeûne",
+   19
+  ],
+  [
+   "islamisme",
+   18
+  ],
+  [
+   "neutralité",
+   5
   ],
   [
    "islamique",
-   2
+   3
   ],
   [
    "bénin",
+   3
+  ],
+  [
+   "togo",
+   2
+  ],
+  [
+   "liberté",
+   2
+  ],
+  [
+   "culte",
    2
   ]
  ],
  "geo_points": [
   {
    "name": "Bénin",
-   "count": 5,
+   "count": 9,
    "lat": 9.3,
    "lng": 2.31,
    "o_id": 1201,
@@ -264,7 +322,7 @@
   },
   {
    "name": "Cotonou",
-   "count": 1,
+   "count": 2,
    "lat": 6.37,
    "lng": 2.39,
    "o_id": 1211,
@@ -272,7 +330,7 @@
   },
   {
    "name": "Bobo-Dioulasso",
-   "count": 1,
+   "count": 2,
    "lat": 11.18,
    "lng": -4.3,
    "o_id": 1216,
@@ -280,7 +338,7 @@
   },
   {
    "name": "Lomé",
-   "count": 1,
+   "count": 2,
    "lat": 6.13,
    "lng": 1.22,
    "o_id": 1215,
@@ -301,132 +359,144 @@
    "lng": -4.01,
    "o_id": 1213,
    "country": "Côte d'Ivoire"
+  },
+  {
+   "name": "Ouagadougou",
+   "count": 1,
+   "lat": 12.37,
+   "lng": -1.52,
+   "o_id": 1212,
+   "country": "Burkina Faso"
   }
  ],
  "sentiment": {
-  "rated": 5,
+  "rated": 9,
   "models": {
    "gpt_5_6_luna": {
     "polarite": [
      {
       "label": "Très positif",
-      "count": 1
+      "count": 2
      },
      {
       "label": "Neutre",
-      "count": 1
+      "count": 3
      },
      {
       "label": "Très négatif",
-      "count": 2
+      "count": 3
      }
     ],
     "centralite": [
      {
       "label": "Très central",
-      "count": 4
+      "count": 8
      }
     ],
     "subjectivite": [
      {
       "label": "1",
-      "count": 4
+      "count": 8
      }
     ],
     "subjectivite_avg": 1.0,
-    "subjectivite_n": 4
+    "subjectivite_n": 8
    },
    "mistral_small_2603": {
     "polarite": [
      {
       "label": "Positif",
-      "count": 2
+      "count": 3
      },
      {
       "label": "Négatif",
-      "count": 1
+      "count": 2
      },
      {
       "label": "Non applicable",
-      "count": 2
+      "count": 3
      }
     ],
     "centralite": [
      {
       "label": "Central",
-      "count": 5
+      "count": 8
      }
     ],
     "subjectivite": [
      {
       "label": "3",
-      "count": 5
+      "count": 8
      }
     ],
     "subjectivite_avg": 3.0,
-    "subjectivite_n": 5
+    "subjectivite_n": 8
    },
    "deepseek_v4_flash_0731": {
     "polarite": [
      {
       "label": "Très positif",
-      "count": 2
+      "count": 3
      },
      {
       "label": "Neutre",
-      "count": 2
+      "count": 3
      },
      {
       "label": "Très négatif",
-      "count": 1
+      "count": 3
      }
     ],
     "centralite": [
      {
       "label": "Secondaire",
-      "count": 5
+      "count": 9
      }
     ],
     "subjectivite": [
      {
       "label": "5",
-      "count": 5
+      "count": 9
      }
     ],
     "subjectivite_avg": 5.0,
-    "subjectivite_n": 5
+    "subjectivite_n": 9
    },
    "gemma_4_31b_it": {
     "polarite": [
      {
       "label": "Positif",
-      "count": 2
+      "count": 3
      },
      {
       "label": "Négatif",
+      "count": 3
+     },
+     {
+      "label": "Non applicable",
       "count": 2
      }
     ],
     "centralite": [
      {
       "label": "Marginal",
-      "count": 4
+      "count": 8
      }
     ],
     "subjectivite": [
      {
       "label": "2",
-      "count": 4
+      "count": 8
      }
     ],
     "subjectivite_avg": 2.0,
-    "subjectivite_n": 4
+    "subjectivite_n": 8
    },
    "qwen3_8_27b": {
     "polarite": [
      {
       "label": "Très positif",
-      "count": 1
+      "count": 3
      },
      {
       "label": "Neutre",
@@ -434,53 +504,53 @@
      },
      {
       "label": "Très négatif",
-      "count": 2
+      "count": 3
      }
     ],
     "centralite": [
      {
       "label": "Non abordé",
-      "count": 5
+      "count": 8
      }
     ],
     "subjectivite": [
      {
       "label": "4",
-      "count": 5
+      "count": 8
      }
     ],
     "subjectivite_avg": 4.0,
-    "subjectivite_n": 5
+    "subjectivite_n": 8
    },
    "claude_haiku_5_5": {
     "polarite": [
      {
       "label": "Positif",
-      "count": 1
+      "count": 3
      },
      {
       "label": "Négatif",
-      "count": 2
+      "count": 3
      },
      {
       "label": "Non applicable",
-      "count": 2
+      "count": 3
      }
     ],
     "centralite": [
      {
       "label": "Très central",
-      "count": 5
+      "count": 9
      }
     ],
     "subjectivite": [
      {
       "label": "1",
-      "count": 5
+      "count": 9
      }
     ],
     "subjectivite_avg": 1.0,
-    "subjectivite_n": 5
+    "subjectivite_n": 9
    }
   }
  }

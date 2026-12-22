@@ -1,0 +1,600 @@
+{
+ "generated_at": "2026-01-01T00:00:00Z",
+ "data_source": "fmadore/islam-west-africa-collection-full",
+ "authority": {
+  "subject_o_id": 5,
+  "subject_label": "Laïcité",
+  "events": [
+   {
+    "o_id": 193,
+    "label": "Forum national sur la laïcité",
+    "country": "Burkina Faso"
+   },
+   {
+    "o_id": 224,
+    "label": "Colloque national sur les confessions religieuses et laïcité",
+    "country": "Bénin"
+   }
+  ]
+ },
+ "membership_rule": {
+  "frames": [
+   "laicite",
+   "secularisme"
+  ],
+  "note": "MEMBERSHIP RULE (load-bearing, do not widen): an item joins the dossier when it carries the Omeka subject tag 'Laïcité' OR when its text matches a frame listed in `membership_frames`. Every OTHER frame is an annotation computed WITHIN members — never a membership criterion. Widening membership to, say, `ecole` would pull in every education article ever written and the arenas view would silently measure schooling coverage instead of the laïcité contest over schooling."
+ },
+ "frames": {
+  "laicite": {
+   "en": "Laïcité (core)",
+   "fr": "Laïcité (noyau)",
+   "note_en": "Core vocabulary concerning laïcité and the secular state. Matches help select the dossier; their meaning depends on the passage.",
+   "note_fr": "Vocabulaire central de la laïcité et de l’État laïque. Les correspondances contribuent à sélectionner le dossier ; leur sens dépend du passage.",
+   "cross_block": "",
+   "cross_en": "",
+   "cross_fr": ""
+  },
+  "secularisme": {
+   "en": "Secularism / secularisation",
+   "fr": "Sécularisme / sécularisation",
+   "note_en": "Vocabulary of secularism and secularisation. Low counts describe the selected terms and available fields, not the absence of these concepts from public debate.",
+   "note_fr": "Vocabulaire du sécularisme et de la sécularisation. Les faibles nombres décrivent les termes sélectionnés et les champs disponibles, sans établir l’absence de ces concepts dans le débat public.",
+   "cross_block": "",
+   "cross_en": "",
+   "cross_fr": ""
+  },
+  "separation": {
+   "en": "Separation / neutrality",
+   "fr": "Séparation / neutralité",
+   "note_en": "",
+   "note_fr": "",
+   "cross_block": "",
+   "cross_en": "",
+   "cross_fr": ""
+  },
+  "liberte-religieuse": {
+   "en": "Religious freedom",
+   "fr": "Liberté religieuse",
+   "note_en": "",
+   "note_fr": "",
+   "cross_block": "",
+   "cross_en": "",
+   "cross_fr": ""
+  },
+  "pluralisme": {
+   "en": "Pluralism / living together",
+   "fr": "Pluralisme / vivre-ensemble",
+   "note_en": "",
+   "note_fr": "",
+   "cross_block": "",
+   "cross_en": "",
+   "cross_fr": ""
+  },
+  "ecole": {
+   "en": "Schooling",
+   "fr": "École",
+   "note_en": "",
+   "note_fr": "",
+   "cross_block": "",
+   "cross_en": "",
+   "cross_fr": ""
+  },
+  "espace-public": {
+   "en": "Public space & signs",
+   "fr": "Espace public & signes",
+   "note_en": "",
+   "note_fr": "",
+   "cross_block": "",
+   "cross_en": "",
+   "cross_fr": ""
+  },
+  "droit-famille": {
+   "en": "Law & family",
+   "fr": "Droit & famille",
+   "note_en": "Family-law vocabulary. Succession and héritage are matched only in explicit legal phrases — bare forms refer just as often to political office or to a legacy in the figurative sense. divorce is not counted when it is immediately followed by entre or avec, which marks the metaphorical political divorce.",
+   "note_fr": "Vocabulaire du droit de la famille. La succession et l'héritage ne sont recherchés que dans des expressions juridiques explicites — les mots isolés désignent tout aussi souvent une succession politique ou un héritage au sens figuré. Le mot divorce n'est pas compté lorsqu'il est immédiatement suivi de entre ou de avec, tournure du divorce politique métaphorique.",
+   "cross_block": "",
+   "cross_en": "",
+   "cross_fr": ""
+  },
+  "etat-rites": {
+   "en": "State & rites",
+   "fr": "État & rites",
+   "note_en": "",
+   "note_fr": "",
+   "cross_block": "",
+   "cross_en": "",
+   "cross_fr": ""
+  },
+  "concurrence": {
+   "en": "Radicalism vocabulary",
+   "fr": "Vocabulaire du radicalisme",
+   "note_en": "Terms associated with radicalism, counted within dossier items. Their presence alongside laïcité suggests passages to compare; it does not classify the people or organisations discussed.",
+   "note_fr": "Termes associés au radicalisme, comptés dans les documents du dossier. Leur présence aux côtés de la laïcité suggère des passages à comparer, sans classer les personnes ou organisations évoquées.",
+   "cross_block": "scary-terms",
+   "cross_en": "See these terms in their own right — Scary Terms →",
+   "cross_fr": "Voir ces termes pour eux-mêmes — Vocabulaire de la peur →"
+  }
+ },
+ "frame_order": [
+  "laicite",
+  "secularisme",
+  "separation",
+  "liberte-religieuse",
+  "pluralisme",
+  "ecole",
+  "espace-public",
+  "droit-famille",
+  "etat-rites",
+  "concurrence"
+ ],
+ "frame_by_subset": {
+  "articles": {
+   "occurrences": {
+    "laicite": 168,
+    "concurrence": 74,
+    "separation": 11,
+    "droit-famille": 4,
+    "liberte-religieuse": 11,
+    "ecole": 20,
+    "espace-public": 4
+   },
+   "items": {
+    "laicite": 27,
+    "concurrence": 8,
+    "separation": 10,
+    "droit-famille": 4,
+    "liberte-religieuse": 10,
+    "ecole": 9,
+    "espace-public": 4
+   },
+   "item_share": {
+    "laicite": 0.9,
+    "concurrence": 0.2667,
+    "separation": 0.3333,
+    "droit-famille": 0.1333,
+    "liberte-religieuse": 0.3333,
+    "ecole": 0.3,
+    "espace-public": 0.1333
+   }
+  },
+  "publications": {
+   "occurrences": {
+    "laicite": 9
+   },
+   "items": {
+    "laicite": 1
+   },
+   "item_share": {
+    "laicite": 0.3333
+   }
+  },
+  "documents": {
+   "occurrences": {
+    "laicite": 6
+   },
+   "items": {
+    "laicite": 1
+   },
+   "item_share": {
+    "laicite": 0.5
+   }
+  },
+  "audiovisual": {
+   "occurrences": {},
+   "items": {},
+   "item_share": {}
+  },
+  "references": {
+   "occurrences": {
+    "laicite": 5
+   },
+   "items": {
+    "laicite": 1
+   },
+   "item_share": {
+    "laicite": 1.0
+   }
+  }
+ },
+ "frame_definitions": {
+  "laicite": [
+   "laïcité",
+   "laïcités",
+   "laïcisation",
+   "laïciser",
+   "laïcisé",
+   "laïcisée",
+   "laïcisme",
+   "laïciste",
+   "laïcistes",
+   "laïc",
+   "laïcs",
+   "laïque",
+   "laïques",
+   "État laïc",
+   "État laïque",
+   "république laïque",
+   "pays laïc"
+  ],
+  "secularisme": [
+   "sécularisme",
+   "sécularisation",
+   "séculariser",
+   "sécularisé",
+   "séculier",
+   "séculière",
+   "séculiers",
+   "séculières",
+   "secularism",
+   "secularization",
+   "secularisation"
+  ],
+  "separation": [
+   "séparation de l'État",
+   "séparation entre l'État",
+   "séparation du religieux",
+   "séparation des pouvoirs temporel",
+   "neutralité de l'État",
+   "neutralité religieuse",
+   "neutralité confessionnelle",
+   "non-confessionnalité",
+   "non confessionnel",
+   "ingérence de l'État",
+   "immixtion",
+   "s'immiscer dans les affaires",
+   "sphère temporelle"
+  ],
+  "liberte-religieuse": [
+   "liberté de culte",
+   "libertés de culte",
+   "liberté religieuse",
+   "libertés religieuses",
+   "liberté de conscience",
+   "libre exercice du culte",
+   "libre pratique religieuse",
+   "droit de pratiquer sa religion"
+  ],
+  "pluralisme": [
+   "pluralisme religieux",
+   "cohabitation religieuse",
+   "tolérance religieuse",
+   "dialogue interreligieux",
+   "dialogue islamo-chrétien",
+   "cohésion sociale",
+   "vivre-ensemble",
+   "vivre ensemble",
+   "paix religieuse",
+   "coexistence religieuse",
+   "diversité religieuse"
+  ],
+  "ecole": [
+   "enseignement confessionnel",
+   "école confessionnelle",
+   "écoles confessionnelles",
+   "école coranique",
+   "écoles coraniques",
+   "médersa",
+   "médersas",
+   "medersa",
+   "franco-arabe",
+   "franco-arabes",
+   "cours de religion",
+   "enseignement religieux",
+   "enseignement public",
+   "école publique",
+   "écoles publiques",
+   "école laïque",
+   "écoles laïques",
+   "instruction religieuse",
+   "éducation religieuse",
+   "enseignement privé confessionnel"
+  ],
+  "espace-public": [
+   "port du voile",
+   "voile islamique",
+   "foulard",
+   "foulard islamique",
+   "hijab",
+   "signes religieux",
+   "signe religieux",
+   "tenue vestimentaire",
+   "prière sur la voie publique",
+   "prières de rue",
+   "mosquée non autorisée",
+   "occupation de la voie publique",
+   "nuisances sonores",
+   "appel à la prière",
+   "minaret",
+   "haut-parleur",
+   "port de la barbe"
+  ],
+  "droit-famille": [
+   "code des personnes et de la famille",
+   "code de la famille",
+   "code des personnes",
+   "mariage civil",
+   "mariage religieux",
+   "mariage coutumier",
+   "statut personnel",
+   "polygamie",
+   "état civil",
+   "part d'héritage",
+   "parts d'héritage",
+   "droit à l'héritage",
+   "droits à l'héritage",
+   "droit d'héritage",
+   "droits d'héritage",
+   "partage de l'héritage",
+   "loi sur l'héritage",
+   "héritage en islam",
+   "divorce",
+   "droits de succession",
+   "droit de succession",
+   "succession patrimoniale",
+   "droit successoral",
+   "droits successoraux",
+   "partage de la succession"
+  ],
+  "etat-rites": [
+   "organisation du hadj",
+   "organisation du pèlerinage",
+   "pèlerinage officiel",
+   "quota de pèlerins",
+   "jours fériés",
+   "jour férié",
+   "fête légale",
+   "fêtes légales",
+   "subvention aux confessions",
+   "subvention à la mosquée",
+   "financement des cultes",
+   "aumônerie",
+   "délégation officielle",
+   "protocole d'État",
+   "chef de l'État a assisté"
+  ],
+  "concurrence": [
+   "intégrisme",
+   "intégriste",
+   "intégristes",
+   "islamisme",
+   "islamiste",
+   "islamistes",
+   "fondamentalisme",
+   "fondamentaliste",
+   "fondamentalistes"
+  ]
+ },
+ "subsets": {
+  "articles": {
+   "corpus_size": 43,
+   "corpus_with_fulltext": 43,
+   "members_with_fulltext": 30,
+   "members": 30,
+   "tagged": 9,
+   "said": 27,
+   "tagged_and_said": 6,
+   "tagged_only": 3,
+   "said_only": 21,
+   "occurrences": 292,
+   "quotable_occurrences": 277,
+   "corpus_ocr_public": 36,
+   "members_ocr_public": 26,
+   "laity_demoted": 0,
+   "unresolved_hits": 0,
+   "year_range": [
+    1999,
+    2019
+   ]
+  },
+  "publications": {
+   "corpus_size": 7,
+   "corpus_with_fulltext": 7,
+   "members_with_fulltext": 3,
+   "members": 3,
+   "tagged": 2,
+   "said": 1,
+   "tagged_and_said": 0,
+   "tagged_only": 2,
+   "said_only": 1,
+   "occurrences": 9,
+   "quotable_occurrences": 9,
+   "corpus_ocr_public": 7,
+   "members_ocr_public": 3,
+   "laity_demoted": 0,
+   "unresolved_hits": 0,
+   "year_range": [
+    2001,
+    2016
+   ]
+  },
+  "documents": {
+   "corpus_size": 3,
+   "corpus_with_fulltext": 3,
+   "members_with_fulltext": 2,
+   "members": 2,
+   "tagged": 1,
+   "said": 1,
+   "tagged_and_said": 0,
+   "tagged_only": 1,
+   "said_only": 1,
+   "occurrences": 6,
+   "quotable_occurrences": 6,
+   "corpus_ocr_public": 3,
+   "members_ocr_public": 2,
+   "laity_demoted": 0,
+   "unresolved_hits": 0,
+   "year_range": [
+    1997,
+    2019
+   ]
+  },
+  "audiovisual": {
+   "corpus_size": 2,
+   "corpus_with_fulltext": 0,
+   "members_with_fulltext": 0,
+   "members": 0,
+   "tagged": 0,
+   "said": 0,
+   "tagged_and_said": 0,
+   "tagged_only": 0,
+   "said_only": 0,
+   "occurrences": 0,
+   "quotable_occurrences": 0,
+   "corpus_ocr_public": 0,
+   "members_ocr_public": 0,
+   "laity_demoted": 0,
+   "unresolved_hits": 0,
+   "year_range": []
+  },
+  "references": {
+   "corpus_size": 6,
+   "corpus_with_fulltext": 3,
+   "members_with_fulltext": 1,
+   "members": 1,
+   "tagged": 1,
+   "said": 1,
+   "tagged_and_said": 1,
+   "tagged_only": 0,
+   "said_only": 0,
+   "occurrences": 5,
+   "quotable_occurrences": 0,
+   "corpus_ocr_public": 0,
+   "members_ocr_public": 0,
+   "laity_demoted": 0,
+   "unresolved_hits": 0,
+   "year_range": [
+    2013,
+    2013
+   ]
+  }
+ },
+ "membership_routes": {
+  "articles": {
+   "tag+text": 6,
+   "text>=2": 21,
+   "text=1": 0,
+   "tag-only": 3,
+   "title_hit": 0,
+   "bib_only": 0
+  },
+  "publications": {
+   "tag+text": 0,
+   "text>=2": 1,
+   "text=1": 0,
+   "tag-only": 2,
+   "title_hit": 0,
+   "bib_only": 0
+  },
+  "documents": {
+   "tag+text": 0,
+   "text>=2": 1,
+   "text=1": 0,
+   "tag-only": 1,
+   "title_hit": 0,
+   "bib_only": 0
+  },
+  "audiovisual": {
+   "tag+text": 0,
+   "text>=2": 0,
+   "text=1": 0,
+   "tag-only": 0,
+   "title_hit": 0,
+   "bib_only": 0
+  },
+  "references": {
+   "tag+text": 1,
+   "text>=2": 0,
+   "text=1": 0,
+   "tag-only": 0,
+   "title_hit": 0,
+   "bib_only": 0
+  },
+  "all": {
+   "tag+text": 7,
+   "text>=2": 23,
+   "text=1": 0,
+   "tag-only": 6,
+   "title_hit": 0,
+   "bib_only": 0
+  }
+ },
+ "audit_screen": {
+  "judged_at": "",
+  "model": "",
+  "rule_version": "",
+  "members_total": 36,
+  "members_judged": 0,
+  "relevant": 0,
+  "by_route": {
+   "tag+text": {
+    "judged": 0,
+    "relevant": 0
+   },
+   "text>=2": {
+    "judged": 0,
+    "relevant": 0
+   },
+   "text=1": {
+    "judged": 0,
+    "relevant": 0
+   },
+   "tag-only": {
+    "judged": 0,
+    "relevant": 0
+   }
+  },
+  "by_subset": {},
+  "note": "A model-assisted screen under a written rule, not human validation accuracy. Members no longer selected by the lexicon are excluded; routes are read from the current scan."
+ },
+ "totals": {
+  "members": 36,
+  "tagged": 13,
+  "said": 30,
+  "occurrences": 312,
+  "laity_demoted": 0,
+  "countries": 5,
+  "newspapers": 7
+ },
+ "countries": [
+  "Burkina Faso",
+  "Bénin",
+  "Côte d'Ivoire",
+  "Niger",
+  "Togo"
+ ],
+ "year_range": [
+  1997,
+  2019
+ ],
+ "focus_range": [
+  2010,
+  2019
+ ],
+ "matched_fields": {
+  "articles": [
+   "title",
+   "OCR"
+  ],
+  "publications": [
+   "title",
+   "OCR"
+  ],
+  "documents": [
+   "title",
+   "OCR"
+  ],
+  "audiovisual": [
+   "title",
+   "OCR"
+  ],
+  "references": [
+   "title",
+   "OCR"
+  ]
+ },
+ "method_version": "source-text-v4",
+ "density_denominator": "alphabetic tokens in title and OCR",
+ "video_items": [],
+ "rights_note": "Counts are computed over all text; only readable snippets are gated on OCR_is_public, per source field."
+}

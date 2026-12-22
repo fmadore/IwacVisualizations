@@ -8,11 +8,11 @@
  "summary": {
   "by_role": {
    "all": {
-    "total_mentions": 2,
+    "total_mentions": 4,
     "year_min": 1996,
-    "year_max": 2007,
-    "newspapers_count": 2,
-    "countries_count": 2
+    "year_max": 2010,
+    "newspapers_count": 4,
+    "countries_count": 4
    }
   }
  },
@@ -21,25 +21,41 @@
    "all": {
     "years": [
      1996,
-     2007
+     2007,
+     2010
     ],
     "countries": [
+     "Burkina Faso",
      "Bénin",
-     "Côte d'Ivoire"
+     "Côte d'Ivoire",
+     "Togo"
     ],
     "series": {
+     "Burkina Faso": [
+      0,
+      0,
+      1
+     ],
      "Bénin": [
       1,
+      0,
       0
      ],
      "Côte d'Ivoire": [
+      0,
+      1,
+      0
+     ],
+     "Togo": [
+      0,
       0,
       1
      ]
     },
     "totals": [
      1,
-     1
+     1,
+     2
     ]
    }
   }
@@ -70,6 +86,30 @@
      "country": "Côte d'Ivoire",
      "year_min": 2007,
      "year_max": 2007
+    },
+    {
+     "name": "La Voix de Lomé",
+     "total": 1,
+     "articles": 1,
+     "publications": 0,
+     "references": 0,
+     "audiovisual": 0,
+     "documents": 0,
+     "country": "Togo",
+     "year_min": 2010,
+     "year_max": 2010
+    },
+    {
+     "name": "Le Quotidien du Faso",
+     "total": 1,
+     "articles": 1,
+     "publications": 0,
+     "references": 0,
+     "audiovisual": 0,
+     "documents": 0,
+     "country": "Burkina Faso",
+     "year_min": 2010,
+     "year_max": 2010
     }
    ]
   }
@@ -83,6 +123,14 @@
     },
     {
      "name": "Côte d'Ivoire",
+     "count": 1
+    },
+    {
+     "name": "Togo",
+     "count": 1
+    },
+    {
+     "name": "Burkina Faso",
      "count": 1
     }
    ]
@@ -103,17 +151,59 @@
       "o_id": 1211,
       "title": "Cotonou",
       "type": "Lieux",
+      "cooc": 4,
+      "score": 1.6219
+     },
+     {
+      "o_id": 1401,
+      "title": "Congrès islamique de 2004",
+      "type": "Événements",
       "cooc": 2,
-      "score": 0.8498
+      "score": 0.8109
+     },
+     {
+      "o_id": 1311,
+      "title": "Zakat",
+      "type": "Sujets",
+      "cooc": 2,
+      "score": 0.8109
      }
     ],
     "edges": [
      {
       "source": 1101,
       "target": 1211,
-      "weight": 0.8498,
+      "weight": 1.6219,
+      "cooc": 4,
+      "kind": "ego"
+     },
+     {
+      "source": 1101,
+      "target": 1401,
+      "weight": 0.8109,
       "cooc": 2,
       "kind": "ego"
+     },
+     {
+      "source": 1101,
+      "target": 1311,
+      "weight": 0.8109,
+      "cooc": 2,
+      "kind": "ego"
+     },
+     {
+      "source": 1211,
+      "target": 1311,
+      "weight": 2,
+      "cooc": 2,
+      "kind": "cross"
+     },
+     {
+      "source": 1211,
+      "target": 1401,
+      "weight": 2,
+      "cooc": 2,
+      "kind": "cross"
      }
     ],
     "by_type": {
@@ -154,16 +244,16 @@
         "o_id": 1211,
         "title": "Cotonou",
         "type": "Lieux",
-        "cooc": 2,
-        "score": 0.8498
+        "cooc": 4,
+        "score": 1.6219
        }
       ],
       "edges": [
        {
         "source": 1101,
         "target": 1211,
-        "weight": 0.8498,
-        "cooc": 2,
+        "weight": 1.6219,
+        "cooc": 4,
         "kind": "ego"
        }
       ]
@@ -176,9 +266,24 @@
         "type": "center",
         "cooc": null,
         "score": null
+       },
+       {
+        "o_id": 1311,
+        "title": "Zakat",
+        "type": "Sujets",
+        "cooc": 2,
+        "score": 0.8109
        }
       ],
-      "edges": []
+      "edges": [
+       {
+        "source": 1101,
+        "target": 1311,
+        "weight": 0.8109,
+        "cooc": 2,
+        "kind": "ego"
+       }
+      ]
      },
      "Événements": {
       "nodes": [
@@ -188,15 +293,30 @@
         "type": "center",
         "cooc": null,
         "score": null
+       },
+       {
+        "o_id": 1401,
+        "title": "Congrès islamique de 2004",
+        "type": "Événements",
+        "cooc": 2,
+        "score": 0.8109
        }
       ],
-      "edges": []
+      "edges": [
+       {
+        "source": 1101,
+        "target": 1401,
+        "weight": 0.8109,
+        "cooc": 2,
+        "kind": "ego"
+       }
+      ]
      }
     },
     "over_time": {
      "year_min": 1996,
-     "year_max": 2007,
-     "dated_items": 2,
+     "year_max": 2010,
+     "dated_items": 4,
      "undated_items": 0,
      "entities": {
       "1211": [
@@ -207,6 +327,26 @@
        [
         2007,
         1
+       ],
+       [
+        2010,
+        2
+       ]
+      ],
+      "1401": [
+       [
+        1996,
+        1
+       ],
+       [
+        2010,
+        1
+       ]
+      ],
+      "1311": [
+       [
+        2010,
+        2
        ]
       ]
      }
@@ -222,8 +362,22 @@
      "name": "Cotonou",
      "lat": 6.37,
      "lng": 2.39,
-     "count": 2,
+     "count": 4,
      "articles": [
+      {
+       "o_id": 5036,
+       "subset": "articles",
+       "title": "Article de synthèse numéro 37",
+       "publisher": "Le Quotidien du Faso",
+       "date": "2010-01-10"
+      },
+      {
+       "o_id": 5024,
+       "subset": "articles",
+       "title": "Article de synthèse numéro 25",
+       "publisher": "La Voix de Lomé",
+       "date": "2010-01-07"
+      },
       {
        "o_id": 5012,
        "subset": "articles",
@@ -271,6 +425,38 @@
        "date": "2007-01-04"
       }
      ]
+    },
+    {
+     "o_id": 1205,
+     "name": "Togo",
+     "lat": 8.62,
+     "lng": 0.82,
+     "count": 1,
+     "articles": [
+      {
+       "o_id": 5024,
+       "subset": "articles",
+       "title": "Article de synthèse numéro 25",
+       "publisher": "La Voix de Lomé",
+       "date": "2010-01-07"
+      }
+     ]
+    },
+    {
+     "o_id": 1202,
+     "name": "Burkina Faso",
+     "lat": 12.24,
+     "lng": -1.56,
+     "count": 1,
+     "articles": [
+      {
+       "o_id": 5036,
+       "subset": "articles",
+       "title": "Article de synthèse numéro 37",
+       "publisher": "Le Quotidien du Faso",
+       "date": "2010-01-10"
+      }
+     ]
     }
    ]
   }
@@ -280,7 +466,7 @@
    "all": [
     {
      "label": "mosquée prière fidèle imam",
-     "count": 2
+     "count": 4
     }
    ]
   }
@@ -301,57 +487,7 @@
       "polarite": [
        {
         "name": "Très positif",
-        "count": 1
-       }
-      ],
-      "centralite": [
-       {
-        "name": "Très central",
-        "count": 0
-       },
-       {
-        "name": "Central",
-        "count": 0
-       },
-       {
-        "name": "Secondaire",
-        "count": 1
-       }
-      ],
-      "subjectivite": [
-       {
-        "name": "1",
-        "count": 0
-       },
-       {
-        "name": "2",
-        "count": 0
-       },
-       {
-        "name": "3",
-        "count": 1
-       },
-       {
-        "name": "4",
-        "count": 0
-       },
-       {
-        "name": "5",
-        "count": 0
-       }
-      ],
-      "subjectivite_avg": 3.0,
-      "rated_articles": 1
-     },
-     "mistral_small_2603": {
-      "polarite": [
-       {
-        "name": "Très positif",
-        "count": 0
-       },
-       {
-        "name": "Positif",
-        "count": 1
+        "count": 3
        }
       ],
       "centralite": [
@@ -362,56 +498,6 @@
        {
         "name": "Central",
         "count": 1
-       }
-      ],
-      "subjectivite": [
-       {
-        "name": "1",
-        "count": 0
-       },
-       {
-        "name": "2",
-        "count": 0
-       },
-       {
-        "name": "3",
-        "count": 1
-       },
-       {
-        "name": "4",
-        "count": 0
-       },
-       {
-        "name": "5",
-        "count": 0
-       }
-      ],
-      "subjectivite_avg": 3.0,
-      "rated_articles": 1
-     },
-     "deepseek_v4_flash_0731": {
-      "polarite": [
-       {
-        "name": "Très positif",
-        "count": 0
-       },
-       {
-        "name": "Positif",
-        "count": 0
-       },
-       {
-        "name": "Neutre",
-        "count": 2
-       }
-      ],
-      "centralite": [
-       {
-        "name": "Très central",
-        "count": 0
-       },
-       {
-        "name": "Central",
-        "count": 0
        },
        {
         "name": "Secondaire",
@@ -437,6 +523,118 @@
        },
        {
         "name": "3",
+        "count": 1
+       },
+       {
+        "name": "4",
+        "count": 0
+       },
+       {
+        "name": "5",
+        "count": 1
+       }
+      ],
+      "subjectivite_avg": 3.33,
+      "rated_articles": 3
+     },
+     "mistral_small_2603": {
+      "polarite": [
+       {
+        "name": "Très positif",
+        "count": 0
+       },
+       {
+        "name": "Positif",
+        "count": 3
+       }
+      ],
+      "centralite": [
+       {
+        "name": "Très central",
+        "count": 1
+       },
+       {
+        "name": "Central",
+        "count": 1
+       },
+       {
+        "name": "Secondaire",
+        "count": 1
+       }
+      ],
+      "subjectivite": [
+       {
+        "name": "1",
+        "count": 0
+       },
+       {
+        "name": "2",
+        "count": 1
+       },
+       {
+        "name": "3",
+        "count": 1
+       },
+       {
+        "name": "4",
+        "count": 1
+       },
+       {
+        "name": "5",
+        "count": 0
+       }
+      ],
+      "subjectivite_avg": 3.0,
+      "rated_articles": 3
+     },
+     "deepseek_v4_flash_0731": {
+      "polarite": [
+       {
+        "name": "Très positif",
+        "count": 0
+       },
+       {
+        "name": "Positif",
+        "count": 0
+       },
+       {
+        "name": "Neutre",
+        "count": 3
+       }
+      ],
+      "centralite": [
+       {
+        "name": "Très central",
+        "count": 0
+       },
+       {
+        "name": "Central",
+        "count": 0
+       },
+       {
+        "name": "Secondaire",
+        "count": 1
+       },
+       {
+        "name": "Marginal",
+        "count": 1
+       },
+       {
+        "name": "Non abordé",
+        "count": 1
+       }
+      ],
+      "subjectivite": [
+       {
+        "name": "1",
+        "count": 1
+       },
+       {
+        "name": "2",
+        "count": 1
+       },
+       {
+        "name": "3",
         "count": 0
        },
        {
@@ -448,8 +646,8 @@
         "count": 1
        }
       ],
-      "subjectivite_avg": 3.5,
-      "rated_articles": 2
+      "subjectivite_avg": 2.67,
+      "rated_articles": 3
      },
      "gemma_4_31b_it": {
       "polarite": [
@@ -467,7 +665,7 @@
        },
        {
         "name": "Négatif",
-        "count": 2
+        "count": 3
        }
       ],
       "centralite": [
@@ -481,7 +679,7 @@
        },
        {
         "name": "Secondaire",
-        "count": 0
+        "count": 1
        },
        {
         "name": "Marginal",
@@ -491,7 +689,7 @@
       "subjectivite": [
        {
         "name": "1",
-        "count": 0
+        "count": 1
        },
        {
         "name": "2",
@@ -510,8 +708,8 @@
         "count": 0
        }
       ],
-      "subjectivite_avg": 3.0,
-      "rated_articles": 2
+      "subjectivite_avg": 2.33,
+      "rated_articles": 3
      },
      "qwen3_8_27b": {
       "polarite": [
@@ -533,13 +731,13 @@
        },
        {
         "name": "Très négatif",
-        "count": 2
+        "count": 4
        }
       ],
       "centralite": [
        {
         "name": "Très central",
-        "count": 0
+        "count": 1
        },
        {
         "name": "Central",
@@ -551,7 +749,7 @@
        },
        {
         "name": "Marginal",
-        "count": 0
+        "count": 1
        },
        {
         "name": "Non abordé",
@@ -569,7 +767,7 @@
        },
        {
         "name": "3",
-        "count": 0
+        "count": 1
        },
        {
         "name": "4",
@@ -577,11 +775,11 @@
        },
        {
         "name": "5",
-        "count": 0
+        "count": 1
        }
       ],
-      "subjectivite_avg": 2.5,
-      "rated_articles": 2
+      "subjectivite_avg": 3.25,
+      "rated_articles": 4
      },
      "claude_haiku_5_5": {
       "polarite": [
@@ -607,7 +805,7 @@
        },
        {
         "name": "Non applicable",
-        "count": 2
+        "count": 4
        }
       ],
       "centralite": [
@@ -617,10 +815,18 @@
        },
        {
         "name": "Central",
-        "count": 0
+        "count": 1
        },
        {
         "name": "Secondaire",
+        "count": 1
+       },
+       {
+        "name": "Marginal",
+        "count": 0
+       },
+       {
+        "name": "Non abordé",
         "count": 1
        }
       ],
@@ -631,7 +837,7 @@
        },
        {
         "name": "2",
-        "count": 0
+        "count": 1
        },
        {
         "name": "3",
@@ -643,14 +849,14 @@
        },
        {
         "name": "5",
-        "count": 0
+        "count": 1
        }
       ],
-      "subjectivite_avg": 2.0,
-      "rated_articles": 2
+      "subjectivite_avg": 2.75,
+      "rated_articles": 4
      }
     },
-    "articles_total": 2
+    "articles_total": 4
    }
   }
  },
@@ -669,7 +875,10 @@
      2004,
      2005,
      2006,
-     2007
+     2007,
+     2008,
+     2009,
+     2010
     ],
     "months": [
      1,
@@ -695,9 +904,14 @@
       11,
       0,
       1
+     ],
+     [
+      14,
+      0,
+      2
      ]
     ],
-    "items": 2,
+    "items": 4,
     "hijri": {
      "years": [
       1416,
@@ -711,7 +925,18 @@
       1424,
       1425,
       1426,
-      1427
+      1427,
+      1428,
+      1429,
+      1430,
+      1431,
+      1432,
+      1433,
+      1434,
+      1435,
+      1436,
+      1437,
+      1438
      ],
      "months": [
       1,
@@ -734,12 +959,22 @@
        1
       ],
       [
+       8,
+       0,
+       1
+      ],
+      [
        11,
+       0,
+       1
+      ],
+      [
+       22,
        0,
        1
       ]
      ],
-     "items": 2
+     "items": 4
     }
    }
   }
@@ -749,19 +984,29 @@
    "all": {
     "names": [
      "Cotonou",
+     "Congrès islamique de 2004",
+     "Zakat",
      "Fatimata Ouédraogo",
      "Bénin",
      "Ramadan",
      "Éducation",
-     "Congrès islamique de 2004",
      "Aïcha Mama",
      "Côte d'Ivoire",
      "Mosquées",
-     "Pèlerinage"
+     "Pèlerinage",
+     "Amadou Diallo",
+     "Togo",
+     "Laïcité",
+     "Femmes"
     ],
     "matrix": [
      [
       0,
+      2,
+      2,
+      1,
+      1,
+      1,
       1,
       1,
       1,
@@ -773,12 +1018,85 @@
       1
      ],
      [
-      1,
+      2,
       0,
       1,
       1,
       1,
       1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1
+     ],
+     [
+      2,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1
+     ],
+     [
+      1,
+      1,
+      0,
+      0,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      1,
+      1,
+      0,
+      1,
+      0,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      1,
+      1,
+      0,
+      1,
+      1,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
       0,
       0,
       0,
@@ -794,38 +1112,7 @@
       0,
       0,
       0,
-      0
-     ],
-     [
-      1,
-      1,
-      1,
       0,
-      1,
-      1,
-      0,
-      0,
-      0,
-      0
-     ],
-     [
-      1,
-      1,
-      1,
-      1,
-      0,
-      1,
-      0,
-      0,
-      0,
-      0
-     ],
-     [
-      1,
-      1,
-      1,
-      1,
-      1,
       0,
       0,
       0,
@@ -834,6 +1121,79 @@
      ],
      [
       1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
       0,
       0,
       0,
@@ -846,6 +1206,11 @@
      ],
      [
       1,
+      1,
+      1,
+      0,
+      0,
+      0,
       0,
       0,
       0,
@@ -858,6 +1223,11 @@
      ],
      [
       1,
+      1,
+      1,
+      0,
+      0,
+      0,
       0,
       0,
       0,
@@ -870,6 +1240,11 @@
      ],
      [
       1,
+      1,
+      1,
+      0,
+      0,
+      0,
       0,
       0,
       0,

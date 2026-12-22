@@ -8,11 +8,11 @@
  "summary": {
   "by_role": {
    "all": {
-    "total_mentions": 5,
+    "total_mentions": 8,
     "year_min": 2001,
     "year_max": 2019,
-    "newspapers_count": 5,
-    "countries_count": 4
+    "newspapers_count": 6,
+    "countries_count": 5
    }
   }
  },
@@ -22,6 +22,7 @@
     "years": [
      2001,
      2008,
+     2010,
      2012,
      2013,
      2019
@@ -30,10 +31,12 @@
      "Burkina Faso",
      "Bénin",
      "Côte d'Ivoire",
+     "Niger",
      "Togo"
     ],
     "series": {
      "Burkina Faso": [
+      0,
       0,
       0,
       0,
@@ -43,6 +46,7 @@
      "Bénin": [
       1,
       0,
+      1,
       0,
       0,
       0
@@ -50,7 +54,16 @@
      "Côte d'Ivoire": [
       0,
       0,
+      0,
       1,
+      0,
+      0
+     ],
+     "Niger": [
+      0,
+      0,
+      1,
+      0,
       0,
       0
      ],
@@ -58,6 +71,7 @@
       0,
       1,
       0,
+      1,
       0,
       0
      ]
@@ -65,7 +79,8 @@
     "totals": [
      1,
      1,
-     1,
+     2,
+     2,
      1,
      1
     ]
@@ -77,27 +92,27 @@
    "all": [
     {
      "name": "La Voix de Lomé",
-     "total": 1,
-     "articles": 1,
+     "total": 2,
+     "articles": 2,
      "publications": 0,
      "references": 0,
      "audiovisual": 0,
      "documents": 0,
      "country": "Togo",
      "year_min": 2008,
-     "year_max": 2008
+     "year_max": 2012
     },
     {
      "name": "La Gazette du Golfe",
-     "total": 1,
-     "articles": 1,
+     "total": 2,
+     "articles": 2,
      "publications": 0,
      "references": 0,
      "audiovisual": 0,
      "documents": 0,
      "country": "Bénin",
      "year_min": 2001,
-     "year_max": 2001
+     "year_max": 2010
     },
     {
      "name": "Le Quotidien du Faso",
@@ -124,6 +139,18 @@
      "year_max": 2012
     },
     {
+     "name": "Le Courrier du Sahel",
+     "total": 1,
+     "articles": 1,
+     "publications": 0,
+     "references": 0,
+     "audiovisual": 0,
+     "documents": 0,
+     "country": "Niger",
+     "year_min": 2010,
+     "year_max": 2010
+    },
+    {
      "name": "Le Croissant",
      "total": 1,
      "articles": 0,
@@ -142,19 +169,23 @@
   "by_role": {
    "all": [
     {
+     "name": "Togo",
+     "count": 2
+    },
+    {
+     "name": "Bénin",
+     "count": 2
+    },
+    {
      "name": "Burkina Faso",
      "count": 2
     },
     {
-     "name": "Togo",
-     "count": 1
-    },
-    {
-     "name": "Bénin",
-     "count": 1
-    },
-    {
      "name": "Côte d'Ivoire",
+     "count": 1
+    },
+    {
+     "name": "Niger",
      "count": 1
     }
    ]
@@ -172,20 +203,258 @@
       "score": null
      },
      {
+      "o_id": 1001,
+      "title": "Amadou Diallo",
+      "type": "Personnes",
+      "cooc": 2,
+      "score": 2.1972
+     },
+     {
+      "o_id": 1002,
+      "title": "Fatimata Ouédraogo",
+      "type": "Personnes",
+      "cooc": 2,
+      "score": 2.0066
+     },
+     {
+      "o_id": 1205,
+      "title": "Togo",
+      "type": "Lieux",
+      "cooc": 2,
+      "score": 1.0217
+     },
+     {
+      "o_id": 1305,
+      "title": "Laïcité",
+      "type": "Sujets",
+      "cooc": 2,
+      "score": 1.0217
+     },
+     {
+      "o_id": 1308,
+      "title": "Femmes",
+      "type": "Sujets",
+      "cooc": 2,
+      "score": 1.0217
+     },
+     {
+      "o_id": 1201,
+      "title": "Bénin",
+      "type": "Lieux",
+      "cooc": 2,
+      "score": 1.0217
+     },
+     {
+      "o_id": 1309,
+      "title": "Jeunesse",
+      "type": "Sujets",
+      "cooc": 2,
+      "score": 1.0217
+     },
+     {
+      "o_id": 1301,
+      "title": "Ramadan",
+      "type": "Sujets",
+      "cooc": 2,
+      "score": 0.9135
+     },
+     {
       "o_id": 1306,
       "title": "Pèlerinage",
       "type": "Sujets",
       "cooc": 2,
-      "score": 1.3863
+      "score": 0.9135
+     },
+     {
+      "o_id": 1304,
+      "title": "Éducation",
+      "type": "Sujets",
+      "cooc": 2,
+      "score": 0.8109
+     },
+     {
+      "o_id": 1401,
+      "title": "Congrès islamique de 2004",
+      "type": "Événements",
+      "cooc": 2,
+      "score": 0.8109
+     },
+     {
+      "o_id": 1311,
+      "title": "Zakat",
+      "type": "Sujets",
+      "cooc": 2,
+      "score": 0.8109
      }
     ],
     "edges": [
      {
       "source": 1215,
-      "target": 1306,
-      "weight": 1.3863,
+      "target": 1001,
+      "weight": 2.1972,
       "cooc": 2,
       "kind": "ego"
+     },
+     {
+      "source": 1215,
+      "target": 1002,
+      "weight": 2.0066,
+      "cooc": 2,
+      "kind": "ego"
+     },
+     {
+      "source": 1215,
+      "target": 1205,
+      "weight": 1.0217,
+      "cooc": 2,
+      "kind": "ego"
+     },
+     {
+      "source": 1215,
+      "target": 1305,
+      "weight": 1.0217,
+      "cooc": 2,
+      "kind": "ego"
+     },
+     {
+      "source": 1215,
+      "target": 1308,
+      "weight": 1.0217,
+      "cooc": 2,
+      "kind": "ego"
+     },
+     {
+      "source": 1215,
+      "target": 1201,
+      "weight": 1.0217,
+      "cooc": 2,
+      "kind": "ego"
+     },
+     {
+      "source": 1215,
+      "target": 1309,
+      "weight": 1.0217,
+      "cooc": 2,
+      "kind": "ego"
+     },
+     {
+      "source": 1215,
+      "target": 1301,
+      "weight": 0.9135,
+      "cooc": 2,
+      "kind": "ego"
+     },
+     {
+      "source": 1215,
+      "target": 1306,
+      "weight": 0.9135,
+      "cooc": 2,
+      "kind": "ego"
+     },
+     {
+      "source": 1215,
+      "target": 1304,
+      "weight": 0.8109,
+      "cooc": 2,
+      "kind": "ego"
+     },
+     {
+      "source": 1215,
+      "target": 1401,
+      "weight": 0.8109,
+      "cooc": 2,
+      "kind": "ego"
+     },
+     {
+      "source": 1215,
+      "target": 1311,
+      "weight": 0.8109,
+      "cooc": 2,
+      "kind": "ego"
+     },
+     {
+      "source": 1001,
+      "target": 1205,
+      "weight": 2,
+      "cooc": 2,
+      "kind": "cross"
+     },
+     {
+      "source": 1001,
+      "target": 1305,
+      "weight": 2,
+      "cooc": 2,
+      "kind": "cross"
+     },
+     {
+      "source": 1001,
+      "target": 1308,
+      "weight": 2,
+      "cooc": 2,
+      "kind": "cross"
+     },
+     {
+      "source": 1002,
+      "target": 1201,
+      "weight": 2,
+      "cooc": 2,
+      "kind": "cross"
+     },
+     {
+      "source": 1002,
+      "target": 1301,
+      "weight": 2,
+      "cooc": 2,
+      "kind": "cross"
+     },
+     {
+      "source": 1002,
+      "target": 1304,
+      "weight": 2,
+      "cooc": 2,
+      "kind": "cross"
+     },
+     {
+      "source": 1201,
+      "target": 1301,
+      "weight": 2,
+      "cooc": 2,
+      "kind": "cross"
+     },
+     {
+      "source": 1201,
+      "target": 1304,
+      "weight": 2,
+      "cooc": 2,
+      "kind": "cross"
+     },
+     {
+      "source": 1205,
+      "target": 1305,
+      "weight": 2,
+      "cooc": 2,
+      "kind": "cross"
+     },
+     {
+      "source": 1205,
+      "target": 1308,
+      "weight": 2,
+      "cooc": 2,
+      "kind": "cross"
+     },
+     {
+      "source": 1301,
+      "target": 1304,
+      "weight": 2,
+      "cooc": 2,
+      "kind": "cross"
+     },
+     {
+      "source": 1305,
+      "target": 1308,
+      "weight": 2,
+      "cooc": 2,
+      "kind": "cross"
      }
     ],
     "by_type": {
@@ -197,9 +466,38 @@
         "type": "center",
         "cooc": null,
         "score": null
+       },
+       {
+        "o_id": 1001,
+        "title": "Amadou Diallo",
+        "type": "Personnes",
+        "cooc": 2,
+        "score": 2.1972
+       },
+       {
+        "o_id": 1002,
+        "title": "Fatimata Ouédraogo",
+        "type": "Personnes",
+        "cooc": 2,
+        "score": 2.0066
        }
       ],
-      "edges": []
+      "edges": [
+       {
+        "source": 1215,
+        "target": 1001,
+        "weight": 2.1972,
+        "cooc": 2,
+        "kind": "ego"
+       },
+       {
+        "source": 1215,
+        "target": 1002,
+        "weight": 2.0066,
+        "cooc": 2,
+        "kind": "ego"
+       }
+      ]
      },
      "Organisations": {
       "nodes": [
@@ -221,9 +519,38 @@
         "type": "center",
         "cooc": null,
         "score": null
+       },
+       {
+        "o_id": 1205,
+        "title": "Togo",
+        "type": "Lieux",
+        "cooc": 2,
+        "score": 1.0217
+       },
+       {
+        "o_id": 1201,
+        "title": "Bénin",
+        "type": "Lieux",
+        "cooc": 2,
+        "score": 1.0217
        }
       ],
-      "edges": []
+      "edges": [
+       {
+        "source": 1215,
+        "target": 1205,
+        "weight": 1.0217,
+        "cooc": 2,
+        "kind": "ego"
+       },
+       {
+        "source": 1215,
+        "target": 1201,
+        "weight": 1.0217,
+        "cooc": 2,
+        "kind": "ego"
+       }
+      ]
      },
      "Sujets": {
       "nodes": [
@@ -235,20 +562,118 @@
         "score": null
        },
        {
+        "o_id": 1305,
+        "title": "Laïcité",
+        "type": "Sujets",
+        "cooc": 2,
+        "score": 1.0217
+       },
+       {
+        "o_id": 1308,
+        "title": "Femmes",
+        "type": "Sujets",
+        "cooc": 2,
+        "score": 1.0217
+       },
+       {
+        "o_id": 1309,
+        "title": "Jeunesse",
+        "type": "Sujets",
+        "cooc": 2,
+        "score": 1.0217
+       },
+       {
+        "o_id": 1301,
+        "title": "Ramadan",
+        "type": "Sujets",
+        "cooc": 2,
+        "score": 0.9135
+       },
+       {
         "o_id": 1306,
         "title": "Pèlerinage",
         "type": "Sujets",
         "cooc": 2,
-        "score": 1.3863
+        "score": 0.9135
+       },
+       {
+        "o_id": 1304,
+        "title": "Éducation",
+        "type": "Sujets",
+        "cooc": 2,
+        "score": 0.8109
+       },
+       {
+        "o_id": 1311,
+        "title": "Zakat",
+        "type": "Sujets",
+        "cooc": 2,
+        "score": 0.8109
        }
       ],
       "edges": [
        {
         "source": 1215,
-        "target": 1306,
-        "weight": 1.3863,
+        "target": 1305,
+        "weight": 1.0217,
         "cooc": 2,
         "kind": "ego"
+       },
+       {
+        "source": 1215,
+        "target": 1308,
+        "weight": 1.0217,
+        "cooc": 2,
+        "kind": "ego"
+       },
+       {
+        "source": 1215,
+        "target": 1309,
+        "weight": 1.0217,
+        "cooc": 2,
+        "kind": "ego"
+       },
+       {
+        "source": 1215,
+        "target": 1301,
+        "weight": 0.9135,
+        "cooc": 2,
+        "kind": "ego"
+       },
+       {
+        "source": 1215,
+        "target": 1306,
+        "weight": 0.9135,
+        "cooc": 2,
+        "kind": "ego"
+       },
+       {
+        "source": 1215,
+        "target": 1304,
+        "weight": 0.8109,
+        "cooc": 2,
+        "kind": "ego"
+       },
+       {
+        "source": 1215,
+        "target": 1311,
+        "weight": 0.8109,
+        "cooc": 2,
+        "kind": "ego"
+       },
+       {
+        "source": 1301,
+        "target": 1304,
+        "weight": 2,
+        "cooc": 2,
+        "kind": "cross"
+       },
+       {
+        "source": 1305,
+        "target": 1308,
+        "weight": 2,
+        "cooc": 2,
+        "kind": "cross"
        }
       ]
      },
@@ -260,17 +685,112 @@
         "type": "center",
         "cooc": null,
         "score": null
+       },
+       {
+        "o_id": 1401,
+        "title": "Congrès islamique de 2004",
+        "type": "Événements",
+        "cooc": 2,
+        "score": 0.8109
        }
       ],
-      "edges": []
+      "edges": [
+       {
+        "source": 1215,
+        "target": 1401,
+        "weight": 0.8109,
+        "cooc": 2,
+        "kind": "ego"
+       }
+      ]
      }
     },
     "over_time": {
      "year_min": 2001,
      "year_max": 2019,
-     "dated_items": 5,
+     "dated_items": 8,
      "undated_items": 0,
      "entities": {
+      "1001": [
+       [
+        2008,
+        1
+       ],
+       [
+        2012,
+        1
+       ]
+      ],
+      "1002": [
+       [
+        2001,
+        1
+       ],
+       [
+        2010,
+        1
+       ]
+      ],
+      "1205": [
+       [
+        2008,
+        1
+       ],
+       [
+        2012,
+        1
+       ]
+      ],
+      "1305": [
+       [
+        2008,
+        1
+       ],
+       [
+        2012,
+        1
+       ]
+      ],
+      "1308": [
+       [
+        2008,
+        1
+       ],
+       [
+        2012,
+        1
+       ]
+      ],
+      "1201": [
+       [
+        2001,
+        1
+       ],
+       [
+        2010,
+        1
+       ]
+      ],
+      "1309": [
+       [
+        2010,
+        1
+       ],
+       [
+        2013,
+        1
+       ]
+      ],
+      "1301": [
+       [
+        2001,
+        1
+       ],
+       [
+        2010,
+        1
+       ]
+      ],
       "1306": [
        [
         2012,
@@ -279,6 +799,32 @@
        [
         2013,
         1
+       ]
+      ],
+      "1304": [
+       [
+        2001,
+        1
+       ],
+       [
+        2010,
+        1
+       ]
+      ],
+      "1401": [
+       [
+        2010,
+        1
+       ],
+       [
+        2019,
+        1
+       ]
+      ],
+      "1311": [
+       [
+        2010,
+        2
        ]
       ]
      }
@@ -294,7 +840,7 @@
      "name": "Lomé",
      "lat": 6.13,
      "lng": 1.22,
-     "count": 5,
+     "count": 8,
      "articles": [
       {
        "o_id": 5016,
@@ -311,11 +857,32 @@
        "date": "2013-09-02"
       },
       {
+       "o_id": 5034,
+       "subset": "articles",
+       "title": "Article de synthèse numéro 35",
+       "publisher": "La Voix de Lomé",
+       "date": "2012-03-23"
+      },
+      {
        "o_id": 5022,
        "subset": "articles",
        "title": "Article de synthèse numéro 23",
        "publisher": "L'Écho d'Abidjan",
        "date": "2012-03-20"
+      },
+      {
+       "o_id": 5040,
+       "subset": "articles",
+       "title": "Article de synthèse numéro 41",
+       "publisher": "La Gazette du Golfe",
+       "date": "2010-09-11"
+      },
+      {
+       "o_id": 5028,
+       "subset": "articles",
+       "title": "Article de synthèse numéro 29",
+       "publisher": "Le Courrier du Sahel",
+       "date": "2010-09-08"
       },
       {
        "o_id": 5004,
@@ -338,8 +905,15 @@
      "name": "Togo",
      "lat": 8.62,
      "lng": 0.82,
-     "count": 1,
+     "count": 2,
      "articles": [
+      {
+       "o_id": 5034,
+       "subset": "articles",
+       "title": "Article de synthèse numéro 35",
+       "publisher": "La Voix de Lomé",
+       "date": "2012-03-23"
+      },
       {
        "o_id": 5004,
        "subset": "articles",
@@ -354,8 +928,15 @@
      "name": "Bénin",
      "lat": 9.3,
      "lng": 2.31,
-     "count": 1,
+     "count": 2,
      "articles": [
+      {
+       "o_id": 5040,
+       "subset": "articles",
+       "title": "Article de synthèse numéro 41",
+       "publisher": "La Gazette du Golfe",
+       "date": "2010-09-11"
+      },
       {
        "o_id": 5010,
        "subset": "articles",
@@ -396,6 +977,22 @@
        "date": "2012-03-20"
       }
      ]
+    },
+    {
+     "o_id": 1204,
+     "name": "Niger",
+     "lat": 17.61,
+     "lng": 8.08,
+     "count": 1,
+     "articles": [
+      {
+       "o_id": 5028,
+       "subset": "articles",
+       "title": "Article de synthèse numéro 29",
+       "publisher": "Le Courrier du Sahel",
+       "date": "2010-09-08"
+      }
+     ]
     }
    ]
   }
@@ -405,11 +1002,11 @@
    "all": [
     {
      "label": "mosquée prière fidèle imam",
-     "count": 2
+     "count": 4
     },
     {
      "label": "pèlerinage mecque hadj voyage",
-     "count": 2
+     "count": 3
     }
    ]
   }
@@ -438,13 +1035,13 @@
        },
        {
         "name": "Neutre",
-        "count": 4
+        "count": 7
        }
       ],
       "centralite": [
        {
         "name": "Très central",
-        "count": 1
+        "count": 2
        },
        {
         "name": "Central",
@@ -456,17 +1053,17 @@
        },
        {
         "name": "Marginal",
-        "count": 0
+        "count": 1
        },
        {
         "name": "Non abordé",
-        "count": 1
+        "count": 2
        }
       ],
       "subjectivite": [
        {
         "name": "1",
-        "count": 1
+        "count": 2
        },
        {
         "name": "2",
@@ -478,15 +1075,15 @@
        },
        {
         "name": "4",
-        "count": 0
+        "count": 1
        },
        {
         "name": "5",
-        "count": 1
+        "count": 2
        }
       ],
-      "subjectivite_avg": 2.75,
-      "rated_articles": 4
+      "subjectivite_avg": 3.0,
+      "rated_articles": 7
      },
      "mistral_small_2603": {
       "polarite": [
@@ -504,17 +1101,17 @@
        },
        {
         "name": "Négatif",
-        "count": 4
+        "count": 7
        }
       ],
       "centralite": [
        {
         "name": "Très central",
-        "count": 1
+        "count": 2
        },
        {
         "name": "Central",
-        "count": 1
+        "count": 2
        },
        {
         "name": "Secondaire",
@@ -523,20 +1120,24 @@
        {
         "name": "Marginal",
         "count": 1
+       },
+       {
+        "name": "Non abordé",
+        "count": 1
        }
       ],
       "subjectivite": [
        {
         "name": "1",
-        "count": 0
+        "count": 1
        },
        {
         "name": "2",
-        "count": 1
+        "count": 2
        },
        {
         "name": "3",
-        "count": 1
+        "count": 2
        },
        {
         "name": "4",
@@ -547,8 +1148,8 @@
         "count": 1
        }
       ],
-      "subjectivite_avg": 3.5,
-      "rated_articles": 4
+      "subjectivite_avg": 2.86,
+      "rated_articles": 7
      },
      "deepseek_v4_flash_0731": {
       "polarite": [
@@ -570,21 +1171,21 @@
        },
        {
         "name": "Très négatif",
-        "count": 4
+        "count": 7
        }
       ],
       "centralite": [
        {
         "name": "Très central",
-        "count": 0
+        "count": 1
        },
        {
         "name": "Central",
-        "count": 1
+        "count": 2
        },
        {
         "name": "Secondaire",
-        "count": 1
+        "count": 2
        },
        {
         "name": "Marginal",
@@ -606,19 +1207,19 @@
        },
        {
         "name": "3",
-        "count": 0
+        "count": 1
        },
        {
         "name": "4",
-        "count": 1
+        "count": 2
        },
        {
         "name": "5",
-        "count": 1
+        "count": 2
        }
       ],
-      "subjectivite_avg": 3.0,
-      "rated_articles": 4
+      "subjectivite_avg": 3.43,
+      "rated_articles": 7
      },
      "gemma_4_31b_it": {
       "polarite": [
@@ -644,7 +1245,7 @@
        },
        {
         "name": "Non applicable",
-        "count": 3
+        "count": 6
        }
       ],
       "centralite": [
@@ -654,15 +1255,15 @@
        },
        {
         "name": "Central",
-        "count": 0
-       },
-       {
-        "name": "Secondaire",
         "count": 1
        },
        {
+        "name": "Secondaire",
+        "count": 2
+       },
+       {
         "name": "Marginal",
-        "count": 0
+        "count": 1
        },
        {
         "name": "Non abordé",
@@ -672,11 +1273,11 @@
       "subjectivite": [
        {
         "name": "1",
-        "count": 1
+        "count": 2
        },
        {
         "name": "2",
-        "count": 0
+        "count": 1
        },
        {
         "name": "3",
@@ -688,17 +1289,17 @@
        },
        {
         "name": "5",
-        "count": 0
+        "count": 1
        }
       ],
       "subjectivite_avg": 2.67,
-      "rated_articles": 3
+      "rated_articles": 6
      },
      "qwen3_8_27b": {
       "polarite": [
        {
         "name": "Très positif",
-        "count": 3
+        "count": 6
        }
       ],
       "centralite": [
@@ -712,15 +1313,15 @@
        },
        {
         "name": "Secondaire",
-        "count": 0
+        "count": 1
        },
        {
         "name": "Marginal",
-        "count": 1
+        "count": 2
        },
        {
         "name": "Non abordé",
-        "count": 1
+        "count": 2
        }
       ],
       "subjectivite": [
@@ -730,23 +1331,23 @@
        },
        {
         "name": "2",
-        "count": 0
+        "count": 1
        },
        {
         "name": "3",
-        "count": 1
+        "count": 2
        },
        {
         "name": "4",
-        "count": 1
+        "count": 2
        },
        {
         "name": "5",
         "count": 1
        }
       ],
-      "subjectivite_avg": 4.0,
-      "rated_articles": 3
+      "subjectivite_avg": 3.5,
+      "rated_articles": 6
      },
      "claude_haiku_5_5": {
       "polarite": [
@@ -756,13 +1357,13 @@
        },
        {
         "name": "Positif",
-        "count": 4
+        "count": 6
        }
       ],
       "centralite": [
        {
         "name": "Très central",
-        "count": 1
+        "count": 2
        },
        {
         "name": "Central",
@@ -774,7 +1375,7 @@
        },
        {
         "name": "Marginal",
-        "count": 0
+        "count": 1
        },
        {
         "name": "Non abordé",
@@ -784,7 +1385,7 @@
       "subjectivite": [
        {
         "name": "1",
-        "count": 1
+        "count": 2
        },
        {
         "name": "2",
@@ -796,18 +1397,18 @@
        },
        {
         "name": "4",
-        "count": 0
+        "count": 1
        },
        {
         "name": "5",
         "count": 1
        }
       ],
-      "subjectivite_avg": 2.75,
-      "rated_articles": 4
+      "subjectivite_avg": 2.67,
+      "rated_articles": 6
      }
     },
-    "articles_total": 4
+    "articles_total": 7
    }
   }
  },
@@ -861,9 +1462,14 @@
       1
      ],
      [
+      9,
+      8,
+      2
+     ],
+     [
       11,
       2,
-      1
+      2
      ],
      [
       12,
@@ -876,9 +1482,12 @@
       1
      ]
     ],
-    "items": 5,
+    "items": 8,
     "hijri": {
      "years": [
+      1418,
+      1419,
+      1420,
       1421,
       1422,
       1423,
@@ -920,17 +1529,22 @@
        1
       ],
       [
+       3,
+       4,
+       1
+      ],
+      [
        7,
        4,
        1
       ],
       [
-       11,
+       10,
        4,
        1
       ],
       [
-       16,
+       14,
        4,
        1
       ],
@@ -938,9 +1552,19 @@
        18,
        4,
        1
+      ],
+      [
+       19,
+       4,
+       1
+      ],
+      [
+       21,
+       4,
+       1
       ]
      ],
-     "items": 5
+     "items": 8
     }
    }
   }
@@ -949,7 +1573,6 @@
   "by_role": {
    "all": {
     "names": [
-     "Pèlerinage",
      "Amadou Diallo",
      "Togo",
      "Laïcité",
@@ -958,14 +1581,168 @@
      "Bénin",
      "Ramadan",
      "Éducation",
+     "Congrès islamique de 2004",
+     "Pèlerinage",
+     "Zakat",
+     "Jeunesse",
      "Moussa Koné",
      "Burkina Faso",
-     "Congrès islamique de 2004",
-     "Islam",
-     "Radicalisation",
-     "Aïcha Mama"
+     "Islam"
     ],
     "matrix": [
+     [
+      0,
+      2,
+      2,
+      2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      2,
+      0,
+      2,
+      2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      2,
+      2,
+      0,
+      2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      2,
+      2,
+      2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      2,
+      2,
+      2,
+      1,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      2,
+      0,
+      2,
+      2,
+      1,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      2,
+      2,
+      0,
+      2,
+      1,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      2,
+      2,
+      2,
+      0,
+      1,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      1,
+      0,
+      1,
+      1,
+      1
+     ],
      [
       0,
       0,
@@ -978,80 +1755,82 @@
       0,
       0,
       0,
+      1,
       0,
       0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      1,
       0,
       1
      ],
      [
       0,
       0,
-      1,
-      1,
-      1,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0
-     ],
-     [
-      0,
-      1,
-      0,
-      1,
-      1,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0
-     ],
-     [
-      0,
-      1,
-      1,
-      0,
-      1,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0
-     ],
-     [
-      0,
-      1,
-      1,
-      1,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0
-     ],
-     [
       0,
       0,
       0,
@@ -1059,166 +1838,11 @@
       0,
       0,
       1,
-      1,
-      1,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0
-     ],
-     [
-      0,
-      0,
-      0,
-      0,
-      0,
-      1,
-      0,
-      1,
-      1,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0
-     ],
-     [
-      0,
-      0,
       0,
       0,
       0,
       1,
       1,
-      0,
-      1,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0
-     ],
-     [
-      0,
-      0,
-      0,
-      0,
-      0,
-      1,
-      1,
-      1,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0
-     ],
-     [
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      1,
-      1,
-      1,
-      1,
-      0
-     ],
-     [
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      1,
-      0,
-      1,
-      1,
-      1,
-      0
-     ],
-     [
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      1,
-      1,
-      0,
-      1,
-      1,
-      0
-     ],
-     [
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      1,
-      1,
-      1,
-      0,
-      1,
-      0
-     ],
-     [
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      1,
-      1,
-      1,
-      1,
-      0,
-      0
-     ],
-     [
-      1,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
       0
      ]
     ]
