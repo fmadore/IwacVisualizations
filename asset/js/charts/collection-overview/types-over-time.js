@@ -69,10 +69,12 @@
             getData: currentSeries,
             hasData: function () { return tot.years && tot.years.length > 0; },
             buildOption: function (series) {
+                // Every year between the first and the last, empty ones at 0.
+                var byYear = P.fillYears(tot.years, series);
                 return C.stackedBar({
-                    categories: tot.years,
+                    categories: byYear.periods,
                     stackKeys: tot.types || [],
-                    series: series
+                    series: byYear.columns
                 }, {
                     categoryName: P.t('Year'),
                     valueName: P.t('Count'),

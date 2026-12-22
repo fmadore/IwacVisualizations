@@ -138,6 +138,11 @@
             'lang_Haoussa':   'Hausa',
             'lang_Portugais': 'Portuguese',
             'lang_N\u00e9erlandais': 'Dutch',
+            'lang_Ewé':       'Ewe',
+            'lang_Kabyè':     'Kabiye',
+            'lang_Mooré':     'Mooré',
+            'lang_Dendi':     'Dendi',
+            'lang_Dioula':    'Dyula',
 
             // Plural-ish
             'items_count': '{count} items',
@@ -427,6 +432,11 @@
             'lang_Haoussa':   'Haoussa',
             'lang_Portugais': 'Portugais',
             'lang_N\u00e9erlandais': 'N\u00e9erlandais',
+            'lang_Ewé':       'Ewé',
+            'lang_Kabyè':     'Kabyè',
+            'lang_Mooré':     'Mooré',
+            'lang_Dendi':     'Dendi',
+            'lang_Dioula':    'Dioula',
 
             'items_count': '{count} documents',
             'items_count_one': '{count} document',

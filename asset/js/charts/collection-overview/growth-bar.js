@@ -29,9 +29,18 @@
      * @param {Object} growth { months: [...], monthly_additions: [...], cumulative_total: [...] }
      */
     C.growthBar = function (growth) {
-        var months = growth.months || [];
-        var monthly = growth.monthly_additions || [];
-        var cumulative = growth.cumulative_total || [];
+        // The bundle lists the months that added something. A quiet month adds
+        // 0 and leaves the total where it stood; skipped, it made the
+        // collection look as if it never paused.
+        var filled = P.fillMonths(growth.months || [], [growth.monthly_additions || []]);
+        var months = filled.periods;
+        var monthly = filled.columns[0];
+        var standing = P.fillMonths(growth.months || [], [growth.cumulative_total || []], null).columns[0];
+        var last = 0;
+        var cumulative = standing.map(function (total) {
+            if (total != null) last = total;
+            return last;
+        });
         var barDef = C._barDefaults('vertical');
         var dataZoom = C._dataZoom(months.length, { threshold: 24 });
         var useZoom = dataZoom.length > 0;
@@ -78,7 +87,7 @@
                     type: 'line',
                     yAxisIndex: 1,
                     data: cumulative,
-                    smooth: true,
+                    smooth: false,
                     symbol: 'none',
                     lineStyle: { width: 2 }
                 }
