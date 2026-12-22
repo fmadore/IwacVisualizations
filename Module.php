@@ -95,6 +95,9 @@ class Module extends AbstractModule
      */
     public function uninstall(ServiceLocatorInterface $services)
     {
+        // Omeka registers a module's autoloader only while the module is
+        // active, and a deactivated one is uninstalled through this method too.
+        require_once __DIR__ . '/src/Data/Deployment.php';
         $services->get('Omeka\Settings')->delete(Data\Deployment::SETTING_LAST_SYNC);
     }
 

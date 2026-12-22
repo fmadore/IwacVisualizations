@@ -182,6 +182,11 @@ jobs:
           OMEKA_PATH: ${{ runner.temp }}/omeka-s
         run: php tests/integration/admin_data.php
 
+      - name: Deactivate, uninstall, install and upgrade the module
+        env:
+          OMEKA_PATH: ${{ runner.temp }}/omeka-s
+        run: php tests/integration/module_lifecycle.php
+
       # PHPStan rides along on the checkout above rather than fetching its
       # own (Tier 8 / B2 (2)). It analyses this module's code against the
       # host's signatures, so it runs where those matter: production, and the
