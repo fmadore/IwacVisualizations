@@ -44,6 +44,7 @@ link to the historical documents preserved in Git.
 **On a phone**
 
 - Donut charts list their shares in the legend, and axis names no longer overlap the figures.
+- The co-occurrence circle keeps its names on the chart on phones and tablets, whatever the font; long ones end in "…", and the tooltip has them in full.
 - An article's further reading is a compact list; articles without a scan no longer show an empty picture box.
 - Compare Newspapers, Laïcité, the organisations matrix and the toolbars fit the screen. Charts that had collapsed to half their height are back to full size.
 

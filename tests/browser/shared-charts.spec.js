@@ -138,16 +138,28 @@ test('a table header lines up by the same class as its figures', async ({ page }
     expect(classes[1]).toContain('iwac-vis-table__header--custom');
 });
 
-test('a chord diagram on a phone keeps its names on the canvas', async ({ page }) => {
-    const drawn = await paint(page, { width: 390, height: 420,
-        build: (ns, names) => ns.chartOptions.chord({ names: names.slice(0, 15),
-            matrix: names.slice(0, 15).map((_, i) => names.slice(0, 15).map((__, j) => (i === j ? 0 : 1 + (i * j) % 5))) }) });
-    expect(drawn.texts.length).toBe(15);
-    drawn.texts.forEach((l) => {
-        expect(l.left, l.text).toBeGreaterThanOrEqual(drawn.canvas.left);
-        expect(l.right, l.text).toBeLessThanOrEqual(drawn.canvas.right);
+// The font is the reader's: a label budget counted in characters held in the
+// fixture's face at 390px and ran off the canvas in a wider one, or at 320px.
+// The heights are the panel's own (iwac-core.css): a taller one draws a wider circle.
+for (const width of [280, 320, 360, 390, 430, 599, 600, 700, 768, 900]) {
+    test(`at ${width}px a chord diagram keeps its names on the canvas, in any font`, async ({ page }) => {
+        for (const fontSize of [11, 13]) {
+            const drawn = await paint(page, { width, height: width < 600 ? 520 : 640, build: `(ns, names) => {
+                const n = names.slice(0, 15);
+                const option = ns.chartOptions.chord({ names: n,
+                    matrix: n.map((_, i) => n.map((__, j) => (i === j ? 0 : 1 + (i * j) % 5))) });
+                option.series[0].label.fontSize = ${fontSize};
+                return option;
+            }` });
+            expect(drawn.texts.length).toBe(15);
+            drawn.texts.forEach((l) => {
+                expect(l.left, l.text).toBeGreaterThanOrEqual(drawn.canvas.left);
+                expect(l.right, l.text).toBeLessThanOrEqual(drawn.canvas.right);
+                expect(l.text.replace('…', '').length, l.text).toBeGreaterThanOrEqual(4);
+            });
+        }
     });
-});
+}
 
 test('the growth chart’s month name clears its slanted months on a phone', async ({ page }) => {
     const drawn = await paint(page, { width: 390,

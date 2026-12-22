@@ -178,19 +178,36 @@
                 links: links
             }]
         };
-        // On a phone the names had 35px beside the circle and were cut at
-        // the edge of the canvas ("lerinage"): a smaller circle, shorter
-        // names. Beside the option's own keys, as in C.heatmapMatrix.
+        // Below 900px a smaller circle, and each name cut to the pixels
+        // beside it. A count of characters is not a width: 14 of them fitted
+        // at 390px in one font and ran 15px off the canvas at 320px, and 28
+        // ran 80px off a 640px panel. One rule per width, widest first:
+        // ECharts merges every rule that matches, so the narrowest wins.
+        // The width kept for a name is what the narrowest canvas of the step
+        // leaves, whatever its height (the circle is sized on the shorter
+        // side), less ECharts' 5px label distance and a 2px margin.
         if (R) {
-            option.media = R.withMedia(option, [{
-                query: { maxWidth: R.below('sm') },
-                option: {
-                    series: [{
-                        radius: ['46%', '55%'],
-                        label: { formatter: function (p) { return C._truncateEnd(p.name, 14); } }
-                    }]
-                }
-            }]).media;
+            // [widest canvas, narrowest canvas, outer radius]
+            var steps = [
+                [899, 768, 0.65], [R.below('md'), 680, 0.6], [679, 600, 0.6],
+                [R.below('sm'), 480, 0.55], [479, 430, 0.55], [429, 390, 0.55],
+                [389, 360, 0.55], [359, 320, 0.55], [319, 280, 0.55]
+            ];
+            option.media = R.withMedia(option, steps.map(function (step) {
+                return {
+                    query: { maxWidth: step[0] },
+                    option: {
+                        series: [{
+                            radius: [Math.round(step[2] * 100 - 9) + '%', Math.round(step[2] * 100) + '%'],
+                            label: {
+                                width: Math.floor(step[1] * (1 - step[2]) / 2) - 7,
+                                overflow: 'truncate',
+                                ellipsis: '…'
+                            }
+                        }]
+                    }
+                };
+            })).media;
         }
         return option;
     };
