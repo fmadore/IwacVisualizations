@@ -124,7 +124,9 @@ test('every figure carries the data file’s numbers', async ({ page }) => {
 
     const voices = block.locator('[data-chapter="voices"]');
     await expect(voices.locator('.iwac-vis-intro__numeral .iwac-vis-intro__count')).toHaveText(String(s.languages));
-    await expect(voices.locator('.iwac-vis-intro__ledger--bars .iwac-vis-intro__name')).toHaveText(['French', 'English', 'Hausa']);
+    await expect(voices.locator('.iwac-vis-intro__ledger--bars .iwac-vis-intro__name')).toHaveText([
+        'French', 'English', 'Hausa', 'German', 'Arabic', 'Dendi', 'Dyula', 'Ewe', 'Kabiye', 'Mooré',
+    ]);
     await expect(voices.locator('.iwac-vis-intro__group-name')).toHaveText(['People', 'Organisations', 'Subjects', 'Places', 'Events']);
     const person = DATA.top_entities.Personnes[0];
     await expect(voices.getByRole('link', { name: person.title })).toHaveAttribute('href', `/s/iwac/item/${person.o_id}`);
@@ -202,7 +204,7 @@ test('each chapter plays once in view, Replay plays it again, and it rests on th
     expect(await animationsIn(page, 'what')).toBeGreaterThan(0);
     // Below the fold: not played yet, and complete as it rests.
     await expect(voices).not.toHaveClass(/--playing/);
-    await expect(voices.locator('.iwac-vis-intro__ledger--bars .iwac-vis-intro__row')).toHaveCount(3);
+    await expect(voices.locator('.iwac-vis-intro__ledger--bars .iwac-vis-intro__row')).toHaveCount(DATA.languages.global.length);
     // Under two seconds, then nothing moves: no loop.
     await page.waitForFunction(() => document.getAnimations().every((a) => a.playState === 'finished'), null, { timeout: 2500 });
     await expect(what.locator('.iwac-vis-intro__numeral .iwac-vis-intro__count')).toHaveText(grouped(DATA.summary.total_items));
@@ -285,7 +287,8 @@ test('French page: the words come from fr.po, the numbers follow the page locale
     await expect(block.locator('[data-chapter="what"] .iwac-vis-intro__second dd .iwac-vis-intro__count').nth(1))
         .toHaveText(grouped(DATA.summary.total_words));
     // The decimal comma and the narrow space before the per cent sign.
-    await expect(block.locator('[data-chapter="what"] .iwac-vis-intro__pct').first()).toHaveText(`50,0${NNBSP}%`);
+    const share = (100 * DATA.summary.articles / DATA.summary.total_items).toFixed(1).replace('.', ',');
+    await expect(block.locator('[data-chapter="what"] .iwac-vis-intro__pct').first()).toHaveText(`${share}${NNBSP}%`);
     await expect(block.locator('[data-chapter="when"] .iwac-vis-intro__decade .iwac-vis-intro__sr').first()).toHaveText('années 1990');
     await expect(block.locator('[data-chapter="voices"] .iwac-vis-intro__ledger--bars .iwac-vis-intro__name').first()).toHaveText('Français');
     await expect(block.locator('[data-chapter="voices"] .iwac-vis-intro__group-name').first()).toHaveText('Personnes');

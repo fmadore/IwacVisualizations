@@ -11,8 +11,8 @@
  * throws, so nothing failed. This asks the same few questions of all of them.
  *
  * What to render comes from `BlockRegistry` through render-block-smoke.php,
- * so a new block is covered the day it is registered; `NO_DATA` below is the
- * list of those that have no golden bundle to draw.
+ * so a new block is covered the day it is registered. It fails here until its
+ * generator has golden output to draw.
  */
 
 const fs = require('node:fs');
@@ -40,8 +40,6 @@ for (const sidecar of ['scary-terms-events.json', 'laicite-events.json']) {
     DATA.set(sidecar, path.join(ROOT, 'asset', 'data', sidecar));
 }
 
-/** Blocks whose bundles have no golden output. Shrink this list, never grow it. */
-const NO_DATA = ['entity-networks', 'laicite', 'periodicals-landscape', 'references-overview', 'semantic-landscape'];
 
 /** One item per declaration-only dashboard. */
 const ITEMS = { person: 1001, entity: 1101, publication: 6000, reference: 7000 };
@@ -225,16 +223,10 @@ function audit(page) {
 }
 
 const CASES = [
-    ...Object.entries(PLAN.blocks)
-        .filter(([slug]) => !NO_DATA.includes(slug))
-        .map(([slug, entry]) => ({ slug, entry })),
+    ...Object.entries(PLAN.blocks).map(([slug, entry]) => ({ slug, entry })),
     ...Object.entries(PLAN.dashboards)
         .map(([kind, entry]) => ({ slug: `item-${kind}`, entry, item: ITEMS[kind] })),
 ];
-
-test('the no-data list names registered blocks that really have no golden bundle', () => {
-    for (const slug of NO_DATA) expect(Object.keys(PLAN.blocks)).toContain(slug);
-});
 
 for (const { slug, entry, item } of CASES) {
     for (const [device, viewport] of Object.entries(VIEWPORTS)) {

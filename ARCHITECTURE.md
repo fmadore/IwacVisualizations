@@ -150,6 +150,7 @@ IwacVisualizations/
 │   │   ├── corpus.py
 │   │   ├── entities.json
 │   │   ├── generator.py
+│   │   ├── genre_overrides.json
 │   │   ├── glosses.json
 │   │   ├── layers.py
 │   │   ├── lexicon.py
@@ -229,6 +230,7 @@ IwacVisualizations/
 │   ├── iwac_embeddings.py
 │   ├── iwac_frames.py                   # The FrameStore run_all installs
 │   ├── iwac_geo.py                      # Countries, coordinates, the Partie de walk
+│   ├── iwac_landscape.py
 │   ├── iwac_lda.py                      # Topic ids, mixtures, prevalence
 │   ├── iwac_sentiment.py                # Sentiment model registry and column resolver
 │   ├── iwac_stats.py
@@ -291,7 +293,7 @@ IwacVisualizations/
 │   │   │   ├── current-format.txt
 │   │   │   └── legacy-format.txt
 │   │   └── timeline.json
-│   ├── golden/                          # 127 files — generator output on the synthetic corpus; UPDATE_GOLDEN=1 rewrites it
+│   ├── golden/                          # 178 files — generator output on the synthetic corpus; UPDATE_GOLDEN=1 rewrites it
 │   ├── integration/
 │   │   ├── block_assets.php
 │   │   ├── omeka_boot.php
@@ -321,9 +323,12 @@ IwacVisualizations/
 │       ├── test_laicite_methodology.py
 │       ├── test_linked_joins.py
 │       ├── test_on_this_day.py
+│       ├── test_pair_bundles.py
 │       ├── test_public_projection.py
 │       ├── test_publication.py
+│       ├── test_scary_terms.py
 │       ├── test_sentiment_atlas.py
+│       ├── test_spatial_exploration.py
 │       └── test_timeline.py
 ├── view/
 │   ├── common/
