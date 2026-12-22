@@ -1978,7 +1978,8 @@
             option.media = R.withMedia(option, [uprightColumns(opts, grid, xLabels.length)]).media;
             option.iwacMinHeight = function (width) {
                 // Slanted or upright labels take their room out of the plot.
-                return xRotate || width <= R.below('sm') ? 16 * yLabels.length + grid.bottom + 130 : 0;
+                return xRotate || width <= R.below('sm')
+                    ? (opts.cellLabels ? 24 : 16) * yLabels.length + grid.bottom + 130 : 0;
             };
         }
         return option;

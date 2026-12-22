@@ -160,3 +160,16 @@ test('the growth chart’s month name clears its slanted months on a phone', asy
     expect(months.length).toBeGreaterThan(3);
     months.forEach((l) => expect(l.bottom, l.text).toBeLessThanOrEqual(name.top + 2));
 });
+
+test('stacked bars by country name every country on a phone', async ({ page }) => {
+    const drawn = await paint(page, { width: 360,
+        build: (ns) => {
+            const categories = ['Bénin', 'Burkina Faso', 'Niger', "Côte d'Ivoire", 'Togo', 'Nigeria'];
+            return ns.chartOptions.stackedBar({ categories, stackKeys: ['a'], series: { a: [3, 4, 5, 6, 7, 8] } });
+        } });
+    for (const name of ['Bénin', 'Burkina Faso', 'Niger', "Côte d'Ivoire", 'Togo', 'Nigeria']) {
+        const label = drawn.texts.find((l) => l.text === name);
+        expect(label, name).toBeTruthy();
+        expect(label.left, name).toBeGreaterThanOrEqual(drawn.canvas.left);
+    }
+});
