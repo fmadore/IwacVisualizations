@@ -1245,6 +1245,11 @@ namespace {
     rmdir($themeRoot . '/asset');
     rmdir($themeRoot);
     $embedLayout = (string) file_get_contents($root . '/view/iwac-visualizations/layout/embed.phtml');
+    // French puts a no-break space before the colon, so the colon is part of the
+    // sentence the catalogue translates, not glued on after it.
+    check(strpos($embedLayout, "translate('Source: %s')") !== false
+        && strpos((string) file_get_contents($root . '/language/fr.po'), "msgid \"Source: %s\"\nmsgstr \"Source\u{00A0}: %s\"") !== false,
+        'the embed footer\'s "Source:" is not one translatable sentence');
     check(strpos($embedLayout, 'fonts.bunny.net') === false && strpos($embedLayout, 'WEBFONT_') === false,
         'the embed layout must make no third-party font request');
 

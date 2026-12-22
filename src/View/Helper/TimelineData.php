@@ -22,23 +22,23 @@ class TimelineData extends AbstractHelper
     public function __invoke(): Catalog
     {
         if (!$this->catalog) {
-            // Only a local file store has a directory to read. A remote one
-            // (an S3 adapter, say) has no getLocalPath(), and calling it
-            // fatalled every page carrying a timeline block; such a site has
-            // no synced data on disk either, so the catalogue is empty.
-            $local = is_object($this->store) && method_exists($this->store, 'getLocalPath')
-                ? rtrim((string) $this->store->getLocalPath(''), '/\\')
-                : '';
+            // Only a local file store has a directory to read. A site on a
+            // remote one (an S3 adapter, say) has no synced data on disk, so
+            // its catalogue is empty.
+            try {
+                $deployment = Deployment::forStore($this->store);
+            } catch (\RuntimeException $e) {
+                $deployment = null;
+            }
             $generationPath = Deployment::generationPath($this->settings->get(Deployment::SETTING_LAST_SYNC));
-            $directory = $local !== ''
-                ? $local . '/' . Deployment::STORE_SUBDIR . $generationPath
+            $directory = $deployment
+                ? $deployment->liveDir() . $generationPath
                 : dirname(__DIR__, 3) . '/config/no-local-file-store';
             // Purified timelines are kept per generation and per purifier
             // (its version and this configuration), in the work root. A
             // legacy tree with no generation keeps no cache.
-            $cacheDirectory = $local !== '' && $generationPath !== ''
-                ? (new Deployment($local . '/' . Deployment::STORE_SUBDIR))->timelineCacheDir(basename($generationPath))
-                    . '/' . self::purifierFingerprint()
+            $cacheDirectory = $deployment && $generationPath !== ''
+                ? $deployment->timelineCacheDir(basename($generationPath)) . '/' . self::purifierFingerprint()
                 : null;
             // Built on the first string to purify, not with the catalogue:
             // the embed gallery and the admin block form only list the

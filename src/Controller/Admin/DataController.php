@@ -4,6 +4,7 @@ declare(strict_types=1);
 namespace IwacVisualizations\Controller\Admin;
 
 use IwacVisualizations\Data\Deployment;
+use IwacVisualizations\Data\Manifest;
 use IwacVisualizations\Job\SyncData;
 use Laminas\Form\Element;
 use Laminas\Form\Form;
@@ -43,17 +44,48 @@ class DataController extends AbstractActionController
 
     public function indexAction()
     {
-        $running = $this->findRunningSync();
+        $lastSync = $this->settings()->get(SyncData::SETTING_LAST_SYNC);
+        $deployment = $this->deployment();
 
         $view = new ViewModel([
             'form'     => $this->getSyncForm(),
-            'lastSync' => $this->settings()->get(SyncData::SETTING_LAST_SYNC),
-            'running'  => $running,
+            'lastSync' => $lastSync,
+            'notices'  => self::dataNotices(is_array($lastSync) ? $lastSync : null),
+            'usage'    => $deployment ? $deployment->usage() : ['count' => 0, 'bytes' => 0],
+            'running'  => $this->findRunningSync(),
             'sites'    => $this->api()->search('sites')->getContent(),
             'health'   => $this->loadCorpusHealth(),
         ]);
         $view->setTemplate('iwac-visualizations/admin/data/index');
         return $view;
+    }
+
+    /**
+     * What an admin should know about the active data, each a msgid and its
+     * values: built for another data contract than this version reads (the
+     * module was upgraded or downgraded since the last pull, and panels can
+     * come up empty with no error anywhere), or close to a limit of the sync.
+     *
+     * @param array|null $lastSync the last-sync setting
+     * @return list<array{0: string, 1: array}>
+     */
+    public static function dataNotices(?array $lastSync): array
+    {
+        if (!$lastSync) {
+            return [];
+        }
+        $notices = [];
+        $contract = Manifest::contractOf($lastSync);
+        if ($contract !== Manifest::DATA_CONTRACT) {
+            $notices[] = [
+                'The data on this site was built for another version of the module (data contract %1$d; this version reads %2$d). Some visualisations may stay empty until you pull the latest data.', // @translate
+                [(int) $contract, Manifest::DATA_CONTRACT],
+            ];
+        }
+        return array_merge($notices, SyncData::nearCeiling(
+            (int) ($lastSync['count'] ?? 0),
+            (int) ($lastSync['expanded'] ?? 0)
+        ));
     }
 
     /**

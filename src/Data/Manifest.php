@@ -26,14 +26,32 @@ final class Manifest
     public const DATA_CONTRACT = 1;
 
     /**
+     * The contract a manifest — or the last-sync setting, which records it
+     * under the same key — was written for: 1 when it predates the key, null
+     * when the value is not a contract number.
+     */
+    public static function contractOf(array $manifest): ?int
+    {
+        $contract = array_key_exists('dataContract', $manifest) ? $manifest['dataContract'] : 1;
+        return is_int($contract) && $contract >= 1 ? $contract : null;
+    }
+
+    /** The size in bytes of the files a manifest lists, as it states them. */
+    public static function contentBytes(array $manifest): int
+    {
+        $files = is_array($manifest['files'] ?? null) ? $manifest['files'] : [];
+        return (int) array_sum(array_filter(array_column($files, 'bytes'), 'is_int'));
+    }
+
+    /**
      * Refuse a manifest built for another data contract, with what the
      * admin can do about it: upgrade the module, or wait for the data
      * release to be rebuilt.
      */
     public static function assertContract(array $manifest): void
     {
-        $contract = array_key_exists('dataContract', $manifest) ? $manifest['dataContract'] : 1;
-        if (!is_int($contract) || $contract < 1) {
+        $contract = self::contractOf($manifest);
+        if ($contract === null) {
             throw new \RuntimeException('The data archive declares an invalid data contract.');
         }
         // Taken before the equality test narrows $contract: at contract 1 an
@@ -142,7 +160,7 @@ final class Manifest
             ) {
                 throw new \RuntimeException('Invalid manifest entry.');
             }
-            // Read once, then hash and parse the same bytes: ~18k files, and a
+            // Read once, then hash and parse the same bytes: ~27k files, and a
             // second read of each was the whole cost of the second pass.
             $file = $directory . '/' . $path;
             $bytes = is_file($file) ? @file_get_contents($file) : false;
@@ -150,7 +168,7 @@ final class Manifest
                 throw new \RuntimeException('Missing or corrupted data file: ' . $path);
             }
             // Syntax only: json_validate (PHP 8.3) builds no array, where
-            // decoding ~18k files allocated each one to throw it away.
+            // decoding ~27k files allocated each one to throw it away.
             if (function_exists('json_validate')) {
                 if (!json_validate($bytes)) {
                     throw new \JsonException('Syntax error');
