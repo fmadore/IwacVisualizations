@@ -30,7 +30,7 @@ function withMap(ns) {
         setPanelRows(panel, fn) { seen.rows = fn; },
         attachChoroplethToggle(map, config) {
             seen.config = config;
-            return { setMode(m) { seen.mode = m; }, updateCounts(c) { seen.counts = c; } };
+            return { setMode(m) { seen.mode = m; }, updateCounts(c, o) { seen.counts = c; seen.unit = o.labelKey; } };
         },
     });
     ns.seen = seen;
@@ -121,6 +121,7 @@ test('the map: own country out of the bubbles, in the table and the shares', () 
     // 90 % of A's tags against 10 % of B's: 80 points, whatever the sizes.
     assert.deepEqual(plain(ns.seen.counts), { Benin: 80, Togo: -80 });
     assert.equal(ns.seen.mode, 'choropleth');
+    assert.equal(ns.seen.unit, 'compare.map_diff_unit', 'points, not a share');
 });
 
 /* ---- The two sides loading ------------------------------------------ */

@@ -459,9 +459,12 @@ test('country shapes that do not load leave the bubbles up and say so', async ()
         appendChild(c) { this.children.push(c); return c; },
         set innerHTML(v) { this.children = []; } });
     let online = false;
+    const popups = [];
     const P = {
         t: (k) => k, el: (tag, cls) => el(cls), setIcon: (n) => n, formatNumber: String,
         buildErrorState: () => el('error'), attachFeatureStateHover() {},
+        createIwacPopup: () => ({ setLngLat() { return this; }, setDOMContent() { return this; }, addTo() {} }),
+        buildMapPopup: (content) => { popups.push(content.subtitleLines[0]); },
         fetchJSON: () => (online ? Promise.resolve({ features: [] }) : Promise.reject(new Error('offline'))),
     };
     const context = {
@@ -490,6 +493,17 @@ test('country shapes that do not load leave the bubbles up and say so', async ()
     await settle();
     assert.equal(toggle.getMode(), 'choropleth', 'the next press tries again');
     assert.equal(map.layers.bubbles.layout.visibility, 'none');
+
+    // The figures' unit follows them: a difference between two shares is not
+    // itself a share.
+    map.setPaintProperty = () => {};
+    const click = () => map.fire('click', { features: [{ properties: { name: 'Togo' } }] });
+    click();
+    toggle.updateCounts({ Togo: -2 }, { labelKey: 'points' });
+    click();
+    toggle.updateCounts({ Togo: 5 });
+    click();
+    assert.deepEqual(popups, ['3 mentions', '-2 points', '5 points']);
 });
 
 test('every map call site names its map with a translated title', () => {

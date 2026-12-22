@@ -575,7 +575,7 @@
                     var hc = countFor(hp);
                     // The count is part of the key: the filter can change it
                     // under a pointer that has not moved to another country.
-                    var key = (f.id != null ? f.id : hp.name) + '|' + hc;
+                    var key = (f.id != null ? f.id : hp.name) + '|' + hc + '|' + labelKey;
                     hoverPopup.setLngLat(e.lngLat);
                     if (key === hoverKey && hoverPopup.isOpen()) return;
                     hoverKey = key;
@@ -702,14 +702,19 @@
              * compare-newspapers' Bubbles | A | B | A−B selector
              * cycles paint config on every click).
              *
+             * `labelKey` goes with them when the new figures count
+             * something else: the popup prints it after each figure, and
+             * the legend is titled with it unless `legendTitle` is set.
+             *
              * @param {Object<string, number>} newCounts
-             * @param {{paint?: Object}} [opts]
+             * @param {{paint?: Object, labelKey?: string}} [opts]
              */
             updateCounts: function (newCounts, updateOpts) {
                 countryCounts = newCounts || {};
                 if (updateOpts && Object.prototype.hasOwnProperty.call(updateOpts, 'paint')) {
                     currentPaint = updateOpts.paint;
                 }
+                if (updateOpts && updateOpts.labelKey) labelKey = updateOpts.labelKey;
                 // One scale for the fill and the legend: resolving it reads
                 // the heatmap ramp's tokens, and a slider calls this per tick.
                 var scale = null;

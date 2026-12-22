@@ -415,13 +415,13 @@
                     if (key === 'bubbles') {
                         choropleth.setMode('bubbles');
                     } else if (key === 'a') {
-                        choropleth.updateCounts(aShares, { paint: paintA });
+                        choropleth.updateCounts(aShares, { paint: paintA, labelKey: 'compare.map_unit' });
                         choropleth.setMode('choropleth');
                     } else if (key === 'b') {
-                        choropleth.updateCounts(bShares, { paint: paintB });
+                        choropleth.updateCounts(bShares, { paint: paintB, labelKey: 'compare.map_unit' });
                         choropleth.setMode('choropleth');
                     } else if (key === 'diff') {
-                        choropleth.updateCounts(diffShares, { paint: paintDiff });
+                        choropleth.updateCounts(diffShares, { paint: paintDiff, labelKey: 'compare.map_diff_unit' });
                         choropleth.setMode('choropleth');
                     }
                 }
