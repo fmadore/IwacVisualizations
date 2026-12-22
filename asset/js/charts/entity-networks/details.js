@@ -110,7 +110,14 @@
                 li.appendChild(btn);
                 list.appendChild(li);
             });
-            root.appendChild(list);
+            if (!selection.neighbors.length && view.min > 1) {
+                // An entry's links can all be weaker than the minimum the
+                // network opens on; an empty list read as "no links".
+                root.appendChild(P.el('p', 'iwac-vis-muted iwac-vis-networks-details__note',
+                    P.t('network_none_at_min', { count: view.min })));
+            } else {
+                root.appendChild(list);
+            }
 
             if (selection.neighbors.length > NEIGHBOR_CAP) {
                 root.appendChild(P.el('p', 'iwac-vis-muted iwac-vis-networks-details__note',
