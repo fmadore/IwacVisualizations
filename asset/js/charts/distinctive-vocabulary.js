@@ -49,8 +49,16 @@
      */
     function keynessOption(slice) {
         var terms = (slice && slice.terms) || [];
+        // No ratio means the word never occurs outside the slice, so there
+        // is nothing to divide by. The bar still has a (smoothed) log₂
+        // length, but printing that beside "×3.2" read as "11.8 times more".
+        function figure(term) {
+            return term.rate_ratio != null
+                ? '×' + P.formatDecimal(term.rate_ratio, term.rate_ratio < 10 ? 1 : 0)
+                : P.t('keyness_only_here');
+        }
         return {
-            grid: C._grid({ left: 8, top: 8, bottom: 40, right: 56 }),
+            grid: C._grid({ left: 8, top: 8, bottom: 40, right: C._valueLabelGutter(terms.map(figure)) }),
             // The theme's <body> tooltip: this panel has no fullscreen control.
             tooltip: {
                 trigger: 'item',
@@ -81,7 +89,7 @@
                 type: 'category',
                 inverse: true,
                 axisTick: { show: false },
-                axisLabel: { width: 160, overflow: 'truncate' },
+                axisLabel: { interval: 0, width: 160, overflow: 'truncate' },
                 data: terms.map(function (t) { return t.token; })
             },
             series: [{
@@ -92,16 +100,7 @@
                 label: {
                     show: true,
                     position: 'right',
-                    formatter: function (p) {
-                        var term = terms[p.dataIndex] || {};
-                        // No ratio means the word never occurs outside the
-                        // slice, so there is nothing to divide by. The bar
-                        // still has a (smoothed) log₂ length, but printing
-                        // that beside "×3.2" read as "11.8 times more".
-                        return term.rate_ratio != null
-                            ? '×' + P.formatDecimal(term.rate_ratio, term.rate_ratio < 10 ? 1 : 0)
-                            : P.t('keyness_only_here');
-                    }
+                    formatter: function (p) { return figure(terms[p.dataIndex] || {}); }
                 }
             }],
             // The multiplier and the counts, not the bare log₂ length.

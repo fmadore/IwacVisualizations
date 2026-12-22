@@ -277,7 +277,7 @@
                 type: 'category',
                 inverse: true,
                 axisTick: { show: false },
-                axisLabel: { width: 180, overflow: 'truncate' },
+                axisLabel: { interval: 0, width: 180, overflow: 'truncate' },
                 data: list.map(function (e) { return translateType(e.name); })
             },
             series: [{
@@ -331,7 +331,7 @@
                 type: 'category',
                 inverse: true,
                 axisTick: { show: false },
-                axisLabel: { width: 200, overflow: 'truncate' },
+                axisLabel: { interval: 0, width: 200, overflow: 'truncate' },
                 data: list.map(function (t) {
                     return P.topicShortLabel(t.label, t.topic_id);
                 })

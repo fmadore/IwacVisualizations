@@ -178,7 +178,17 @@
         if (this._sources[id]) throw new Error('There is already a source with ID "' + id + '".');
         this._sources[id] = spec;
         this._paint();
+        this._sourceReady(id);
         return this;
+    };
+    /** The real map reports a source once its data is in, then goes idle. */
+    StubMap.prototype._sourceReady = function (id) {
+        var self = this;
+        setTimeout(function () {
+            if (self._removed) return;
+            self.fire('sourcedata', { sourceId: id, isSourceLoaded: true });
+            self.fire('idle');
+        }, 0);
     };
     StubMap.prototype.getSource = function (id) {
         var spec = this._sources[id];
@@ -186,7 +196,7 @@
         var self = this;
         return {
             type: spec.type,
-            setData: function (data) { spec.data = data; self._paint(); return this; },
+            setData: function (data) { spec.data = data; self._paint(); self._sourceReady(id); return this; },
             _data: spec.data
         };
     };

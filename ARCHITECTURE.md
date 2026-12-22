@@ -289,7 +289,7 @@ IwacVisualizations/
 │           ├── BatchReads.php
 │           └── TimelineData.php
 ├── tests/
-│   ├── browser/                         # 92 files — Playwright specs
+│   ├── browser/                         # 93 files — Playwright specs
 │   ├── fixtures/
 │   │   ├── albani/
 │   │   │   ├── current-format.txt
@@ -304,7 +304,7 @@ IwacVisualizations/
 │   │   ├── sync_form.php
 │   │   ├── timeline_sources.php
 │   │   └── timeline.php
-│   ├── js/                              # 59 files — node:test units
+│   ├── js/                              # 62 files — node:test units
 │   ├── lib/
 │   │   ├── fake-items.php
 │   │   └── strict-errors.php
