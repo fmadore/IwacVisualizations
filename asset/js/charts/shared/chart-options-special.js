@@ -135,9 +135,15 @@
     /*  Pie (donut)                                                       */
     /* ----------------------------------------------------------------- */
 
+    /** Smallest share, in percent, a slice needs to be labelled on the chart. */
+    var PIE_LABEL_MIN = 5;
+
     /**
      * Donut pie chart. Used for language distribution on both overview
-     * blocks. Labels render only for slices >= 5% to avoid clutter.
+     * blocks. Slices of 5% and over are labelled on the chart; a smaller one
+     * has neither label nor leader line. On a phone no slice is labelled and
+     * the legend carries the shares: there the labels had 40px a side and
+     * read "Peo…" over "56.…".
      *
      * @param {Array<Object>} entries
      * @param {Object} [opts]
@@ -148,8 +154,16 @@
         opts = opts || {};
         var nameKey = opts.nameKey || 'name';
         var valueKey = opts.valueKey || 'count';
+        var total = (entries || []).reduce(function (sum, e) {
+            return sum + (Number(e[valueKey]) || 0);
+        }, 0);
+        var shares = {};
         var data = (entries || []).map(function (e) {
-            return { name: e[nameKey], value: e[valueKey] };
+            var share = total > 0 ? (Number(e[valueKey]) || 0) / total * 100 : 0;
+            shares[e[nameKey]] = share;
+            var item = { name: e[nameKey], value: e[valueKey] };
+            if (share < PIE_LABEL_MIN) item.labelLine = { show: false };
+            return item;
         });
 
         var base = {
@@ -175,7 +189,7 @@
                 label: {
                     show: true,
                     formatter: function (p) {
-                        return p.percent >= 5 ? p.name + '\n' + P.formatPercent(p.percent, 1) : '';
+                        return p.percent >= PIE_LABEL_MIN ? p.name + '\n' + P.formatPercent(p.percent, 1) : '';
                     }
                 },
                 emphasis: {
@@ -195,11 +209,16 @@
                         left: 'center',
                         bottom: 0,
                         top: null,
-                        right: null
+                        right: null,
+                        formatter: function (name) {
+                            return P.labelled(name, P.formatPercent(shares[name] || 0, 1));
+                        }
                     },
                     series: [{
-                        center: ['50%', '45%'],
-                        radius: ['30%', '58%']
+                        center: ['50%', '36%'],
+                        radius: ['32%', '62%'],
+                        label: { show: false },
+                        labelLine: { show: false }
                     }]
                 }
             }
@@ -1253,7 +1272,7 @@
                 confine: true,
                 formatter: function (p) {
                     var count = p && p.value ? p.value[2] : null;
-                    return '<strong>' + esc(p.name) + '</strong>: ' + fmt(count);
+                    return P.labelled('<strong>' + esc(p.name) + '</strong>', fmt(count));
                 }
             },
             aria: { enabled: true },
@@ -1429,10 +1448,8 @@
                     var lines = [];
                     params.forEach(function (p) {
                         var pct = total > 0 ? Math.round((p.value / total) * 100) : 0;
-                        lines.push(
-                            p.marker + ' ' + esc(p.seriesName) +
-                            ': <strong>' + fmt(p.value) + '</strong> (' + P.formatPercent(pct, 0) + ')'
-                        );
+                        lines.push(p.marker + ' ' + P.labelled(esc(p.seriesName),
+                            '<strong>' + fmt(p.value) + '</strong> (' + P.formatPercent(pct, 0) + ')'));
                     });
                     return lines.join('<br>');
                 }
@@ -1473,7 +1490,7 @@
             tooltip: {
                 trigger: 'item',
                 formatter: function (p) {
-                    return esc(p.name) + ': ' + fmt(p.value || 0);
+                    return P.labelled(esc(p.name), fmt(p.value || 0));
                 }
             },
             series: [{
@@ -1525,8 +1542,17 @@
      */
     C.heatmap = function (data, opts) {
         opts = opts || {};
-        var years = (data && data.years) || [];
+        var listed = (data && data.years) || [];
+        // Every year between the first and the last has its column, so an
+        // empty stretch is as wide as it was long. Cells point at a year by
+        // its place in the list, hence the re-indexing.
+        var years = P.fillYears(listed, []).periods;
         var cells = (data && data.cells) || [];
+        if (years !== listed) {
+            cells = cells.map(function (c) {
+                return [years.indexOf(listed[c[0]])].concat(c.slice(1));
+            });
+        }
         var hijri = opts.calendar === 'hijri';
         // Both calendars' row labels live in shared/hijri.js.
         var monthLabels = ns.hijri.monthLabels(opts.calendar);
@@ -1760,7 +1786,11 @@
      *     two signs paint apart instead of clamping onto the lowest stop
      *   cellBorder — 1px surface-colored separator between cells
      *   xLabelRotate — rotate the x labels (deg) and force interval 0,
-     *     for term axes where every label must stay readable
+     *     for term axes where every label must stay readable. On a phone the
+     *     labels of any matrix whose columns are not years stand upright
+     *     (90°), shortened, one a column up to 26 of them. Left out, it
+     *     is 45 for more than a dozen such columns: ECharts would otherwise
+     *     print them level and name one in five
      *   static — `progressive: 0, animation: false` on the series: a
      *     small matrix that is repainted on a facet change must not
      *     restart progressive rendering and flash empty
@@ -1791,7 +1821,13 @@
             });
         }
 
-        var grid = { left: 8, right: 24, top: 12, bottom: 64, containLabel: true };
+        // Named columns, as opposed to a run of years that can go unlabelled
+        // in between.
+        var columnsNamed = !xLabels.every(isYear);
+        var xRotate = opts.xLabelRotate;
+        if (xRotate === undefined && columnsNamed && xLabels.length > 12) xRotate = 45;
+
+        var grid = C._grid({ left: 8, right: 24, top: 12, bottom: 64 });
         if (opts.grid) {
             for (var g in opts.grid) {
                 if (Object.prototype.hasOwnProperty.call(opts.grid, g)) grid[g] = opts.grid[g];
@@ -1893,7 +1929,7 @@
             series.animation = false;
         }
 
-        return {
+        var option = {
             tooltip: {
                 position: 'top',
                 confine: true,
@@ -1912,8 +1948,10 @@
             xAxis: {
                 type: 'category',
                 data: xLabels.map(String),
-                axisLabel: opts.xLabelRotate
-                    ? { interval: 0, rotate: opts.xLabelRotate, fontSize: P.AXIS_FONT_SM }
+                // Over the cells, which would otherwise cover half the line.
+                z: 3,
+                axisLabel: xRotate
+                    ? { interval: 0, rotate: xRotate, fontSize: P.AXIS_FONT_SM }
                     : { interval: 'auto', fontSize: P.AXIS_FONT_SM },
                 axisTick: { show: false },
                 splitArea: { show: false }
@@ -1922,6 +1960,7 @@
                 type: 'category',
                 data: yLabels.slice(),
                 inverse: true,
+                z: 3,
                 axisLabel: {
                     interval: 0,
                     fontSize: P.AXIS_FONT_SM,
@@ -1934,7 +1973,46 @@
             visualMap: visualMap,
             series: [series]
         };
+        // The rule sits beside the option's own keys, not around them in
+        // R.withMedia's wrapper: callers go on to set `option.series`,
+        // `option.tooltip`, … on what this returns, and ECharts reads a flat
+        // option with a `media` list just as well.
+        if (R && columnsNamed) {
+            option.media = R.withMedia(option, [uprightColumns(opts, grid, xLabels.length)]).media;
+            option.iwacMinHeight = function (width) {
+                // Slanted or upright labels take their room out of the plot.
+                return xRotate || width <= R.below('sm') ? 16 * yLabels.length + grid.bottom + 130 : 0;
+            };
+        }
+        return option;
     };
+
+    function isYear(label) { return /^\d{4}$/.test(String(label)); }
+
+    /** Columns of 10px, a line of upright label, in the plot a 390px phone leaves. */
+    var UPRIGHT_ON_PHONE = 26;
+
+    /**
+     * A matrix's phone rule. ECharts' automatic interval drops horizontal
+     * labels until the rest fit, which on a 390px screen named one column in
+     * eight ("association, jihad, école" for twenty-five columns).
+     */
+    function uprightColumns(opts, grid, columns) {
+        return {
+            query: { maxWidth: R.below('sm') },
+            option: {
+                grid: { left: 4, right: 8, bottom: grid.bottom },
+                xAxis: {
+                    axisLabel: {
+                        interval: Math.ceil(columns / UPRIGHT_ON_PHONE) - 1,
+                        rotate: 90,
+                        formatter: function (v) { return C._truncateEnd(String(v), 18); }
+                    }
+                },
+                yAxis: { axisLabel: { width: Math.min(opts.yLabelWidth || 140, 96) } }
+            }
+        };
+    }
 
     /**
      * `pieces` → a piecewise visualMap. Bin i of n takes the ramp at

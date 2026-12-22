@@ -76,9 +76,10 @@
                 '. Set slot.options.valueKey. Rendering would be axis labels with no bars.');
         }
 
-        var option = ns.chartOptions.horizontalBar(entries, opts);
+        // Built inside the callback: the label ink is read from the theme, and
+        // an option built once kept the light theme's ink on the dark one.
         ns.registerChart(el, function (_e, instance) {
-            instance.setOption(option, true);
+            instance.setOption(ns.chartOptions.horizontalBar(entries, opts), true);
         });
     });
 

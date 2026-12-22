@@ -434,3 +434,46 @@ test('an x-axis name at the axis end gets a right gutter wide enough to print', 
     assert.equal(two.grid[0].right, 24);
     assert.equal(two.grid[1].right, 46);
 });
+
+test('a chart gets the height its option asks for, and gives it back', () => {
+    const { ns } = loadCore();
+    let stylesheet = 320;
+    const el = element({ style: { minHeight: '' } });
+    Object.defineProperty(el, 'clientHeight', {
+        get: () => Math.max(stylesheet, parseInt(el.style.minHeight, 10) || 0),
+    });
+    const rows = (n) => ({ iwacMinHeight: n, series: [{ type: 'bar', data: [1] }] });
+    let drawn = 320;
+    const chart = ns.registerChart(el, (_host, instance) => {
+        instance.getHeight = () => drawn;
+        instance.getWidth = () => 500;
+        instance.resize = () => { drawn = el.clientHeight; };
+        instance.setOption(rows(490), true);
+    });
+    assert.equal(el.style.minHeight, '490px');
+    assert.equal(drawn, 490, 'resized before it is painted');
+
+    chart.setOption({ legend: { show: true } });
+    assert.equal(el.style.minHeight, '490px', 'a nudge is not a repaint');
+    chart.setOption(rows((width) => (width < 600 ? 700 : 0)), true);
+    assert.equal(el.style.minHeight, '700px');
+    chart.setOption(rows(200), true);
+    assert.equal(el.style.minHeight, '', 'the stylesheet already gives more');
+    chart.setOption(rows(400), true);
+    chart.setOption({ title: { text: 'No data' } }, true);
+    assert.equal(el.style.minHeight, '');
+
+    el.style.minHeight = '600px';
+    chart.setOption(rows(900), true);
+    assert.equal(el.style.minHeight, '600px', 'a height the block set is the block’s');
+});
+
+test('an option with media rules beside its keys is rebuilt, not merged', () => {
+    const { ns } = loadCore();
+    const instance = ns.registerChart(element(), () => {});
+    const option = () => ({ xAxis: {}, series: [{ data: [1] }], media: [{ query: { maxWidth: 599 }, option: {} }] });
+    instance.getOption = () => ({});
+    ns.repaint(instance, option());
+    assert.equal(ns.repaint(instance, option()), false);
+    assert.equal(instance.calls[instance.calls.length - 1][1].notMerge, true);
+});
