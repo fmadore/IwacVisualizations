@@ -1,7 +1,7 @@
 /**
  * IWAC Visualizations — Collection Overview: Languages panel
  *
- * Faceted language distribution pie. Facets:
+ * Faceted language distribution, as log-scaled bars. Facets:
  *   - Global
  *   - By type (sub-buttons: article, publication, document, audiovisual, reference)
  *   - By country (sub-select: 6 countries)
@@ -93,10 +93,14 @@
         });
 
         function currentEntries() {
-            if (state.facet === 'global')     return (langs.global || []).slice(0, 10);
-            if (state.facet === 'by_type')    return ((langs.by_type || {})[state.subFacet] || []).slice(0, 10);
-            if (state.facet === 'by_country') return ((langs.by_country || {})[state.subFacet] || []).slice(0, 10);
-            return [];
+            var entries = [];
+            if (state.facet === 'global')     entries = langs.global;
+            if (state.facet === 'by_type')    entries = (langs.by_type || {})[state.subFacet];
+            if (state.facet === 'by_country') entries = (langs.by_country || {})[state.subFacet];
+            // The catalogue names languages in French on both sites.
+            return (entries || []).slice(0, 10).map(function (entry) {
+                return { name: P.translateKeyed('lang_', entry.name), count: entry.count };
+            });
         }
 
         ctrl = P.buildFacetedChart(panelEl, {

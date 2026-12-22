@@ -155,7 +155,9 @@
         // 1. Header
         var header = P.el('div', 'iwac-vis-block-header iwac-vis-scary-header');
         header.appendChild(P.el('h3', 'iwac-vis-block-header__title', P.t('scary.title')));
-        header.appendChild(P.el('p', 'iwac-vis-block-header__desc', P.t('scary.description')));
+        header.appendChild(P.el('p', 'iwac-vis-block-header__desc',
+            P.t('scary.description')
+                + (SH.countsPlainAdjectives(metadata) ? '' : ' ' + P.t('scary.adjective_rule'))));
         // Reciprocal of the link the Laïcité block's `concurrence` frame
         // card carries. These bundles are anonymous aggregates with no
         // o:id, so this block cannot say in WHICH items intégrisme and
@@ -210,6 +212,9 @@
         // term order and one value array per year in that order.
         var race = buildRaceFrames(cumulativeByYearIdx);
 
+        var lastIdx = Math.max(0, years.length - 1);
+        var raceStart = SH.raceStartIndex(race.frames);
+
         var matrixCountries = cooccurrence && cooccurrence.countries
             ? Object.keys(cooccurrence.countries).sort()
             : [];
@@ -227,7 +232,10 @@
             wcSub: null,
             mapFamily: '',         // '' = all families
             mapCountry: '',        // '' = all countries (article country)
-            yearIdx: 0,
+            // The race opens on its finish — the full standings — and Play
+            // runs it from the start. Opening on the first year showed one
+            // bar of one occurrence and nine empty rows.
+            yearIdx: lastIdx,
             isPlaying: false
         };
 
@@ -245,8 +253,8 @@
             }
         });
 
-        // The view, the country and the race year are addressable:
-        // `?scary.view=trends&scary.country=Togo`. Defaults are omitted, the
+        // Every filter a reader can set is addressable, so "Copy link to this
+        // view" copies the view: `?scary.view=trends&scary.trends=Togo`. Defaults are omitted, the
         // address bar is replaced (no history entry per click), and inside
         // an embed frame the same code runs against the frame's own URL.
         var viewKeys = SH.viewOptions({ hasCooccurrence: !!cooccurrence })
@@ -258,6 +266,14 @@
                 { key: 'view', values: viewKeys },
                 { key: 'country', values: availableCountries },
                 { key: 'trendsCountry', param: 'trends', values: trendsCountries },
+                { key: 'showEvents', param: 'events' },
+                { key: 'matrixCountry', param: 'matrix', values: matrixCountries },
+                // The slices are in a lazy bundle: onReady below drops a
+                // sub-facet the bundle turns out not to have.
+                { key: 'wcFacet', param: 'words', values: ['global', 'by_family', 'by_country', 'by_year_bucket'] },
+                { key: 'wcSub', param: 'slice' },
+                { key: 'mapFamily', param: 'family', values: families },
+                { key: 'mapCountry', param: 'place', values: availableCountries },
                 { key: 'yearIdx', param: 'year',
                   serialize: function (idx) { return years[idx]; },
                   parse: function (raw) {
@@ -292,6 +308,10 @@
                         });
                         mapCountries = Object.keys(seen).sort();
                     }
+                }
+                if (name === 'wordcloud' && lazy.get('wordcloud') && state.wcFacet !== 'global'
+                        && !(lazy.get('wordcloud')[state.wcFacet] || {})[state.wcSub]) {
+                    store.patch({ wcFacet: 'global', wcSub: null });
                 }
                 if (state.view === LAZY_VIEW[name]) {
                     controls.mount();
@@ -365,7 +385,7 @@
                 var leader = (cumulativeByYearIdx[state.yearIdx] || [])[0];
                 chartTitle.textContent = P.t('scary.chart_title') + ' — ' + year;
                 topBadge.textContent = leader
-                    ? P.t('scary.top_term') + ': ' + leader[0]
+                    ? P.labelled(P.t('scary.top_term'), leader[0])
                     : '';
                 // Advancing a year is a MERGE of the series data, which is
                 // what lets realtimeSort animate each bar to its new row.
@@ -398,7 +418,7 @@
                 });
                 chartTitle.textContent = P.t('scary.country_chart_title', { country: c || '' });
                 topBadge.textContent = cData[0]
-                    ? P.t('scary.top_term') + ': ' + cData[0][0]
+                    ? P.labelled(P.t('scary.top_term'), cData[0][0])
                     : '';
             } else if (state.view === 'matrix') {
                 var slice = resolveMatrixSlice();
@@ -426,7 +446,7 @@
                 });
                 chartTitle.textContent = P.t('scary.global_chart_title');
                 topBadge.textContent = gData[0]
-                    ? P.t('scary.top_term') + ': ' + gData[0][0]
+                    ? P.labelled(P.t('scary.top_term'), gData[0][0])
                     : '';
             }
             if (option) currentInstance.setOption(option, { notMerge: true, lazyUpdate: true });
@@ -628,7 +648,7 @@
         var playback = P.createPlaybackTimer({
             tickMs: RACE_TICK_MS,
             isAtEnd: function () { return state.yearIdx >= years.length - 1; },
-            rewind: function () { store.patch({ yearIdx: 0 }); },
+            rewind: function () { store.patch({ yearIdx: raceStart }); },
             advance: function () { store.patch({ yearIdx: state.yearIdx + 1 }); },
             onPlay: function () { store.patch({ isPlaying: true }); },
             onStop: function () { store.patch({ isPlaying: false }); }
@@ -638,6 +658,7 @@
             controlsEl: controlsEl,
             store: store,
             years: years,
+            raceStart: raceStart,
             availableCountries: availableCountries,
             matrixCountries: matrixCountries,
             trendsCountries: trendsCountries,

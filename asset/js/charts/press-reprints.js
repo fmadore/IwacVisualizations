@@ -41,15 +41,19 @@
             'reprints.network_tip':    '{a} ↔ {b}: {n} candidate pairs',
             'reprints.node_tip':       '{name}: {n} candidate pairs',
             'reprints.table_title':    'Candidate article pairs',
-            'reprints.table_desc':     'Candidate pairs ranked by similarity score, on a 0–1 scale and not a probability of copying. Shared wording is the share of three-word runs the two texts have in common; a dash means a text could not be compared. Publication-date gaps can help investigate circulation, but do not distinguish agency dispatches from reprints on their own.',
+            'reprints.table_desc':     'Candidate pairs ranked by similarity score, on a 0–1 scale and not a probability of copying. Shared wording is the share of three-word runs the two texts have in common; a dash means a text could not be compared. Publication-date gaps can help investigate circulation, but do not distinguish agency dispatches from reprints on their own. “Found by” says whether a pair qualified on its representation alone (near-identical text) or needed enough wording in common as well (shared wording).',
             'reprints.col_sim':        'Similarity',
             'reprints.col_words':      'Shared wording',
+            'reprints.col_match':      'Found by',
+            'reprints.match_semantic': 'Near-identical text',
+            'reprints.match_lexical':  'Shared wording',
             'reprints.col_gap':        'Gap (days)',
             'reprints.col_article_a':  'Article A',
             'reprints.col_paper_a':    'Newspaper A',
             'reprints.col_article_b':  'Article B',
             'reprints.col_paper_b':    'Newspaper B',
-            'reprints.truncated':      'Showing the {n} highest-scoring pairs. Additional pairs above the matching threshold are omitted from this view.'
+            'reprints.truncated':      'Showing the {n} highest-scoring pairs. Additional pairs above the matching threshold are omitted from this view.',
+            'reprints.truncated_of':   'The table lists the {n} highest-scoring of {total} candidate pairs.'
         });
         ns.addTranslations('fr', {
             'reprints.title':          'Reprises de presse et textes communs possibles',
@@ -63,17 +67,62 @@
             'reprints.network_tip':    '{a} ↔ {b}\u00a0: {n} paires candidates',
             'reprints.node_tip':       '{name}\u00a0: {n} paires candidates',
             'reprints.table_title':    'Paires d’articles candidates',
-            'reprints.table_desc':     'Paires candidates classées par score de similarité, sur une échelle de 0 à 1, qui ne donne pas une probabilité de reprise. Les formulations communes indiquent la part des suites de trois mots partagées par les deux textes ; un tiret signale qu’un texte n’a pas pu être comparé. L’écart entre les dates de publication aide à étudier la circulation, mais ne suffit pas à distinguer une dépêche d’agence d’une reprise.',
+            'reprints.table_desc':     'Paires candidates classées par score de similarité, sur une échelle de 0 à 1, qui ne donne pas une probabilité de reprise. Les formulations communes indiquent la part des suites de trois mots partagées par les deux textes ; un tiret signale qu’un texte n’a pas pu être comparé. L’écart entre les dates de publication aide à étudier la circulation, mais ne suffit pas à distinguer une dépêche d’agence d’une reprise. La colonne «\u00a0Repérage\u00a0» indique si une paire a été retenue sur sa seule représentation (texte quasi identique) ou grâce à une part suffisante de formulations communes.',
             'reprints.col_sim':        'Similarité',
             'reprints.col_words':      'Formulations communes',
+            'reprints.col_match':      'Repérage',
+            'reprints.match_semantic': 'Texte quasi identique',
+            'reprints.match_lexical':  'Formulations communes',
             'reprints.col_gap':        'Écart (jours)',
             'reprints.col_article_a':  'Article A',
             'reprints.col_paper_a':    'Journal A',
             'reprints.col_article_b':  'Article B',
             'reprints.col_paper_b':    'Journal B',
-            'reprints.truncated':      'Affichage des {n} paires aux scores les plus élevés. D’autres paires dépassant le seuil de similarité sont omises de cette vue.'
+            'reprints.truncated':      'Affichage des {n} paires aux scores les plus élevés. D’autres paires dépassant le seuil de similarité sont omises de cette vue.',
+            'reprints.truncated_of':   'Le tableau présente les {n} paires aux scores les plus élevés, sur {total} paires candidates.'
         });
     }
+
+    /**
+     * How many pairs the comparison found — not how many the table lists,
+     * which is capped by the generator. `pairs_found` names it; bundles built
+     * before that key carry the same number as `cross_newspaper_pairs`, and a
+     * truncated bundle with neither can only say "at least".
+     */
+    function pairsFound(data) {
+        var s = data.stats || {};
+        if (s.pairs_found != null) return s.pairs_found;
+        if (s.cross_newspaper_pairs != null) return s.cross_newspaper_pairs;
+        return data.truncated ? null : s.published_pairs;
+    }
+
+    function pairsCard(data) {
+        var found = pairsFound(data);
+        return found != null
+            ? { value: found, labelKey: 'reprints.card_pairs' }
+            : {
+                value: P.formatNumber((data.stats || {}).published_pairs || 0) + '+',
+                text: true,
+                labelKey: 'reprints.card_pairs'
+            };
+    }
+
+    /** What put a pair in the list, for the reader. */
+    function matchLabel(pair) {
+        if (pair.test === 'lexical') return P.t('reprints.match_lexical');
+        return pair.test === 'semantic' ? P.t('reprints.match_semantic') : '—';
+    }
+
+    function truncationNote(data, shown) {
+        var found = pairsFound(data);
+        return found != null
+            ? P.t('reprints.truncated_of', { n: P.formatNumber(shown), total: P.formatNumber(found) })
+            : P.t('reprints.truncated', { n: P.formatNumber(shown) });
+    }
+    ns.pressReprints = {
+        pairsFound: pairsFound, pairsCard: pairsCard,
+        matchLabel: matchLabel, truncationNote: truncationNote
+    };
 
     function buildLayout(container, data, ctx) {
         container.innerHTML = '';
@@ -88,7 +137,7 @@
 
         var s = data.stats || {};
         root.appendChild(P.buildSummaryCards([
-            { value: s.published_pairs,           labelKey: 'reprints.card_pairs' },
+            pairsCard(data),
             { value: s.newspapers_involved,       labelKey: 'reprints.card_papers' },
             { value: s.median_day_gap,            labelKey: 'reprints.card_gap' },
             { value: s.articles_with_embeddings,  labelKey: 'reprints.card_scanned' }
@@ -215,6 +264,7 @@
                 // Null when either OCR text was missing, and absent from
                 // bundles built before the lexical check existed.
                 words: (p.lexical_jaccard != null) ? P.formatPercent(p.lexical_jaccard * 100, 0) : '—',
+                match: matchLabel(p),
                 gap: (p.day_gap != null) ? String(p.day_gap) : '—',
                 titleA: p.a.title || ('#' + p.a.o_id),
                 hrefA: ctx.siteBase ? (P.itemUrl(ctx.siteBase, p.a.o_id) || null) : null,
@@ -228,6 +278,7 @@
             columns: [
                 { key: 'sim',    label: P.t('reprints.col_sim'),       width: '6rem' },
                 { key: 'words',  label: P.t('reprints.col_words'),     width: '7rem' },
+                { key: 'match',  label: P.t('reprints.col_match'),     width: '8rem' },
                 { key: 'gap',    label: P.t('reprints.col_gap'),       width: '6rem' },
                 // Both articles are labelled lines of their own: the pair is
                 // the finding, so promoting one of them to the record's
@@ -244,7 +295,7 @@
         panel.chart.appendChild(table.root);
         if (data.truncated) {
             panel.panel.appendChild(P.el('p', 'iwac-vis-reprints-note',
-                P.t('reprints.truncated', { n: P.formatNumber(pairs.length) })));
+                truncationNote(data, pairs.length)));
         }
     }
 

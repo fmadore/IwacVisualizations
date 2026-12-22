@@ -168,7 +168,7 @@
         function typeBreakdown(source) {
             var byType = source.by_type || {};
             return Object.keys(byType).sort().map(function (key) {
-                return P.t('item_type_' + key) + ': ' + P.formatNumber(byType[key]);
+                return P.labelled(P.t('item_type_' + key), P.formatNumber(byType[key]));
             }).join(' · ');
         }
 
