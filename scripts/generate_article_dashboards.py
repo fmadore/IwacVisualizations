@@ -128,7 +128,7 @@ DEFAULT_TOP_K_RELATED = 20
 DEFAULT_TOP_K_SEMANTIC = 10
 
 # Scholarly works surfaced per article. Kept smaller than the semantic
-# neighbour list: only ~442 of 867 references have an abstract, so the
+# neighbour list: only 727 of 1,241 references have an abstract, so the
 # candidate pool is two orders of magnitude smaller than the article pool
 # and a long list would pad itself with weak matches.
 DEFAULT_TOP_K_SCHOLARSHIP = 5
