@@ -253,13 +253,29 @@
     }
 
     /**
-     * The Hijri year of the day on show — what the Edition counts Hijri
-     * anniversaries from. Today's when the reference is the borrowed leap
-     * year of 29 February, whose Hijri year is not this one.
+     * The year the day on show last came round, up to and including today,
+     * in one calendar: this year, or last year for a day still ahead. On
+     * 5 January, 20 December was last month, and an item from 20 December
+     * 2006 is 20 years old, not 21.
      */
-    function hijriYearNow() {
-        var h = today().getFullYear() === new Date().getFullYear() ? hijriParts() : H.parts(new Date());
-        return h ? h.year : null;
+    function lastYear(calendar) {
+        if (calendar === 'h') {
+            var now = H.parts(new Date());
+            var shown = hijriParts();
+            if (!now || !shown) return null;
+            var ahead = shown.month > now.month || (shown.month === now.month && shown.day > now.day);
+            return ahead ? now.year - 1 : now.year;
+        }
+        var date = new Date();
+        return date.getFullYear() - (gregKey() > gregKey(date) ? 1 : 0);
+    }
+
+    /** Whole years since the item, in the calendar on show (lunar years in Hijri mode). */
+    function yearsAgo(it, mode) {
+        var hijri = mode.calendar === 'h';
+        var last = lastYear(mode.calendar);
+        var year = hijri ? it.hYear : it.year;
+        return last && year ? last - year : null;
     }
 
     /**
@@ -695,11 +711,11 @@
     }
 
     /** "il y a 60 ans" / "60 years ago"; empty in the item's own year. */
-    function agoLabel(year) {
-        var span = new Date().getFullYear() - year;
+    function agoLabel(it, mode) {
+        var span = yearsAgo(it, mode);
         if (!(span > 0)) return '';
         // t() picks otd.ago_one / otd.ago_other from `count` (S14).
-        return P.t('otd.ago', { count: span });
+        return P.t(mode.calendar === 'h' ? 'otd.ed_ago_h' : 'otd.ago', { count: span });
     }
 
     ns.onThisDay = ns.onThisDay || {};
@@ -714,7 +730,7 @@
         shiftDay:      shiftDay,
         neighbourLabel: neighbourLabel,
         monthNames:    monthNames,
-        hijriYearNow:  hijriYearNow,
+        yearsAgo:      yearsAgo,
         gregToday:     gregToday,
         gregTodayFull: gregTodayFull,
         hijriToday:    hijriToday,

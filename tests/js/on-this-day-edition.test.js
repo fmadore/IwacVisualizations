@@ -287,3 +287,30 @@ test('countryFrom puts the French preposition in front of the country', () => {
     assert.equal(SF.countryFrom('Côte d\'Ivoire'), 'de Côte d’Ivoire');
     assert.equal(SF.countryFrom('Guinée'), 'de Guinée');
 });
+
+test('years are counted from the last time the day came round', () => {
+    const jan = load(new Date('2027-01-05T10:00:00')).shared;
+    const g = { calendar: 'g' };
+    jan.setDay('12-20');
+    assert.equal(jan.yearsAgo({ year: 2006 }, g), 20, '20 December was last month');
+    jan.setDay('01-05');
+    assert.equal(jan.yearsAgo({ year: 2006 }, g), 21);
+    jan.setDay('01-04');
+    assert.equal(jan.yearsAgo({ year: 2006 }, g), 21);
+    jan.setDay('02-29');
+    assert.equal(jan.yearsAgo({ year: 1992 }, g), 34, '29 February 1992 is 34 whole years back');
+    assert.equal(jan.agoLabel({ year: 2026 }, g), '', 'last year\'s 29 February does not exist: nothing to say');
+});
+
+test('Hijri years are counted from the last time the Hijri day came round', () => {
+    // 15 November 2026 is 5 Jumada II 1448.
+    const nov = load(new Date('2026-11-15T10:00:00')).shared;
+    const h = { calendar: 'h' };
+    nov.setDay('11-15');
+    assert.equal(nov.yearsAgo({ hYear: 1408 }, h), 40);
+    // 20 December 2026 falls in Rajab 1448, still ahead; Rajab was last in 1447.
+    nov.setDay('12-20');
+    assert.equal(nov.yearsAgo({ hYear: 1408 }, h), 39);
+    assert.match(nov.agoLabel({ hYear: 1408, year: 1988 }, h), /ed_ago_h.*39/);
+    assert.equal(nov.yearsAgo({ hYear: null }, h), null);
+});
