@@ -751,9 +751,48 @@
         if (typeof ns.registerMap === 'function') {
             ns.registerMap(map, el);
         }
+        if (el) coverUntilDrawn(map, el, graphMode);
 
         return map;
     };
+
+    /** Longest the cover below stays up, in ms, if the map never reports. */
+    var COVER_LIMIT = 30000;
+
+    /**
+     * Say that something is coming until the map has something to show. The
+     * loading state `P.withMaplibre` puts in the host goes as soon as the
+     * library is in; from there to the first complete frame the reader had
+     * an empty box — ten seconds of it on Entity Networks, whose canvas has
+     * no basemap to fill the wait.
+     *
+     * A basemap is drawn at `load`. A graph canvas reaches `load` with
+     * nothing on it, so there it is the first idle frame after a source of
+     * the block's own has its data.
+     */
+    function coverUntilDrawn(map, el, graphMode) {
+        if (typeof map.once !== 'function' || !el.appendChild) return;
+        var cover = P.buildLoadingState(graphMode ? 'Drawing the network' : 'Loading map');
+        cover.classList.add('iwac-vis-map-cover');
+        cover.style.position = 'absolute';
+        cover.style.inset = '0';
+        cover.style.zIndex = '1';
+        cover.style.pointerEvents = 'none';
+        el.appendChild(cover);
+
+        var timer = setTimeout(uncover, COVER_LIMIT);
+        function uncover() {
+            clearTimeout(timer);
+            if (cover.parentNode) cover.parentNode.removeChild(cover);
+        }
+        map.once('remove', uncover);
+        if (!graphMode) { map.once('load', uncover); return; }
+        map.on('sourcedata', function onData(e) {
+            if (!e || !e.isSourceLoaded) return;
+            map.off('sourcedata', onData);
+            map.once('idle', uncover);
+        });
+    }
 
     /* ----------------------------------------------------------------- */
     /*  Popups                                                            */

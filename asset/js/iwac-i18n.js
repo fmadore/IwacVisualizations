@@ -481,6 +481,7 @@
             'tagged': 'indexé',
             'Map library unavailable':'Biblioth\u00e8que de cartographie indisponible',
             'Loading map': 'Chargement de la carte',
+            'Drawing the network': 'Trac\u00e9 du r\u00e9seau en cours',
 
             // Item type badges (user's preferred French labels)
             'item_type_article':     'Article de presse',
