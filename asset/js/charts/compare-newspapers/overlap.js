@@ -99,7 +99,7 @@
     /** @param {'subjects'|'spatial'} listKey  which tags the panel compares */
     function buildOverlapPanel(titleKey, listKey, dataA, dataB, ctx) {
         var panel = P.el('div', 'iwac-vis-panel iwac-vis-panel--wide');
-        panel.appendChild(P.el('h4', null, P.t(titleKey)));
+        panel.appendChild(P.el('h2', null, P.t(titleKey)));
         var counts = CN.tagCounts(dataA, dataB, listKey);
         panel.appendChild(P.el('p', 'iwac-vis-panel-desc',
             P.t(counts.exact ? 'compare.overlap_desc' : 'compare.overlap_desc_lists')));
