@@ -488,8 +488,8 @@ PHP box:
    `generations/<manifest-sha256>/`. One Omeka setting activates the directory.
    The permanent lock serializes workers; deployment recovery preserves usable
    legacy backups only while no `generations/` exists, after which the work-dir
-   sweep removes them like any orphan. Retention keeps the previous and all
-   generations younger than 30 days. Logs appear in **Admin → Jobs**. The live
+   sweep removes them like any orphan. Retention keeps the previous
+   generation and at most two others younger than 30 days. Logs appear in **Admin → Jobs**. The live
    root, the work sibling (`iwac-visualizations.tmp/`) and the lock all derive
    from `Data\Deployment::forStore()`, for the job and the admin controller
    alike. "Retry an interrupted sync" on the admin page closes the stale job
