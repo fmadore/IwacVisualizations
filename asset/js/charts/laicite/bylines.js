@@ -46,7 +46,7 @@
 
         var palette = (ns.getPalette && ns.getPalette()) || [];
         var R = ns.responsive;
-        var decades = rows.map(function (r) { return r.decade; });
+        var decades = rows.map(function (r) { return P.decadeLabel(r.decade); });
 
         var option = {
             grid: C._grid({ left: 56, right: 56, top: 44, bottom: 44 }),

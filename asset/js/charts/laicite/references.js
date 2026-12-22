@@ -126,8 +126,8 @@
     function buildBreakdown(bundle) {
         var wrap = P.el('div', 'iwac-vis-laicite-breakdown');
         [
-            { key: 'Type', data: bundle.by_type },
-            { key: 'Language', data: bundle.by_language },
+            { key: 'Type', data: bundle.by_type, labels: 'ref_type_' },
+            { key: 'Language', data: bundle.by_language, labels: 'lang_' },
             { key: 'Country', data: bundle.by_country }
         ].forEach(function (group) {
             var keys = Object.keys(group.data || {});
@@ -137,7 +137,8 @@
                 P.t(group.key)));
             var chips = P.el('span', 'iwac-vis-chip-row iwac-vis-laicite-breakdown-chips');
             keys.forEach(function (k) {
-                chips.appendChild(L.chip(k + ' ' + P.formatNumber(group.data[k]),
+                chips.appendChild(L.chip((group.labels ? P.translateKeyed(group.labels, k) : k)
+                    + ' ' + P.formatNumber(group.data[k]),
                     'is-count'));
             });
             row.appendChild(chips);
@@ -210,8 +211,10 @@
         var meta = [];
         if (work.author) meta.push(work.author);
         if (work.year) meta.push(String(work.year));
-        if (work.type) meta.push(work.type);
-        if ((work.languages || []).length) meta.push(work.languages.join(', '));
+        if (work.type) meta.push(P.translateKeyed('ref_type_', work.type));
+        if ((work.languages || []).length) {
+            meta.push(work.languages.map(function (l) { return P.translateKeyed('lang_', l); }).join(', '));
+        }
         li.appendChild(P.el('p', 'iwac-vis-laicite-work-meta', meta.join(' · ')));
 
         var flags = P.el('p', 'iwac-vis-laicite-work-flags');

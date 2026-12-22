@@ -99,7 +99,7 @@
             seg.appendChild(P.el('span', 'iwac-vis-laicite-venn-label',
                 P.t(cell.labelKey)));
             seg.setAttribute('aria-label',
-                P.t(cell.labelKey) + ': ' + P.formatNumber(cell.n));
+                P.labelled(P.t(cell.labelKey), P.formatNumber(cell.n)));
             if (onSelect && cell.routes) {
                 seg.addEventListener('click', function () { onSelect(cell.key); });
             } else {

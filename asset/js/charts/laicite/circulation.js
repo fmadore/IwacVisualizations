@@ -64,11 +64,11 @@
                     var p = params[0];
                     return C.itemTooltip(p.axisValue,
                         P.t('laicite.circulation_decade_tooltip', {
-                            count: byDecade[p.axisValue] || 0
+                            count: byDecade[decades[p.dataIndex]] || 0
                         }));
                 }
             },
-            xAxis: { type: 'category', data: decades },
+            xAxis: { type: 'category', data: decades.map(P.decadeLabel) },
             yAxis: Object.assign({ type: 'value' },
                 C._valueAxisName(P.t('laicite.circulation_axis'))),
             series: [{
