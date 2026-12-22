@@ -51,7 +51,7 @@
      * in-tree graphs are parameterized.
      *
      * @param {Object} [opts]
-     * @param {number} [opts.bottom=16]     56 when a bottom legend shows
+     * @param {number} [opts.bottom=28]     56 when a bottom legend shows
      * @param {number} [opts.repulsion=220]
      * @param {number} [opts.gravity=0.08]
      */
@@ -60,10 +60,12 @@
         return {
             type: 'graph',
             layout: 'force',
-            top: 16,
-            bottom: opts.bottom != null ? opts.bottom : 16,
-            left: 16,
-            right: 16,
+            // ECharts fits the node CENTRES into this box, so it has to leave
+            // room for half a node all round and for a name on the right.
+            top: 28,
+            bottom: opts.bottom != null ? opts.bottom : 28,
+            left: '5%',
+            right: '16%',
             roam: true,
             draggable: true,
             // Per ECharts docs: clamp zoom so roam button overlays can't
@@ -142,7 +144,7 @@
                 formatter: function (p) {
                     if (p.dataType === 'node') {
                         return '<strong>' + esc(p.name || '') + '</strong><br>' +
-                               (t('Total') + ': ' + fmt((p.data && p.data.value) || 0));
+                               P.labelled(t('Total'), fmt((p.data && p.data.value) || 0));
                     }
                     if (p.dataType === 'edge') {
                         return '<strong>' + esc(p.data.source || '') + '</strong><br>' +
