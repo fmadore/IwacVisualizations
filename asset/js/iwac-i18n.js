@@ -338,6 +338,8 @@
 
             'Count': 'Nombre',
             'Year': 'Ann\u00e9e',
+            'First year': 'Premi\u00e8re ann\u00e9e',
+            'Last year': 'Derni\u00e8re ann\u00e9e',
             'Total': 'Total',
             'Logarithmic scale': 'Échelle logarithmique (rapports égaux)',
 
@@ -349,6 +351,8 @@
             'Words': 'Mots',
             'Newspapers': 'Journaux',
             'Unknown': 'Inconnu',
+            // The timelines' series for items that name no country.
+            'No country recorded': 'Sans pays enregistr\u00e9',
             'Pages': 'Pages',
             'Language': 'Langue',
             'Date': 'Date',

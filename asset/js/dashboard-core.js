@@ -125,7 +125,9 @@
         }
         if (!title) title = t('Chart');
 
-        var series = toArray(option && option.series);
+        var series = toArray(option && option.series).filter(function (s) {
+            return !(s && s.iwacAnnotation);
+        });
         var points = 0;
         var countable = series.length > 0;
         for (var i = 0; i < series.length; i++) {
@@ -137,6 +139,10 @@
         var text;
         if (!countable || !isFinite(points) || points <= 0) {
             text = t('chart_aria_plain', { title: title });
+            // `P.emptyChartOption` draws its message on the canvas, where no
+            // screen reader can find it.
+            var note = titles[0] ? String(titles[0].text || '').trim() : '';
+            if (!series.length && note && note !== title) text += ' ' + note + '.';
         } else if (series.length === 1) {
             // `count`, not a free placeholder: t() picks the plural form
             // only from `count`, and "1 values" is what `points` produced.

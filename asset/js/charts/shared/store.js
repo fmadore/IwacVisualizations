@@ -335,12 +335,22 @@
             return store.patch(changesFromUrl(), options || { silent: true });
         }
 
+        // Set while a Back / Forward is being applied, until the change it
+        // makes has been synced.
+        var popping = false;
+
         function sync(changedKeys) {
+            var popped = popping;
+            popping = false;
             var next = href();
             if (!next || next === win.location.href) return;
             var history = win.history;
             if (!history || typeof history.replaceState !== 'function') return;
-            var push = !!(cfg.push && cfg.push(changedKeys || [], store.state));
+            // Never a new entry for a state the reader went BACK to: an
+            // address the block normalises (a stale value dropped, a default
+            // spelled out) differs from the one written, and pushing it cut
+            // off Forward and made the next Back land on the same view.
+            var push = !popped && !!(cfg.push && cfg.push(changedKeys || [], store.state));
             try {
                 history[push ? 'pushState' : 'replaceState'](history.state, '', next);
             } catch (e) { /* sandboxed or cross-origin frame: leave the bar alone */ }
@@ -358,7 +368,7 @@
                 // once skipped an address equal to the last one written,
                 // which is exactly where Forward lands after Back: the block
                 // stayed on the old view under the new address.
-                store.patch(changesFromUrl(true));
+                popping = store.patch(changesFromUrl(true)).length > 0;
             };
             win.addEventListener('popstate', onPop);
         }

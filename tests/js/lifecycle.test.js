@@ -171,6 +171,24 @@ test('a dataZoom window is announced with its keyboard hint', () => {
     );
 });
 
+test('event markers are not counted, and an empty state is read out', () => {
+    const { ns } = loadCore();
+    const options = [
+        { series: [{ data: [1, 2] }, { iwacAnnotation: true, data: [] }] },
+        { title: { text: 'No data available' } },
+    ];
+    const instance = ns.registerChart(element(), (host, chart) => {
+        options.forEach((option) => chart.setOption(option, true));
+    });
+    const said = instance.calls.map((call) => call[0].aria.label.description);
+    assert.equal(said[0], 'chart_aria_single:{"title":"Chart","count":2}');
+    // On a panel with a heading the title is the heading; the message on the
+    // canvas reached nobody using a screen reader.
+    const panel = element({ closest: () => ({ children: [{ tagName: 'H4', textContent: 'Topics' }] }) });
+    const empty = ns.registerChart(panel, (host, chart) => chart.setOption(options[1], true));
+    assert.equal(empty.calls[0][0].aria.label.description, 'chart_aria_plain:{"title":"Topics"} No data available.');
+});
+
 test('disposeWithin releases the charts of a discarded subtree and nothing else', () => {
     const { ns } = loadCore();
     const inside = element();

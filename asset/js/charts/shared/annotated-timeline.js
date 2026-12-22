@@ -203,7 +203,12 @@
             grid: (ns.chartOptions && ns.chartOptions._grid)
                 ? ns.chartOptions._grid({ left: 64, top: 56, bottom: 56 })
                 : { left: 64, right: 24, top: 56, bottom: 56, containLabel: true },
-            legend: { type: 'scroll', top: 4, itemWidth: 14, itemHeight: 3 },
+            // Listed by name: left to itself the legend also offers the
+            // annotation series, under its internal name.
+            legend: {
+                type: 'scroll', top: 4, itemWidth: 14, itemHeight: 3,
+                data: names.map(function (name) { return labelFor(name); })
+            },
             tooltip: {
                 trigger: 'axis',
                 confine: true,
@@ -328,6 +333,8 @@
         } : {};
         return {
             name: '__events__',
+            // Not data: the table and the chart's description skip it.
+            iwacAnnotation: true,
             type: 'line',
             data: [],
             silent: true,

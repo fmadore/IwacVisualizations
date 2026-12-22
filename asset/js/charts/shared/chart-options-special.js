@@ -553,6 +553,8 @@
      *   Drop the window and draw every row. The caller must give the chart
      *   host the height to hold them (`C.ganttHeight`) — an 84-row Gantt in a
      *   320px box is unreadable in a different way.
+     * @param {string} [opts.totalLabel]  the table's heading for `total`, for
+     *   rows that count something other than items (default 'Items')
      */
     /**
      * Y-label gutter, reserved EXPLICITLY rather than by `containLabel`.
@@ -638,7 +640,34 @@
             };
         }
 
+        // The bars are a custom series, which no table can be read off: say
+        // what the rows are. Every row, not only the window's.
+        function ganttRows() {
+            function place(e) {
+                return e.country || (e.countries && e.countries.length ? e.countries.join(', ') : null);
+            }
+            var withPlace = list.some(place);
+            var withTotal = list.some(function (e) { return e.total != null; });
+            var columns = [
+                { label: t('Name'), numeric: false },
+                { label: t('First year'), numeric: true, year: true },
+                { label: t('Last year'), numeric: true, year: true }
+            ];
+            if (withPlace) columns.push({ label: t('Country'), numeric: false });
+            if (withTotal) columns.push({ label: opts.totalLabel || t('Items'), numeric: true });
+            return {
+                columns: columns,
+                rows: list.map(function (e) {
+                    var row = [e.name, e.year_min, e.year_max];
+                    if (withPlace) row.push(place(e));
+                    if (withTotal) row.push(e.total);
+                    return row;
+                })
+            };
+        }
+
         var base = {
+            iwacRows: list.length ? ganttRows : undefined,
             grid: C._grid({
                 left: GANTT_LABEL_W + GANTT_LABEL_GAP,
                 right: 48,

@@ -199,3 +199,18 @@ test('ganttHeight still clamps to the panel floor for a narrow facet', () => {
     assert.equal(C.ganttHeight(4), 320);
     assert.ok(C.ganttHeight(ROWS) > 320);
 });
+
+test('the Gantt says what its rows are, every one of them, with years as years', () => {
+    // A custom series cannot be read back as a table, so the panel offered
+    // neither the table nor the CSV.
+    const C = load();
+    const base = (o) => o.baseOption || o;
+    const table = base(C.gantt(coverage(25))).iwacRows();
+    assert.equal(table.rows.length, 25);
+    assert.deepEqual(JSON.parse(JSON.stringify(table.columns.map((c) => [c.label, !!c.year]))),
+        [['Name', false], ['First year', true], ['Last year', true], ['Country', false], ['Items', false]]);
+    assert.deepEqual(Array.from(table.rows[1]), ['Paper 1', 1961, 2020, 'Burkina Faso', 24]);
+
+    const bare = base(C.gantt([{ name: 'x', year_min: 1990, year_max: 1991 }])).iwacRows();
+    assert.deepEqual(Array.from(bare.rows[0]), ['x', 1990, 1991], 'no empty columns');
+});

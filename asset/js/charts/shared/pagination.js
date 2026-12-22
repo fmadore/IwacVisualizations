@@ -77,7 +77,14 @@
             var next = state.currentPage + delta;
             if (next < 0 || next >= state.totalPages) return;
             state.currentPage = next;
+            // A browser drops focus to <body> when the focused button is
+            // disabled, so reaching the last page by keyboard sent the next
+            // Tab back to the top of the document. Hand it to the button
+            // that still does something.
+            var held = document.activeElement;
             renderIndicator();
+            if (held === nextBtn && nextBtn.disabled) prevBtn.focus();
+            else if (held === prevBtn && prevBtn.disabled) nextBtn.focus();
             if (typeof config.onChange === 'function') {
                 config.onChange(state.currentPage);
             }

@@ -4,8 +4,8 @@
  * Collapses the ~30 lines of boilerplate every faceted panel used to
  * ship: (1) register an ECharts instance with a render function that
  * checks for data and repaints (`ns.repaint`, which keeps the legend
- * toggles and the zoom window across a facet change) or `instance.clear()`,
- * (2) if no data AND registration failed, drop an empty-state banner
+ * toggles and the zoom window across a facet change) or shows the "no data"
+ * message in its place, (2) if registration failed, drop that message
  * into the panel, and (3) optionally subscribe to a shared facet
  * observer so the chart re-renders on facet change.
  *
@@ -65,7 +65,7 @@
      * @param {function(*):boolean} [opts.hasData]
      *   Optional data predicate. Default: truthy + array/object length check.
      * @param {string} [opts.emptyKey='No data available']
-     *   i18n key used if the chart can't render at all.
+     *   i18n key of the message shown while the slice has no data.
      * @param {{subscribe: function(Function):*}} [opts.facet]
      *   Optional facet observer. When provided, the returned rerender is
      *   auto-wired to `facet.subscribe`.
@@ -83,8 +83,10 @@
                 if (ns.repaint) ns.repaint(instance, buildOption(d));
                 else instance.setOption(buildOption(d), true);
             } else {
-                instance.clear();
+                // Not `instance.clear()`: a bare canvas under a pressed
+                // facet reads as a chart that failed to draw.
                 if (ns.forgetShape) ns.forgetShape(instance);
+                instance.setOption(P.emptyChartOption(emptyKey), true);
             }
         }
 
