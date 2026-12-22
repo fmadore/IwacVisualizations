@@ -41,6 +41,28 @@ function withTopics(page, n) {
     }));
 }
 
+test('the river leaves thin years blank, trims thin ends and keeps silent years', async ({ page }) => {
+    // 2016 (2 articles) opens the axis and 2019 (3) sits inside it; 2020 has none.
+    const topic = (id, counts) => ({
+        ...DATA.topics[id],
+        year_distribution: Object.entries(counts).map(([name, value]) => ({ name, value })),
+    });
+    await page.route('**/tests/browser/fixtures/data/topic-explorer.json', (route) => route.fulfill({
+        json: { ...DATA, topics: [
+            topic(0, { 2016: 1, 2017: 6, 2018: 4, 2019: 2, 2021: 9 }),
+            topic(1, { 2016: 1, 2017: 2, 2018: 4, 2019: 1, 2021: 3 }),
+        ] },
+    }));
+    await ready(page);
+    const river = page.locator('.iwac-vis-panel').filter({ hasText: 'Topics over time' }).locator('.iwac-vis-chart');
+    await river.scrollIntoViewIfNeeded();
+    await expect.poll(() => river.evaluate((el) => {
+        const chart = window.echarts.getInstanceByDom(el);
+        const option = chart && chart.getOption();
+        return option && { years: option.xAxis[0].data, first: option.series[0].data };
+    })).toEqual({ years: ['2017', '2018', '2019', '2020', '2021'], first: [75, 50, null, null, 75] });
+});
+
 const treemapDesc = (page) => page.locator('.iwac-vis-topic-explorer__treemap .iwac-vis-panel-desc');
 
 test('boots the overview without a console or page error', async ({ page }) => {
