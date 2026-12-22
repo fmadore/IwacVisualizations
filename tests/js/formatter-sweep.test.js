@@ -265,5 +265,5 @@ test('a matrix of names slants them; a run of years is left to ECharts', () => {
     assert.equal(axis(names.map((_, i) => 1990 + i)).interval, 'auto');
     const own = C.heatmapMatrix({ xLabels: names, yLabels: ['a'], cells: [] }, { grid: { left: 176, containLabel: false } });
     assert.equal(own.grid.left, 176);
-    assert.equal(own.grid.outerBoundsMode, undefined, 'a gutter the caller reserved is not added to');
+    assert.equal(own.grid.containLabel, false, 'a gutter the caller reserved is not added to');
 });

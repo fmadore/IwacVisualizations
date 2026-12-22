@@ -85,23 +85,8 @@
             + 'width:10px;height:10px;background-color:' + (color || 'transparent') + '"></span>';
     };
 
-    /**
-     * Grid gutters, with room for the axis labels added inside them.
-     *
-     * ECharts 6's own way of saying `containLabel: true`, which it keeps as a
-     * legacy path and which under-measures: it takes the width of the labels
-     * before they are truncated and styled, so a column of long names was
-     * drawn from 8px LEFT of the canvas and "Roch Marc Christian Kaboré" lost
-     * its first letter. Without it the axis name also moves clear of the tick
-     * labels by itself. A caller that passes `containLabel` keeps the old path.
-     */
     C._grid = function (overrides) {
-        var defaults = { left: 48, right: 24, top: 48, bottom: 32 };
-        if (!overrides || overrides.containLabel === undefined) {
-            defaults.containLabel = false;
-            defaults.outerBoundsMode = 'same';
-            defaults.outerBoundsContain = 'axisLabel';
-        }
+        var defaults = { left: 48, right: 24, top: 48, bottom: 32, containLabel: true };
         if (!overrides) return defaults;
         var result = {};
         for (var k in defaults) {

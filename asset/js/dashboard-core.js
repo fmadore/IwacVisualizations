@@ -375,6 +375,30 @@
     };
 
     /**
+     * Read `grid.containLabel: true` as ECharts 6's own label bounds.
+     *
+     * The builders say `containLabel`, which ECharts 6 keeps as a legacy path
+     * that under-measures: long names were drawn from 8px LEFT of the canvas
+     * ("Roch Marc Christian Kaboré" lost its first letter), and an axis name
+     * stays where it is put, across the tick labels. The replacement measures
+     * the labels it draws and moves the name clear of them. Here, once, for
+     * the base option and every media rule, since one rule left on the old
+     * path would put the whole chart back on it.
+     */
+    function useLabelBounds(option) {
+        [option.baseOption || option].concat(toArray(option.media).map(function (rule) {
+            return (rule && rule.option) || {};
+        })).forEach(function (part) {
+            toArray(part.grid).forEach(function (grid) {
+                if (!grid || grid.containLabel !== true) return;
+                grid.containLabel = false;
+                grid.outerBoundsMode = 'same';
+                grid.outerBoundsContain = 'axisLabel';
+            });
+        });
+    }
+
+    /**
      * Give the host the height its option asks for. A chart with one row per
      * item (C.horizontalBar) knows how tall it has to be to name every row;
      * its host was 320px whatever it held, so ECharts dropped every second
@@ -426,6 +450,7 @@
             if (option && typeof option === 'object') {
                 try { giveHeight(instance, el, option.baseOption || option, arg); }
                 catch (e) { /* the chart draws in the box it has */ }
+                useLabelBounds(option);
                 try { ns.reserveAxisNameRoom(option); }
                 catch (e) { /* layout nudge only — never let it break a render */ }
                 try {

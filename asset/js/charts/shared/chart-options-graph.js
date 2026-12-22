@@ -21,6 +21,7 @@
     var t = P.t;
     var fmt = P.formatNumber;
     var esc = P.escapeHtml;
+    var R = ns.responsive;
 
     /* ----------------------------------------------------------------- */
     /*  Shared frozen-force series skeleton                               */
@@ -137,7 +138,7 @@
             }
         }
 
-        return {
+        var option = {
             // In-panel, so it survives native fullscreen (C._inPanelTooltip).
             tooltip: C._inPanelTooltip({
                 trigger: 'item',
@@ -156,6 +157,7 @@
             }),
             series: [{
                 type: 'chord',
+                radius: ['70%', '80%'],
                 startAngle: 90,
                 padAngle: 2,
                 label: {
@@ -176,5 +178,20 @@
                 links: links
             }]
         };
+        // On a phone the names had 35px beside the circle and were cut at
+        // the edge of the canvas ("lerinage"): a smaller circle, shorter
+        // names. Beside the option's own keys, as in C.heatmapMatrix.
+        if (R) {
+            option.media = R.withMedia(option, [{
+                query: { maxWidth: R.below('sm') },
+                option: {
+                    series: [{
+                        radius: ['46%', '55%'],
+                        label: { formatter: function (p) { return C._truncateEnd(p.name, 14); } }
+                    }]
+                }
+            }]).media;
+        }
+        return option;
     };
 })();

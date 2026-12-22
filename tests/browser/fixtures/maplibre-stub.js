@@ -178,6 +178,13 @@
         if (this._sources[id]) throw new Error('There is already a source with ID "' + id + '".');
         this._sources[id] = spec;
         this._paint();
+        // Read, then drawn: the events a caller waits on to know it is there.
+        var self = this;
+        setTimeout(function () {
+            if (self._removed) return;
+            self.fire('sourcedata', { sourceId: id, isSourceLoaded: true });
+            self.fire('idle');
+        }, 0);
         return this;
     };
     StubMap.prototype.getSource = function (id) {

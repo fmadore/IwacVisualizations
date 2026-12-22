@@ -137,3 +137,26 @@ test('a table header lines up by the same class as its figures', async ({ page }
     expect(classes[0]).toContain('iwac-vis-table__header--number');
     expect(classes[1]).toContain('iwac-vis-table__header--custom');
 });
+
+test('a chord diagram on a phone keeps its names on the canvas', async ({ page }) => {
+    const drawn = await paint(page, { width: 390, height: 420,
+        build: (ns, names) => ns.chartOptions.chord({ names: names.slice(0, 15),
+            matrix: names.slice(0, 15).map((_, i) => names.slice(0, 15).map((__, j) => (i === j ? 0 : 1 + (i * j) % 5))) }) });
+    expect(drawn.texts.length).toBe(15);
+    drawn.texts.forEach((l) => {
+        expect(l.left, l.text).toBeGreaterThanOrEqual(drawn.canvas.left);
+        expect(l.right, l.text).toBeLessThanOrEqual(drawn.canvas.right);
+    });
+});
+
+test('the growth chart’s month name clears its slanted months on a phone', async ({ page }) => {
+    const drawn = await paint(page, { width: 390,
+        build: (ns) => {
+            const months = Array.from({ length: 40 }, (_, i) => (2020 + Math.floor(i / 12)) + '-' + String(i % 12 + 1).padStart(2, '0'));
+            return ns.chartOptions.growthBar({ months, monthly_additions: months.map(() => 3), cumulative_total: months.map((_, i) => 3 * i) });
+        } });
+    const name = drawn.texts.find((l) => l.text === 'Month');
+    const months = drawn.texts.filter((l) => / 20\d\d$/.test(l.text));
+    expect(months.length).toBeGreaterThan(3);
+    months.forEach((l) => expect(l.bottom, l.text).toBeLessThanOrEqual(name.top + 2));
+});
