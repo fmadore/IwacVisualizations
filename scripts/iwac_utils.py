@@ -654,6 +654,53 @@ selon ainsi cependant effet toutefois outre certes ailleurs notamment
 
 STOPWORDS = FR_STOPWORDS | CUSTOM_STOPWORDS
 
+# What STOPWORDS leaves in and ``tokenize`` drops as well: inflected
+# auxiliaries, adverbs, prepositions, and the pieces an apostrophe leaves
+# ("aujourd'hui", "jusqu'à"). Grammar only, like STOPWORDS: nothing about the
+# corpus or about Islam belongs here. A separate set because the laïcité
+# collocates and the organisation co-occurrence read STOPWORDS as their
+# published definition, where "contre" beside "laïcité" is a finding.
+FUNCTION_WORDS = set("""
+avais avait avions aviez avaient avons avez aura auras aurons aurez auront
+aurait aurais aurions auriez auraient eurent aient ayons ayez
+étais était étions étiez étaient furent fussent serai seras serons serez
+serais serions seriez seraient sommes êtes soyons soyez
+fais faisait faisaient faisant fera feront ferait feraient faites faite fasse fassent
+doit dois doivent devons devez devait devaient devra devront devrait devraient
+peux pouvons pouvez pouvait pouvaient pourra pourront pourrait pourraient
+puisse puissent pourrions pourrons
+veut veux veulent voulons voulez voulait voulaient
+falloir faut fallait faudra faudrait fallu vont
+afin également déjà toujours beaucoup surtout seulement jamais ensuite enfin
+bien mieux rien trop assez presque environ souvent parfois plutôt néanmoins
+pourtant quant autour partout tellement vraiment
+lors lorsque puisque quoique jusque contre devant derrière pendant envers
+parmi malgré travers auprès hormis
+quelque quelques quelqu chacune aucuns auquel auxquels auxquelles duquel
+desquels desquelles nôtre nôtres vôtre vôtres leurs mêmes telles
+aujourd jusqu lorsqu puisqu quoiqu presqu
+""".split())
+
+_strip_accents = str.maketrans("àâäéèêëîïôöùûüç", "aaaeeeeiioouuuc")
+
+# With and without accents: OCR and capitals lose them ("meme", "etait").
+_TOKENIZE_STOPWORDS = {
+    form
+    for word in STOPWORDS | FUNCTION_WORDS
+    for form in (word, word.translate(_strip_accents))
+}
+
+# French prints a capital É as E, so one word reached the clouds twice
+# ("etat" beside "état"). Only nouns whose unaccented form is no other word.
+CAPITAL_E_WORDS = {
+    word.translate(_strip_accents): word
+    for word in """
+        état états église églises école écoles éducation étudiant étudiants
+        étudiante étudiantes étude études égypte économie édition éditions
+        évangile évangiles émirat émirats énergie élection élections
+    """.split()
+}
+
 # Unicode letter class — catches all accented Latin letters including
 # œ, æ, ÿ, ñ that an ASCII-plus-diacritics class would miss. Common French
 # words like cœur, sœur, œuvre, bœuf would otherwise fragment into sub-4-char
@@ -663,7 +710,9 @@ TOKEN_RE = re.compile(r"[^\W\d_]+", re.UNICODE)
 
 def tokenize(text: Any) -> List[str]:
     """Lowercase, strip punctuation, split on whitespace, drop stopwords
-    and short (< 4 char) tokens. Non-string input returns an empty list.
+    (``STOPWORDS`` and ``FUNCTION_WORDS``) and short (< 4 char) tokens, and
+    restore the accent a capital É lost. Non-string input returns an empty
+    list.
 
     The shared word-cloud tokenizer. Inputs may be raw ``OCR`` (where the
     stopword set does the heavy lifting) or precomputed spaCy lemma
@@ -673,8 +722,8 @@ def tokenize(text: Any) -> List[str]:
     if not isinstance(text, str) or not text:
         return []
     return [
-        tok for tok in TOKEN_RE.findall(text.lower())
-        if len(tok) >= 4 and tok not in STOPWORDS
+        CAPITAL_E_WORDS.get(tok, tok) for tok in TOKEN_RE.findall(text.lower())
+        if len(tok) >= 4 and tok not in _TOKENIZE_STOPWORDS
     ]
 
 

@@ -1134,6 +1134,28 @@ class CollectionOverviewAudiovisualTests(unittest.TestCase):
         )
 
 
+class TokenizeTests(unittest.TestCase):
+    def test_grammar_words_and_apostrophe_pieces_are_dropped(self) -> None:
+        text = ("Aujourd'hui, l'imam était déjà là : nous avons prié afin que, jusqu'à demain, "
+                "il doit également veiller ; il faut toujours prier. ETAIT, meme, egalement")
+        self.assertEqual(iwac_utils.tokenize(text),
+                         ["imam", "prié", "demain", "veiller", "prier"])
+
+    def test_a_capital_without_its_accent_is_the_same_word(self) -> None:
+        self.assertEqual(iwac_utils.tokenize("L'ETAT et l'état ; l'Eglise, l'église ; ETUDIANTS"),
+                         ["état", "état", "église", "église", "étudiants"])
+
+    def test_words_that_differ_only_by_an_accent_stay_apart(self) -> None:
+        self.assertEqual(iwac_utils.tokenize("jeune jeûne marche marché côte côté"),
+                         ["jeune", "jeûne", "marche", "marché", "côte", "côté"])
+
+    def test_no_word_of_the_field_is_a_stopword(self) -> None:
+        """CLAUDE.md: Islamic-domain vocabulary is what the corpus is about."""
+        words = ("islam musulman imam allah dieu prophète coran hadj prière mosquée jeûne ramadan "
+                 "tabaski maouloud zakat hadith charia jihad laïcité prêche cosim faib paix fidèle")
+        self.assertEqual(iwac_utils.tokenize(words), words.split())
+
+
 if __name__ == "__main__":
     unittest.main()
 

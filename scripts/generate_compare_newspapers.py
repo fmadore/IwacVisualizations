@@ -65,7 +65,6 @@ from iwac_utils import (
     CENTRALITE_ORDER,
     ENTITY_TYPE_ORDER,
     POLARITE_ORDER,
-    STOPWORDS,
     build_entity_index,
     canonicalize_country_field,
     create_metadata_block,
@@ -305,33 +304,14 @@ def _top_wordcloud(
 
     Returns a list of [word, count] pairs (ECharts wordcloud shape).
     """
-    counter: Counter = Counter()
-    lemma_col = find_column(df, ["lemma_nostop"])
-    ocr_col = None
-    if lemma_col is None:
-        ocr_col = find_column(df, ["OCR", "ocr_text", "text", "content"])
-    if lemma_col is None and ocr_col is None:
+    text_col = find_column(df, ["lemma_nostop", "OCR", "ocr_text", "text", "content"])
+    if text_col is None:
         return []
-
-    def take(tokens: List[str]) -> None:
-        counter.update(tokens)
-
-    if lemma_col is not None:
-        for idx in range(len(df)):
-            value = df[lemma_col].iat[idx]
-            if not isinstance(value, str) or not value:
-                continue
-            # lemma_nostop is a whitespace-separated lemma stream.
-            # Apply the stopword filter again as a safety net for any
-            # high-frequency lemmas that slipped through spaCy.
-            toks = [
-                t for t in value.lower().split()
-                if len(t) >= 4 and t not in STOPWORDS and t.isalpha()
-            ]
-            take(toks)
-    else:
-        for idx in range(len(df)):
-            take(tokenize(df[ocr_col].iat[idx]))
+    # The shared tokenizer on lemmas too: it drops the frequent function
+    # words spaCy leaves in, and one cloud then reads like the next.
+    counter: Counter = Counter()
+    for value in df[text_col]:
+        counter.update(tokenize(value))
 
     return [
         [word, int(count)]
