@@ -11,7 +11,10 @@ or a single newspaper ("Sidwaya") — produce a JSON file with:
 
     * summary counters (total items, words, pages, year range, uniques)
     * timeline (items per year)
-    * top subjects + top spatial tags
+    * top subjects + top spatial tags, and the exact count of every name
+      any other corpus has in its top list (``subject_counts`` /
+      ``place_counts``), so a pair can be compared on names only one of the
+      two lists shows
     * language breakdown
     * per-newspaper breakdown (country-scope only)
     * wordcloud pairs ([word, count]) from the ``lemma_nostop`` column if
@@ -398,6 +401,13 @@ def compute_corpus(
             result.append(entry)
         return result
 
+    def by_name(counter: Counter) -> Dict[str, int]:
+        """Counts per displayed name; two authorities sharing one add up."""
+        counts: Counter = Counter()
+        for (n, _), c in counter.items():
+            counts[n] += int(c)
+        return dict(counts)
+
     subjects = top_linked(subject_counter, top_n)
     spatial = top_linked(spatial_counter, top_n)
     languages = [
@@ -481,6 +491,8 @@ def compute_corpus(
         "timeline": timeline,
         "subjects": subjects,
         "spatial": spatial,
+        "subject_counts": by_name(subject_counter),
+        "place_counts": by_name(spatial_counter),
         "languages": languages,
         "newspapers": newspapers,
         "wordcloud": wordcloud,
@@ -612,6 +624,20 @@ def _compute_sentiment(sub: pd.DataFrame) -> Dict[str, Any]:
 # Orchestration
 # ---------------------------------------------------------------------------
 
+def keep_shared_counts(payloads: List[Dict[str, Any]]) -> None:
+    """Trim each corpus's counts to the names some corpus ranks in its top list.
+
+    Every name a comparison can show is then exact on both sides: a missing
+    key means none, not "below this corpus's top 60". The full counters would
+    be several times larger for names no panel draws.
+    """
+    for top_key, counts_key in (("subjects", "subject_counts"), ("spatial", "place_counts")):
+        shown = {entry["name"] for payload in payloads for entry in payload[top_key]}
+        for payload in payloads:
+            counts = payload[counts_key]
+            payload[counts_key] = {name: counts[name] for name in sorted(shown & counts.keys())}
+
+
 def build_all(
     repo_id: str,
     token: Optional[str],
@@ -626,7 +652,7 @@ def build_all(
 ) -> Dict[str, Any]:
     logger = logging.getLogger(__name__)
     index: Dict[str, Any] = {"subsets": {}}
-    corpus_count = 0
+    corpora: List[Tuple[Path, Dict[str, Any]]] = []
 
     # Authority-record join: load the ``index`` subset once so every
     # (corpus, subset) pass can resolve subject / spatial tags to the
@@ -659,51 +685,29 @@ def build_all(
         subset_dir = output_root / subset
         subset_dir.mkdir(parents=True, exist_ok=True)
 
-        # Country corpora
-        for entry in discovered["countries"]:
-            payload = compute_corpus(
-                df, subset, "country", entry["name"],
-                top_n=top_n,
-                top_words=top_words,
-                min_wordcloud_freq=min_wordcloud_freq,
-                year_min=year_min, year_max=year_max,
-                lookups=lookups,
-            )
-            if payload is None:
-                continue
-            save_json(
-                payload,
-                subset_dir / "country-{}.json".format(entry["slug"]),
-                minify=minify,
-                log=False,
-            )
-            corpus_count += 1
-
-        # Newspaper corpora. Same lookups as the country corpora: without
-        # them a newspaper's tags carried no o_id and its map had no points.
-        for entry in discovered["newspapers"]:
-            payload = compute_corpus(
-                df, subset, "newspaper", entry["name"],
-                top_n=top_n,
-                top_words=top_words,
-                min_wordcloud_freq=min_wordcloud_freq,
-                year_min=year_min, year_max=year_max,
-                lookups=lookups,
-            )
-            if payload is None:
-                continue
-            save_json(
-                payload,
-                subset_dir / "newspaper-{}.json".format(entry["slug"]),
-                minify=minify,
-                log=False,
-            )
-            corpus_count += 1
+        # Both scopes get the same lookups: without them a newspaper's tags
+        # carried no o_id and its map had no points.
+        for scope, key in (("country", "countries"), ("newspaper", "newspapers")):
+            for entry in discovered[key]:
+                payload = compute_corpus(
+                    df, subset, scope, entry["name"],
+                    top_n=top_n,
+                    top_words=top_words,
+                    min_wordcloud_freq=min_wordcloud_freq,
+                    year_min=year_min, year_max=year_max,
+                    lookups=lookups,
+                )
+                if payload is not None:
+                    corpora.append((subset_dir / f"{scope}-{entry['slug']}.json", payload))
 
         index["subsets"][subset] = discovered
 
+    keep_shared_counts([payload for _, payload in corpora])
+    for path, payload in corpora:
+        save_json(payload, path, minify=minify, log=False)
+
     index["metadata"] = create_metadata_block(
-        total_records=corpus_count,
+        total_records=len(corpora),
         data_source=repo_id,
         script="generate_compare_newspapers.py",
         script_version="0.1.0",
@@ -714,7 +718,7 @@ def build_all(
 
     save_json(index, output_root / "index.json", minify=False)
     logger.info("Wrote %d per-corpus JSON files + index.json to %s",
-                corpus_count, output_root)
+                len(corpora), output_root)
     return index
 
 
