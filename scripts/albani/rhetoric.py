@@ -46,12 +46,15 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 
-from albani.corpus import item_entry
+from albani.corpus import item_entry, spread_rows
 from albani.layers import ARABIC, Resources, label_tokens
 from albani.normalize import Token, fold, tokenize
 from albani.transcript import window_label
 
 ANNOTATIONS_PATH = Path(__file__).with_name("rhetoric_annotations.json")
+GENRE_OVERRIDES: Dict[str, str] = json.loads(
+    Path(__file__).with_name("genre_overrides.json").read_text(encoding="utf-8")
+)["genres"]
 
 
 @dataclass(frozen=True)
@@ -252,7 +255,7 @@ _POLEMIC_RE = re.compile(
     re.IGNORECASE,
 )
 
-# Genre heuristics from recording title (transparent, overridable).
+# Genre heuristics from the recording title. genre_overrides.json is read first.
 _GENRE_PATTERNS: Tuple[Tuple[str, re.Pattern[str]], ...] = (
     ("khutba", re.compile(r"\bkhudub|khutb|juma'?a\b", re.IGNORECASE)),
     ("interview", re.compile(r"\bhirar\b|d\.?i\.?t?\.?v|tambay|ina\s+gaskiyar|radio|tattaunawa", re.IGNORECASE)),
@@ -263,8 +266,11 @@ _GENRE_PATTERNS: Tuple[Tuple[str, re.Pattern[str]], ...] = (
 )
 
 
-def classify_genre(title: str) -> str:
-    """Heuristically group a recording into one of four preaching genres."""
+def classify_genre(title: str, o_id: str = "") -> str:
+    """One of four preaching genres: the curated one for this item, else the
+    first title pattern that matches."""
+    if o_id in GENRE_OVERRIDES:
+        return GENRE_OVERRIDES[o_id]
     for genre, pattern in _GENRE_PATTERNS:
         if pattern.search(title or ""):
             return genre
@@ -509,29 +515,6 @@ def _kwic_slice(text: str, start: int, end: int, context_chars: int = 130) -> Tu
     return left, match, right
 
 
-def _spread_rows(candidates: List[Dict[str, Any]], cap: int) -> List[Dict[str, Any]]:
-    """Round-robin across recordings so one long sermon never crowds out the rest."""
-    by_rec: Dict[str, List[Dict[str, Any]]] = defaultdict(list)
-    for row in candidates:
-        by_rec[row["_o"]].append(row)
-    order = sorted(by_rec, key=lambda o: (0, int(o)) if o.isdigit() else (1, o))
-    out: List[Dict[str, Any]] = []
-    idx = 0
-    while len(out) < cap:
-        progressed = False
-        for oid in order:
-            bucket = by_rec[oid]
-            if idx < len(bucket):
-                out.append(bucket[idx])
-                progressed = True
-                if len(out) >= cap:
-                    break
-        if not progressed:
-            break
-        idx += 1
-    return out
-
-
 def build_rhetoric_bundle(
     recs: Sequence[Any],
     res: Resources,
@@ -675,7 +658,7 @@ def build_rhetoric_bundle(
 
         for rec in recs:
             w = rec_words[rec.o_id]
-            genre = classify_genre(rec.title)
+            genre = classify_genre(rec.title, rec.o_id)
             counts_map = {dev.id: rec_counts[rec.o_id][dev.id] for dev in DEVICES}
             rates_map = {
                 dev.id: round(counts_map[dev.id] / w * 10000, 2) if w else 0.0
@@ -724,7 +707,8 @@ def build_rhetoric_bundle(
     rows_out: List[Dict[str, Any]] = []
     counts_out: Dict[str, Dict[str, int]] = {}
     for dev in DEVICES:
-        picked = _spread_rows(by_device_candidates.get(dev.id, []), per_device_cap)
+        picked = spread_rows(
+            by_device_candidates.get(dev.id, []), per_device_cap, lambda row: row["_o"])
         for row in picked:
             clean = {k: v for k, v in row.items() if k != "_o"}
             rows_out.append(clean)

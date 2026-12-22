@@ -675,6 +675,58 @@ class DashboardNetworkTests(unittest.TestCase):
         )
         self.assertEqual(graph["over_time"]["entities"][str(person_id)], [[2001, 1]])
 
+    def test_timeline_keeps_items_with_no_country_and_counts_two_country_items_once(self) -> None:
+        agg = self.MiniAggregator(ROOT)
+        agg.item_keys = ["a", "b", "c", "d"]
+        agg.items_meta = {
+            "a": {"pub_date": "2001", "countries": ["Bénin"]},
+            "b": {"pub_date": "2001", "countries": ["Bénin", "Togo"]},
+            "c": {"pub_date": "2002-05", "countries": []},
+            "d": {"pub_date": "", "countries": ["Niger"]},
+        }
+        timeline = agg.compute_timeline(1)["by_role"]["all"]
+        self.assertEqual(timeline, {
+            "years": [2001, 2002],
+            "countries": ["Bénin", "Togo", dashboard_aggregator.NO_COUNTRY],
+            "series": {"Bénin": [2, 0], "Togo": [1, 0],
+                       dashboard_aggregator.NO_COUNTRY: [0, 1]},
+            "totals": [2, 1],
+        })
+        self.assertEqual(agg.compute_countries(1)["by_role"]["all"],
+                         [{"name": "Bénin", "count": 2}, {"name": "Togo", "count": 1},
+                          {"name": "Niger", "count": 1}])
+        self.assertEqual(agg.compute_summary(1)["by_role"]["all"]["countries_count"], 3)
+
+    def test_recordings_and_documents_are_mentions(self) -> None:
+        """A recording's outlet is its publisher; a document's ``source`` is
+        the archive holding it, not an outlet."""
+        class Entities(self.MiniAggregator):
+            def _register_item(self, item_key, roles, spatial_pairs):
+                if roles["subject"]:
+                    self.item_keys.append(item_key)
+
+            def _log_resolve_summary(self):
+                pass
+
+        agg = Entities(ROOT)
+        agg.item_keys = []
+        subject = {"o_id": 1, "title": "Islam", "type": "Sujets"}
+        agg.entity_lookup, agg.id_to_entity = {"islam": subject}, {1: subject}
+        row = {"subject": "Islam", "subject_ids": "1", "spatial": "", "country": "Togo",
+               "pub_date": "2020-01-01", "title": "T"}
+        agg.content_dfs = {
+            "audiovisual": pd.DataFrame([{**row, "o:id": 9000, "publisher": "RTB", "source": "Fonds X"}]),
+            "documents": pd.DataFrame([{**row, "o:id": 8000, "source": "Fonds X"}]),
+        }
+        self.assertLessEqual(set(agg.content_dfs), set(dashboard_aggregator.CONTENT_SUBSETS))
+        agg.resolve_items()
+        self.assertEqual(agg.compute_summary(1)["by_role"]["all"]["total_mentions"], 2)
+        outlets = agg.compute_newspapers(1)["by_role"]["all"]
+        self.assertEqual([o["name"] for o in outlets], ["RTB"])
+        self.assertEqual({k: outlets[0][k] for k in dashboard_aggregator.CONTENT_SUBSETS},
+                         {"articles": 0, "publications": 0, "references": 0,
+                          "audiovisual": 1, "documents": 0})
+
     def test_temporal_profile_counts_items_once_and_discloses_undated_items(self) -> None:
         agg = self.MiniAggregator(ROOT, min_cooccurrence=1)
         agg.item_keys = ["item-1", "item-2", "item-3", "item-4"]
@@ -974,6 +1026,42 @@ class ArticleSemanticNeighbourTests(unittest.TestCase):
     def ids(cards) -> list:
         return [card["o_id"] for card in cards]
 
+    def related(self, dates, entities, **meta) -> list:
+        """compute_related_articles(1) over articles with these dates and entity sets."""
+        gen = generate_article_dashboards.ArticleDashboardGenerator(output_dir=Path("unused"), **meta)
+        gen.article_meta = {i: {"pub_date": d} for i, d in dates.items()}
+        gen.article_entities = {i: set(e) for i, e in entities.items()}
+        for i, es in entities.items():
+            for e in es:
+                gen.entity_articles.setdefault(e, set()).add(i)
+        return gen.compute_related_articles(1)
+
+    def test_one_rare_entity_outweighs_two_that_nearly_every_article_has(self) -> None:
+        islam, burkina, imam = 10, 11, 12
+        entities = {1: {islam, burkina, imam}, 2: {islam, burkina}, 3: {imam},
+                    **{i: {islam, burkina} for i in range(4, 20)}}
+        related = self.related({i: "2000" for i in entities}, entities, top_k_related=2)
+        self.assertEqual(self.ids(related), [3, 2])
+        self.assertEqual([r["shared_count"] for r in related], [1, 2])
+        # The sample names the rarest entity first.
+        full = self.related({i: "2000" for i in entities}, {**entities, 3: {islam, imam}})
+        self.assertEqual((full[0]["o_id"], full[0]["shared"]), (3, [imam, islam]))
+
+    def test_equal_weights_go_to_the_nearest_date_then_the_lower_id(self) -> None:
+        dates = {1: "2000-06-01", 2: "1990-01-01", 3: "", 4: "2000-07", 5: "2000-05-02",
+                 6: "2000-05-02", 7: "1999"}
+        entities = {**{i: {10} for i in dates}, 8: set()}
+        self.assertEqual(self.ids(self.related({**dates, 8: ""}, entities)), [4, 5, 6, 7, 2, 3])
+
+    def test_topic_label_needs_a_topic(self) -> None:
+        gen = generate_article_dashboards.ArticleDashboardGenerator(output_dir=Path("unused"))
+        gen.articles_df = pd.DataFrame([
+            {**self.article(1, None), "lda_topic_label": "Hadj", "lda_topic_id": 4},
+            {**self.article(2, None), "lda_topic_label": "Hadj", "lda_topic_id": None},
+        ])
+        gen.resolve_articles()
+        self.assertEqual([gen.article_meta[i]["lda_label"] for i in (1, 2)], ["Hadj", ""])
+
     def test_stored_lists_win_and_empty_cells_fall_back(self) -> None:
         rows = [
             # Stored order contradicts the vectors (2 is closer than 3) and
@@ -1044,6 +1132,28 @@ class CollectionOverviewAudiovisualTests(unittest.TestCase):
         self.assertEqual(
             generate_collection_overview._audiovisual_duration_minutes(pd.DataFrame()), 0.0
         )
+
+
+class TokenizeTests(unittest.TestCase):
+    def test_grammar_words_and_apostrophe_pieces_are_dropped(self) -> None:
+        text = ("Aujourd'hui, l'imam était déjà là : nous avons prié afin que, jusqu'à demain, "
+                "il doit également veiller ; il faut toujours prier. ETAIT, meme, egalement")
+        self.assertEqual(iwac_utils.tokenize(text),
+                         ["imam", "prié", "demain", "veiller", "prier"])
+
+    def test_a_capital_without_its_accent_is_the_same_word(self) -> None:
+        self.assertEqual(iwac_utils.tokenize("L'ETAT et l'état ; l'Eglise, l'église ; ETUDIANTS"),
+                         ["état", "état", "église", "église", "étudiants"])
+
+    def test_words_that_differ_only_by_an_accent_stay_apart(self) -> None:
+        self.assertEqual(iwac_utils.tokenize("jeune jeûne marche marché côte côté"),
+                         ["jeune", "jeûne", "marche", "marché", "côte", "côté"])
+
+    def test_no_word_of_the_field_is_a_stopword(self) -> None:
+        """CLAUDE.md: Islamic-domain vocabulary is what the corpus is about."""
+        words = ("islam musulman imam allah dieu prophète coran hadj prière mosquée jeûne ramadan "
+                 "tabaski maouloud zakat hadith charia jihad laïcité prêche cosim faib paix fidèle")
+        self.assertEqual(iwac_utils.tokenize(words), words.split())
 
 
 if __name__ == "__main__":

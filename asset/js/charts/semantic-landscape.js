@@ -257,7 +257,8 @@
         var panel = P.buildPanel(
             'iwac-vis-panel iwac-vis-panel--wide',
             P.t(cfg.titleKey),
-            P.t(cfg.descKey)
+            P.t(cfg.descKey),
+            { heading: 'h2' }
         );
         // The landscape needs height: the 640px modifier, never
         // `.iwac-vis-graph-host` — that class makes the panel toolbar stand

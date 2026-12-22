@@ -55,7 +55,7 @@ Payload shape (top-level keys):
                                  (title + abstract), in the columnar
                                  {types, countries, decades, points,
                                  meta} shape. Covers only the works with
-                                 an abstract (~442/867) and says so in
+                                 an abstract (727 of 1,241) and says so in
                                  ``meta.embedded`` / ``meta.total``.
                                  Degrades to an empty-state contract when
                                  umap-learn is absent or the subset is
@@ -337,7 +337,7 @@ def compute_fulltext_coverage(rows: pd.DataFrame) -> Dict[str, Any]:
     The 2026-07 pipeline began extracting ``OCR`` for references, so the
     semantic panels below cover a *subset* of the bibliography rather
     than all of it. Publishing the denominators is not decoration: a
-    topic distribution over 423 of 867 references is a claim about the
+    topic distribution over 640 of 1,241 references is a claim about the
     digitised half, and a reader who takes it for the whole corpus draws
     the wrong conclusion about what the collection holds.
 

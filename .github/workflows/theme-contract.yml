@@ -8,10 +8,24 @@ name: Theme contract freshness
 #
 # Once a week (and on demand) compare both files with IWAC-theme's master. A
 # copy AHEAD of master — synced from a theme change not merged yet — is
-# reported and passes; a copy BEHIND master, or different at the same theme
-# version, fails with the command that fixes it. The comparison itself lives
-# in the synced engine (`--against-theme-master`), so both modules run the
-# same check.
+# reported and passes. The comparison itself lives in the synced engine
+# (`--against-theme-master`), so both modules run the same check.
+#
+# A copy BEHIND master, or different at the same theme version, is synced here:
+# the theme's own script writes the files, the embed token sheet and seeds are
+# regenerated from them, and the result goes to ONE pull request on the branch
+# below, updated while it is open. The run fails, and GitHub emails the owner,
+# when the theme cannot be reached, when the copy is still behind after the
+# sync, or when the pull request cannot be opened.
+#
+# Two things to know about that pull request:
+#   - GitHub runs no workflow on what GITHUB_TOKEN pushes, so CI does NOT run
+#     on it by itself. Close and reopen it, or push a commit to it, before
+#     merging: a changed token can make `npm run lint:theme` fail, and the
+#     built stylesheets are not rebuilt here.
+#   - Opening it needs Settings → Actions → General → "Allow GitHub Actions to
+#     create and approve pull requests".
+# The branch is this workflow's: it is rewritten whenever the sync changes.
 
 on:
   schedule:
@@ -21,18 +35,75 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: theme-contract
+  cancel-in-progress: false
+
 jobs:
   compare:
     name: tokens.json and guard engine match IWAC-theme master
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
+    permissions:
+      contents: write        # push the sync branch
+      pull-requests: write   # open its pull request
+    env:
+      SYNC_BRANCH: automation/theme-contract
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          # The write token stays out of the checkout: only the last step, which
+          # runs no code from the theme, is given it.
           persist-credentials: false
 
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
 
-      - run: node scripts/check-theme-tokens.js --against-theme-master
+      - name: Compare with IWAC-theme master
+        id: compare
+        continue-on-error: true
+        run: node scripts/check-theme-tokens.js --against-theme-master
+
+      - name: Run the theme's sync and compare again
+        id: sync
+        if: steps.compare.outcome == 'failure'
+        run: |
+          # The theme's script writes into ../IwacVisualizations, beside itself.
+          THEME="$(dirname "$GITHUB_WORKSPACE")/IWAC-theme"
+          git clone --quiet --depth 1 --branch master https://github.com/fmadore/IWAC-theme "$THEME"
+          node "$THEME/scripts/build-tokens.js" --sync-siblings
+          node scripts/build-embed-tokens.js
+          node scripts/check-theme-tokens.js --against-theme-master
+          echo "version=$(node -p "require('./tokens.json').themeVersion")" >> "$GITHUB_OUTPUT"
+
+      - name: Open or update the pull request
+        if: steps.compare.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          THEME_VERSION: ${{ steps.sync.outputs.version }}
+        run: |
+          git add tokens.json scripts/theme-token-guard.cjs asset/css/iwac-embed-tokens.css config/theme-seeds.php
+          if git diff --cached --quiet; then
+            echo "::error::The copy is behind the theme, but the sync changed nothing."
+            exit 1
+          fi
+          TITLE="Sync the design tokens from IWAC-theme $THEME_VERSION"
+          REMOTE="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          if git fetch --quiet --depth 1 "$REMOTE" "$SYNC_BRANCH" 2>/dev/null \
+            && git diff --cached --quiet FETCH_HEAD; then
+            echo "$SYNC_BRANCH already carries this sync."
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit --quiet -m "$TITLE"
+            git push --quiet --force "$REMOTE" "HEAD:refs/heads/$SYNC_BRANCH"
+          fi
+          NUMBER="$(gh pr list --head "$SYNC_BRANCH" --state open --json number --jq '.[0].number // empty')"
+          if [ -n "$NUMBER" ]; then
+            gh pr edit "$NUMBER" --title "$TITLE"
+          else
+            gh pr create --head "$SYNC_BRANCH" --base "$GITHUB_REF_NAME" --title "$TITLE" --body "$(printf '%s\n\n%s' \
+              'Written by the weekly theme-contract workflow: `npm run sync:tokens` in IWAC-theme, then `npm run build:embed-tokens` here.' \
+              'CI does not start by itself on a pull request opened with the workflow token. Close and reopen this one, check that `npm run lint:theme` passes, and run `npm run build` if a stylesheet needs it.')"
+          fi

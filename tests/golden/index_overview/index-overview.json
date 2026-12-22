@@ -1,6 +1,6 @@
 {
  "metadata": {
-  "totalRecords": 31,
+  "totalRecords": 36,
   "dataSource": "fmadore/islam-west-africa-collection-full",
   "generatedAt": "2026-01-01T00:00:00Z",
   "script": "generate_index_overview.py",
@@ -8,29 +8,29 @@
   "top_n": 50
  },
  "summary": {
-  "total_entities": 31,
+  "total_entities": 36,
   "by_type": {
-   "Personnes": 5,
+   "Personnes": 6,
    "Lieux": 11,
    "Organisations": 4,
-   "Sujets": 10,
+   "Sujets": 14,
    "Événements": 1
   },
-  "total_mentions": 211,
+  "total_mentions": 348,
   "year_min": 1996,
   "year_max": 2024,
   "with_coordinates": 11,
   "with_mentioned_places": 11,
-  "with_dates": 31
+  "with_dates": 36
  },
  "top_entities": {
   "Personnes": [
    {
     "o_id": 1004,
     "title": "Aïcha Mama",
-    "frequency": 3,
+    "frequency": 5,
     "first_occurrence": "2002-11-15",
-    "last_occurrence": "2012-03-20",
+    "last_occurrence": "2012-07-25",
     "countries": [
      "Côte d'Ivoire"
     ]
@@ -38,9 +38,9 @@
    {
     "o_id": 1002,
     "title": "Fatimata Ouédraogo",
-    "frequency": 3,
+    "frequency": 5,
     "first_occurrence": "1996-01-01",
-    "last_occurrence": "2006-05-06",
+    "last_occurrence": "2012-07-22",
     "countries": [
      "Bénin"
     ]
@@ -48,7 +48,7 @@
    {
     "o_id": 1001,
     "title": "Amadou Diallo",
-    "frequency": 2,
+    "frequency": 4,
     "first_occurrence": "2008-09-02",
     "last_occurrence": "2013-11-18",
     "countries": [
@@ -58,7 +58,7 @@
    {
     "o_id": 1005,
     "title": "Issa Sow",
-    "frequency": 2,
+    "frequency": 4,
     "first_occurrence": "2000-07-19",
     "last_occurrence": "2020-05-03",
     "countries": [
@@ -68,8 +68,8 @@
    {
     "o_id": 1003,
     "title": "Moussa Koné",
-    "frequency": 2,
-    "first_occurrence": "2014-07-16",
+    "frequency": 4,
+    "first_occurrence": "2010-01-10",
     "last_occurrence": "2019-09-05",
     "countries": [
      "Burkina Faso"
@@ -80,44 +80,51 @@
    {
     "o_id": 1101,
     "title": "Association des élèves musulmans",
-    "frequency": 2,
+    "frequency": 4,
     "first_occurrence": "1996-01-01",
-    "last_occurrence": "2007-01-04",
+    "last_occurrence": "2010-01-10",
     "countries": [
+     "Burkina Faso",
      "Bénin",
-     "Côte d'Ivoire"
+     "Côte d'Ivoire",
+     "Togo"
     ]
    },
    {
     "o_id": 1104,
     "title": "Communauté musulmane du Faso",
-    "frequency": 2,
+    "frequency": 4,
     "first_occurrence": "2005-04-22",
     "last_occurrence": "2016-04-25",
     "countries": [
      "Bénin",
-     "Niger"
+     "Côte d'Ivoire",
+     "Niger",
+     "Togo"
     ]
    },
    {
     "o_id": 1103,
     "title": "Conseil islamique du Bénin",
-    "frequency": 2,
+    "frequency": 4,
     "first_occurrence": "2000-07-19",
     "last_occurrence": "2014-07-16",
     "countries": [
      "Burkina Faso",
+     "Bénin",
+     "Côte d'Ivoire",
      "Niger"
     ]
    },
    {
     "o_id": 1102,
     "title": "Union des musulmans du Togo",
-    "frequency": 2,
+    "frequency": 3,
     "first_occurrence": "1998-10-10",
-    "last_occurrence": "2009-10-13",
+    "last_occurrence": "2011-10-16",
     "countries": [
      "Burkina Faso",
+     "Niger",
      "Togo"
     ]
    }
@@ -126,49 +133,36 @@
    {
     "o_id": 1211,
     "title": "Cotonou",
-    "frequency": 9,
+    "frequency": 13,
     "first_occurrence": "1996-01-01",
     "last_occurrence": "2030-05-21",
     "countries": [
      "Burkina Faso",
      "Bénin",
      "Côte d'Ivoire",
-     "Niger"
+     "Niger",
+     "Togo"
     ]
    },
    {
     "o_id": 1212,
     "title": "Ouagadougou",
-    "frequency": 9,
+    "frequency": 12,
     "first_occurrence": "1999-06-08",
     "last_occurrence": "2033-10-01",
     "countries": [
      "Burkina Faso",
      "Bénin",
-     "Côte d'Ivoire",
      "Niger",
+     "Côte d'Ivoire",
      "Nigeria",
-     "Togo"
-    ]
-   },
-   {
-    "o_id": 1213,
-    "title": "Abidjan",
-    "frequency": 8,
-    "first_occurrence": "1997-07-25",
-    "last_occurrence": "2036-03-08",
-    "countries": [
-     "Côte d'Ivoire",
-     "Bénin",
-     "Burkina Faso",
-     "Niger",
      "Togo"
     ]
    },
    {
     "o_id": 1201,
     "title": "Bénin",
-    "frequency": 7,
+    "frequency": 11,
     "first_occurrence": "1996-01-01",
     "last_occurrence": "2016-04-25",
     "countries": [
@@ -176,34 +170,26 @@
     ]
    },
    {
+    "o_id": 1213,
+    "title": "Abidjan",
+    "frequency": 10,
+    "first_occurrence": "1997-07-25",
+    "last_occurrence": "2036-03-08",
+    "countries": [
+     "Côte d'Ivoire",
+     "Bénin",
+     "Niger",
+     "Burkina Faso",
+     "Togo"
+    ]
+   },
+   {
     "o_id": 1202,
     "title": "Burkina Faso",
-    "frequency": 6,
+    "frequency": 10,
     "first_occurrence": "1999-06-08",
     "last_occurrence": "2019-09-05",
     "countries": [
-     "Burkina Faso"
-    ]
-   },
-   {
-    "o_id": 1203,
-    "title": "Côte d'Ivoire",
-    "frequency": 6,
-    "first_occurrence": "1997-02-12",
-    "last_occurrence": "2017-12-23",
-    "countries": [
-     "Côte d'Ivoire"
-    ]
-   },
-   {
-    "o_id": 1214,
-    "title": "Niamey",
-    "frequency": 6,
-    "first_occurrence": "1998-10-10",
-    "last_occurrence": "2024-04-10",
-    "countries": [
-     "Bénin",
-     "Togo",
      "Burkina Faso",
      "Niger"
     ]
@@ -211,7 +197,7 @@
    {
     "o_id": 1204,
     "title": "Niger",
-    "frequency": 6,
+    "frequency": 10,
     "first_occurrence": "2000-07-19",
     "last_occurrence": "2020-05-03",
     "countries": [
@@ -219,39 +205,65 @@
     ]
    },
    {
+    "o_id": 1203,
+    "title": "Côte d'Ivoire",
+    "frequency": 9,
+    "first_occurrence": "1997-02-12",
+    "last_occurrence": "2013-04-01",
+    "countries": [
+     "Côte d'Ivoire"
+    ]
+   },
+   {
+    "o_id": 1214,
+    "title": "Niamey",
+    "frequency": 9,
+    "first_occurrence": "1998-10-10",
+    "last_occurrence": "2024-04-10",
+    "countries": [
+     "Togo",
+     "Bénin",
+     "Niger",
+     "Burkina Faso",
+     "Côte d'Ivoire"
+    ]
+   },
+   {
+    "o_id": 1205,
+    "title": "Togo",
+    "frequency": 9,
+    "first_occurrence": "1998-10-10",
+    "last_occurrence": "2013-11-18",
+    "countries": [
+     "Togo"
+    ]
+   },
+   {
     "o_id": 1216,
     "title": "Bobo-Dioulasso",
-    "frequency": 5,
+    "frequency": 8,
     "first_occurrence": "1997-02-12",
     "last_occurrence": "2016-02-09",
     "countries": [
      "Bénin",
      "Burkina Faso",
      "Côte d'Ivoire",
-     "Niger"
+     "Niger",
+     "Togo"
     ]
    },
    {
     "o_id": 1215,
     "title": "Lomé",
-    "frequency": 5,
+    "frequency": 8,
     "first_occurrence": "2001-03-17",
     "last_occurrence": "2019-09-05",
     "countries": [
      "Burkina Faso",
      "Bénin",
+     "Togo",
      "Côte d'Ivoire",
-     "Togo"
-    ]
-   },
-   {
-    "o_id": 1205,
-    "title": "Togo",
-    "frequency": 5,
-    "first_occurrence": "1998-10-10",
-    "last_occurrence": "2013-11-18",
-    "countries": [
-     "Togo"
+     "Niger"
     ]
    }
   ],
@@ -259,34 +271,22 @@
    {
     "o_id": 1303,
     "title": "Mosquées",
-    "frequency": 11,
+    "frequency": 15,
     "first_occurrence": "1998-10-10",
     "last_occurrence": "2036-03-08",
     "countries": [
      "Côte d'Ivoire",
-     "Bénin",
      "Togo",
+     "Bénin",
      "Burkina Faso"
-    ]
-   },
-   {
-    "o_id": 1307,
-    "title": "Islam",
-    "frequency": 9,
-    "first_occurrence": "2005-04-22",
-    "last_occurrence": "2019-09-05",
-    "countries": [
-     "Burkina Faso",
-     "Niger",
-     "Bénin"
     ]
    },
    {
     "o_id": 1305,
     "title": "Laïcité",
-    "frequency": 9,
+    "frequency": 13,
     "first_occurrence": "1997-07-25",
-    "last_occurrence": "2013-11-18",
+    "last_occurrence": "2013-12-02",
     "countries": [
      "Burkina Faso",
      "Togo",
@@ -297,7 +297,7 @@
    {
     "o_id": 1306,
     "title": "Pèlerinage",
-    "frequency": 9,
+    "frequency": 13,
     "first_occurrence": "2002-11-15",
     "last_occurrence": "2016-04-25",
     "countries": [
@@ -307,21 +307,57 @@
     ]
    },
    {
+    "o_id": 1307,
+    "title": "Islam",
+    "frequency": 12,
+    "first_occurrence": "2005-04-22",
+    "last_occurrence": "2019-09-05",
+    "countries": [
+     "Burkina Faso",
+     "Niger",
+     "Bénin"
+    ]
+   },
+   {
+    "o_id": 1309,
+    "title": "Jeunesse",
+    "frequency": 12,
+    "first_occurrence": "2000-07-19",
+    "last_occurrence": "2022-12-23",
+    "countries": [
+     "Bénin",
+     "Niger",
+     "Burkina Faso"
+    ]
+   },
+   {
+    "o_id": 1302,
+    "title": "Tabaski",
+    "frequency": 12,
+    "first_occurrence": "1999-06-08",
+    "last_occurrence": "2022-12-23",
+    "countries": [
+     "Burkina Faso",
+     "Niger",
+     "Bénin"
+    ]
+   },
+   {
     "o_id": 1304,
     "title": "Éducation",
-    "frequency": 9,
+    "frequency": 12,
     "first_occurrence": "1996-01-01",
     "last_occurrence": "2019-02-18",
     "countries": [
-     "Niger",
      "Bénin",
+     "Niger",
      "Burkina Faso"
     ]
    },
    {
     "o_id": 1308,
     "title": "Femmes",
-    "frequency": 8,
+    "frequency": 11,
     "first_occurrence": "1997-02-12",
     "last_occurrence": "2019-07-16",
     "countries": [
@@ -333,21 +369,21 @@
     ]
    },
    {
-    "o_id": 1309,
-    "title": "Jeunesse",
-    "frequency": 8,
-    "first_occurrence": "2000-07-19",
-    "last_occurrence": "2022-12-23",
+    "o_id": 1310,
+    "title": "Radicalisation",
+    "frequency": 11,
+    "first_occurrence": "1998-10-10",
+    "last_occurrence": "2024-04-10",
     "countries": [
-     "Bénin",
-     "Niger",
-     "Burkina Faso"
+     "Togo",
+     "Burkina Faso",
+     "Bénin"
     ]
    },
    {
     "o_id": 1301,
     "title": "Ramadan",
-    "frequency": 8,
+    "frequency": 11,
     "first_occurrence": "1996-01-01",
     "last_occurrence": "2019-07-16",
     "countries": [
@@ -357,27 +393,59 @@
     ]
    },
    {
-    "o_id": 1302,
-    "title": "Tabaski",
-    "frequency": 8,
-    "first_occurrence": "1999-06-08",
-    "last_occurrence": "2022-12-23",
+    "o_id": 1312,
+    "title": "Arabe",
+    "frequency": 5,
+    "first_occurrence": "2011-02-15",
+    "last_occurrence": "2011-10-16",
     "countries": [
      "Burkina Faso",
+     "Bénin",
+     "Côte d'Ivoire",
      "Niger",
-     "Bénin"
+     "Togo"
     ]
    },
    {
-    "o_id": 1310,
-    "title": "Radicalisation",
-    "frequency": 7,
-    "first_occurrence": "1998-10-10",
-    "last_occurrence": "2024-04-10",
+    "o_id": 1314,
+    "title": "Médias",
+    "frequency": 5,
+    "first_occurrence": "2013-04-01",
+    "last_occurrence": "2013-12-05",
     "countries": [
-     "Togo",
      "Burkina Faso",
-     "Bénin"
+     "Bénin",
+     "Côte d'Ivoire",
+     "Niger",
+     "Togo"
+    ]
+   },
+   {
+    "o_id": 1313,
+    "title": "Prédication",
+    "frequency": 5,
+    "first_occurrence": "2012-03-23",
+    "last_occurrence": "2012-11-24",
+    "countries": [
+     "Burkina Faso",
+     "Bénin",
+     "Côte d'Ivoire",
+     "Niger",
+     "Togo"
+    ]
+   },
+   {
+    "o_id": 1311,
+    "title": "Zakat",
+    "frequency": 5,
+    "first_occurrence": "2010-01-07",
+    "last_occurrence": "2010-09-11",
+    "countries": [
+     "Burkina Faso",
+     "Bénin",
+     "Côte d'Ivoire",
+     "Niger",
+     "Togo"
     ]
    }
   ],
@@ -385,13 +453,15 @@
    {
     "o_id": 1401,
     "title": "Congrès islamique de 2004",
-    "frequency": 3,
+    "frequency": 6,
     "first_occurrence": "1996-01-01",
     "last_occurrence": "2020-05-03",
     "countries": [
-     "Burkina Faso",
      "Bénin",
-     "Niger"
+     "Burkina Faso",
+     "Côte d'Ivoire",
+     "Niger",
+     "Togo"
     ]
    }
   ]
@@ -401,23 +471,15 @@
    {
     "o_id": 1002,
     "title": "Fatimata Ouédraogo",
-    "frequency": 11,
+    "frequency": 18,
     "first_year": 1996,
     "last_year": 2019,
     "span_years": 23
    },
    {
-    "o_id": 1003,
-    "title": "Moussa Koné",
-    "frequency": 11,
-    "first_year": 1996,
-    "last_year": 2022,
-    "span_years": 26
-   },
-   {
     "o_id": 1004,
     "title": "Aïcha Mama",
-    "frequency": 11,
+    "frequency": 18,
     "first_year": 2000,
     "last_year": 2024,
     "span_years": 24
@@ -425,7 +487,7 @@
    {
     "o_id": 1001,
     "title": "Amadou Diallo",
-    "frequency": 10,
+    "frequency": 17,
     "first_year": 1996,
     "last_year": 2020,
     "span_years": 24
@@ -433,17 +495,33 @@
    {
     "o_id": 1005,
     "title": "Issa Sow",
-    "frequency": 7,
+    "frequency": 14,
     "first_year": 1998,
     "last_year": 2020,
     "span_years": 22
+   },
+   {
+    "o_id": 1003,
+    "title": "Moussa Koné",
+    "frequency": 13,
+    "first_year": 1996,
+    "last_year": 2021,
+    "span_years": 25
+   },
+   {
+    "o_id": 1006,
+    "title": "Moussa Koné",
+    "frequency": 4,
+    "first_year": 1997,
+    "last_year": 2022,
+    "span_years": 25
    }
   ],
   "Lieux": [
    {
     "o_id": 1201,
     "title": "Bénin",
-    "frequency": 7,
+    "frequency": 11,
     "first_year": 1996,
     "last_year": 2016,
     "span_years": 20
@@ -451,71 +529,71 @@
    {
     "o_id": 1211,
     "title": "Cotonou",
-    "frequency": 7,
+    "frequency": 11,
     "first_year": 1996,
     "last_year": 2019,
     "span_years": 23
    },
    {
-    "o_id": 1212,
-    "title": "Ouagadougou",
-    "frequency": 7,
-    "first_year": 1999,
-    "last_year": 2022,
-    "span_years": 23
-   },
-   {
     "o_id": 1202,
     "title": "Burkina Faso",
-    "frequency": 6,
+    "frequency": 10,
     "first_year": 1999,
     "last_year": 2019,
     "span_years": 20
    },
    {
-    "o_id": 1203,
-    "title": "Côte d'Ivoire",
-    "frequency": 6,
-    "first_year": 1997,
-    "last_year": 2017,
-    "span_years": 20
-   },
-   {
     "o_id": 1204,
     "title": "Niger",
-    "frequency": 6,
+    "frequency": 10,
     "first_year": 2000,
     "last_year": 2020,
     "span_years": 20
    },
    {
-    "o_id": 1213,
-    "title": "Abidjan",
-    "frequency": 6,
-    "first_year": 2002,
-    "last_year": 2021,
-    "span_years": 19
+    "o_id": 1212,
+    "title": "Ouagadougou",
+    "frequency": 10,
+    "first_year": 1999,
+    "last_year": 2022,
+    "span_years": 23
    },
    {
-    "o_id": 1214,
-    "title": "Niamey",
-    "frequency": 6,
-    "first_year": 1998,
-    "last_year": 2024,
-    "span_years": 26
+    "o_id": 1203,
+    "title": "Côte d'Ivoire",
+    "frequency": 9,
+    "first_year": 1997,
+    "last_year": 2013,
+    "span_years": 16
    },
    {
     "o_id": 1205,
     "title": "Togo",
-    "frequency": 5,
+    "frequency": 9,
     "first_year": 1998,
     "last_year": 2013,
     "span_years": 15
    },
    {
+    "o_id": 1214,
+    "title": "Niamey",
+    "frequency": 9,
+    "first_year": 1998,
+    "last_year": 2024,
+    "span_years": 26
+   },
+   {
+    "o_id": 1213,
+    "title": "Abidjan",
+    "frequency": 8,
+    "first_year": 2002,
+    "last_year": 2021,
+    "span_years": 19
+   },
+   {
     "o_id": 1215,
     "title": "Lomé",
-    "frequency": 5,
+    "frequency": 8,
     "first_year": 2001,
     "last_year": 2019,
     "span_years": 18
@@ -523,7 +601,7 @@
    {
     "o_id": 1216,
     "title": "Bobo-Dioulasso",
-    "frequency": 5,
+    "frequency": 8,
     "first_year": 1997,
     "last_year": 2016,
     "span_years": 19
@@ -533,23 +611,15 @@
    {
     "o_id": 1101,
     "title": "Association des élèves musulmans",
-    "frequency": 3,
+    "frequency": 5,
     "first_year": 1996,
     "last_year": 2015,
     "span_years": 19
    },
    {
-    "o_id": 1102,
-    "title": "Union des musulmans du Togo",
-    "frequency": 3,
-    "first_year": 1998,
-    "last_year": 2018,
-    "span_years": 20
-   },
-   {
     "o_id": 1103,
     "title": "Conseil islamique du Bénin",
-    "frequency": 3,
+    "frequency": 5,
     "first_year": 2000,
     "last_year": 2021,
     "span_years": 21
@@ -557,99 +627,139 @@
    {
     "o_id": 1104,
     "title": "Communauté musulmane du Faso",
-    "frequency": 3,
+    "frequency": 5,
     "first_year": 2005,
     "last_year": 2024,
     "span_years": 19
+   },
+   {
+    "o_id": 1102,
+    "title": "Union des musulmans du Togo",
+    "frequency": 4,
+    "first_year": 1998,
+    "last_year": 2018,
+    "span_years": 20
    }
   ],
   "Sujets": [
    {
     "o_id": 1306,
     "title": "Pèlerinage",
-    "frequency": 9,
+    "frequency": 13,
     "first_year": 2002,
     "last_year": 2016,
     "span_years": 14
    },
    {
-    "o_id": 1307,
-    "title": "Islam",
-    "frequency": 9,
-    "first_year": 2005,
-    "last_year": 2019,
-    "span_years": 14
-   },
-   {
-    "o_id": 1301,
-    "title": "Ramadan",
-    "frequency": 8,
-    "first_year": 1996,
-    "last_year": 2019,
-    "span_years": 23
-   },
-   {
     "o_id": 1302,
     "title": "Tabaski",
-    "frequency": 8,
+    "frequency": 12,
     "first_year": 1999,
     "last_year": 2022,
     "span_years": 23
    },
    {
-    "o_id": 1304,
-    "title": "Éducation",
-    "frequency": 8,
-    "first_year": 1996,
-    "last_year": 2015,
-    "span_years": 19
-   },
-   {
     "o_id": 1305,
     "title": "Laïcité",
-    "frequency": 8,
+    "frequency": 12,
     "first_year": 1999,
     "last_year": 2013,
     "span_years": 14
    },
    {
-    "o_id": 1308,
-    "title": "Femmes",
-    "frequency": 8,
-    "first_year": 1997,
+    "o_id": 1307,
+    "title": "Islam",
+    "frequency": 12,
+    "first_year": 2005,
     "last_year": 2019,
-    "span_years": 22
+    "span_years": 14
    },
    {
     "o_id": 1309,
     "title": "Jeunesse",
-    "frequency": 8,
+    "frequency": 12,
     "first_year": 2000,
     "last_year": 2022,
     "span_years": 22
    },
    {
+    "o_id": 1301,
+    "title": "Ramadan",
+    "frequency": 11,
+    "first_year": 1996,
+    "last_year": 2019,
+    "span_years": 23
+   },
+   {
     "o_id": 1303,
     "title": "Mosquées",
-    "frequency": 7,
+    "frequency": 11,
     "first_year": 1998,
-    "last_year": 2012,
-    "span_years": 14
+    "last_year": 2013,
+    "span_years": 15
+   },
+   {
+    "o_id": 1304,
+    "title": "Éducation",
+    "frequency": 11,
+    "first_year": 1996,
+    "last_year": 2015,
+    "span_years": 19
+   },
+   {
+    "o_id": 1308,
+    "title": "Femmes",
+    "frequency": 11,
+    "first_year": 1997,
+    "last_year": 2019,
+    "span_years": 22
    },
    {
     "o_id": 1310,
     "title": "Radicalisation",
-    "frequency": 7,
+    "frequency": 11,
     "first_year": 1998,
     "last_year": 2024,
     "span_years": 26
+   },
+   {
+    "o_id": 1311,
+    "title": "Zakat",
+    "frequency": 5,
+    "first_year": 2010,
+    "last_year": 2010,
+    "span_years": 0
+   },
+   {
+    "o_id": 1312,
+    "title": "Arabe",
+    "frequency": 5,
+    "first_year": 2011,
+    "last_year": 2011,
+    "span_years": 0
+   },
+   {
+    "o_id": 1313,
+    "title": "Prédication",
+    "frequency": 5,
+    "first_year": 2012,
+    "last_year": 2012,
+    "span_years": 0
+   },
+   {
+    "o_id": 1314,
+    "title": "Médias",
+    "frequency": 5,
+    "first_year": 2013,
+    "last_year": 2013,
+    "span_years": 0
    }
   ],
   "Événements": [
    {
     "o_id": 1401,
     "title": "Congrès islamique de 2004",
-    "frequency": 3,
+    "frequency": 6,
     "first_year": 1996,
     "last_year": 2020,
     "span_years": 24
@@ -657,7 +767,7 @@
   ]
  },
  "gender": {
-  "M": 3,
+  "M": 4,
   "F": 2
  },
  "places": [
@@ -666,7 +776,7 @@
    "title": "Bénin",
    "lat": 9.3,
    "lng": 2.31,
-   "frequency": 7,
+   "frequency": 11,
    "country": "Bénin"
   },
   {
@@ -674,23 +784,31 @@
    "title": "Cotonou",
    "lat": 6.37,
    "lng": 2.39,
-   "frequency": 7,
+   "frequency": 11,
    "country": "Bénin"
-  },
-  {
-   "o_id": 1212,
-   "title": "Ouagadougou",
-   "lat": 12.37,
-   "lng": -1.52,
-   "frequency": 7,
-   "country": "Burkina Faso"
   },
   {
    "o_id": 1202,
    "title": "Burkina Faso",
    "lat": 12.24,
    "lng": -1.56,
-   "frequency": 6,
+   "frequency": 10,
+   "country": "Burkina Faso"
+  },
+  {
+   "o_id": 1204,
+   "title": "Niger",
+   "lat": 17.61,
+   "lng": 8.08,
+   "frequency": 10,
+   "country": "Niger"
+  },
+  {
+   "o_id": 1212,
+   "title": "Ouagadougou",
+   "lat": 12.37,
+   "lng": -1.52,
+   "frequency": 10,
    "country": "Burkina Faso"
   },
   {
@@ -698,15 +816,23 @@
    "title": "Côte d'Ivoire",
    "lat": 7.54,
    "lng": -5.55,
-   "frequency": 6,
+   "frequency": 9,
    "country": "Côte d'Ivoire"
   },
   {
-   "o_id": 1204,
-   "title": "Niger",
-   "lat": 17.61,
-   "lng": 8.08,
-   "frequency": 6,
+   "o_id": 1205,
+   "title": "Togo",
+   "lat": 8.62,
+   "lng": 0.82,
+   "frequency": 9,
+   "country": "Togo"
+  },
+  {
+   "o_id": 1214,
+   "title": "Niamey",
+   "lat": 13.51,
+   "lng": 2.11,
+   "frequency": 9,
    "country": "Niger"
   },
   {
@@ -714,31 +840,15 @@
    "title": "Abidjan",
    "lat": 5.35,
    "lng": -4.01,
-   "frequency": 6,
+   "frequency": 8,
    "country": "Côte d'Ivoire"
-  },
-  {
-   "o_id": 1214,
-   "title": "Niamey",
-   "lat": 13.51,
-   "lng": 2.11,
-   "frequency": 6,
-   "country": "Niger"
-  },
-  {
-   "o_id": 1205,
-   "title": "Togo",
-   "lat": 8.62,
-   "lng": 0.82,
-   "frequency": 5,
-   "country": "Togo"
   },
   {
    "o_id": 1215,
    "title": "Lomé",
    "lat": 6.13,
    "lng": 1.22,
-   "frequency": 5,
+   "frequency": 8,
    "country": "Togo"
   },
   {
@@ -746,7 +856,7 @@
    "title": "Bobo-Dioulasso",
    "lat": 11.18,
    "lng": -4.3,
-   "frequency": 5,
+   "frequency": 8,
    "country": "Burkina Faso"
   }
  ],
@@ -755,67 +865,67 @@
    "name": "Cotonou",
    "lat": 6.37,
    "lng": 2.39,
-   "count": 9
+   "count": 13
   },
   {
    "name": "Ouagadougou",
    "lat": 12.37,
    "lng": -1.52,
-   "count": 9
-  },
-  {
-   "name": "Abidjan",
-   "lat": 5.35,
-   "lng": -4.01,
-   "count": 8
+   "count": 12
   },
   {
    "name": "Bénin",
    "lat": 9.3,
    "lng": 2.31,
-   "count": 7
+   "count": 11
   },
   {
    "name": "Burkina Faso",
    "lat": 12.24,
    "lng": -1.56,
-   "count": 6
+   "count": 10
   },
   {
-   "name": "Côte d'Ivoire",
-   "lat": 7.54,
-   "lng": -5.55,
-   "count": 6
-  },
-  {
-   "name": "Niamey",
-   "lat": 13.51,
-   "lng": 2.11,
-   "count": 6
+   "name": "Abidjan",
+   "lat": 5.35,
+   "lng": -4.01,
+   "count": 10
   },
   {
    "name": "Niger",
    "lat": 17.61,
    "lng": 8.08,
-   "count": 6
+   "count": 10
   },
   {
-   "name": "Lomé",
-   "lat": 6.13,
-   "lng": 1.22,
-   "count": 5
+   "name": "Côte d'Ivoire",
+   "lat": 7.54,
+   "lng": -5.55,
+   "count": 9
+  },
+  {
+   "name": "Niamey",
+   "lat": 13.51,
+   "lng": 2.11,
+   "count": 9
   },
   {
    "name": "Togo",
    "lat": 8.62,
    "lng": 0.82,
-   "count": 5
+   "count": 9
+  },
+  {
+   "name": "Lomé",
+   "lat": 6.13,
+   "lng": 1.22,
+   "count": 8
   },
   {
    "name": "Bobo-Dioulasso",
    "lat": 11.18,
    "lng": -4.3,
-   "count": 5
+   "count": 8
   }
  ],
  "activity": {
@@ -826,7 +936,7 @@
     "type": "Personnes",
     "year_min": 1996,
     "year_max": 2019,
-    "total": 11,
+    "total": 18,
     "countries": [
      "Bénin",
      "Burkina Faso",
@@ -835,25 +945,12 @@
     ]
    },
    {
-    "o_id": 1003,
-    "name": "Moussa Koné",
-    "type": "Personnes",
-    "year_min": 1996,
-    "year_max": 2022,
-    "total": 11,
-    "countries": [
-     "Bénin",
-     "Burkina Faso",
-     "Côte d'Ivoire"
-    ]
-   },
-   {
     "o_id": 1004,
     "name": "Aïcha Mama",
     "type": "Personnes",
     "year_min": 2000,
     "year_max": 2024,
-    "total": 11,
+    "total": 18,
     "countries": [
      "Bénin",
      "Burkina Faso",
@@ -868,7 +965,7 @@
     "type": "Personnes",
     "year_min": 1996,
     "year_max": 2020,
-    "total": 10,
+    "total": 17,
     "countries": [
      "Bénin",
      "Burkina Faso",
@@ -882,11 +979,36 @@
     "type": "Personnes",
     "year_min": 1998,
     "year_max": 2020,
-    "total": 7,
+    "total": 14,
     "countries": [
      "Côte d'Ivoire",
      "Niger",
      "Togo"
+    ]
+   },
+   {
+    "o_id": 1003,
+    "name": "Moussa Koné",
+    "type": "Personnes",
+    "year_min": 1996,
+    "year_max": 2021,
+    "total": 13,
+    "countries": [
+     "Bénin",
+     "Burkina Faso",
+     "Côte d'Ivoire"
+    ]
+   },
+   {
+    "o_id": 1006,
+    "name": "Moussa Koné",
+    "type": "Personnes",
+    "year_min": 1997,
+    "year_max": 2022,
+    "total": 4,
+    "countries": [
+     "Bénin",
+     "Côte d'Ivoire"
     ]
    }
   ],
@@ -897,7 +1019,7 @@
     "type": "Lieux",
     "year_min": 1996,
     "year_max": 2016,
-    "total": 7,
+    "total": 11,
     "country": "Bénin"
    },
    {
@@ -906,17 +1028,8 @@
     "type": "Lieux",
     "year_min": 1996,
     "year_max": 2019,
-    "total": 7,
+    "total": 11,
     "country": "Bénin"
-   },
-   {
-    "o_id": 1212,
-    "name": "Ouagadougou",
-    "type": "Lieux",
-    "year_min": 1999,
-    "year_max": 2022,
-    "total": 7,
-    "country": "Burkina Faso"
    },
    {
     "o_id": 1202,
@@ -924,17 +1037,8 @@
     "type": "Lieux",
     "year_min": 1999,
     "year_max": 2019,
-    "total": 6,
+    "total": 10,
     "country": "Burkina Faso"
-   },
-   {
-    "o_id": 1203,
-    "name": "Côte d'Ivoire",
-    "type": "Lieux",
-    "year_min": 1997,
-    "year_max": 2017,
-    "total": 6,
-    "country": "Côte d'Ivoire"
    },
    {
     "o_id": 1204,
@@ -942,7 +1046,43 @@
     "type": "Lieux",
     "year_min": 2000,
     "year_max": 2020,
-    "total": 6,
+    "total": 10,
+    "country": "Niger"
+   },
+   {
+    "o_id": 1212,
+    "name": "Ouagadougou",
+    "type": "Lieux",
+    "year_min": 1999,
+    "year_max": 2022,
+    "total": 10,
+    "country": "Burkina Faso"
+   },
+   {
+    "o_id": 1203,
+    "name": "Côte d'Ivoire",
+    "type": "Lieux",
+    "year_min": 1997,
+    "year_max": 2013,
+    "total": 9,
+    "country": "Côte d'Ivoire"
+   },
+   {
+    "o_id": 1205,
+    "name": "Togo",
+    "type": "Lieux",
+    "year_min": 1998,
+    "year_max": 2013,
+    "total": 9,
+    "country": "Togo"
+   },
+   {
+    "o_id": 1214,
+    "name": "Niamey",
+    "type": "Lieux",
+    "year_min": 1998,
+    "year_max": 2024,
+    "total": 9,
     "country": "Niger"
    },
    {
@@ -951,26 +1091,8 @@
     "type": "Lieux",
     "year_min": 2002,
     "year_max": 2021,
-    "total": 6,
+    "total": 8,
     "country": "Côte d'Ivoire"
-   },
-   {
-    "o_id": 1214,
-    "name": "Niamey",
-    "type": "Lieux",
-    "year_min": 1998,
-    "year_max": 2024,
-    "total": 6,
-    "country": "Niger"
-   },
-   {
-    "o_id": 1205,
-    "name": "Togo",
-    "type": "Lieux",
-    "year_min": 1998,
-    "year_max": 2013,
-    "total": 5,
-    "country": "Togo"
    },
    {
     "o_id": 1215,
@@ -978,7 +1100,7 @@
     "type": "Lieux",
     "year_min": 2001,
     "year_max": 2019,
-    "total": 5,
+    "total": 8,
     "country": "Togo"
    },
    {
@@ -987,7 +1109,7 @@
     "type": "Lieux",
     "year_min": 1997,
     "year_max": 2016,
-    "total": 5,
+    "total": 8,
     "country": "Burkina Faso"
    }
   ],
@@ -998,23 +1120,11 @@
     "type": "Organisations",
     "year_min": 1996,
     "year_max": 2015,
-    "total": 3,
+    "total": 5,
     "countries": [
      "Bénin",
      "Burkina Faso",
-     "Côte d'Ivoire"
-    ]
-   },
-   {
-    "o_id": 1102,
-    "name": "Union des musulmans du Togo",
-    "type": "Organisations",
-    "year_min": 1998,
-    "year_max": 2018,
-    "total": 3,
-    "countries": [
-     "Burkina Faso",
-     "Nigeria",
+     "Côte d'Ivoire",
      "Togo"
     ]
    },
@@ -1024,10 +1134,11 @@
     "type": "Organisations",
     "year_min": 2000,
     "year_max": 2021,
-    "total": 3,
+    "total": 5,
     "countries": [
      "Bénin",
      "Burkina Faso",
+     "Côte d'Ivoire",
      "Niger"
     ]
    },
@@ -1037,10 +1148,25 @@
     "type": "Organisations",
     "year_min": 2005,
     "year_max": 2024,
-    "total": 3,
+    "total": 5,
     "countries": [
      "Bénin",
+     "Côte d'Ivoire",
      "Niger",
+     "Togo"
+    ]
+   },
+   {
+    "o_id": 1102,
+    "name": "Union des musulmans du Togo",
+    "type": "Organisations",
+    "year_min": 1998,
+    "year_max": 2018,
+    "total": 4,
+    "countries": [
+     "Burkina Faso",
+     "Niger",
+     "Nigeria",
      "Togo"
     ]
    }
@@ -1052,33 +1178,7 @@
     "type": "Sujets",
     "year_min": 2002,
     "year_max": 2016,
-    "total": 9,
-    "countries": [
-     "Bénin",
-     "Burkina Faso",
-     "Côte d'Ivoire"
-    ]
-   },
-   {
-    "o_id": 1307,
-    "name": "Islam",
-    "type": "Sujets",
-    "year_min": 2005,
-    "year_max": 2019,
-    "total": 9,
-    "countries": [
-     "Bénin",
-     "Burkina Faso",
-     "Niger"
-    ]
-   },
-   {
-    "o_id": 1301,
-    "name": "Ramadan",
-    "type": "Sujets",
-    "year_min": 1996,
-    "year_max": 2019,
-    "total": 8,
+    "total": 13,
     "countries": [
      "Bénin",
      "Burkina Faso",
@@ -1091,20 +1191,7 @@
     "type": "Sujets",
     "year_min": 1999,
     "year_max": 2022,
-    "total": 8,
-    "countries": [
-     "Bénin",
-     "Burkina Faso",
-     "Niger"
-    ]
-   },
-   {
-    "o_id": 1304,
-    "name": "Éducation",
-    "type": "Sujets",
-    "year_min": 1996,
-    "year_max": 2015,
-    "total": 8,
+    "total": 12,
     "countries": [
      "Bénin",
      "Burkina Faso",
@@ -1117,11 +1204,75 @@
     "type": "Sujets",
     "year_min": 1999,
     "year_max": 2013,
-    "total": 8,
+    "total": 12,
     "countries": [
      "Bénin",
      "Burkina Faso",
      "Togo"
+    ]
+   },
+   {
+    "o_id": 1307,
+    "name": "Islam",
+    "type": "Sujets",
+    "year_min": 2005,
+    "year_max": 2019,
+    "total": 12,
+    "countries": [
+     "Bénin",
+     "Burkina Faso",
+     "Niger"
+    ]
+   },
+   {
+    "o_id": 1309,
+    "name": "Jeunesse",
+    "type": "Sujets",
+    "year_min": 2000,
+    "year_max": 2022,
+    "total": 12,
+    "countries": [
+     "Bénin",
+     "Burkina Faso",
+     "Niger"
+    ]
+   },
+   {
+    "o_id": 1301,
+    "name": "Ramadan",
+    "type": "Sujets",
+    "year_min": 1996,
+    "year_max": 2019,
+    "total": 11,
+    "countries": [
+     "Bénin",
+     "Burkina Faso",
+     "Côte d'Ivoire"
+    ]
+   },
+   {
+    "o_id": 1303,
+    "name": "Mosquées",
+    "type": "Sujets",
+    "year_min": 1998,
+    "year_max": 2013,
+    "total": 11,
+    "countries": [
+     "Bénin",
+     "Côte d'Ivoire",
+     "Togo"
+    ]
+   },
+   {
+    "o_id": 1304,
+    "name": "Éducation",
+    "type": "Sujets",
+    "year_min": 1996,
+    "year_max": 2015,
+    "total": 11,
+    "countries": [
+     "Bénin",
+     "Niger"
     ]
    },
    {
@@ -1130,7 +1281,7 @@
     "type": "Sujets",
     "year_min": 1997,
     "year_max": 2019,
-    "total": 8,
+    "total": 11,
     "countries": [
      "Bénin",
      "Burkina Faso",
@@ -1140,41 +1291,75 @@
     ]
    },
    {
-    "o_id": 1309,
-    "name": "Jeunesse",
-    "type": "Sujets",
-    "year_min": 2000,
-    "year_max": 2022,
-    "total": 8,
-    "countries": [
-     "Bénin",
-     "Burkina Faso",
-     "Niger"
-    ]
-   },
-   {
-    "o_id": 1303,
-    "name": "Mosquées",
-    "type": "Sujets",
-    "year_min": 1998,
-    "year_max": 2012,
-    "total": 7,
-    "countries": [
-     "Bénin",
-     "Côte d'Ivoire",
-     "Togo"
-    ]
-   },
-   {
     "o_id": 1310,
     "name": "Radicalisation",
     "type": "Sujets",
     "year_min": 1998,
     "year_max": 2024,
-    "total": 7,
+    "total": 11,
     "countries": [
      "Bénin",
      "Burkina Faso",
+     "Togo"
+    ]
+   },
+   {
+    "o_id": 1311,
+    "name": "Zakat",
+    "type": "Sujets",
+    "year_min": 2010,
+    "year_max": 2010,
+    "total": 5,
+    "countries": [
+     "Bénin",
+     "Burkina Faso",
+     "Côte d'Ivoire",
+     "Niger",
+     "Togo"
+    ]
+   },
+   {
+    "o_id": 1312,
+    "name": "Arabe",
+    "type": "Sujets",
+    "year_min": 2011,
+    "year_max": 2011,
+    "total": 5,
+    "countries": [
+     "Bénin",
+     "Burkina Faso",
+     "Côte d'Ivoire",
+     "Niger",
+     "Togo"
+    ]
+   },
+   {
+    "o_id": 1313,
+    "name": "Prédication",
+    "type": "Sujets",
+    "year_min": 2012,
+    "year_max": 2012,
+    "total": 5,
+    "countries": [
+     "Bénin",
+     "Burkina Faso",
+     "Côte d'Ivoire",
+     "Niger",
+     "Togo"
+    ]
+   },
+   {
+    "o_id": 1314,
+    "name": "Médias",
+    "type": "Sujets",
+    "year_min": 2013,
+    "year_max": 2013,
+    "total": 5,
+    "countries": [
+     "Bénin",
+     "Burkina Faso",
+     "Côte d'Ivoire",
+     "Niger",
      "Togo"
     ]
    }
@@ -1186,11 +1371,13 @@
     "type": "Événements",
     "year_min": 1996,
     "year_max": 2020,
-    "total": 3,
+    "total": 6,
     "countries": [
      "Bénin",
      "Burkina Faso",
-     "Niger"
+     "Côte d'Ivoire",
+     "Niger",
+     "Togo"
     ]
    }
   ]
@@ -1200,6 +1387,34 @@
    "o_id": 1401,
    "title": "Congrès islamique de 2004",
    "type": "Événements",
+   "added_date": "2021-03-01",
+   "thumbnail": null
+  },
+  {
+   "o_id": 1314,
+   "title": "Médias",
+   "type": "Sujets",
+   "added_date": "2021-03-01",
+   "thumbnail": null
+  },
+  {
+   "o_id": 1313,
+   "title": "Prédication",
+   "type": "Sujets",
+   "added_date": "2021-03-01",
+   "thumbnail": null
+  },
+  {
+   "o_id": 1312,
+   "title": "Arabe",
+   "type": "Sujets",
+   "added_date": "2021-03-01",
+   "thumbnail": null
+  },
+  {
+   "o_id": 1311,
+   "title": "Zakat",
+   "type": "Sujets",
    "added_date": "2021-03-01",
    "thumbnail": null
   },
@@ -1304,34 +1519,6 @@
   {
    "o_id": 1212,
    "title": "Ouagadougou",
-   "type": "Lieux",
-   "added_date": "2021-03-01",
-   "thumbnail": null
-  },
-  {
-   "o_id": 1211,
-   "title": "Cotonou",
-   "type": "Lieux",
-   "added_date": "2021-03-01",
-   "thumbnail": null
-  },
-  {
-   "o_id": 1205,
-   "title": "Togo",
-   "type": "Lieux",
-   "added_date": "2021-03-01",
-   "thumbnail": null
-  },
-  {
-   "o_id": 1204,
-   "title": "Niger",
-   "type": "Lieux",
-   "added_date": "2021-03-01",
-   "thumbnail": null
-  },
-  {
-   "o_id": 1203,
-   "title": "Côte d'Ivoire",
    "type": "Lieux",
    "added_date": "2021-03-01",
    "thumbnail": null

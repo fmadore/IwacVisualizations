@@ -150,6 +150,7 @@ IwacVisualizations/
 │   │   ├── corpus.py
 │   │   ├── entities.json
 │   │   ├── generator.py
+│   │   ├── genre_overrides.json
 │   │   ├── glosses.json
 │   │   ├── layers.py
 │   │   ├── lexicon.py
@@ -229,6 +230,7 @@ IwacVisualizations/
 │   ├── iwac_embeddings.py
 │   ├── iwac_frames.py                   # The FrameStore run_all installs
 │   ├── iwac_geo.py                      # Countries, coordinates, the Partie de walk
+│   ├── iwac_landscape.py
 │   ├── iwac_lda.py                      # Topic ids, mixtures, prevalence
 │   ├── iwac_sentiment.py                # Sentiment model registry and column resolver
 │   ├── iwac_stats.py
@@ -265,6 +267,7 @@ IwacVisualizations/
 │   │   │   └── Admin/
 │   │   │       └── DataControllerFactory.php
 │   │   └── ViewHelper/
+│   │       ├── BatchReadsFactory.php
 │   │       └── TimelineDataFactory.php
 │   ├── Site/
 │   │   ├── BlockLayout/                 # 26 files — one `const SLUG` each; BlockRegistry.php is the truth
@@ -283,6 +286,7 @@ IwacVisualizations/
 │   │   └── Sources.php
 │   └── View/
 │       └── Helper/
+│           ├── BatchReads.php
 │           └── TimelineData.php
 ├── tests/
 │   ├── browser/                         # 92 files — Playwright specs
@@ -291,11 +295,14 @@ IwacVisualizations/
 │   │   │   ├── current-format.txt
 │   │   │   └── legacy-format.txt
 │   │   └── timeline.json
-│   ├── golden/                          # 127 files — generator output on the synthetic corpus; UPDATE_GOLDEN=1 rewrites it
+│   ├── golden/                          # 179 files — generator output on the synthetic corpus; UPDATE_GOLDEN=1 rewrites it
 │   ├── integration/
+│   │   ├── admin_data.php
 │   │   ├── block_assets.php
+│   │   ├── module_lifecycle.php
 │   │   ├── omeka_boot.php
 │   │   ├── sync_form.php
+│   │   ├── timeline_sources.php
 │   │   └── timeline.php
 │   ├── js/                              # 59 files — node:test units
 │   ├── lib/
@@ -321,9 +328,12 @@ IwacVisualizations/
 │       ├── test_laicite_methodology.py
 │       ├── test_linked_joins.py
 │       ├── test_on_this_day.py
+│       ├── test_pair_bundles.py
 │       ├── test_public_projection.py
 │       ├── test_publication.py
+│       ├── test_scary_terms.py
 │       ├── test_sentiment_atlas.py
+│       ├── test_spatial_exploration.py
 │       └── test_timeline.py
 ├── view/
 │   ├── common/

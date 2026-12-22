@@ -90,11 +90,13 @@ class IwacTimeline extends AbstractIwacBlockLayout implements ConfiguredEmbed
         $prefix = 'o:block[__blockIndex__][o:data]';
         $fields = [];
         $fields['timeline'] = (new Select($prefix . '[timeline]'))
-            ->setLabel('Timeline')->setValueOptions($options); // @translate
-        $fields['locale'] = (new Select($prefix . '[locale]'))->setLabel('Content language') // @translate
-            ->setValueOptions(['auto' => $view->translate('Site language'), 'en' => 'English', 'fr' => 'Français']);
-        $fields['layout'] = (new Select($prefix . '[layout]'))->setLabel('Default view') // @translate
-            ->setValueOptions(['narrative' => $view->translate('Narrative'), 'list' => $view->translate('All events')]);
+            ->setValueOptions($options)->setLabel('Timeline'); // @translate
+        $fields['locale'] = (new Select($prefix . '[locale]'))
+            ->setValueOptions(['auto' => $view->translate('Site language'), 'en' => 'English', 'fr' => 'Français'])
+            ->setLabel('Content language'); // @translate
+        $fields['layout'] = (new Select($prefix . '[layout]'))
+            ->setValueOptions(['narrative' => $view->translate('Narrative'), 'list' => $view->translate('All events')])
+            ->setLabel('Default view'); // @translate
         $fields['start_slide'] = (new Text($prefix . '[start_slide]'))->setLabel('Opening event ID (optional)'); // @translate
         $html = '<p>' . $view->escapeHtml($view->translate($this->row()['description'])) . '</p>';
         if (!$catalog->entries()) {
@@ -130,7 +132,7 @@ class IwacTimeline extends AbstractIwacBlockLayout implements ConfiguredEmbed
      * The source list under the timeline: the items the events' captions
      * cite, read through the API (so a private item stays out), then the
      * scientific references the exhibit lists, and the site theme's masonry
-     * scripts when it ships them.
+     * scripts when it ships them. A failed read costs the lists, not the page.
      */
     private static function sourceVariables(PhpRenderer $view, array $timeline): array
     {
@@ -139,8 +141,15 @@ class IwacTimeline extends AbstractIwacBlockLayout implements ConfiguredEmbed
         // site; another theme has no such helper, and the titles go untagged.
         $language = $helpers->has('ResourceLanguage') ? $helpers->get('ResourceLanguage') : null;
         $site = $view->currentSite();
-        // One API search for both lists (Sources::lists).
-        return Sources::lists($timeline, $view->api(), $timeline['locale'], $language) + [
+        try {
+            // Dates in the page's language, like the headings over the cards;
+            // the timeline above may be in the other one.
+            $lists = Sources::lists($timeline, $view->api(), self::siteLanguage($helpers), $language, $helpers->get('iwacBatchReads'));
+        } catch (\Throwable $e) {
+            $helpers->get('logger')()->err('IWAC timeline "' . $timeline['slug'] . '": could not read its sources: ' . $e->getMessage());
+            $lists = ['sources' => [], 'references' => []];
+        }
+        return $lists + [
             'sourceScripts' => Sources::themeScripts($site && defined('OMEKA_PATH') ? OMEKA_PATH . '/themes/' . $site->theme() : null),
         ];
     }

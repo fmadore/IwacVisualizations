@@ -17,10 +17,14 @@ $events = array_merge([$timeline['title']], $events);
 $linkIcon = '<svg class="iwac-vis-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">'
     . '<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>'
     . '<path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>';
+// The timeline's own words may be in another language than the page ("Content
+// language" in the block's form); the labels around them never are. So the
+// language goes on each piece of content, not on the section.
+$lang = ' lang="' . $attr($locale) . '"';
 ?>
-<section class="iwac-vis-timeline__reading" lang="<?= $attr($locale) ?>" aria-labelledby="<?= $attr($instance) ?>-title">
+<section class="iwac-vis-timeline__reading" aria-labelledby="<?= $attr($instance) ?>-title">
     <header class="iwac-vis-timeline__header block--self-ruled">
-        <h2 id="<?= $attr($instance) ?>-title"><?= $escape($timeline['title']['headline']) ?></h2>
+        <h2 id="<?= $attr($instance) ?>-title"<?= $lang ?>><?= $escape($timeline['title']['headline']) ?></h2>
     </header>
     <div class="iwac-vis-timeline__events">
     <?php foreach ($events as $event):
@@ -40,11 +44,11 @@ $linkIcon = '<svg class="iwac-vis-icon" viewBox="0 0 24 24" aria-hidden="true" f
             <div class="iwac-vis-timeline__copy">
                 <?php if (!$intro): ?>
                 <p class="iwac-vis-timeline__dateline">
-                    <time datetime="<?= $attr($event['start']['value']) ?>"><?= $escape($date) ?></time>
+                    <time datetime="<?= $attr($event['start']['value']) ?>"<?= $lang ?>><?= $escape($date) ?></time>
                 </p>
                 <?php endif; ?>
-                <h3 id="<?= $attr($eventAnchor) ?>-heading"><?= $escape($headline) ?></h3>
-                <div class="iwac-vis-timeline__prose"><?= $event['textHtml'] ?></div>
+                <h3 id="<?= $attr($eventAnchor) ?>-heading"<?= $intro ? '' : $lang ?>><?= $escape($headline) ?></h3>
+                <div class="iwac-vis-timeline__prose"<?= $lang ?>><?= $event['textHtml'] ?></div>
                 <a class="iwac-vis-timeline__permalink" href="<?= $attr($fragment) ?>" data-event-link="<?= $attr($event['id']) ?>"><?= $linkIcon ?><span><?= $escape($this->translate('Link to this event')) ?></span></a>
             </div>
             <?php if ($intro && !$media && $collage): // an image the sheet gives the title row wins ?>
@@ -65,7 +69,7 @@ $linkIcon = '<svg class="iwac-vis-icon" viewBox="0 0 24 24" aria-hidden="true" f
                     $square = Catalog::thumbnail($cited['media']);
                     $large = Catalog::leadImage($cited['media']);
                 ?>
-                    <li><a href="#<?= $attr($instance . '-' . $cited['id']) ?>" data-event-link="<?= $attr($cited['id']) ?>" aria-label="<?= $attr($citedName) ?>" title="<?= $attr($citedName) ?>">
+                    <li><a href="#<?= $attr($instance . '-' . $cited['id']) ?>" data-event-link="<?= $attr($cited['id']) ?>" aria-label="<?= $attr($citedName) ?>" title="<?= $attr($citedName) ?>"<?= $lang ?>>
                         <span class="iwac-vis-timeline__collage-frame"><img src="<?= $attr($lead ? $large : $square) ?>"<?php if (!$lead && $large !== $square): ?> srcset="<?= $attr($square) ?> 200w, <?= $attr($large) ?> 800w" sizes="<?= $wide ? '(min-width: 768px) 20rem, 66vw' : '(min-width: 768px) 10rem, 33vw' ?>"<?php endif; ?> alt="" width="<?= $lead ? 400 : 200 ?>" height="<?= $lead ? 400 : 200 ?>" loading="lazy" decoding="async"></span>
                         <span class="iwac-vis-timeline__collage-caption">
                             <span class="iwac-vis-timeline__collage-date"><?= $escape($citedDate) ?></span>
@@ -79,13 +83,13 @@ $linkIcon = '<svg class="iwac-vis-icon" viewBox="0 0 24 24" aria-hidden="true" f
             <figure class="iwac-vis-timeline__media">
                 <?php if ($media['type'] === 'image'): ?>
                 <a href="<?= $attr($media['url']) ?>" class="iwac-vis-timeline__image-link" target="_blank" rel="noopener">
-                    <img src="<?= $attr($media['url']) ?>" alt="<?= $attr($media['alt'] ?: $this->translate('Source document')) ?>" loading="lazy" decoding="async">
+                    <img src="<?= $attr($media['url']) ?>" alt="<?= $attr($media['alt'] ?: $this->translate('Source document')) ?>"<?= $media['alt'] ? $lang : '' ?> loading="lazy" decoding="async">
                 </a>
                 <?php else: ?>
                 <a href="<?= $attr($media['url']) ?>" class="iwac-vis-timeline__external" target="_blank" rel="noopener"><?= $escape(($media['type'] === 'map' ? $this->translate('View location') : $this->translate('Open linked media'))) ?></a>
                 <?php endif; ?>
                 <?php if ($media['captionHtml'] || $media['creditHtml']): ?>
-                <figcaption>
+                <figcaption<?= $lang ?>>
                     <?= $media['captionHtml'] ?>
                     <?php if ($media['creditHtml']): ?><div class="iwac-vis-timeline__credit"><?= $media['creditHtml'] ?></div><?php endif; ?>
                 </figcaption>

@@ -96,10 +96,11 @@
             seg.style.flexGrow = String(Math.max(cell.n, total * 0.06));
             seg.appendChild(P.el('span', 'iwac-vis-laicite-venn-n',
                 P.formatNumber(cell.n)));
+            // The button is named by what it shows, and the space keeps
+            // "779" and "Tagged" apart when they are read out.
+            seg.appendChild(document.createTextNode(' '));
             seg.appendChild(P.el('span', 'iwac-vis-laicite-venn-label',
                 P.t(cell.labelKey)));
-            seg.setAttribute('aria-label',
-                P.labelled(P.t(cell.labelKey), P.formatNumber(cell.n)));
             if (onSelect && cell.routes) {
                 seg.addEventListener('click', function () { onSelect(cell.key); });
             } else {

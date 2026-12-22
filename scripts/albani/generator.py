@@ -50,7 +50,7 @@ from iwac_utils import (
 from albani.corpus import (
     ANALYSED, COLUMNS, EXCHANGE, EXCHANGE_MAIN_SHARE, LEGACY, MONOLOGUE,
     Recording, SegmentScan, TurnScan, build_recording, fetch_media, is_albani, item_entry,
-    media_urls,
+    media_urls, spread_rows,
 )
 from albani.layers import ARABIC, ENGLISH_SHARE, FORMULA_PREFIX, HAUSA, formula_label, resources
 from albani.lexicon import Entry, Hit, Lexicon
@@ -798,7 +798,7 @@ class AlbaniSermonsGenerator:
         p_index: Dict[str, int] = {}
         p_rows: List[Dict[str, Any]] = []
         p_order: List[Tuple[int, int, int]] = []
-        for row in self._spread(unique_passages, max(self.kwic_per_entry, 150)):
+        for row in spread_rows(unique_passages, max(self.kwic_per_entry, 150), lambda row: row["_rec"].o_id):
             rec = row.pop("_rec")
             p_order.append((int(rec.o_id) if rec.o_id.isdigit() else 0, row.pop("_at"), id(row)))
             if rec.o_id not in p_index:
@@ -1056,7 +1056,7 @@ class AlbaniSermonsGenerator:
         order: List[Tuple[int, int, int]] = []
         emitted = Counter()
         for eid, entry_rows in per_entry.items():
-            for row in self._spread(entry_rows, self.kwic_per_entry):
+            for row in spread_rows(entry_rows, self.kwic_per_entry, lambda row: row["_rec"].o_id):
                 rec = row.pop("_rec")
                 order.append((int(rec.o_id) if rec.o_id.isdigit() else 0, row.pop("_at"), id(row)))
                 if rec.o_id not in index_of:
@@ -1083,34 +1083,6 @@ class AlbaniSermonsGenerator:
             "counts": {eid: {"found": found[eid], "withheld": withheld[eid],
                              "emitted": emitted[eid]} for eid in found},
         }
-
-    @staticmethod
-    def _spread(rows: List[Dict[str, Any]], cap: int) -> List[Dict[str, Any]]:
-        """At most ``cap`` rows, round-robin across recordings.
-
-        Truncating in order would hand the whole budget to the first long
-        recording that uses the word. Inside a recording the rows are taken
-        in a golden-ratio order, so a recording's share is spread over its
-        whole length rather than being its first few minutes.
-        """
-        if len(rows) <= cap:
-            return rows
-        by_rec: Dict[str, List[Dict[str, Any]]] = defaultdict(list)
-        for row in rows:
-            by_rec[row["_rec"].o_id].append(row)
-        queues = []
-        for o_id in sorted(by_rec, key=lambda o: (0, int(o)) if o.isdigit() else (1, o)):
-            queue = by_rec[o_id]
-            order = sorted(range(len(queue)), key=lambda i: (i * 0.6180339887) % 1.0)
-            queues.append([queue[i] for i in order])
-        picked: List[Dict[str, Any]] = []
-        depth = 0
-        while len(picked) < cap:
-            for queue in queues:
-                if depth < len(queue) and len(picked) < cap:
-                    picked.append(queue[depth])
-            depth += 1
-        return picked
 
     # ------------------------------------------------------------------ #
     #  The rights boundary, tested on the payloads                          #

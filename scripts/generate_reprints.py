@@ -36,9 +36,12 @@ first version of this block was tuned on.
 
    Every published pair carries its ``lexical_jaccard`` (null when either
    text is missing), so a reader can tell shared wording from shared
-   subject matter. Cap at ``--max-pairs`` by similarity.
-4. Aggregate the published pairs into a newspaper × newspaper link list
-   for the block's circulation network panel.
+   subject matter.
+4. Aggregate ALL of them into a newspaper × newspaper link list for the
+   block's circulation network panel, and into every figure under
+   ``stats``. ``--max-pairs`` caps only the pair table, by similarity: a
+   cap applied first dropped the lexical pairs, whose cosine is lower by
+   construction, from the network too.
 
 The private mirror is read, so the lexical check sees every article's OCR,
 including the ones whose text islam.zmo.de does not publish; the pair table
@@ -176,8 +179,6 @@ def generate(
             continue
         test = "semantic" if sim >= threshold else "lexical"
         by_test[test] += 1
-        # Row positions only: the article metadata is read for the pairs
-        # that survive the cap, below, not for every candidate.
         candidates.append({
             "similarity": round(sim, 4),
             "lexical_jaccard": round(jaccard, 4) if jaccard is not None else None,
@@ -202,11 +203,10 @@ def generate(
                     f"{len(checked)} also share wording (Jaccard ≥ {min_jaccard})")
 
     candidates.sort(key=lambda p: -p["similarity"])     # stable: scan order breaks ties
-    truncated = len(candidates) > max_pairs
-    published = []
-    for p in candidates[:max_pairs]:
+    pairs = []
+    for p in candidates:
         a, b = row_meta(p["rows"][0]), row_meta(p["rows"][1])
-        published.append({
+        pairs.append({
             "similarity": p["similarity"],
             "lexical_jaccard": p["lexical_jaccard"],
             "test": p["test"],
@@ -214,18 +214,20 @@ def generate(
             "a": a,
             "b": b,
         })
+    published = pairs[:max_pairs]
+    truncated = len(pairs) > max_pairs
     if truncated:
         logger.warning(
-            f"{len(candidates)} cross-newspaper pairs ≥ {threshold} — "
-            f"publishing the top {max_pairs} by similarity")
+            f"{len(pairs)} cross-newspaper pairs qualify — the table "
+            f"publishes the top {max_pairs} by similarity")
 
     # ------------------------------------------------------------------
-    # Newspaper circulation network from the published pairs.
+    # Newspaper circulation network, over every qualifying pair.
     # ------------------------------------------------------------------
     link_counts: Dict[frozenset, int] = defaultdict(int)
     paper_counts: Counter = Counter()
     paper_country: Dict[str, Counter] = defaultdict(Counter)
-    for p in published:
+    for p in pairs:
         pa, pb = p["a"]["newspaper"], p["b"]["newspaper"]
         link_counts[frozenset((pa, pb))] += 1
         paper_counts[pa] += 1
@@ -241,7 +243,7 @@ def generate(
         a, b = sorted(pair)
         links.append([a, b, count])
 
-    gaps = [p["day_gap"] for p in published if p["day_gap"] is not None]
+    gaps = [p["day_gap"] for p in pairs if p["day_gap"] is not None]
     gaps.sort()
     median_gap = gaps[len(gaps) // 2] if gaps else None
 
@@ -255,7 +257,12 @@ def generate(
         "truncated": truncated,
         "stats": {
             "articles_with_embeddings": int(X.shape[0]),
-            "cross_newspaper_pairs": len(candidates),
+            # All of ``stats`` describes the qualifying pairs, before the cap.
+            "pairs_found": len(pairs),
+            "pairs_semantic": int(by_test["semantic"]),
+            "pairs_lexical": int(by_test["lexical"]),
+            # The names these three had before 2026-12.
+            "cross_newspaper_pairs": len(pairs),
             "semantic_pairs": int(by_test["semantic"]),
             "lexical_pairs": int(by_test["lexical"]),
             "published_pairs": len(published),
@@ -317,8 +324,8 @@ def main() -> None:
     parser.add_argument(
         "--max-pairs",
         type=int,
-        default=500,
-        help="Cap on published pairs, by similarity (default: %(default)s).",
+        default=2000,
+        help="Cap on the published pair table, by similarity (default: %(default)s).",
     )
     add_standard_args(parser)
     args = parse_standard_args(parser)

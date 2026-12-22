@@ -91,7 +91,7 @@ test('the legend prints no reversed class when most units tie at the maximum', (
 
 test('one class is drawn in the colour the map fills it with', async () => {
     const { map, choose } = mountMap(DATA);
-    choose(1, 'Togo');   // two regions, five mentions each
+    choose(1, 'Togo');   // one region, so one class
     choose(0, 'admin');
     await new Promise(setImmediate);
     const fill = map.getLayer('spatial-admin-boundaries-fill').paint['fill-color'];
@@ -104,7 +104,9 @@ test('the administrative map counts place mentions, not items', () => {
     const { choose, status, map, popups } = mountMap(DATA);
     choose(1, 'Togo');
     choose(0, 'admin');
-    assert.match(status(), /10 place mentions$/);
+    const { total } = DATA.country_focus.counts.Togo.regions;
+    assert.ok(total > 1);
+    assert.ok(status().endsWith(`${total} place mentions`), status());
     return new Promise(setImmediate).then(() => {
         map.handlers['mousemove:spatial-admin-boundaries-fill']({
             features: [{ properties: { name: 'Maritime', _iwac_count: 1 } }],

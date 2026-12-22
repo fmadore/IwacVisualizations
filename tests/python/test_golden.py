@@ -15,21 +15,30 @@ An intended change: regenerate and review the diff in the commit.
 Floats are compared at 9 significant digits, so a last-bit difference
 between numpy builds or platforms does not count as a change.
 
-Covered: every generator that runs on the numeric stack alone. The four that
-need umap-learn or networkx (semantic, periodicals and references
-landscapes, entity networks) and the three with their own corpus pipelines
-(laicite, albani_sermons, timeline) have tests of their own. on_this_day is
-left out because it writes a file for every day of the year.
+The browser suite renders blocks from these files too, so they carry the
+published names.
+
+Two results are not the generators' own: UMAP and ForceAtlas2 are replaced by
+fixed positions (``stand_ins``). Neither library is installed here, and an
+iterative layout is not the same on two platforms; what surrounds it is what
+these files protect.
+
+Not covered: albani_sermons and timeline read other sources and have tests
+and fixtures of their own, and on_this_day, which writes a file for every day
+of the year, has both too.
 """
 from __future__ import annotations
 
 import json
 import math
 import os
+import re
 import shutil
 import sys
 import tempfile
+import types
 import unittest
+from contextlib import contextmanager
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Callable, Dict, List
@@ -42,17 +51,20 @@ for path in (ROOT / "scripts", TESTS_DIR):
     if str(path) not in sys.path:
         sys.path.insert(0, str(path))
 
+import generate_entity_networks  # noqa: E402
+import generate_references_overview  # noqa: E402
 import golden_corpus  # noqa: E402
 import iwac_frames  # noqa: E402
 import iwac_utils  # noqa: E402
 import run_all  # noqa: E402
+import laicite.semantic  # noqa: E402
 
 
 def _out(flag: str, name: str, *extra: str) -> Callable[[Path], List[str]]:
     """Argv pointing a generator's output flag into the run directory.
 
     ``extra`` lowers a threshold set for the real collection's scale (15
-    articles per newspaper, 25 per term…), which 24 synthetic articles would
+    articles per newspaper, 25 per term…), which the few synthetic articles would
     never reach, leaving an output with nothing in it to protect.
     """
     return lambda out: [flag, str(out / name), *extra]
@@ -70,7 +82,8 @@ COVERED: Dict[str, Callable[[Path], List[str]]] = {
     "periodicals_overview": _out("--output", "periodicals-overview.json"),
     "press_bylines": _out("--output", "press-bylines.json", "--prolific-min", "3"),
     "scary_terms": _out("--output-dir", "."),
-    "sentiment_atlas": _out("--output", "sentiment-atlas.json"),
+    "sentiment_atlas": lambda out: ["--output", str(out / "sentiment-atlas.json"),
+                                    "--places-output", str(out / "sentiment-atlas-places.json")],
     "spatial_exploration": _out("--output", "spatial-exploration.json"),
     "template_summary": _out("--output", "template-summary.json"),
     "topic_explorer": _out("--output", "topic-explorer.json"),
@@ -87,7 +100,39 @@ COVERED: Dict[str, Callable[[Path], List[str]]] = {
     "article_dashboards": _out("--output-dir", "article-dashboards"),
     "publication_dashboards": _out("--output-dir", "publication-dashboards"),
     "reference_dashboards": _out("--output-dir", "reference-dashboards"),
+    "references_overview": _out("--output", "references-overview.json"),
+    "entity_networks": _out("--output-dir", ".", "--minify"),
+    "semantic_landscape": _out("--output", "semantic-landscape.json"),
+    "periodicals_landscape": _out("--output", "periodicals-landscape.json"),
+    "laicite": _out("--output-dir", ".", "--min-collocate-count", "4", "--min-actor-items", "2",
+                    "--min-newspaper-items", "2", "--min-byline-items", "2", "--max-snippets", "60"),
 }
+
+
+class _FlatUMAP:
+    """Stands in for ``umap.UMAP``: the first two dimensions, scaled."""
+
+    def __init__(self, **_params):
+        pass
+
+    def fit_transform(self, vectors):
+        return vectors[:, :2] * 10
+
+
+def _circle(nodes, _edges):
+    """Stands in for ``generate_entity_networks.compute_layout``."""
+    step = 2 * math.pi / max(len(nodes), 1)
+    return {node: (math.cos(i * step), math.sin(i * step)) for i, node in enumerate(nodes)}
+
+
+@contextmanager
+def stand_ins():
+    """Fixed positions, and landscapes that accept this corpus' few points."""
+    with patch.dict(sys.modules, {"umap": types.SimpleNamespace(UMAP=_FlatUMAP)}), \
+            patch.object(generate_entity_networks, "compute_layout", _circle), \
+            patch.object(generate_references_overview, "LANDSCAPE_MIN_POINTS", 3), \
+            patch.object(laicite.semantic, "SEMANTIC_MIN_POINTS", 3):
+        yield
 
 FROZEN_NOW = datetime(2026, 1, 1, tzinfo=timezone.utc)
 
@@ -171,7 +216,8 @@ def run_generator(name: str, out: Path, store: FixtureStore) -> Dict[str, object
     previous_datetime = iwac_utils.datetime
     iwac_utils.datetime = _FrozenDatetime
     try:
-        run_all.run_one(name, COVERED[name](out))
+        with stand_ins():
+            run_all.run_one(name, COVERED[name](out))
     finally:
         iwac_utils.datetime = previous_datetime
         iwac_utils.set_strict_loads(previous_strict)
@@ -222,6 +268,19 @@ class GoldenOutputTest(unittest.TestCase):
                     difference = _first_difference(expected[rel], written[rel])
                     self.assertIsNone(difference,
                                       f"{name}/{rel} differs at {difference} (UPDATE_GOLDEN=1 to accept)")
+
+    def test_no_output_mentions_a_non_public_item(self):
+        """The corpus hides one article and one periodical issue. Neither may
+        reach a file: not as a dashboard, a neighbour card or a list row."""
+        hidden = {str(self.frames[subset]["o:id"].iloc[row])
+                  for subset, row in golden_corpus.HIDDEN.items()}
+        leaks = [
+            f"{path.relative_to(GOLDEN_DIR)}: {o_id}"
+            for path in sorted(GOLDEN_DIR.rglob("*.json"))
+            for o_id in re.findall(r"(?<![\d.])\d{4}(?![\d.])", path.stem + "\n" + path.read_text(encoding="utf-8"))
+            if o_id in hidden
+        ]
+        self.assertEqual(leaks, [])
 
     def test_the_runner_converts_articles_and_index_once(self):
         """Replay the covered generators' loads, in run_all order, through

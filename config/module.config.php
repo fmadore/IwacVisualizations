@@ -170,6 +170,7 @@ $config = [
     ],
     'view_helpers' => [
         'factories' => [
+            'iwacBatchReads' => Service\ViewHelper\BatchReadsFactory::class,
             'iwacTimelineData' => Service\ViewHelper\TimelineDataFactory::class,
         ],
     ],

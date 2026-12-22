@@ -26,6 +26,9 @@ try {
     $site = $api->read('sites', 1)->getContent();
     $page = $api->read('site_pages', 1)->getContent();
     $services->get('ViewHelperManager')->get('currentSite')->setSite($site);
+    // As Omeka's MVC listener does for a site request; the page block and
+    // the embed both read the site's language.
+    $services->get('Omeka\Settings\Site')->setTargetId($site->id());
     $renderer = $services->get('ViewRenderer');
     $entity = new \Omeka\Entity\SitePageBlock();
     $entity->setPage($services->get('Omeka\EntityManager')->find(\Omeka\Entity\SitePage::class, 1));
@@ -43,6 +46,13 @@ try {
     if (strpos($html, '<a href="https://islam.zmo.de/s/westafrica/item/1" target="_blank" rel="noopener">') === false) {
         throw new RuntimeException('A link to an IWAC item does not open in a new tab.');
     }
+    // Its words carry their language, and the labels around them do not: on a
+    // French page this English timeline still says "Lien vers cet événement".
+    if (!preg_match('~<section class="iwac-vis-timeline__reading" aria-labelledby="[^"]+">~', $html)
+        || !preg_match('~<h2 id="[^"]+" lang="en">~', $html)
+        || preg_match('~<(?:h3|p|a|span)[^>]*\\blang="en"[^>]*>\\s*(?:Introduction|Documents in this timeline|Link to this event)~', $html)) {
+        throw new RuntimeException('The timeline marks its own labels, or not its words, with its language.');
+    }
     // The fixture timeline exists in English only: a block set to French
     // reads it in English rather than printing "temporarily unavailable".
     $entity->setData(['timeline' => 'history', 'locale' => 'fr', 'layout' => 'narrative']);
@@ -55,10 +65,7 @@ try {
     if (strpos($form, 'value="history" selected') === false && strpos($form, 'selected="selected" value="history"') === false) {
         throw new RuntimeException('Timeline editor did not retain the catalogue selection: ' . $form);
     }
-    // The embed names the timeline in its URL (`?timeline=history`). A site
-    // request has its site settings targeted by Omeka's MVC listener; here
-    // that is done by hand, since the embed reads the site's language.
-    $services->get('Omeka\Settings\Site')->setTargetId($site->id());
+    // The embed names the timeline in its URL (`?timeline=history`).
     $helpers = $services->get('ViewHelperManager');
     $timelineEmbed = \IwacVisualizations\Site\BlockLayout\IwacTimeline::class;
     if ($timelineEmbed::embedVariants($helpers) !== ['history' => 'A history']) {

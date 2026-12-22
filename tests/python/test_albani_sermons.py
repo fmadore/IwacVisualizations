@@ -617,6 +617,29 @@ class RhetoricTests(unittest.TestCase):
         self.assertEqual(classify_genre("Hirar Tarho a D.I.V."), "interview")
         self.assertEqual(classify_genre("Gurbacewar Tarbiyyah"), "lecture")
 
+    def test_curated_genres_win_over_the_title(self):
+        from albani.rhetoric import GENRE_OVERRIDES, GENRES, classify_genre
+
+        # A meeting about the Friday prayer is no Friday sermon, and "hadisai"
+        # is the plural the pattern does not know.
+        self.assertEqual(classify_genre("Taron Fadar Zazzau Game da Sallar Juma'a", "15873"), "lecture")
+        self.assertEqual(classify_genre("Hadisai 100", "15866"), "commentary")
+        self.assertLessEqual(set(GENRE_OVERRIDES.values()), {g["id"] for g in GENRES})
+
+    def test_a_capped_list_is_spread_over_each_recording(self):
+        """58% of the live rhetoric passages came from the first ten minutes."""
+        from albani.corpus import spread_rows
+
+        rows = [{"o": o, "at": at} for o in ("2", "10") for at in range(100)]
+        picked = spread_rows(rows, 10, lambda row: row["o"])
+        self.assertEqual([r["o"] for r in picked[:4]], ["2", "10", "2", "10"])
+        for o in ("2", "10"):
+            at = [r["at"] for r in picked if r["o"] == o]
+            self.assertEqual(len(at), 5)
+            self.assertGreater(max(at), 80)
+            self.assertGreater(max(b - a for a, b in zip(sorted(at), sorted(at)[1:])), 5)
+        self.assertEqual(spread_rows(rows[:3], 10, lambda row: row["o"]), rows[:3])
+
     def test_style_review_sheet_and_csv_import_round_trip(self):
         from albani.propose_style_candidates import import_review_csv
 

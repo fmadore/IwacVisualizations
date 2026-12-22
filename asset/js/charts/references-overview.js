@@ -923,7 +923,7 @@
         // key its permalink is its position, which this layout just changed.
         function panel(key, wide, title, desc) {
             return P.buildPanel('iwac-vis-panel' + (wide ? ' iwac-vis-panel--wide' : ''),
-                title, desc, { key: key });
+                title, desc, { key: key, heading: 'h2' });
         }
 
         var timelinePanel   = panel('timeline', true, P.t('References by type over time'), P.t('references.timeline_desc'));

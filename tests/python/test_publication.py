@@ -86,6 +86,21 @@ class PublicationTests(unittest.TestCase):
                    'summary': None, 'timeline': 'bad', 'countries': 12, 'treemap': False}
         self.assertEqual(len(validation.check_payload('collection-overview.json', payload)), 4)
 
+    def test_the_validators_own_self_test_passes(self):
+        self.assertEqual(validation.self_test(), [])
+
+    def test_a_section_emptied_on_every_page_is_refused(self):
+        with tempfile.TemporaryDirectory() as root, \
+                patch.object(validation, 'REQUIRED_FANOUT', {'reference-dashboards': 2}):
+            target = Path(root) / 'reference-dashboards'
+            target.mkdir()
+            for o_id in (1, 2):
+                (target / f'{o_id}.json').write_text(json.dumps(
+                    {'semantic_neighbors': [{'o_id': 9}], 'press_neighbors': []}), encoding='utf-8')
+            problems = [p for p in validation.validate(Path(root)) if p.startswith('reference-')]
+            self.assertEqual(problems, ['reference-dashboards/: press_neighbors holds data in 0 of 2 '
+                                        'files (0%), expected at least 45%'])
+
     def test_all_fanout_files_are_parsed(self):
         with tempfile.TemporaryDirectory() as root:
             target = Path(root) / 'article-dashboards'

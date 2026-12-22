@@ -441,8 +441,8 @@ def build_audiovisual_overview(
 ) -> Dict[str, Any]:
     df = load_dataset_safe("audiovisual", repo_id=repo_id, token=token, columns=COLUMNS)
     if df is None or df.empty:
-        logger.error("audiovisual subset unavailable or empty")
-        return {"metadata": create_metadata_block(0, data_source=repo_id), "summary": {}}
+        # Not an empty bundle: the run would report success and publish it.
+        raise RuntimeError("audiovisual subset unavailable or empty")
 
     logger.info("Loaded %d audiovisual rows", len(df))
 

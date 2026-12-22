@@ -3491,6 +3491,12 @@ select.iwac-vis-control:hover {
     font-size: var(--text-sm, 0.9375rem);
     font-weight: 500;
     color: var(--ink-light, #3f4349);
+    /*  On a phone the select inside gives way, not the page. */
+    max-width: 100%;
+}
+
+.iwac-vis-toolbar__label > .iwac-vis-control {
+    min-width: 0;
 }
 
 /*  The suggestion the arrow keys have reached. Focus stays in the input

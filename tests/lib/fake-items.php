@@ -4,7 +4,7 @@ declare(strict_types=1);
 /**
  * Just enough of Omeka's item representations for the timeline's source list
  * (IwacVisualizations\Timeline\Sources::cards()): the `api` view helper's
- * search(), and the item and value methods it reads. Shared by the PHP tests
+ * search(), the batch reads, and the item and value methods it reads. Shared by the PHP tests
  * and the browser fixture renderer, so both drive the production code.
  */
 
@@ -54,11 +54,7 @@ final class FakeItem
     }
 }
 
-/**
- * The `api` view helper: search('items', ['id' => […]]) or an `eq` property
- * search (['property' => [...]]) over a fixed set, as an anonymous visitor
- * sees it.
- */
+/** The `api` view helper: search('items', ['id' => […]]) over a fixed set, as an anonymous visitor sees it. */
 final class FakeApi
 {
     /** @var FakeItem[] */
@@ -75,25 +71,6 @@ final class FakeApi
     public function search($resource, $data = [])
     {
         $this->queries[] = [$resource, $data];
-        if (isset($data['property'])) {
-            // Rows joined by `or` with type `eq`, as Sources builds them; MySQL
-            // compares the text without case.
-            $wanted = [];
-            foreach ($data['property'] as $row) {
-                $wanted[$row['property']][] = strtolower($row['text']);
-            }
-            $found = array_values(array_filter($this->items, static function (FakeItem $item) use ($wanted) {
-                foreach ($wanted as $term => $texts) {
-                    foreach ((array) $item->value($term, ['all' => true]) as $value) {
-                        if (in_array(strtolower((string) $value->value()), $texts, true)) {
-                            return true;
-                        }
-                    }
-                }
-                return false;
-            }));
-            return $this->result($found);
-        }
         $ids = array_map('intval', (array) ($data['id'] ?? []));
         $found = array_values(array_filter($this->items, static function (FakeItem $item) use ($ids) {
             return in_array($item->id(), $ids, true);
@@ -108,5 +85,41 @@ final class FakeApi
             public function __construct(array $content) { $this->content = $content; }
             public function getContent() { return $this->content; }
         };
+    }
+}
+
+/**
+ * View\Helper\BatchReads over the same kind of fixed set; tests/integration/
+ * timeline.php runs the real one against a database.
+ */
+final class FakeBatch
+{
+    /** @var FakeItem[] */
+    private $items;
+    /** @var array[] every call: [method, argument] */
+    public $calls = [];
+
+    /** @param FakeItem[] $items the items a visitor may read */
+    public function __construct(array $items)
+    {
+        $this->items = $items;
+    }
+
+    public function itemIdsByIdentifier(array $identifiers): array
+    {
+        $this->calls[] = ['itemIdsByIdentifier', $identifiers];
+        $wanted = array_flip(array_map('strtolower', $identifiers));
+        $ids = [];
+        foreach ($this->items as $item) {
+            foreach ($item->value('dcterms:identifier', ['all' => true]) as $value) {
+                $ids[strtolower($value->value())] = $item->id();
+            }
+        }
+        return array_intersect_key($ids, $wanted);
+    }
+
+    public function itemValues(array $ids): void
+    {
+        $this->calls[] = ['itemValues', $ids];
     }
 }

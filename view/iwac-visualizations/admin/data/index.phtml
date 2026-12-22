@@ -5,6 +5,8 @@
  * @var \Laminas\View\Renderer\PhpRenderer $this
  * @var \Laminas\Form\Form $form
  * @var array|null $lastSync   ['time','count','bytes','tag'] of the last successful sync, or null.
+ * @var array[] $notices       DataController::dataNotices(): [msgid, values] pairs.
+ * @var array $usage           Deployment::usage(): ['count','bytes'] of the builds on disk.
  * @var \Omeka\Api\Representation\JobRepresentation|null $running  An active sync job, or null.
  * @var \Omeka\Api\Representation\SiteRepresentation[] $sites
  * @var array|null $health     Decoded corpus-health.json (ROADMAP 9.10), or null before the
@@ -41,6 +43,14 @@ $health = isset($health) ? $health : null;
     </div>
     <?php endif; ?>
 
+    <?php if ($notices): ?>
+    <ul class="messages">
+        <?php foreach ($notices as [$message, $values]): ?>
+        <li class="warning"><?= $escape(vsprintf($translate($message), $values)) ?></li>
+        <?php endforeach; ?>
+    </ul>
+    <?php endif; ?>
+
     <h3><?= $escape($translate('Current data')) ?></h3>
     <?php if ($lastSync && !empty($lastSync['time'])): ?>
     <dl class="iwac-data-status">
@@ -52,6 +62,14 @@ $health = isset($health) ? $health : null;
         <dd><?= $escape(number_format(((int) ($lastSync['bytes'] ?? 0)) / 1048576, 1)) ?> MB</dd>
         <dt><?= $escape($translate('Source')) ?></dt>
         <dd><?= $escape($lastSync['tag'] ?? 'data') ?></dd>
+        <?php if ($usage['count']): ?>
+        <dt><?= $escape($translate('Builds on disk')) ?></dt>
+        <dd><?= $escape(sprintf(
+            $translate('%1$d, using %2$.1f GB. The active build, the one before it and at most two others are kept.'),
+            $usage['count'],
+            $usage['bytes'] / 1073741824
+        )) ?></dd>
+        <?php endif; ?>
     </dl>
     <?php else: ?>
     <p class="iwac-data-empty">
