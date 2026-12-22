@@ -36,6 +36,7 @@
             'bylines.card_prolific':  'Bylines with 10+ articles',
             'bylines.trend_title':    'Signed articles over time',
             'bylines.trend_desc':     'Share of each year’s collected articles with a recorded byline: the name of a journalist or press agency credited with the text. Other articles have no byline recorded; they may have appeared unsigned or have incomplete catalogue records.',
+            'bylines.gap_note':       'A year with fewer than {min} articles is left as a gap.',
             'bylines.trend_axis':     'Signed share (%)',
             'bylines.trend_tip':      '{signed} of {total} articles signed',
             'bylines.top_title':      'Most prolific bylines',
@@ -51,6 +52,7 @@
             'bylines.card_prolific':  'Signatures avec 10 articles ou plus',
             'bylines.trend_title':    'Articles signés au fil du temps',
             'bylines.trend_desc':     'Part des articles collectés pour chaque année dont la notice indique une signature, c’est-à-dire le nom du journaliste ou de l’agence crédité du texte. Les autres articles n’ont pas de signature enregistrée\u202f; ils peuvent être parus sans signature ou avoir une notice incomplète.',
+            'bylines.gap_note':       'Une année comptant moins de {min} articles reste vide.',
             'bylines.trend_axis':     'Part signée (%)',
             'bylines.trend_tip':      '{signed} articles signés sur {total}',
             'bylines.top_title':      'Signatures les plus prolifiques',
@@ -65,52 +67,63 @@
     /*  Signed-share trend                                                */
     /* ----------------------------------------------------------------- */
 
-    function renderTrend(panel, byYear) {
-        var years = byYear.years || [];
-        var total = byYear.total || [];
-        var signed = byYear.signed || [];
-        var pct = years.map(function (_, i) {
+    // A share of two articles is 0, 50 or 100: under this many articles a year
+    // is a gap, as in Press Language and the Sentiment Atlas (issue #56). The
+    // tooltip still gives its counts.
+    var MIN_ARTICLES_PER_YEAR = 5;
+
+    function trendOption(byYear) {
+        var filled = P.fillYears(byYear.years || [], [byYear.total || [], byYear.signed || []]);
+        var years = filled.periods;
+        var total = filled.columns[0];
+        var signed = filled.columns[1];
+        var pct = C.maskThinPoints(years.map(function (_, i) {
             return total[i] ? Math.round(1000 * (signed[i] || 0) / total[i]) / 10 : null;
-        });
+        }), total, MIN_ARTICLES_PER_YEAR);
         var dataZoom = C._dataZoom(years.length);
         var useZoom = dataZoom.length > 0;
 
+        return {
+            grid: C._grid({ left: 56, bottom: useZoom ? 64 : 40 }),
+            tooltip: {
+                trigger: 'axis',
+                formatter: function (params) {
+                    var p = params && params[0];
+                    if (!p) return '';
+                    var i = p.dataIndex;
+                    return C.itemTooltip(p.axisValue, [
+                        (p.value == null ? '—' : P.formatPercent(p.value, 1)),
+                        P.t('bylines.trend_tip', {
+                            signed: P.formatNumber(signed[i] || 0),
+                            total: P.formatNumber(total[i] || 0)
+                        })
+                    ]);
+                }
+            },
+            xAxis: { type: 'category', data: years, name: P.t('Year') },
+            yAxis: {
+                type: 'value',
+                min: 0,
+                max: 100,
+                name: P.t('bylines.trend_axis'),
+                axisLabel: C._percentAxisLabel()
+            },
+            dataZoom: dataZoom,
+            series: [{
+                type: 'line',
+                data: pct,
+                symbolSize: 5,
+                connectNulls: false
+            }]
+        };
+    }
+
+    function renderTrend(panel, byYear) {
         ns.registerChart(panel.chart, function (el, chart) {
-            chart.setOption({
-                grid: C._grid({ left: 56, bottom: useZoom ? 64 : 40 }),
-                tooltip: {
-                    trigger: 'axis',
-                    formatter: function (params) {
-                        var p = params && params[0];
-                        if (!p) return '';
-                        var i = p.dataIndex;
-                        return C.itemTooltip(p.axisValue, [
-                            (p.value == null ? '—' : P.formatPercent(p.value, 1)),
-                            P.t('bylines.trend_tip', {
-                                signed: P.formatNumber(signed[i] || 0),
-                                total: P.formatNumber(total[i] || 0)
-                            })
-                        ]);
-                    }
-                },
-                xAxis: { type: 'category', data: years, name: P.t('Year') },
-                yAxis: {
-                    type: 'value',
-                    min: 0,
-                    max: 100,
-                    name: P.t('bylines.trend_axis'),
-                    axisLabel: C._percentAxisLabel()
-                },
-                dataZoom: dataZoom,
-                series: [{
-                    type: 'line',
-                    data: pct,
-                    symbolSize: 5,
-                    connectNulls: false
-                }]
-            }, true);
+            chart.setOption(trendOption(byYear), true);
         });
     }
+    ns.pressBylines = { trendOption: trendOption };
 
     /* ----------------------------------------------------------------- */
     /*  Most prolific bylines                                             */
@@ -128,17 +141,17 @@
                     var row = p && rows[p.dataIndex];
                     if (!row) return '';
                     var lines = ['<strong>' + P.escapeHtml(row.name) + '</strong>'];
-                    lines.push(P.t('Articles') + ': ' + P.formatNumber(row.count));
+                    lines.push(P.labelled(P.t('Articles'), P.formatNumber(row.count)));
                     if (row.first && row.last) {
                         lines.push(P.t('bylines.active', { first: row.first, last: row.last }));
                     }
                     if (row.newspapers && row.newspapers.length) {
-                        lines.push(P.t('bylines.papers') + ': '
-                            + P.escapeHtml(row.newspapers.join(', ')));
+                        lines.push(P.labelled(P.t('bylines.papers'),
+                            P.escapeHtml(row.newspapers.join(', '))));
                     }
                     if (row.subjects && row.subjects.length) {
-                        lines.push(P.t('bylines.topics') + ': '
-                            + P.escapeHtml(row.subjects.join(', ')));
+                        lines.push(P.labelled(P.t('bylines.topics'),
+                            P.escapeHtml(row.subjects.join(', '))));
                     }
                     return lines.join('<br>');
                 }
@@ -171,15 +184,19 @@
         var grid = P.buildChartsGrid();
         root.appendChild(grid);
 
+        // No title of its own on the page, so its panels sit at <h2> (as Collection
+        // Overview's do): an <h4> under the page's <h1> skips two levels.
+        var PANEL = { heading: 'h2' };
         var trendPanel = P.buildPanel(
             'iwac-vis-panel iwac-vis-panel--wide',
-            P.t('bylines.trend_title'), P.t('bylines.trend_desc'));
+            P.t('bylines.trend_title'),
+            P.t('bylines.trend_desc') + ' ' + P.t('bylines.gap_note', { min: MIN_ARTICLES_PER_YEAR }), PANEL);
         grid.appendChild(trendPanel.panel);
 
         var top = data.top || [];
         var topPanel = P.buildPanel(
             'iwac-vis-panel iwac-vis-panel--wide iwac-vis-bylines-top',
-            P.t('bylines.top_title'), P.t('bylines.top_desc', { n: top.length }));
+            P.t('bylines.top_title'), P.t('bylines.top_desc', { n: top.length }), PANEL);
         grid.appendChild(topPanel.panel);
 
         renderTrend(trendPanel, data.by_year || {});
