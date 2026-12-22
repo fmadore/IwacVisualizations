@@ -52,6 +52,8 @@
             snap.selected.forEach(function (k) { selectedSet[k] = true; });
             var maxReached = snap.selected.length >= state.MAX_SELECTED;
             var q = P.foldAccents(query.trim());
+            var ids = {};
+            list.forEach(function (item, i) { ids[item.keyword] = i; });
 
             return list
                 .filter(function (item) {
@@ -63,7 +65,9 @@
                         keyword: item.keyword,
                         total: item.total,
                         articles: item.articles,
+                        __id: ids[item.keyword],
                         __selected: isSelected,
+                        __charted: isSelected || state.canChart(item.keyword),
                         __disabled: !isSelected && maxReached
                     };
                 });
@@ -81,7 +85,7 @@
                     { key: 'articles', label: P.t('Articles'),    render: 'number', width: '120px' },
                     {
                         key: '__action',
-                        label: '',
+                        label: P.t('Compare'),
                         width: '110px',
                         // The table builds this cell from the row it is
                         // already holding — no page arithmetic, nothing to
@@ -99,9 +103,18 @@
 
         /** The Add / Remove button for one keyword row. */
         function buildActionCell(row, td) {
+            if (!row.__charted) {
+                // A button here used to add a tag the chart has no
+                // year-by-year count for, and nothing was drawn.
+                td.appendChild(P.el('span', 'iwac-vis-muted', P.t('index.not_charted')));
+                return;
+            }
             var btn = P.el('button', 'iwac-vis-btn iwac-vis-btn--sm',
                 row.__selected ? P.t('Remove') : P.t('Add'));
             btn.type = 'button';
+            btn.setAttribute('aria-label',
+                P.labelled(row.__selected ? P.t('Remove') : P.t('Add'), row.keyword));
+            btn.setAttribute('data-iwac-control', 'kw-row:' + row.__id);
             if (row.__disabled) btn.disabled = true;
             btn.addEventListener('click', function () {
                 state.toggleKeyword(row.keyword, !row.__selected);
@@ -117,11 +130,17 @@
 
         buildTable();
 
-        // Re-render on any state change that affects the table's
-        // content (type/selection). We rebuild rather than update() so
-        // selection + disabled state propagate correctly.
+        // The page the reader is on survives everything but a change of
+        // field: adding a keyword from page 4 used to land back on page 1,
+        // with the focus gone.
+        var type = state.get().type;
         state.subscribe(function () {
-            if (tableApi) tableApi.update(allKeywordsRows(), 0);
+            var next = state.get().type;
+            var page = next === type ? undefined : 0;
+            type = next;
+            P.withFocusRestored(tableHost, function () {
+                tableApi.update(allKeywordsRows(), page);
+            });
         });
     }
 

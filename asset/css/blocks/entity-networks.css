@@ -104,9 +104,20 @@
 
 /*  The chips, the select's label and the dropdown are shared; only where
  *  the box sits in this toolbar is the block's own. */
+.iwac-vis-networks-tools {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2, 0.5rem) var(--space-3, 0.75rem);
+    margin-inline-start: auto;
+}
+
+.iwac-vis-networks-toolbar__label {
+    white-space: nowrap;
+}
+
 .iwac-vis-networks-search {
-    margin-left: auto;
-    min-width: 14rem;
+    min-width: 12rem;
 }
 
 /* =================================================================== */

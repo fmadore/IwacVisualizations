@@ -58,10 +58,14 @@
         search.placeholder = P.t('Search entities');
         search.setAttribute('aria-label', P.t('Search entities'));
 
+        // A group of toggles, not a listbox: each row is its own tab stop,
+        // and pressing the selected one again clears the selection. A
+        // listbox promises arrow keys and a choice that stays made.
         var list = P.el('div', 'iwac-vis-spatial-picker__list');
-        list.setAttribute('role', 'listbox');
+        list.setAttribute('role', 'group');
 
         var searchGroup = group(P.t('Pick an entity'));
+        list.setAttribute('aria-labelledby', searchGroup.labelId);
         searchGroup.appendChild(search);
         searchGroup.appendChild(list);
         root.appendChild(searchGroup);
@@ -119,7 +123,7 @@
                 if (!btn.dataset || btn.dataset.entityId === undefined) continue;
                 var on = selectedId !== null && btn.dataset.entityId === selectedId;
                 btn.classList.toggle('iwac-vis-spatial-picker__item--active', on);
-                btn.setAttribute('aria-selected', on ? 'true' : 'false');
+                btn.setAttribute('aria-pressed', on ? 'true' : 'false');
             }
         }
 
@@ -127,11 +131,10 @@
             var id = row[0], label = row[1], count = row[2];
             var btn = P.el('button', 'iwac-vis-list-item iwac-vis-spatial-picker__item');
             btn.type = 'button';
-            btn.setAttribute('role', 'option');
             btn.dataset.entityId = String(id);
             var selected = state.selection && state.selection.id === id;
             if (selected) btn.classList.add('iwac-vis-spatial-picker__item--active');
-            btn.setAttribute('aria-selected', selected ? 'true' : 'false');
+            btn.setAttribute('aria-pressed', selected ? 'true' : 'false');
             btn.appendChild(P.el('span', 'iwac-vis-list__name iwac-vis-spatial-picker__item-name', label));
             btn.appendChild(P.el('span', 'iwac-vis-list-item__count', P.formatNumber(count)));
             btn.addEventListener('click', function () {
@@ -157,7 +160,7 @@
             var chip = P.el('button', 'iwac-vis-chip', sel.label);
             chip.appendChild(P.icon('x'));
             chip.type = 'button';
-            chip.setAttribute('aria-label', P.t('Clear selection') + ': ' + sel.label);
+            chip.setAttribute('aria-label', P.labelled(P.t('Clear selection'), sel.label));
             chip.addEventListener('click', function () { state.clearEntity(); });
             chipRow.appendChild(chip);
             selectionBox.appendChild(chipRow);

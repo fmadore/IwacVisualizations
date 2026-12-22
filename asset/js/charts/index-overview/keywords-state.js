@@ -61,6 +61,25 @@
             }
         }
 
+        /**
+         * The keyword pool and series behind the current filters: global,
+         * one country's or one newspaper's. A country or newspaper with no
+         * series of its own is empty: it used to fall back to the whole
+         * collection's numbers, under a "Filtered by" line naming it.
+         */
+        function currentSource() {
+            var d = manager.currentData() || {};
+            var facet = null;
+            if (state.facet === 'country' && state.country) {
+                facet = (d.by_country || {})[state.country] || {};
+            } else if (state.facet === 'newspaper' && state.newspaper) {
+                facet = (d.by_newspaper || {})[state.newspaper] || {};
+            }
+            return facet
+                ? { pool: (facet.top_keywords || []).slice(), series: facet.series || {} }
+                : { pool: (d.top_keywords || []).slice(), series: d.global_series || {} };
+        }
+
         var manager = {
             DEFAULTS: DEFAULTS,
             MAX_SELECTED: MAX_SELECTED,
@@ -87,57 +106,42 @@
             metadata: function () { return datasets.metadata || {}; },
 
             /**
+             * Whether the current filters have a year-by-year series for a
+             * keyword. The files carry one for the most used keywords only
+             * (100 overall, 30 per country or newspaper), while the table
+             * lists every keyword there is.
+             */
+            canChart: function (kw) {
+                return Object.prototype.hasOwnProperty.call(currentSource().series, kw);
+            },
+
+            /**
              * Derive the series selection the chart should render:
              * - in top mode: first N keywords from the available pool
-             * - in compare mode: user-selected keywords intersected with
-             *   the available pool (so switching facet or type safely
-             *   drops keywords that are no longer present in that view)
+             * - in compare mode: the selected keywords that have a series
+             *   in this view; the others come back in `undrawn`, so the
+             *   chart can say which of the reader's picks it leaves out
              *
              * Returns:
              *   {
-             *     years:    [...],
+             *     years:    [...],   every year, the ones with no item too
              *     keywords: [...],
-             *     series:   { keyword: { years, counts } }
+             *     series:   { keyword: { counts } },
+             *     undrawn:  [...]
              *   }
              */
             derivedSeries: function () {
                 var d = this.currentData();
-                if (!d) return { years: [], keywords: [], series: {} };
-                var years = d.years || [];
-
-                // Pick the right source: global / per-country / per-newspaper.
-                // If a facet is active but the requested country or newspaper
-                // has no precomputed series (e.g. a dropdown entry carried
-                // over from stale data), fall through to the global pool
-                // instead of silently showing an empty chart.
-                var availablePool;
-                var sourceSeries;
-                var resolved = false;
-                if (state.facet === 'country' && state.country) {
-                    var c = (d.by_country || {})[state.country];
-                    if (c && c.top_keywords && c.top_keywords.length) {
-                        availablePool = c.top_keywords.slice();
-                        sourceSeries = c.series || {};
-                        resolved = true;
-                    }
-                } else if (state.facet === 'newspaper' && state.newspaper) {
-                    var n = (d.by_newspaper || {})[state.newspaper];
-                    if (n && n.top_keywords && n.top_keywords.length) {
-                        availablePool = n.top_keywords.slice();
-                        sourceSeries = n.series || {};
-                        resolved = true;
-                    }
-                }
-                if (!resolved) {
-                    availablePool = (d.top_keywords || []).slice();
-                    sourceSeries = d.global_series || {};
-                }
+                if (!d) return { years: [], keywords: [], series: {}, undrawn: [] };
+                var source = currentSource();
+                var availablePool = source.pool;
+                var sourceSeries = source.series;
 
                 var pick;
+                var undrawn = [];
                 if (state.view === 'compare') {
-                    pick = state.selected.filter(function (kw) {
-                        return Object.prototype.hasOwnProperty.call(sourceSeries, kw);
-                    });
+                    pick = state.selected.filter(manager.canChart);
+                    undrawn = state.selected.filter(function (kw) { return !manager.canChart(kw); });
                 } else {
                     pick = availablePool.slice(0, state.topN);
                 }
@@ -146,14 +150,21 @@
                 // the top-level `years` array) to keep payload size
                 // down. Callers should read `years` from the outer
                 // return value, not from each series.
-                var outSeries = {};
+                var columns = {};
                 pick.forEach(function (kw) {
-                    var s = sourceSeries[kw];
-                    if (s) {
-                        outSeries[kw] = { counts: s.counts || [] };
-                    }
+                    if (sourceSeries[kw]) columns[kw] = sourceSeries[kw].counts || [];
                 });
-                return { years: years, keywords: pick, series: outSeries, available: availablePool };
+                // The file lists only years that have items. On a category
+                // axis a missing year closed up, and 1996 sat beside 2001.
+                var filled = P.fillYears(d.years || [], columns, 0);
+                var outSeries = {};
+                Object.keys(filled.columns).forEach(function (kw) {
+                    outSeries[kw] = { counts: filled.columns[kw] };
+                });
+                return {
+                    years: filled.periods, keywords: pick, series: outSeries,
+                    available: availablePool, undrawn: undrawn
+                };
             },
 
             set: function (key, value) {

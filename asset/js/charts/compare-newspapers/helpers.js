@@ -4,8 +4,9 @@
  * Split out of compare-newspapers.js. Carries what the panel modules
  * share: the corpus side-color resolver (used by the timeline,
  * top-subjects, map, sentiment, and newspapers panels), the unique-id
- * counter (the picker's type-switch label) and the labelled-select
- * builder (the picker and the sentiment toolbar). Hangs off IWACVis.compareNewspapers; must load before
+ * counter (the picker's type-switch label), the labelled-select builder
+ * (the picker and the sentiment toolbar), the corpora's display names and
+ * their tag counts. Hangs off IWACVis.compareNewspapers; must load before
  * every other compare-newspapers/ module and the orchestrator.
  */
 (function () {
@@ -78,6 +79,66 @@
         return P.buildSelectControl(own);
     }
 
+    /**
+     * The two corpora under names a legend, a column head and a button can
+     * tell apart. "Burkina Faso" is a corpus of articles AND one of
+     * periodicals, both named after the country: ECharts merged the two
+     * legend entries, and the table had two columns of the same name. A
+     * clash takes the document type; the same corpus picked twice takes its
+     * side. `ownName` keeps the catalogue's spelling, which is what a place
+     * tag is compared with.
+     *
+     * @returns {Array<Object>}  shallow copies of the two bundles, `name` set
+     */
+    function distinctNames(dataA, dataB) {
+        var suffix = ['', ''];
+        if (dataA.name === dataB.name) {
+            suffix = dataA.type !== dataB.type
+                ? [dataA, dataB].map(function (d) {
+                    return P.t(d.type === 'publications' ? 'Islamic publications' : 'Newspaper articles');
+                })
+                : dataA.scope !== dataB.scope
+                    ? [dataA, dataB].map(function (d) {
+                        return P.t(d.scope === 'country' ? 'Whole country' : 'Single newspaper');
+                    })
+                    : ['A', 'B'];
+        }
+        return [dataA, dataB].map(function (d, i) {
+            return Object.assign({}, d, {
+                ownName: d.name,
+                name: suffix[i] ? d.name + ' (' + suffix[i] + ')' : d.name
+            });
+        });
+    }
+
+    /**
+     * How often each corpus tags a name, read from the bundles' `*_counts`
+     * maps: every name in ANY corpus's top list, with its true count, so a
+     * name missing from the map is a real 0. Older bundles carry the top
+     * lists alone; there, a name outside a list has no known count, and
+     * `of` answers null instead of the 0 the panels used to claim.
+     *
+     * @param {'subjects'|'spatial'} listKey
+     * @returns {{exact: boolean, a: function(string): ?number, b: function(string): ?number}}
+     */
+    function tagCounts(dataA, dataB, listKey) {
+        var mapKey = listKey === 'subjects' ? 'subject_counts' : 'place_counts';
+        var exact = Boolean(dataA[mapKey] && dataB[mapKey]);
+        function reader(data) {
+            var known = {};
+            (data[listKey] || []).forEach(function (e) { known[e.name] = e.count; });
+            var full = exact ? data[mapKey] : {};
+            return function (name) {
+                if (Object.prototype.hasOwnProperty.call(full, name)) return full[name];
+                if (Object.prototype.hasOwnProperty.call(known, name)) return known[name];
+                return exact ? 0 : null;
+            };
+        }
+        return { exact: exact, a: reader(dataA), b: reader(dataB) };
+    }
+
+    CN.distinctNames = distinctNames;
+    CN.tagCounts = tagCounts;
     CN.compareColors = compareColors;
     CN.nextUid = nextUid;
     CN.buildSelect = buildSelect;

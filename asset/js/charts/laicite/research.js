@@ -331,7 +331,7 @@
         }
 
         var countries = L.researchCountries(bundle);
-        var controls = P.el('div', 'iwac-vis-controls-slot');
+        var controls = P.el('div', 'iwac-vis-toolbar');
         var countrySelect = P.buildSelectControl({
             name: 'laicite-coverage-country', idPrefix: 'laicite-coverage-country',
             label: P.t('Country'),

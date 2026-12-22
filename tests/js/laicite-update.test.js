@@ -146,6 +146,10 @@ function loadLaicite() {
             return new Intl.NumberFormat('en-US', { maximumFractionDigits: d }).format(v);
         },
         escapeHtml(s) { return String(s); },
+        labelColon(s) { return s + ':'; },
+        labelled(label, value) { return label + ': ' + value; },
+        decadeLabel(d) { return String(d); },
+        translateKeyed(prefix, name) { return name; },
         emptyChartOption() { return { __empty: true }; },
         buildNoDataState() { return P.el('div', 'iwac-vis-empty', 'no data'); },
         buildEmptyState(key) { return P.el('div', 'iwac-vis-empty', key); },

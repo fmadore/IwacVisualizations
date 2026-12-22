@@ -44,7 +44,8 @@
         var mapPanel = P.buildPanel(
             'iwac-vis-panel iwac-vis-panel--wide iwac-vis-spatial-map-panel',
             P.t('Places map'),
-            P.t('spatial_map_description')
+            P.t('spatial_map_description'),
+            { heading: 'h2' }
         );
         main.appendChild(mapPanel.panel);
 

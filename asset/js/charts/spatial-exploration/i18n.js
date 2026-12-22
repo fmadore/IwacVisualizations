@@ -25,6 +25,12 @@
         'spatial_map_description':   'Larger bubbles indicate places linked to more items in the catalogue. Only places with known coordinates appear on the map. Because the map reflects catalogue records, an unmarked place may simply lack indexing or coordinates. Hover over a place for a preview, or click it for the list of items.',
         'admin_units_count':         '{count} units',
         'admin_units_count_one':     '{count} unit',
+        // Place tags, not items: one item can name two places in one region.
+        'place_mentions_count':       '{count} place mentions',
+        'place_mentions_count_one':   '{count} place mention',
+        'spatial_country_level':      'Not on this map: {count} place mentions that name the country as a whole.',
+        'spatial_country_level_one':  'Not on this map: {count} place mention that names the country as a whole.',
+        'spatial_admin_collection':   'This map always shows the whole collection, not the selected entity.',
         'more_items_click':          '{count} more \u2014 click for the full list',
     });
 
@@ -57,6 +63,11 @@
         'admin_units_count_one':     '{count} unit\u00e9',
         'No administrative data':    'Aucune donn\u00e9e administrative',
         'No mapped places':          'Aucun lieu cartographi\u00e9',
+        'place_mentions_count':       '{count} mentions de lieu',
+        'place_mentions_count_one':   '{count} mention de lieu',
+        'spatial_country_level':      'Absentes de cette carte\u00a0: {count} mentions de lieu qui d\u00e9signent le pays entier.',
+        'spatial_country_level_one':  'Absente de cette carte\u00a0: {count} mention de lieu qui d\u00e9signe le pays entier.',
+        'spatial_admin_collection':   'Cette carte montre toujours l\u2019ensemble de la collection, et non l\u2019entit\u00e9 s\u00e9lectionn\u00e9e.',
         'more_items_click':          '{count} de plus \u2014 cliquez pour la liste compl\u00e8te',
     });
 })();

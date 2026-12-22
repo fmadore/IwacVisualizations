@@ -75,15 +75,19 @@
         var grid = P.buildChartsGrid();
         root.appendChild(grid);
 
+        // The block prints no title of its own: its panels are the page's
+        // sections (h2), as in Collection Overview.
+        function panel(key) { return { key: key, heading: 'h2' }; }
+
         // Named panels (S13): the holdings panel below is removed when the
         // deployed bundle predates it, which would renumber every embed
         // permalink after it if the slugs were positional.
-        var runsPanel      = P.buildPanel('iwac-vis-panel iwac-vis-panel--wide', P.t('periodicals.runs_title'), P.t('periodicals.runs_desc'), { key: 'runs' });
-        var perYearPanel   = P.buildPanel('iwac-vis-panel iwac-vis-panel--wide', P.t('periodicals.issues_per_year_title'), P.t('periodicals.years_desc'), { key: 'issues-per-year' });
-        var languagesPanel = P.buildPanel('iwac-vis-panel', P.t('Languages'), P.t('periodicals.languages_desc'), { key: 'languages' });
-        var countriesPanel = P.buildPanel('iwac-vis-panel', P.t('Countries'), P.t('periodicals.countries_desc'), { key: 'countries' });
-        var subjectsPanel  = P.buildPanel('iwac-vis-panel iwac-vis-panel--wide', P.t('periodicals.subjects_title'), P.t('periodicals.subjects_desc'), { key: 'subjects' });
-        var wordcloudPanel = P.buildPanel('iwac-vis-panel iwac-vis-panel--wide', P.t('periodicals.wordcloud_title'), P.t('periodicals.wordcloud_desc'), { key: 'wordcloud' });
+        var runsPanel      = P.buildPanel('iwac-vis-panel iwac-vis-panel--wide', P.t('periodicals.runs_title'), P.t('periodicals.runs_desc'), panel('runs'));
+        var perYearPanel   = P.buildPanel('iwac-vis-panel iwac-vis-panel--wide', P.t('periodicals.issues_per_year_title'), P.t('periodicals.years_desc'), panel('issues-per-year'));
+        var languagesPanel = P.buildPanel('iwac-vis-panel', P.t('Languages'), P.t('periodicals.languages_desc'), panel('languages'));
+        var countriesPanel = P.buildPanel('iwac-vis-panel', P.t('Countries'), P.t('periodicals.countries_desc'), panel('countries'));
+        var subjectsPanel  = P.buildPanel('iwac-vis-panel iwac-vis-panel--wide', P.t('periodicals.subjects_title'), P.t('periodicals.subjects_desc'), panel('subjects'));
+        var wordcloudPanel = P.buildPanel('iwac-vis-panel iwac-vis-panel--wide', P.t('periodicals.wordcloud_title'), P.t('periodicals.wordcloud_desc'), panel('wordcloud'));
         // Word clouds need vertical room — reuse the shared 400px host
         // reservation instead of the default 320px chart height.
         wordcloudPanel.chart.classList.add('iwac-vis-wordcloud-host');
@@ -93,7 +97,7 @@
         // the deployed bundle predates the holdings section.
         var holdingsPanel = P.buildPanel('iwac-vis-panel iwac-vis-panel--wide',
             P.t('periodicals.holdings_title'), P.t('periodicals.holdings_desc'),
-            { key: 'holdings' });
+            panel('holdings'));
         holdingsPanel.chart.classList.add('iwac-vis-chart--tall');
 
         grid.appendChild(runsPanel.panel);

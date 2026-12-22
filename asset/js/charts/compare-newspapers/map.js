@@ -19,15 +19,18 @@
     var CN = ns.compareNewspapers = ns.compareNewspapers || {};
 
     function buildMap(dataA, dataB, ctx) {
-        // Filter out each corpus's own name as a spatial tag — country-
-        // scope corpora have their own country tagged on thousands of
-        // items (Burkina Faso mentions Burkina Faso), which renders as
-        // a single enormous bubble at the country centroid and swamps
-        // every other location. Newspaper-scope corpora often do the
-        // same with their home country.
+        // Leave each corpus's own country out of its BUBBLES: country-
+        // scope corpora have it tagged on thousands of items (Burkina Faso
+        // mentions Burkina Faso), which renders as a single enormous
+        // bubble at the country centroid and swamps every other location.
+        // Newspaper-scope corpora do the same with their home country.
+        // The bubbles only, and the panel says so: the table, the CSV and
+        // the country fills count every tag. They used to read the
+        // filtered points too, so each corpus appeared never to mention
+        // its own country.
         function filterSelf(pts, data) {
             var dropName = null;
-            if (data.scope === 'country') dropName = data.name;
+            if (data.scope === 'country') dropName = data.ownName || data.name;
             // For a newspaper, drop its top country too — usually the
             // country where the paper is published. The per-corpus JSON
             // carries this in summary.top_country (newspaper scope only).
@@ -38,15 +41,30 @@
                 return true;
             });
         }
-        var aPts = filterSelf(dataA.geo_points || [], dataA);
-        var bPts = filterSelf(dataB.geo_points || [], dataB);
-        if (!aPts.length && !bPts.length) return null;
+        var aAll = dataA.geo_points || [];
+        var bAll = dataB.geo_points || [];
+        if (!aAll.length && !bAll.length) return null;
+        var aPts = filterSelf(aAll, dataA);
+        var bPts = filterSelf(bAll, dataB);
+
+        /** Place tags per country, as a percentage of all the corpus's. */
+        function countryShares(pts) {
+            var total = pts.reduce(function (sum, p) { return sum + (p.count || 0); }, 0);
+            var byCountry = {};
+            pts.forEach(function (p) {
+                if (p && p.country) byCountry[p.country] = (byCountry[p.country] || 0) + (p.count || 0);
+            });
+            Object.keys(byCountry).forEach(function (c) {
+                byCountry[c] = total ? Math.round(1000 * byCountry[c] / total) / 10 : 0;
+            });
+            return byCountry;
+        }
         if (!P.createIwacMap || !P.createIwacPopup) return null;
 
         var panel = P.el('div', 'iwac-vis-panel iwac-vis-panel--wide');
-        panel.appendChild(P.el('h4', null, P.t('Geographic comparison')));
+        panel.appendChild(P.el('h2', null, P.t('Geographic comparison')));
         panel.appendChild(P.el('p', 'iwac-vis-panel-desc',
-            P.t('Places mentioned in each corpus, joined to the IWAC authority index. Bubble size scales with the number of items that tagged each place.')));
+            P.t('compare.map_desc')));
 
         var mapHost = P.el('div', 'iwac-vis-compare-map iwac-vis-map');
         panel.appendChild(mapHost);
@@ -93,8 +111,8 @@
                         row[key] += p.count || 0;
                     });
                 }
-                add(aPts, 'a');
-                add(bPts, 'b');
+                add(aAll, 'a');
+                add(bAll, 'b');
                 var rows = Object.keys(byName).map(function (name) {
                     var r = byName[name];
                     return [siteBase && r.p.o_id ? { text: name, href: P.itemUrl(siteBase, r.p.o_id) } : name,
@@ -278,10 +296,11 @@
             //
             //   * Bubbles      — both corpora as heatmap + circle layers
             //                     (the original visualisation)
-            //   * <A name>     — choropleth fill driven by corpus A's
-            //                     per-country mentions, surface→colorA ramp
+            //   * <A name>     — choropleth fill driven by the share of
+            //                     corpus A's place tags that lie in each
+            //                     country, surface→colorA ramp
             //   * <B name>     — same for corpus B, surface→colorB ramp
-            //   * A − B        — diverging fill on (aCount − bCount) per
+            //   * A − B        — diverging fill on (A's share − B's) per
             //                     country: colorB ← surface → colorA. Direct
             //                     comparison of which corpus dominates each
             //                     IWAC country, neutral when balanced.
@@ -296,29 +315,16 @@
             // filed a Paris tag under Côte d'Ivoire. A null place has no
             // area to shade, so it stays a bubble and adds to no country.
             if (typeof P.attachChoroplethToggle === 'function') {
-                var aCounts = {};
-                var bCounts = {};
-                aPts.forEach(function (p) {
-                    if (!p || !p.country) return;
-                    aCounts[p.country] = (aCounts[p.country] || 0) + (p.count || 0);
+                var aShares = countryShares(aAll);
+                var bShares = countryShares(bAll);
+                // Diff: A's share minus B's, in points, over the union of
+                // countries. Shares, never counts: a corpus of twenty
+                // thousand articles outweighs one of five hundred in every
+                // country, and the map said only which was larger.
+                var diffShares = {};
+                Object.keys(aShares).concat(Object.keys(bShares)).forEach(function (c) {
+                    diffShares[c] = Math.round(10 * ((aShares[c] || 0) - (bShares[c] || 0))) / 10;
                 });
-                bPts.forEach(function (p) {
-                    if (!p || !p.country) return;
-                    bCounts[p.country] = (bCounts[p.country] || 0) + (p.count || 0);
-                });
-                // Diff: aCount − bCount over the union of country keys.
-                // Missing entries on either side default to 0, so a
-                // country exclusive to one corpus comes out as ±count
-                // (saturated end of the diverging palette).
-                var diffCounts = {};
-                var allCountries = {};
-                for (var ka in aCounts) { if (aCounts.hasOwnProperty(ka)) allCountries[ka] = true; }
-                for (var kb in bCounts) { if (bCounts.hasOwnProperty(kb)) allCountries[kb] = true; }
-                for (var kc in allCountries) {
-                    if (allCountries.hasOwnProperty(kc)) {
-                        diffCounts[kc] = (aCounts[kc] || 0) - (bCounts[kc] || 0);
-                    }
-                }
 
                 // Getters, so the choropleth resolves the current theme's
                 // colours whenever it rebuilds its fill, whichever of its
@@ -334,14 +340,19 @@
                     }
                 };
 
+                var selected = 'bubbles';
                 var choropleth = P.attachChoroplethToggle(map, {
-                    countryCounts:      aCounts,
+                    countryCounts:      aShares,
                     bubbleLayers:       [
                         'compare-a-heat', 'compare-a-circles',
                         'compare-b-heat', 'compare-b-circles'
                     ],
                     basePath:           (ctx && ctx.basePath) || '',
-                    labelKey:           'mentions',
+                    labelKey:           'compare.map_unit',
+                    // A getter: the helper reads it at every legend paint.
+                    get legendTitle() {
+                        return P.t(selected === 'diff' ? 'compare.map_legend_diff' : 'compare.map_unit');
+                    },
                     hideDefaultControl: true,
                     paint:              paintA
                 });
@@ -372,7 +383,6 @@
                         b.className = 'iwac-vis-compare-choropleth-ctrl__btn';
                         b.dataset.mode = m.key;
                         b.title = m.title;
-                        b.setAttribute('aria-label', m.title);
                         b.textContent = m.label;
                         b.addEventListener('click', function () {
                             applySelector(m.key);
@@ -401,16 +411,17 @@
                 };
 
                 function applySelector(key) {
+                    selected = key;
                     if (key === 'bubbles') {
                         choropleth.setMode('bubbles');
                     } else if (key === 'a') {
-                        choropleth.updateCounts(aCounts,    { paint: paintA });
+                        choropleth.updateCounts(aShares, { paint: paintA });
                         choropleth.setMode('choropleth');
                     } else if (key === 'b') {
-                        choropleth.updateCounts(bCounts,    { paint: paintB });
+                        choropleth.updateCounts(bShares, { paint: paintB });
                         choropleth.setMode('choropleth');
                     } else if (key === 'diff') {
-                        choropleth.updateCounts(diffCounts, { paint: paintDiff });
+                        choropleth.updateCounts(diffShares, { paint: paintDiff });
                         choropleth.setMode('choropleth');
                     }
                 }

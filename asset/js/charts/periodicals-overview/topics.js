@@ -52,6 +52,12 @@
         return P.topicShortLabel(topic.label, topic.id) || (P.t('Topic') + ' ' + topic.id);
     }
 
+    /** The whole word list, for a tooltip or a heading. */
+    function topicTitle(topic) {
+        return String(topic.label || '').split(' - ').map(P.topicTerm).filter(Boolean).join(' - ')
+            || topicName(topic);
+    }
+
     function pct(value) {
         return Math.round(1000 * (value || 0)) / 10;
     }
@@ -101,7 +107,7 @@
                 confine: true,
                 formatter: function (p) {
                     var topic = list[p.dataIndex] || {};
-                    var lines = ['<strong>' + P.escapeHtml(topic.label || topicName(topic)) + '</strong>'];
+                    var lines = ['<strong>' + P.escapeHtml(topicTitle(topic)) + '</strong>'];
                     lines.push(P.t('periodicals.topics_bar_tip', {
                         mass: pct(topic.mean_mass),
                         issues: P.formatNumber(topic.issues || 0)
@@ -262,7 +268,9 @@
             // panel rather than shipping three empty ones.
             var empty = P.buildPanel(
                 'iwac-vis-panel iwac-vis-panel--wide',
-                P.t('periodicals.topics_ranking_title')
+                P.t('periodicals.topics_ranking_title'),
+                null,
+                { heading: 'h2' }
             );
             empty.chart.appendChild(P.buildEmptyState('periodicals.topics_absent'));
             grid.appendChild(empty.panel);
@@ -278,7 +286,8 @@
             var timePanel = P.buildPanel(
                 'iwac-vis-panel iwac-vis-panel--wide',
                 P.t('periodicals.topics_time_title'),
-                P.t('periodicals.topics_time_desc')
+                P.t('periodicals.topics_time_desc'),
+                { heading: 'h2' }
             );
             grid.appendChild(timePanel.panel);
             ns.registerChart(timePanel.chart, function (el, chart) {
@@ -290,17 +299,18 @@
         var rankPanel = P.buildPanel(
             'iwac-vis-panel iwac-vis-panel--wide',
             P.t('periodicals.topics_ranking_title'),
-            P.t('periodicals.topics_ranking_desc')
+            P.t('periodicals.topics_ranking_desc'),
+            { heading: 'h2' }
         );
         rankPanel.chart.classList.add('iwac-vis-chart--tall');
         grid.appendChild(rankPanel.panel);
 
         /* --- 3. Representative issues ---------------------------------- */
-        var selected = list[0];
         var issuesPanel = P.buildPanel(
             'iwac-vis-panel iwac-vis-panel--wide',
             P.t('periodicals.topics_issues_title'),
-            P.t('periodicals.topics_issues_desc')
+            P.t('periodicals.topics_issues_desc'),
+            { heading: 'h2' }
         );
         // A card strip sizes to its content — drop the ECharts height floor.
         issuesPanel.chart.classList.add('iwac-vis-chart--auto');
@@ -309,19 +319,34 @@
         issuesPanel.panel.setAttribute('data-iwac-no-panel-toolbar', '1');
         grid.appendChild(issuesPanel.panel);
 
+        // The ranking's bars are drawn on a canvas, which no keyboard
+        // reaches; this select is the same choice with a tab stop.
+        var picker = P.buildSelectControl({
+            name: 'periodicals-theme',
+            idPrefix: 'iwac-vis-periodicals-theme-',
+            label: P.t('periodicals.topics_pick'),
+            options: list.map(function (t) {
+                return { value: String(t.id), label: topicName(t) };
+            }),
+            onChange: function (value) { showIssues(byId[value]); }
+        });
+        issuesPanel.panel.insertBefore(picker, issuesPanel.chart);
+
         var heading = P.el('p', 'iwac-vis-topic-selected');
+        // The cards below change with the select or a bar: said aloud here.
+        heading.setAttribute('role', 'status');
         issuesPanel.panel.insertBefore(heading, issuesPanel.chart);
 
         function showIssues(topic) {
-            selected = topic;
+            picker.control.value = String(topic.id);
             heading.textContent = topic.periodicals
                 ? P.t('periodicals.topics_issues_selected_spread', {
-                    topic: topic.label || topicName(topic),
+                    topic: topicTitle(topic),
                     issues: P.formatNumber(topic.issues || 0),
                     periodicals: P.formatNumber(topic.periodicals)
                 })
                 : P.t('periodicals.topics_issues_selected', {
-                    topic: topic.label || topicName(topic)
+                    topic: topicTitle(topic)
                 });
             issuesPanel.chart.innerHTML = '';
             issuesPanel.chart.appendChild(buildIssueCards(topic, (ctx && ctx.siteBase) || ''));
@@ -337,7 +362,7 @@
             });
         }
 
-        showIssues(selected);
+        showIssues(list[0]);
         issuesPanel.panel.appendChild(buildMethodNote(topics));
     }
 

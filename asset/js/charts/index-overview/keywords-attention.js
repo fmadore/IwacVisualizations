@@ -28,7 +28,6 @@
     var TICK_MS = 700;
 
     function render(panelEl, spatial, ctx) {
-        var years = (spatial && spatial.years) || [];
         var series = (spatial && spatial.global_series) || {};
 
         // Per-country aligned counts; countries missing from the top-100
@@ -37,9 +36,14 @@
         var byCountry = {};
         var fixedMax = 1;
         var hasAny = false;
+        var source = {};
+        IWAC_COUNTRIES.forEach(function (c) { source[c] = (series[c] && series[c].counts) || []; });
+        // One step of the slider is one year: the file leaves out the years
+        // with no item, and playback jumped over them without a word.
+        var filled = P.fillYears((spatial && spatial.years) || [], source, 0);
+        var years = filled.periods;
         IWAC_COUNTRIES.forEach(function (c) {
-            var counts = (series[c] && series[c].counts) || [];
-            byCountry[c] = years.map(function (_, i) { return counts[i] || 0; });
+            byCountry[c] = years.map(function (_, i) { return filled.columns[c][i] || 0; });
             byCountry[c].forEach(function (v) {
                 if (v > 0) hasAny = true;
                 if (v > fixedMax) fixedMax = v;

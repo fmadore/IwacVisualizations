@@ -70,11 +70,14 @@
      *   - a new timeline corpus clears the outlet — outlets belong to one
      *     corpus — unless the same patch sets the outlet too, which is what
      *     a URL naming both does on load;
-     *   - a collocate scope resets its slice;
+     *   - a collocate scope resets its slice, unless the patch names one;
      *   - a concordance corpus clears its country, whose list follows the
      *     corpus;
      *   - a map frame and a map country clear each other: the bundle splits
      *     by one or the other, never both;
+     *     A country that arrives from another view clears the frame too;
+     *     a frame in the same patch as a country (a URL naming both) wins,
+     *     and the map keeps no country;
      *   - whichever country key the reader touched wins for all four, but
      *     only for a country the dossier actually holds — an unknown value
      *     would narrow the other views to nothing.
@@ -91,7 +94,7 @@
             var extra = {};
             var has = function (k) { return changed.indexOf(k) !== -1; };
             if (has('trendsSubset') && !has('trendsOutlet')) extra.trendsOutlet = '';
-            if (has('colScope')) extra.colSlice = null;
+            if (has('colScope') && !has('colSlice')) extra.colSlice = null;
             if (has('kwicSubset')) extra.kwicCountry = '';
             if (has('mapFrame') && st.mapFrame) extra.mapCountry = '';
             if (has('mapCountry') && st.mapCountry) extra.mapFrame = '';
@@ -109,6 +112,10 @@
                         extra[k] = k === 'trendsCountry' ? (value || null) : value;
                     });
                 }
+            }
+            if (extra.mapCountry) {
+                if (has('mapFrame') && st.mapFrame) extra.mapCountry = '';
+                else extra.mapFrame = '';
             }
             return extra;
         };
@@ -220,7 +227,8 @@
                     mountMapControls();
                 } else if (state.view === 'references') {
                     mountSimple('refType', 'laicite-ref-type', P.t('Type'),
-                        withAll(ctx.getReferenceTypes() || [], P.t('laicite.filter_all')));
+                        withAll(ctx.getReferenceTypes() || [], P.t('laicite.filter_all'),
+                            function (t) { return P.translateKeyed('ref_type_', t); }));
                 }
 
                 var descKey = {
@@ -268,6 +276,14 @@
 
         function mountSimple(stateKey, idPrefix, label, options) {
             if (!options.length) return;
+            // A value from the address that this bundle does not hold: the
+            // select would show nothing over an empty list.
+            var known = options.some(function (o) { return o.value === (state[stateKey] || ''); });
+            if (!known && L.COUNTRY_KEYS.indexOf(stateKey) === -1) {
+                var reset = {};
+                reset[stateKey] = '';
+                store.patch(reset, { silent: true });
+            }
             live[stateKey] = select(stateKey, {
                 label: label, options: options, idPrefix: idPrefix
             });

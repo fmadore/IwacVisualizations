@@ -74,6 +74,9 @@
         return polarityColors()['Neutre'];
     }
 
+    /** Rated articles below which a decade shows no shares (as in arenas.js). */
+    var MIN_CELL = 5;
+
     function totalOf(dist) {
         return Object.keys(dist || {}).reduce(function (s, k) {
             return s + (dist[k] || 0);
@@ -172,7 +175,7 @@
             var byDecade = d.polarity_by_decade || {};
             var keys = Object.keys(byDecade).sort();
             return {
-                categories: keys,
+                categories: keys.map(P.decadeLabel),
                 rows: keys.map(function (k) { return byDecade[k]; })
             };
         }
@@ -215,7 +218,7 @@
             {
                 el: decades.chart,
                 option: function (d) {
-                    return stackedOption(decadeRows(d), { horizontal: false });
+                    return stackedOption(decadeRows(d), { horizontal: false, floor: MIN_CELL });
                 }
             },
             {
@@ -286,9 +289,9 @@
                 corpus: P.formatNumber((data.corpus || {}).rated || 0)
             })));
         Object.keys(data.property_coverage || {}).forEach(function (key) {
-            box.appendChild(P.el('p', null, P.t('laicite.research_' + key) + ': '
-                + P.formatNumber(data.property_coverage[key] || 0) + '/'
-                + P.formatNumber(bundle.items || 0)));
+            box.appendChild(P.el('p', null, P.labelled(P.t('laicite.research_' + key),
+                P.formatNumber(data.property_coverage[key] || 0) + '/'
+                + P.formatNumber(bundle.items || 0))));
         });
         return box;
     }
@@ -329,8 +332,8 @@
                 var seg = P.el('span', 'iwac-vis-laicite-polarity-seg');
                 seg.style.width = share + '%';
                 seg.style.backgroundColor = colors[label];
-                seg.title = P.t(label) + ': ' + P.formatNumber(n)
-                    + ' (' + L.formatPercent(share) + ')';
+                seg.title = P.labelled(P.t(label), P.formatNumber(n)
+                    + ' (' + L.formatPercent(share) + ')');
                 bar.appendChild(seg);
                 readout.push(P.t(label) + ' ' + L.formatPercent(share, 0));
             });
@@ -517,7 +520,7 @@
                                 count: n
                             });
                         lines.push(p.marker + ' ' +
-                            P.escapeHtml(p.seriesName) + ': ' + value);
+                            P.labelled(P.escapeHtml(p.seriesName), value));
                     });
                     return lines.join('<br>');
                 }
@@ -547,7 +550,10 @@
      * 100%-stacked polarity for a set of categories (decades or outlets).
      * Always normalised: the categories differ in size by an order of
      * magnitude and raw stacks would rank them by volume, which is the one
-     * thing this chart is not about.
+     * thing this chart is not about. What normalising hides, the tooltip
+     * says: how many rated articles stand behind the bar. A category with
+     * fewer than `opts.floor` of them is left blank, as in the arenas view;
+     * one negative article out of one read as a decade 100% negative.
      */
     function stackedOption(input, opts) {
         var categories = input.categories || [];
@@ -557,6 +563,7 @@
         var horizontal = !!opts.horizontal;
 
         var totals = rows.map(totalOf);
+        var floor = opts.floor || 0;
         var series = POLARITY_ORDER.map(function (label) {
             return {
                 name: P.t(label),
@@ -565,6 +572,7 @@
                 itemStyle: { color: colors[label] },
                 emphasis: { focus: 'series' },
                 data: rows.map(function (dist, i) {
+                    if (totals[i] < floor) return null;
                     return L.pct((dist || {})[label] || 0, totals[i]);
                 })
             };
@@ -590,7 +598,20 @@
                 trigger: 'axis',
                 confine: true,
                 axisPointer: { type: 'shadow' },
-                valueFormatter: function (v) { return L.formatPercent(v); }
+                formatter: function (params) {
+                    if (!params || !params.length) return '';
+                    var i = params[0].dataIndex;
+                    var lines = ['<strong>' + P.escapeHtml(categories[i]) + '</strong>'];
+                    params.forEach(function (p) {
+                        if (p.value) {
+                            lines.push(p.marker + ' ' + P.labelled(
+                                P.escapeHtml(p.seriesName), L.formatPercent(p.value)));
+                        }
+                    });
+                    lines.push(P.escapeHtml(P.t(totals[i] < floor
+                        ? 'laicite.sentiment_too_few' : 'laicite.sentiment_n', { count: totals[i] })));
+                    return lines.join('<br>');
+                }
             },
             xAxis: horizontal ? valueAxis : catAxis,
             yAxis: horizontal ? catAxis : valueAxis,
