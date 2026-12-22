@@ -267,6 +267,7 @@ IwacVisualizations/
 │   │   │   └── Admin/
 │   │   │       └── DataControllerFactory.php
 │   │   └── ViewHelper/
+│   │       ├── BatchReadsFactory.php
 │   │       └── TimelineDataFactory.php
 │   ├── Site/
 │   │   ├── BlockLayout/                 # 26 files — one `const SLUG` each; BlockRegistry.php is the truth
@@ -285,6 +286,7 @@ IwacVisualizations/
 │   │   └── Sources.php
 │   └── View/
 │       └── Helper/
+│           ├── BatchReads.php
 │           └── TimelineData.php
 ├── tests/
 │   ├── browser/                         # 92 files — Playwright specs
@@ -293,11 +295,14 @@ IwacVisualizations/
 │   │   │   ├── current-format.txt
 │   │   │   └── legacy-format.txt
 │   │   └── timeline.json
-│   ├── golden/                          # 178 files — generator output on the synthetic corpus; UPDATE_GOLDEN=1 rewrites it
+│   ├── golden/                          # 179 files — generator output on the synthetic corpus; UPDATE_GOLDEN=1 rewrites it
 │   ├── integration/
+│   │   ├── admin_data.php
 │   │   ├── block_assets.php
+│   │   ├── module_lifecycle.php
 │   │   ├── omeka_boot.php
 │   │   ├── sync_form.php
+│   │   ├── timeline_sources.php
 │   │   └── timeline.php
 │   ├── js/                              # 59 files — node:test units
 │   ├── lib/
