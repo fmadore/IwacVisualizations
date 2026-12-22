@@ -250,10 +250,10 @@ class SyncData extends AbstractJob
                     );
                 }
             }
-            // Existing generations already occupy disk; reserve staging plus 10% margin.
             foreach (self::nearCeiling($count, $expandedBytes) as [$message, $values]) {
                 $logger->warn('IWAC data sync: ' . vsprintf($message, $values));
             }
+            // Existing generations already occupy disk; reserve staging plus 10% margin.
             $free = @disk_free_space($workRoot);
             if ($free !== false && $expandedBytes > 0 && $free < $expandedBytes * 1.1) {
                 $zip->close();
