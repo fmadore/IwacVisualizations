@@ -1827,12 +1827,9 @@
         var xRotate = opts.xLabelRotate;
         if (xRotate === undefined && columnsNamed && xLabels.length > 12) xRotate = 45;
 
-        var grid = C._grid({ left: 8, right: 24, top: 12, bottom: 64 });
-        if (opts.grid) {
-            for (var g in opts.grid) {
-                if (Object.prototype.hasOwnProperty.call(opts.grid, g)) grid[g] = opts.grid[g];
-            }
-        }
+        // Merged before `C._grid`, which leaves the label room out for a caller
+        // that reserves its own gutter (`containLabel: false`).
+        var grid = C._grid(Object.assign({ left: 8, right: 24, top: 12, bottom: 64 }, opts.grid));
 
         var visualMin = opts.visualMin != null ? opts.visualMin : 0;
         var visualMap = opts.pieces ? piecewiseMap(opts.pieces, heatStops) : {
