@@ -2,7 +2,9 @@
 (function () {
     'use strict';
     var S = window.IWACVisLazy = window.IWACVisLazy || {};
-    var scripts = {}, styles = {}, blocks = [];
+    var scripts = {}, inflight = {}, loaded = {}, styles = {}, blocks = [];
+    /** How long a block waits for one script before it offers Retry, in ms. */
+    var SCRIPT_TIMEOUT = 30000;
     // Subresource Integrity, by URL, merged from every block's manifest: a
     // pinned CDN file hashes the same wherever it is requested from.
     var integrity = {};
@@ -47,29 +49,55 @@
         else block.callbacks.push(start);
     };
 
+    /**
+     * The one `<script>` for `src`, added on first need. Taking a node out
+     * of the document does not stop its download, so a script still on its
+     * way is waited for again, never requested beside itself: ECharts or a
+     * shared bundle arriving twice ran twice.
+     */
+    function inject(src, onLoad, onError) {
+        var entry = inflight[src];
+        if (entry) { entry.waiting.push([onLoad, onError]); return; }
+        entry = inflight[src] = { waiting: [[onLoad, onError]] };
+        var node = withIntegrity(document.createElement('script'), src);
+        function settle(which) {
+            node.onload = node.onerror = null;
+            delete inflight[src];
+            entry.waiting.forEach(function (callbacks) { callbacks[which](); });
+        }
+        node.onload = function () {
+            loaded[src] = true;
+            settle(0);
+            // It outlasted the timeout: the blocks that gave up on it carry
+            // on without waiting for a press on Retry.
+            blocks.forEach(function (block) {
+                if (block.waitingFor === src) load(block).catch(function () {});
+            });
+        };
+        node.onerror = function () {
+            node.remove();
+            settle(1);
+        };
+        node.src = src;
+        node.async = false;
+        document.head.appendChild(node);
+    }
+
     function script(src) {
+        if (loaded[src]) return Promise.resolve();
         if (scripts[src]) return scripts[src];
         scripts[src] = new Promise(function (resolve, reject) {
-            var node = document.createElement('script');
-            var timer = setTimeout(function () { finish(new Error('Script timed out: ' + src)); }, 30000);
-            var settled = false;
-            function finish(err) {
-                if (settled) return;
-                settled = true;
+            function fail(message, pending) {
                 clearTimeout(timer);
-                node.onload = node.onerror = null;
-                if (err) {
-                    node.remove();
-                    delete scripts[src];
-                    reject(err);
-                } else resolve();
+                delete scripts[src];
+                var err = new Error(message + src);
+                if (pending) err.pendingScript = src;
+                reject(err);
             }
-            withIntegrity(node, src);
-            node.src = src;
-            node.async = false;
-            node.onload = function () { finish(); };
-            node.onerror = function () { finish(new Error('Script failed: ' + src)); };
-            document.head.appendChild(node);
+            var timer = setTimeout(function () { fail('Script timed out: ', true); }, SCRIPT_TIMEOUT);
+            inject(src,
+                function () { clearTimeout(timer); resolve(); },
+                function () { fail('Script failed: ', false); });
         });
         return scripts[src];
     }
@@ -153,6 +181,7 @@
 
     function load(block) {
         if (block.pending) return block.pending;
+        block.waitingFor = null;
         var payload = block.payload;
         var hashes = payload.integrity || {};
         Object.keys(hashes).forEach(function (url) { integrity[url] = hashes[url]; });
@@ -169,7 +198,7 @@
         // prevents dependent code from executing and poisoning its retry.
         var list = (payload.scripts || []).map(pick);
         list.forEach(function (src) {
-            if (scripts[src]) return;
+            if (scripts[src] || inflight[src] || loaded[src]) return;
             var link = withIntegrity(document.createElement('link'), src);
             link.rel = 'preload'; link.as = 'script'; link.href = src;
             document.head.appendChild(link);
@@ -184,6 +213,7 @@
             callbacks.forEach(function (start) { start(); });
         }).catch(function (err) {
             block.pending = null;
+            block.waitingFor = err.pendingScript || null;
             console.error('IWAC visualization dependencies:', err);
             showError(block);
             throw err;
