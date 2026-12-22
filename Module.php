@@ -126,6 +126,13 @@ class Module extends AbstractModule
             ['global_admin'],
             ['IwacVisualizations\Controller\Admin\Data']
         );
+        // Omeka's ACL opens with a blanket `allow('site_admin')` and denies
+        // that role the core's own global pages one by one, so not allowing
+        // it here is not enough: it has to be denied.
+        $acl->deny(
+            'site_admin',
+            ['IwacVisualizations\Controller\Admin\Data']
+        );
 
         // Allow the embed widget to be framed cross-origin (slides, project
         // sites, blog posts, …). On the /iwac-embed routes only, swap the
