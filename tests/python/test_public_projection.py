@@ -64,6 +64,17 @@ class LoaderProjectionTests(unittest.TestCase):
         self.assertEqual(str(df["nb_mots"].dtype), "Int64")   # the dtype survives
         self.assertEqual(df["thumbnail"].iloc[1], "https://x/2.jpg")  # not named
 
+    def test_labels_stay_row_positions_after_a_row_is_dropped(self) -> None:
+        """Generators index embeddings and cells with the frame's labels, so a
+        hidden row in the middle must not leave a gap in them."""
+        hidden_first = _subset()
+        hidden_first["item_is_public"] = [False, True, True]
+        with patch.object(iwac_utils, "_load_hf_dataset",
+                          return_value={"train": _Split(hidden_first)}):
+            df = iwac_utils.load_dataset_safe("articles")
+        self.assertEqual(list(df["o:id"]), ["2", "3"])
+        self.assertEqual(list(df.index), [0, 1])
+
     def test_private_ocr_stays_for_aggregates_but_closes_the_gate(self) -> None:
         df = iwac_utils.load_dataset_safe("articles", columns=["o:id", "OCR", "OCR_is_public"])
         self.assertEqual(df["OCR"].iloc[1], "texte deux")

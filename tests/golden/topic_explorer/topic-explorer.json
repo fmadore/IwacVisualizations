@@ -1,16 +1,16 @@
 {
- "totalRecords": 22,
+ "totalRecords": 21,
  "dataSource": "fmadore/islam-west-africa-collection-full",
  "generatedAt": "2026-01-01T00:00:00Z",
  "metadata": {
   "total_topics": 4,
-  "total_articles_with_topic": 22,
+  "total_articles_with_topic": 21,
   "outliers": 2,
   "year_min": 1996,
   "year_max": 2020,
   "newspapers": 5,
-  "hijri_dated": 22,
-  "prevalence_docs": 24,
+  "hijri_dated": 21,
+  "prevalence_docs": 23,
   "prevalence_k": 2,
   "prevalence_mean_captured_mass": 0.9
  },
@@ -573,9 +573,9 @@
    "top_words": [
     "sécurité terrorisme attaque armée"
    ],
-   "article_count": 5,
+   "article_count": 4,
    "year_min": 2004,
-   "year_max": 2017,
+   "year_max": 2016,
    "year_distribution": [
     {
      "name": "2004",
@@ -591,10 +591,6 @@
     },
     {
      "name": "2016",
-     "value": 1
-    },
-    {
-     "name": "2017",
      "value": 1
     }
    ],
@@ -613,10 +609,6 @@
     ],
     [
      "2016-04-25",
-     1
-    ],
-    [
-     "2017-12-23",
      1
     ]
    ],
@@ -640,21 +632,12 @@
      1436,
      1,
      1
-    ],
-    [
-     1437,
-     5,
-     1
     ]
    ],
    "country_distribution": [
     {
      "name": "Niger",
      "value": 2
-    },
-    {
-     "name": "Côte d'Ivoire",
-     "value": 1
     },
     {
      "name": "Burkina Faso",
@@ -669,10 +652,6 @@
     {
      "name": "Le Courrier du Sahel",
      "value": 2
-    },
-    {
-     "name": "L'Écho d'Abidjan",
-     "value": 1
     },
     {
      "name": "Le Quotidien du Faso",
@@ -691,7 +670,7 @@
      "country": "Niger",
      "date": "2005-04-22",
      "topic_prob": 0.7,
-     "thumbnail": "https://islam.zmo.de/files/medium/5003.jpg"
+     "thumbnail": ""
     },
     {
      "o_id": 5023,
@@ -701,15 +680,6 @@
      "date": "2015-08-27",
      "topic_prob": 0.7,
      "thumbnail": "https://islam.zmo.de/files/medium/5023.jpg"
-    },
-    {
-     "o_id": 5007,
-     "title": "Article de synthèse numéro 8",
-     "newspaper": "L'Écho d'Abidjan",
-     "country": "Côte d'Ivoire",
-     "date": "2017-12-23",
-     "topic_prob": 0.6,
-     "thumbnail": "https://islam.zmo.de/files/medium/5007.jpg"
     },
     {
      "o_id": 5011,
@@ -755,12 +725,10 @@
    2014,
    2015,
    2016,
-   2017,
    2019,
    2020
   ],
   "n_docs": [
-   1,
    1,
    1,
    1,
@@ -808,45 +776,13 @@
    0.9,
    0.9,
    0.9,
-   0.9,
    0.9
   ],
   "series": [
    {
-    "id": 0,
-    "label": "mosquée prière fidèle imam",
-    "mean": 0.225,
-    "values": [
-     0.6,
-     0.0,
-     0.0,
-     0.0,
-     0.0,
-     0.0,
-     0.0,
-     0.3,
-     0.3,
-     0.3,
-     0.6,
-     0.6,
-     0.6,
-     0.0,
-     0.0,
-     0.0,
-     0.0,
-     0.0,
-     0.0,
-     0.3,
-     0.3,
-     0.3,
-     0.6,
-     0.6
-    ]
-   },
-   {
     "id": 1,
     "label": "école enseignement élève franco-arabe",
-    "mean": 0.225,
+    "mean": 0.2348,
     "values": [
      0.3,
      0.6,
@@ -864,7 +800,6 @@
      0.6,
      0.6,
      0.6,
-     0.0,
      0.0,
      0.0,
      0.0,
@@ -877,7 +812,7 @@
    {
     "id": 2,
     "label": "pèlerinage mecque hadj voyage",
-    "mean": 0.225,
+    "mean": 0.2348,
     "values": [
      0.0,
      0.3,
@@ -898,7 +833,6 @@
      0.6,
      0.6,
      0.6,
-     0.0,
      0.0,
      0.0,
      0.0,
@@ -906,9 +840,39 @@
     ]
    },
    {
+    "id": 0,
+    "label": "mosquée prière fidèle imam",
+    "mean": 0.2217,
+    "values": [
+     0.6,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.3,
+     0.3,
+     0.3,
+     0.6,
+     0.6,
+     0.6,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.3,
+     0.3,
+     0.6,
+     0.6
+    ]
+   },
+   {
     "id": 3,
     "label": "sécurité terrorisme attaque armée",
-    "mean": 0.225,
+    "mean": 0.2087,
     "values": [
      0.0,
      0.0,
@@ -929,7 +893,6 @@
      0.3,
      0.3,
      0.3,
-     0.6,
      0.6,
      0.6,
      0.0,
@@ -938,7 +901,7 @@
    }
   ],
   "k_max": 2,
-  "docs": 24,
+  "docs": 23,
   "mean_captured_mass": 0.9
  }
 }

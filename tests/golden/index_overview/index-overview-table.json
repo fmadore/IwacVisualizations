@@ -1,6 +1,6 @@
 {
  "metadata": {
-  "totalRecords": 31,
+  "totalRecords": 32,
   "dataSource": "fmadore/islam-west-africa-collection-full",
   "generatedAt": "2026-01-01T00:00:00Z",
   "script": "generate_index_overview.py",
@@ -38,19 +38,6 @@
    ]
   },
   {
-   "o_id": 1003,
-   "title": "Moussa Koné",
-   "type": "Personnes",
-   "frequency": 11,
-   "first": 1996,
-   "last": 2022,
-   "countries": [
-    "Bénin",
-    "Burkina Faso",
-    "Côte d'Ivoire"
-   ]
-  },
-  {
    "o_id": 1001,
    "title": "Amadou Diallo",
    "type": "Personnes",
@@ -62,19 +49,6 @@
     "Burkina Faso",
     "Niger",
     "Togo"
-   ]
-  },
-  {
-   "o_id": 1307,
-   "title": "Islam",
-   "type": "Sujets",
-   "frequency": 9,
-   "first": 2005,
-   "last": 2019,
-   "countries": [
-    "Bénin",
-    "Burkina Faso",
-    "Niger"
    ]
   },
   {
@@ -91,18 +65,16 @@
    ]
   },
   {
-   "o_id": 1308,
-   "title": "Femmes",
+   "o_id": 1307,
+   "title": "Islam",
    "type": "Sujets",
    "frequency": 8,
-   "first": 1997,
+   "first": 2005,
    "last": 2019,
    "countries": [
     "Bénin",
     "Burkina Faso",
-    "Côte d'Ivoire",
-    "Nigeria",
-    "Togo"
+    "Niger"
    ]
   },
   {
@@ -132,12 +104,12 @@
    ]
   },
   {
-   "o_id": 1301,
-   "title": "Ramadan",
-   "type": "Sujets",
+   "o_id": 1003,
+   "title": "Moussa Koné",
+   "type": "Personnes",
    "frequency": 8,
    "first": 1996,
-   "last": 2019,
+   "last": 2021,
    "countries": [
     "Bénin",
     "Burkina Faso",
@@ -151,19 +123,6 @@
    "frequency": 8,
    "first": 1999,
    "last": 2022,
-   "countries": [
-    "Bénin",
-    "Burkina Faso",
-    "Niger"
-   ]
-  },
-  {
-   "o_id": 1304,
-   "title": "Éducation",
-   "type": "Sujets",
-   "frequency": 8,
-   "first": 1996,
-   "last": 2015,
    "countries": [
     "Bénin",
     "Burkina Faso",
@@ -196,6 +155,21 @@
    ]
   },
   {
+   "o_id": 1308,
+   "title": "Femmes",
+   "type": "Sujets",
+   "frequency": 7,
+   "first": 1997,
+   "last": 2019,
+   "countries": [
+    "Bénin",
+    "Burkina Faso",
+    "Côte d'Ivoire",
+    "Nigeria",
+    "Togo"
+   ]
+  },
+  {
    "o_id": 1005,
    "title": "Issa Sow",
    "type": "Personnes",
@@ -222,22 +196,6 @@
    ]
   },
   {
-   "o_id": 1212,
-   "title": "Ouagadougou",
-   "type": "Lieux",
-   "frequency": 7,
-   "first": 1999,
-   "last": 2022,
-   "countries": [
-    "Bénin",
-    "Burkina Faso",
-    "Côte d'Ivoire",
-    "Niger",
-    "Nigeria",
-    "Togo"
-   ]
-  },
-  {
    "o_id": 1310,
    "title": "Radicalisation",
    "type": "Sujets",
@@ -251,18 +209,28 @@
    ]
   },
   {
-   "o_id": 1213,
-   "title": "Abidjan",
-   "type": "Lieux",
-   "frequency": 6,
-   "first": 2002,
-   "last": 2021,
+   "o_id": 1301,
+   "title": "Ramadan",
+   "type": "Sujets",
+   "frequency": 7,
+   "first": 1996,
+   "last": 2019,
    "countries": [
     "Bénin",
     "Burkina Faso",
-    "Côte d'Ivoire",
-    "Niger",
-    "Togo"
+    "Côte d'Ivoire"
+   ]
+  },
+  {
+   "o_id": 1304,
+   "title": "Éducation",
+   "type": "Sujets",
+   "frequency": 7,
+   "first": 1996,
+   "last": 2015,
+   "countries": [
+    "Bénin",
+    "Niger"
    ]
   },
   {
@@ -273,18 +241,8 @@
    "first": 1999,
    "last": 2019,
    "countries": [
-    "Burkina Faso"
-   ]
-  },
-  {
-   "o_id": 1203,
-   "title": "Côte d'Ivoire",
-   "type": "Lieux",
-   "frequency": 6,
-   "first": 1997,
-   "last": 2017,
-   "countries": [
-    "Côte d'Ivoire"
+    "Burkina Faso",
+    "Niger"
    ]
   },
   {
@@ -313,6 +271,35 @@
    ]
   },
   {
+   "o_id": 1212,
+   "title": "Ouagadougou",
+   "type": "Lieux",
+   "frequency": 6,
+   "first": 1999,
+   "last": 2022,
+   "countries": [
+    "Bénin",
+    "Burkina Faso",
+    "Niger",
+    "Nigeria",
+    "Togo"
+   ]
+  },
+  {
+   "o_id": 1213,
+   "title": "Abidjan",
+   "type": "Lieux",
+   "frequency": 5,
+   "first": 2002,
+   "last": 2021,
+   "countries": [
+    "Bénin",
+    "Côte d'Ivoire",
+    "Niger",
+    "Togo"
+   ]
+  },
+  {
    "o_id": 1216,
    "title": "Bobo-Dioulasso",
    "type": "Lieux",
@@ -324,6 +311,17 @@
     "Burkina Faso",
     "Côte d'Ivoire",
     "Niger"
+   ]
+  },
+  {
+   "o_id": 1203,
+   "title": "Côte d'Ivoire",
+   "type": "Lieux",
+   "frequency": 5,
+   "first": 1997,
+   "last": 2012,
+   "countries": [
+    "Côte d'Ivoire"
    ]
   },
   {
@@ -414,6 +412,18 @@
     "Burkina Faso",
     "Nigeria",
     "Togo"
+   ]
+  },
+  {
+   "o_id": 1006,
+   "title": "Moussa Koné",
+   "type": "Personnes",
+   "frequency": 2,
+   "first": 1997,
+   "last": 2022,
+   "countries": [
+    "Bénin",
+    "Côte d'Ivoire"
    ]
   }
  ]

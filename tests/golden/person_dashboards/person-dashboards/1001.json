@@ -290,102 +290,144 @@
       "score": null
      },
      {
-      "o_id": 1301,
-      "title": "Ramadan",
-      "type": "Sujets",
-      "cooc": 3,
-      "score": 1.5325
-     },
-     {
       "o_id": 1002,
       "title": "Fatimata Ouédraogo",
       "type": "Personnes",
       "cooc": 4,
-      "score": 0.8926
+      "score": 1.6219
+     },
+     {
+      "o_id": 1301,
+      "title": "Ramadan",
+      "type": "Sujets",
+      "cooc": 3,
+      "score": 1.2164
      },
      {
       "o_id": 1304,
       "title": "Éducation",
       "type": "Sujets",
       "cooc": 3,
-      "score": 0.6694
+      "score": 1.2164
      },
      {
       "o_id": 1005,
       "title": "Issa Sow",
       "type": "Personnes",
       "cooc": 3,
-      "score": 0.6694
+      "score": 1.2164
      },
      {
       "o_id": 1309,
       "title": "Jeunesse",
       "type": "Sujets",
       "cooc": 3,
-      "score": 0.6694
+      "score": 1.2164
      },
      {
       "o_id": 1003,
       "title": "Moussa Koné",
       "type": "Personnes",
       "cooc": 2,
-      "score": 0.4463
+      "score": 0.8109
      },
      {
       "o_id": 1305,
       "title": "Laïcité",
       "type": "Sujets",
       "cooc": 2,
-      "score": 0.4463
+      "score": 0.8109
+     },
+     {
+      "o_id": 1401,
+      "title": "Congrès islamique de 2004",
+      "type": "Événements",
+      "cooc": 2,
+      "score": 0.3646
+     },
+     {
+      "o_id": 1308,
+      "title": "Femmes",
+      "type": "Sujets",
+      "cooc": 2,
+      "score": 0.3646
+     },
+     {
+      "o_id": 1306,
+      "title": "Pèlerinage",
+      "type": "Sujets",
+      "cooc": 2,
+      "score": 0.3646
      }
     ],
     "edges": [
      {
       "source": 1001,
-      "target": 1301,
-      "weight": 1.5325,
-      "cooc": 3,
-      "kind": "ego"
-     },
-     {
-      "source": 1001,
       "target": 1002,
-      "weight": 0.8926,
+      "weight": 1.6219,
       "cooc": 4,
       "kind": "ego"
      },
      {
       "source": 1001,
+      "target": 1301,
+      "weight": 1.2164,
+      "cooc": 3,
+      "kind": "ego"
+     },
+     {
+      "source": 1001,
       "target": 1304,
-      "weight": 0.6694,
+      "weight": 1.2164,
       "cooc": 3,
       "kind": "ego"
      },
      {
       "source": 1001,
       "target": 1005,
-      "weight": 0.6694,
+      "weight": 1.2164,
       "cooc": 3,
       "kind": "ego"
      },
      {
       "source": 1001,
       "target": 1309,
-      "weight": 0.6694,
+      "weight": 1.2164,
       "cooc": 3,
       "kind": "ego"
      },
      {
       "source": 1001,
       "target": 1003,
-      "weight": 0.4463,
+      "weight": 0.8109,
       "cooc": 2,
       "kind": "ego"
      },
      {
       "source": 1001,
       "target": 1305,
-      "weight": 0.4463,
+      "weight": 0.8109,
+      "cooc": 2,
+      "kind": "ego"
+     },
+     {
+      "source": 1001,
+      "target": 1401,
+      "weight": 0.3646,
+      "cooc": 2,
+      "kind": "ego"
+     },
+     {
+      "source": 1001,
+      "target": 1308,
+      "weight": 0.3646,
+      "cooc": 2,
+      "kind": "ego"
+     },
+     {
+      "source": 1001,
+      "target": 1306,
+      "weight": 0.3646,
       "cooc": 2,
       "kind": "ego"
      },
@@ -437,6 +479,27 @@
       "weight": 2,
       "cooc": 2,
       "kind": "cross"
+     },
+     {
+      "source": 1005,
+      "target": 1308,
+      "weight": 2,
+      "cooc": 2,
+      "kind": "cross"
+     },
+     {
+      "source": 1305,
+      "target": 1308,
+      "weight": 2,
+      "cooc": 2,
+      "kind": "cross"
+     },
+     {
+      "source": 1306,
+      "target": 1309,
+      "weight": 2,
+      "cooc": 2,
+      "kind": "cross"
      }
     ],
     "by_type": {
@@ -454,42 +517,42 @@
         "title": "Fatimata Ouédraogo",
         "type": "Personnes",
         "cooc": 4,
-        "score": 0.8926
+        "score": 1.6219
        },
        {
         "o_id": 1005,
         "title": "Issa Sow",
         "type": "Personnes",
         "cooc": 3,
-        "score": 0.6694
+        "score": 1.2164
        },
        {
         "o_id": 1003,
         "title": "Moussa Koné",
         "type": "Personnes",
         "cooc": 2,
-        "score": 0.4463
+        "score": 0.8109
        }
       ],
       "edges": [
        {
         "source": 1001,
         "target": 1002,
-        "weight": 0.8926,
+        "weight": 1.6219,
         "cooc": 4,
         "kind": "ego"
        },
        {
         "source": 1001,
         "target": 1005,
-        "weight": 0.6694,
+        "weight": 1.2164,
         "cooc": 3,
         "kind": "ego"
        },
        {
         "source": 1001,
         "target": 1003,
-        "weight": 0.4463,
+        "weight": 0.8109,
         "cooc": 2,
         "kind": "ego"
        },
@@ -540,56 +603,84 @@
         "title": "Ramadan",
         "type": "Sujets",
         "cooc": 3,
-        "score": 1.5325
+        "score": 1.2164
        },
        {
         "o_id": 1304,
         "title": "Éducation",
         "type": "Sujets",
         "cooc": 3,
-        "score": 0.6694
+        "score": 1.2164
        },
        {
         "o_id": 1309,
         "title": "Jeunesse",
         "type": "Sujets",
         "cooc": 3,
-        "score": 0.6694
+        "score": 1.2164
        },
        {
         "o_id": 1305,
         "title": "Laïcité",
         "type": "Sujets",
         "cooc": 2,
-        "score": 0.4463
+        "score": 0.8109
+       },
+       {
+        "o_id": 1308,
+        "title": "Femmes",
+        "type": "Sujets",
+        "cooc": 2,
+        "score": 0.3646
+       },
+       {
+        "o_id": 1306,
+        "title": "Pèlerinage",
+        "type": "Sujets",
+        "cooc": 2,
+        "score": 0.3646
        }
       ],
       "edges": [
        {
         "source": 1001,
         "target": 1301,
-        "weight": 1.5325,
+        "weight": 1.2164,
         "cooc": 3,
         "kind": "ego"
        },
        {
         "source": 1001,
         "target": 1304,
-        "weight": 0.6694,
+        "weight": 1.2164,
         "cooc": 3,
         "kind": "ego"
        },
        {
         "source": 1001,
         "target": 1309,
-        "weight": 0.6694,
+        "weight": 1.2164,
         "cooc": 3,
         "kind": "ego"
        },
        {
         "source": 1001,
         "target": 1305,
-        "weight": 0.4463,
+        "weight": 0.8109,
+        "cooc": 2,
+        "kind": "ego"
+       },
+       {
+        "source": 1001,
+        "target": 1308,
+        "weight": 0.3646,
+        "cooc": 2,
+        "kind": "ego"
+       },
+       {
+        "source": 1001,
+        "target": 1306,
+        "weight": 0.3646,
         "cooc": 2,
         "kind": "ego"
        },
@@ -598,6 +689,20 @@
         "target": 1304,
         "weight": 3,
         "cooc": 3,
+        "kind": "cross"
+       },
+       {
+        "source": 1305,
+        "target": 1308,
+        "weight": 2,
+        "cooc": 2,
+        "kind": "cross"
+       },
+       {
+        "source": 1306,
+        "target": 1309,
+        "weight": 2,
+        "cooc": 2,
         "kind": "cross"
        }
       ]
@@ -610,9 +715,24 @@
         "type": "center",
         "cooc": null,
         "score": null
+       },
+       {
+        "o_id": 1401,
+        "title": "Congrès islamique de 2004",
+        "type": "Événements",
+        "cooc": 2,
+        "score": 0.3646
        }
       ],
-      "edges": []
+      "edges": [
+       {
+        "source": 1001,
+        "target": 1401,
+        "weight": 0.3646,
+        "cooc": 2,
+        "kind": "ego"
+       }
+      ]
      }
     },
     "over_time": {
@@ -621,20 +741,6 @@
      "dated_items": 9,
      "undated_items": 0,
      "entities": {
-      "1301": [
-       [
-        1996,
-        1
-       ],
-       [
-        2001,
-        1
-       ],
-       [
-        2006,
-        1
-       ]
-      ],
       "1002": [
        [
         1996,
@@ -650,6 +756,20 @@
        ],
        [
         2008,
+        1
+       ]
+      ],
+      "1301": [
+       [
+        1996,
+        1
+       ],
+       [
+        2001,
+        1
+       ],
+       [
+        2006,
         1
        ]
       ],
@@ -714,6 +834,36 @@
         2013,
         1
        ]
+      ],
+      "1401": [
+       [
+        1996,
+        1
+       ],
+       [
+        2020,
+        1
+       ]
+      ],
+      "1308": [
+       [
+        2008,
+        1
+       ],
+       [
+        2013,
+        1
+       ]
+      ],
+      "1306": [
+       [
+        2011,
+        1
+       ],
+       [
+        2016,
+        1
+       ]
       ]
      }
     }
@@ -732,34 +882,62 @@
       "title": "Laïcité",
       "type": "Sujets",
       "cooc": 2,
-      "score": 0.4463
+      "score": 0.8109
      },
      {
       "o_id": 1005,
       "title": "Issa Sow",
       "type": "Personnes",
       "cooc": 2,
-      "score": 0.4463
+      "score": 0.8109
+     },
+     {
+      "o_id": 1308,
+      "title": "Femmes",
+      "type": "Sujets",
+      "cooc": 2,
+      "score": 0.3646
      }
     ],
     "edges": [
      {
       "source": 1001,
       "target": 1305,
-      "weight": 0.4463,
+      "weight": 0.8109,
       "cooc": 2,
       "kind": "ego"
      },
      {
       "source": 1001,
       "target": 1005,
-      "weight": 0.4463,
+      "weight": 0.8109,
+      "cooc": 2,
+      "kind": "ego"
+     },
+     {
+      "source": 1001,
+      "target": 1308,
+      "weight": 0.3646,
       "cooc": 2,
       "kind": "ego"
      },
      {
       "source": 1005,
       "target": 1305,
+      "weight": 2,
+      "cooc": 2,
+      "kind": "cross"
+     },
+     {
+      "source": 1005,
+      "target": 1308,
+      "weight": 2,
+      "cooc": 2,
+      "kind": "cross"
+     },
+     {
+      "source": 1305,
+      "target": 1308,
       "weight": 2,
       "cooc": 2,
       "kind": "cross"
@@ -780,14 +958,14 @@
         "title": "Issa Sow",
         "type": "Personnes",
         "cooc": 2,
-        "score": 0.4463
+        "score": 0.8109
        }
       ],
       "edges": [
        {
         "source": 1001,
         "target": 1005,
-        "weight": 0.4463,
+        "weight": 0.8109,
         "cooc": 2,
         "kind": "ego"
        }
@@ -831,16 +1009,37 @@
         "title": "Laïcité",
         "type": "Sujets",
         "cooc": 2,
-        "score": 0.4463
+        "score": 0.8109
+       },
+       {
+        "o_id": 1308,
+        "title": "Femmes",
+        "type": "Sujets",
+        "cooc": 2,
+        "score": 0.3646
        }
       ],
       "edges": [
        {
         "source": 1001,
         "target": 1305,
-        "weight": 0.4463,
+        "weight": 0.8109,
         "cooc": 2,
         "kind": "ego"
+       },
+       {
+        "source": 1001,
+        "target": 1308,
+        "weight": 0.3646,
+        "cooc": 2,
+        "kind": "ego"
+       },
+       {
+        "source": 1305,
+        "target": 1308,
+        "weight": 2,
+        "cooc": 2,
+        "kind": "cross"
        }
       ]
      },
@@ -882,6 +1081,16 @@
         2013,
         1
        ]
+      ],
+      "1308": [
+       [
+        2008,
+        1
+       ],
+       [
+        2013,
+        1
+       ]
       ]
      }
     }
@@ -900,70 +1109,98 @@
       "title": "Ramadan",
       "type": "Sujets",
       "cooc": 3,
-      "score": 1.5325
+      "score": 1.2164
      },
      {
       "o_id": 1304,
       "title": "Éducation",
       "type": "Sujets",
       "cooc": 3,
-      "score": 0.6694
+      "score": 1.2164
      },
      {
       "o_id": 1002,
       "title": "Fatimata Ouédraogo",
       "type": "Personnes",
       "cooc": 3,
-      "score": 0.6694
+      "score": 1.2164
      },
      {
       "o_id": 1309,
       "title": "Jeunesse",
       "type": "Sujets",
       "cooc": 3,
-      "score": 0.6694
+      "score": 1.2164
      },
      {
       "o_id": 1003,
       "title": "Moussa Koné",
       "type": "Personnes",
       "cooc": 2,
-      "score": 0.4463
+      "score": 0.8109
+     },
+     {
+      "o_id": 1401,
+      "title": "Congrès islamique de 2004",
+      "type": "Événements",
+      "cooc": 2,
+      "score": 0.3646
+     },
+     {
+      "o_id": 1306,
+      "title": "Pèlerinage",
+      "type": "Sujets",
+      "cooc": 2,
+      "score": 0.3646
      }
     ],
     "edges": [
      {
       "source": 1001,
       "target": 1301,
-      "weight": 1.5325,
+      "weight": 1.2164,
       "cooc": 3,
       "kind": "ego"
      },
      {
       "source": 1001,
       "target": 1304,
-      "weight": 0.6694,
+      "weight": 1.2164,
       "cooc": 3,
       "kind": "ego"
      },
      {
       "source": 1001,
       "target": 1002,
-      "weight": 0.6694,
+      "weight": 1.2164,
       "cooc": 3,
       "kind": "ego"
      },
      {
       "source": 1001,
       "target": 1309,
-      "weight": 0.6694,
+      "weight": 1.2164,
       "cooc": 3,
       "kind": "ego"
      },
      {
       "source": 1001,
       "target": 1003,
-      "weight": 0.4463,
+      "weight": 0.8109,
+      "cooc": 2,
+      "kind": "ego"
+     },
+     {
+      "source": 1001,
+      "target": 1401,
+      "weight": 0.3646,
+      "cooc": 2,
+      "kind": "ego"
+     },
+     {
+      "source": 1001,
+      "target": 1306,
+      "weight": 0.3646,
       "cooc": 2,
       "kind": "ego"
      },
@@ -1008,6 +1245,13 @@
       "weight": 2,
       "cooc": 2,
       "kind": "cross"
+     },
+     {
+      "source": 1306,
+      "target": 1309,
+      "weight": 2,
+      "cooc": 2,
+      "kind": "cross"
      }
     ],
     "by_type": {
@@ -1025,28 +1269,28 @@
         "title": "Fatimata Ouédraogo",
         "type": "Personnes",
         "cooc": 3,
-        "score": 0.6694
+        "score": 1.2164
        },
        {
         "o_id": 1003,
         "title": "Moussa Koné",
         "type": "Personnes",
         "cooc": 2,
-        "score": 0.4463
+        "score": 0.8109
        }
       ],
       "edges": [
        {
         "source": 1001,
         "target": 1002,
-        "weight": 0.6694,
+        "weight": 1.2164,
         "cooc": 3,
         "kind": "ego"
        },
        {
         "source": 1001,
         "target": 1003,
-        "weight": 0.4463,
+        "weight": 0.8109,
         "cooc": 2,
         "kind": "ego"
        },
@@ -1097,43 +1341,57 @@
         "title": "Ramadan",
         "type": "Sujets",
         "cooc": 3,
-        "score": 1.5325
+        "score": 1.2164
        },
        {
         "o_id": 1304,
         "title": "Éducation",
         "type": "Sujets",
         "cooc": 3,
-        "score": 0.6694
+        "score": 1.2164
        },
        {
         "o_id": 1309,
         "title": "Jeunesse",
         "type": "Sujets",
         "cooc": 3,
-        "score": 0.6694
+        "score": 1.2164
+       },
+       {
+        "o_id": 1306,
+        "title": "Pèlerinage",
+        "type": "Sujets",
+        "cooc": 2,
+        "score": 0.3646
        }
       ],
       "edges": [
        {
         "source": 1001,
         "target": 1301,
-        "weight": 1.5325,
+        "weight": 1.2164,
         "cooc": 3,
         "kind": "ego"
        },
        {
         "source": 1001,
         "target": 1304,
-        "weight": 0.6694,
+        "weight": 1.2164,
         "cooc": 3,
         "kind": "ego"
        },
        {
         "source": 1001,
         "target": 1309,
-        "weight": 0.6694,
+        "weight": 1.2164,
         "cooc": 3,
+        "kind": "ego"
+       },
+       {
+        "source": 1001,
+        "target": 1306,
+        "weight": 0.3646,
+        "cooc": 2,
         "kind": "ego"
        },
        {
@@ -1141,6 +1399,13 @@
         "target": 1304,
         "weight": 3,
         "cooc": 3,
+        "kind": "cross"
+       },
+       {
+        "source": 1306,
+        "target": 1309,
+        "weight": 2,
+        "cooc": 2,
         "kind": "cross"
        }
       ]
@@ -1153,9 +1418,24 @@
         "type": "center",
         "cooc": null,
         "score": null
+       },
+       {
+        "o_id": 1401,
+        "title": "Congrès islamique de 2004",
+        "type": "Événements",
+        "cooc": 2,
+        "score": 0.3646
        }
       ],
-      "edges": []
+      "edges": [
+       {
+        "source": 1001,
+        "target": 1401,
+        "weight": 0.3646,
+        "cooc": 2,
+        "kind": "ego"
+       }
+      ]
      }
     },
     "over_time": {
@@ -1227,6 +1507,26 @@
        ],
        [
         2006,
+        1
+       ]
+      ],
+      "1401": [
+       [
+        1996,
+        1
+       ],
+       [
+        2020,
+        1
+       ]
+      ],
+      "1306": [
+       [
+        2011,
+        1
+       ],
+       [
+        2016,
         1
        ]
       ]

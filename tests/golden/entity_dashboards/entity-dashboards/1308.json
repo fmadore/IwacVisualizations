@@ -8,7 +8,7 @@
  "summary": {
   "by_role": {
    "all": {
-    "total_mentions": 7,
+    "total_mentions": 6,
     "year_min": 1997,
     "year_max": 2019,
     "newspapers_count": 5,
@@ -25,7 +25,6 @@
      2009,
      2010,
      2013,
-     2017,
      2019
     ],
     "countries": [
@@ -41,7 +40,6 @@
       0,
       0,
       0,
-      0,
       1
      ],
      "Bénin": [
@@ -49,7 +47,6 @@
       0,
       0,
       1,
-      0,
       0,
       0
      ],
@@ -59,7 +56,6 @@
       1,
       0,
       0,
-      1,
       0
      ],
      "Togo": [
@@ -68,7 +64,6 @@
       0,
       0,
       1,
-      0,
       0
      ]
     }
@@ -90,13 +85,13 @@
     },
     {
      "name": "L'Écho d'Abidjan",
-     "total": 2,
-     "articles": 2,
+     "total": 1,
+     "articles": 1,
      "publications": 0,
      "references": 0,
      "country": "Côte d'Ivoire",
      "year_min": 1997,
-     "year_max": 2017
+     "year_max": 1997
     },
     {
      "name": "Al-Hikma",
@@ -135,11 +130,11 @@
   "by_role": {
    "all": [
     {
-     "name": "Côte d'Ivoire",
-     "count": 3
+     "name": "Togo",
+     "count": 2
     },
     {
-     "name": "Togo",
+     "name": "Côte d'Ivoire",
      "count": 2
     },
     {
@@ -172,22 +167,8 @@
       "score": 3.2973
      },
      {
-      "o_id": 1203,
-      "title": "Côte d'Ivoire",
-      "type": "Lieux",
-      "cooc": 3,
-      "score": 2.8665
-     },
-     {
       "o_id": 1305,
       "title": "Laïcité",
-      "type": "Sujets",
-      "cooc": 3,
-      "score": 2.3196
-     },
-     {
-      "o_id": 1301,
-      "title": "Ramadan",
       "type": "Sujets",
       "cooc": 3,
       "score": 2.3196
@@ -198,6 +179,20 @@
       "type": "Lieux",
       "cooc": 2,
       "score": 2.1217
+     },
+     {
+      "o_id": 1203,
+      "title": "Côte d'Ivoire",
+      "type": "Lieux",
+      "cooc": 2,
+      "score": 2.1217
+     },
+     {
+      "o_id": 1301,
+      "title": "Ramadan",
+      "type": "Sujets",
+      "cooc": 2,
+      "score": 1.7204
      }
     ],
     "edges": [
@@ -210,21 +205,7 @@
      },
      {
       "source": 1308,
-      "target": 1203,
-      "weight": 2.8665,
-      "cooc": 3,
-      "kind": "ego"
-     },
-     {
-      "source": 1308,
       "target": 1305,
-      "weight": 2.3196,
-      "cooc": 3,
-      "kind": "ego"
-     },
-     {
-      "source": 1308,
-      "target": 1301,
       "weight": 2.3196,
       "cooc": 3,
       "kind": "ego"
@@ -237,6 +218,20 @@
       "kind": "ego"
      },
      {
+      "source": 1308,
+      "target": 1203,
+      "weight": 2.1217,
+      "cooc": 2,
+      "kind": "ego"
+     },
+     {
+      "source": 1308,
+      "target": 1301,
+      "weight": 1.7204,
+      "cooc": 2,
+      "kind": "ego"
+     },
+     {
       "source": 1001,
       "target": 1205,
       "weight": 2,
@@ -246,13 +241,6 @@
      {
       "source": 1001,
       "target": 1305,
-      "weight": 2,
-      "cooc": 2,
-      "kind": "cross"
-     },
-     {
-      "source": 1203,
-      "target": 1301,
       "weight": 2,
       "cooc": 2,
       "kind": "cross"
@@ -315,15 +303,15 @@
         "score": null
        },
        {
-        "o_id": 1203,
-        "title": "Côte d'Ivoire",
-        "type": "Lieux",
-        "cooc": 3,
-        "score": 2.8665
-       },
-       {
         "o_id": 1205,
         "title": "Togo",
+        "type": "Lieux",
+        "cooc": 2,
+        "score": 2.1217
+       },
+       {
+        "o_id": 1203,
+        "title": "Côte d'Ivoire",
         "type": "Lieux",
         "cooc": 2,
         "score": 2.1217
@@ -332,14 +320,14 @@
       "edges": [
        {
         "source": 1308,
-        "target": 1203,
-        "weight": 2.8665,
-        "cooc": 3,
+        "target": 1205,
+        "weight": 2.1217,
+        "cooc": 2,
         "kind": "ego"
        },
        {
         "source": 1308,
-        "target": 1205,
+        "target": 1203,
         "weight": 2.1217,
         "cooc": 2,
         "kind": "ego"
@@ -366,8 +354,8 @@
         "o_id": 1301,
         "title": "Ramadan",
         "type": "Sujets",
-        "cooc": 3,
-        "score": 2.3196
+        "cooc": 2,
+        "score": 1.7204
        }
       ],
       "edges": [
@@ -381,8 +369,8 @@
        {
         "source": 1308,
         "target": 1301,
-        "weight": 2.3196,
-        "cooc": 3,
+        "weight": 1.7204,
+        "cooc": 2,
         "kind": "ego"
        }
       ]
@@ -403,7 +391,7 @@
     "over_time": {
      "year_min": 1997,
      "year_max": 2019,
-     "dated_items": 7,
+     "dated_items": 6,
      "undated_items": 0,
      "entities": {
       "1001": [
@@ -413,20 +401,6 @@
        ],
        [
         2013,
-        1
-       ]
-      ],
-      "1203": [
-       [
-        1997,
-        1
-       ],
-       [
-        2009,
-        1
-       ],
-       [
-        2017,
         1
        ]
       ],
@@ -444,20 +418,6 @@
         1
        ]
       ],
-      "1301": [
-       [
-        1997,
-        1
-       ],
-       [
-        2017,
-        1
-       ],
-       [
-        2019,
-        1
-       ]
-      ],
       "1205": [
        [
         2008,
@@ -465,6 +425,26 @@
        ],
        [
         2013,
+        1
+       ]
+      ],
+      "1203": [
+       [
+        1997,
+        1
+       ],
+       [
+        2009,
+        1
+       ]
+      ],
+      "1301": [
+       [
+        1997,
+        1
+       ],
+       [
+        2019,
         1
        ]
       ]
@@ -476,36 +456,6 @@
  "locations": {
   "by_role": {
    "all": [
-    {
-     "o_id": 1203,
-     "name": "Côte d'Ivoire",
-     "lat": 7.54,
-     "lng": -5.55,
-     "count": 3,
-     "articles": [
-      {
-       "o_id": 5007,
-       "subset": "articles",
-       "title": "Article de synthèse numéro 8",
-       "publisher": "L'Écho d'Abidjan",
-       "date": "2017-12-23"
-      },
-      {
-       "o_id": 7002,
-       "subset": "references",
-       "title": "Étude sur l'islam au Sahel, volume 3",
-       "publisher": "L'Harmattan",
-       "date": "2009"
-      },
-      {
-       "o_id": 5017,
-       "subset": "articles",
-       "title": "Article de synthèse numéro 18",
-       "publisher": "L'Écho d'Abidjan",
-       "date": "1997-02-12"
-      }
-     ]
-    },
     {
      "o_id": 1205,
      "name": "Togo",
@@ -530,6 +480,29 @@
      ]
     },
     {
+     "o_id": 1203,
+     "name": "Côte d'Ivoire",
+     "lat": 7.54,
+     "lng": -5.55,
+     "count": 2,
+     "articles": [
+      {
+       "o_id": 7002,
+       "subset": "references",
+       "title": "Étude sur l'islam au Sahel, volume 3",
+       "publisher": "L'Harmattan",
+       "date": "2009"
+      },
+      {
+       "o_id": 5017,
+       "subset": "articles",
+       "title": "Article de synthèse numéro 18",
+       "publisher": "L'Écho d'Abidjan",
+       "date": "1997-02-12"
+      }
+     ]
+    },
+    {
      "o_id": 1215,
      "name": "Lomé",
      "lat": 6.13,
@@ -542,22 +515,6 @@
        "title": "Article de synthèse numéro 5",
        "publisher": "La Voix de Lomé",
        "date": "2008-09-02"
-      }
-     ]
-    },
-    {
-     "o_id": 1212,
-     "name": "Ouagadougou",
-     "lat": 12.37,
-     "lng": -1.52,
-     "count": 1,
-     "articles": [
-      {
-       "o_id": 5007,
-       "subset": "articles",
-       "title": "Article de synthèse numéro 8",
-       "publisher": "L'Écho d'Abidjan",
-       "date": "2017-12-23"
       }
      ]
     },
@@ -636,10 +593,6 @@
      "count": 1
     },
     {
-     "label": "sécurité terrorisme attaque armée",
-     "count": 1
-    },
-    {
      "label": "pèlerinage mecque hadj voyage",
      "count": 1
     },
@@ -674,7 +627,7 @@
        },
        {
         "name": "Neutre",
-        "count": 2
+        "count": 1
        },
        {
         "name": "Négatif",
@@ -696,7 +649,7 @@
        },
        {
         "name": "Secondaire",
-        "count": 2
+        "count": 1
        },
        {
         "name": "Marginal",
@@ -718,7 +671,7 @@
        },
        {
         "name": "3",
-        "count": 2
+        "count": 1
        },
        {
         "name": "4",
@@ -729,8 +682,8 @@
         "count": 2
        }
       ],
-      "subjectivite_avg": 4.0,
-      "rated_articles": 4
+      "subjectivite_avg": 4.33,
+      "rated_articles": 3
      },
      "mistral_small_2603": {
       "polarite": [
@@ -748,7 +701,7 @@
        },
        {
         "name": "Négatif",
-        "count": 2
+        "count": 1
        },
        {
         "name": "Très négatif",
@@ -774,7 +727,7 @@
        },
        {
         "name": "Marginal",
-        "count": 2
+        "count": 1
        }
       ],
       "subjectivite": [
@@ -796,11 +749,11 @@
        },
        {
         "name": "5",
-        "count": 2
+        "count": 1
        }
       ],
-      "subjectivite_avg": 3.5,
-      "rated_articles": 4
+      "subjectivite_avg": 3.0,
+      "rated_articles": 3
      },
      "deepseek_v4_flash_0731": {
       "polarite": [
@@ -822,7 +775,7 @@
        },
        {
         "name": "Très négatif",
-        "count": 2
+        "count": 1
        }
       ],
       "centralite": [
@@ -844,7 +797,7 @@
        },
        {
         "name": "Non abordé",
-        "count": 2
+        "count": 1
        }
       ],
       "subjectivite": [
@@ -854,7 +807,7 @@
        },
        {
         "name": "2",
-        "count": 2
+        "count": 1
        },
        {
         "name": "3",
@@ -869,8 +822,8 @@
         "count": 0
        }
       ],
-      "subjectivite_avg": 3.0,
-      "rated_articles": 4
+      "subjectivite_avg": 3.33,
+      "rated_articles": 3
      },
      "gemma_4_31b_it": {
       "polarite": [
@@ -896,13 +849,13 @@
        },
        {
         "name": "Non applicable",
-        "count": 2
+        "count": 1
        }
       ],
       "centralite": [
        {
         "name": "Très central",
-        "count": 2
+        "count": 1
        },
        {
         "name": "Central",
@@ -928,21 +881,21 @@
        },
        {
         "name": "4",
-        "count": 2
+        "count": 1
        },
        {
         "name": "5",
         "count": 0
        }
       ],
-      "subjectivite_avg": 2.5,
-      "rated_articles": 4
+      "subjectivite_avg": 2.0,
+      "rated_articles": 3
      },
      "qwen3_8_27b": {
       "polarite": [
        {
         "name": "Très positif",
-        "count": 2
+        "count": 1
        },
        {
         "name": "Positif",
@@ -960,7 +913,7 @@
        },
        {
         "name": "Central",
-        "count": 2
+        "count": 1
        },
        {
         "name": "Secondaire",
@@ -974,7 +927,7 @@
       "subjectivite": [
        {
         "name": "1",
-        "count": 2
+        "count": 1
        },
        {
         "name": "2",
@@ -993,8 +946,8 @@
         "count": 0
        }
       ],
-      "subjectivite_avg": 2.0,
-      "rated_articles": 4
+      "subjectivite_avg": 2.33,
+      "rated_articles": 3
      },
      "claude_haiku_5_5": {
       "polarite": [
@@ -1004,7 +957,7 @@
        },
        {
         "name": "Positif",
-        "count": 2
+        "count": 1
        },
        {
         "name": "Neutre",
@@ -1026,7 +979,7 @@
        },
        {
         "name": "Secondaire",
-        "count": 2
+        "count": 1
        },
        {
         "name": "Marginal",
@@ -1048,7 +1001,7 @@
        },
        {
         "name": "3",
-        "count": 2
+        "count": 1
        },
        {
         "name": "4",
@@ -1059,11 +1012,11 @@
         "count": 2
        }
       ],
-      "subjectivite_avg": 4.0,
-      "rated_articles": 4
+      "subjectivite_avg": 4.33,
+      "rated_articles": 3
      }
     },
-    "articles_total": 4
+    "articles_total": 3
    }
   }
  },
@@ -1131,17 +1084,12 @@
       1
      ],
      [
-      20,
-      11,
-      1
-     ],
-     [
       22,
       6,
       1
      ]
     ],
-    "items": 6,
+    "items": 5,
     "hijri": {
      "years": [
       1417,
@@ -1161,10 +1109,7 @@
       1431,
       1432,
       1433,
-      1434,
-      1435,
-      1436,
-      1437
+      1434
      ],
      "months": [
       1,
@@ -1205,14 +1150,9 @@
        17,
        0,
        1
-      ],
-      [
-       20,
-       4,
-       1
       ]
      ],
-     "items": 6
+     "items": 5
     }
    }
   }
@@ -1222,12 +1162,11 @@
    "all": {
     "names": [
      "Laïcité",
-     "Côte d'Ivoire",
-     "Ramadan",
      "Amadou Diallo",
      "Togo",
+     "Côte d'Ivoire",
+     "Ramadan",
      "Lomé",
-     "Ouagadougou",
      "Abidjan",
      "Bobo-Dioulasso",
      "Niamey",
@@ -1237,12 +1176,11 @@
     "matrix": [
      [
       0,
-      0,
-      0,
       2,
       2,
+      0,
+      0,
       1,
-      0,
       1,
       0,
       1,
@@ -1250,13 +1188,38 @@
       0
      ],
      [
+      2,
+      0,
+      2,
       0,
       0,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      2,
       2,
       0,
       0,
       0,
       1,
+      1,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
       0,
       1,
       0,
@@ -1265,12 +1228,11 @@
      ],
      [
       0,
-      2,
-      0,
-      0,
       0,
       0,
       1,
+      0,
+      0,
       0,
       1,
       0,
@@ -1278,52 +1240,9 @@
       0
      ],
      [
-      2,
-      0,
-      0,
-      0,
-      2,
-      1,
-      0,
-      1,
-      0,
-      0,
-      0,
-      0
-     ],
-     [
-      2,
-      0,
-      0,
-      2,
-      0,
-      1,
-      0,
-      1,
-      0,
-      0,
-      0,
-      0
-     ],
-     [
-      1,
-      0,
-      0,
       1,
       1,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0
-     ],
-     [
-      0,
       1,
-      1,
-      0,
       0,
       0,
       0,
@@ -1335,10 +1254,9 @@
      ],
      [
       1,
-      0,
-      0,
       1,
       1,
+      0,
       0,
       0,
       0,
@@ -1349,11 +1267,10 @@
      ],
      [
       0,
+      0,
+      0,
       1,
       1,
-      0,
-      0,
-      0,
       0,
       0,
       0,
@@ -1372,10 +1289,11 @@
       0,
       0,
       0,
-      0,
       0
      ],
      [
+      0,
+      0,
       0,
       0,
       1,
@@ -1384,17 +1302,13 @@
       0,
       0,
       0,
-      0,
-      0,
-      0,
       0
      ],
      [
       0,
+      0,
+      0,
       1,
-      0,
-      0,
-      0,
       0,
       0,
       0,

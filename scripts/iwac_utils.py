@@ -826,7 +826,10 @@ def apply_public_projection(df: pd.DataFrame, subset: str = "") -> pd.DataFrame:
         if not keep.all():
             logging.getLogger(__name__).info(
                 "Subset '%s': dropped %d non-public row(s)", subset, int((~keep).sum()))
-            df = df[keep.to_numpy()]
+            # Renumbered: every generator treats a loaded frame's labels as
+            # its row positions (an embedding row, a ``related_articles``
+            # cell), which a gap in the index would silently shift.
+            df = df[keep.to_numpy()].reset_index(drop=True)
 
     if "private_fields" not in df.columns:
         return df

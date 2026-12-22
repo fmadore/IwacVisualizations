@@ -8,9 +8,9 @@
  "summary": {
   "by_role": {
    "all": {
-    "total_mentions": 6,
+    "total_mentions": 5,
     "year_min": 1997,
-    "year_max": 2017,
+    "year_max": 2012,
     "newspapers_count": 2,
     "countries_count": 1
    }
@@ -24,15 +24,13 @@
      2002,
      2007,
      2009,
-     2012,
-     2017
+     2012
     ],
     "countries": [
      "Côte d'Ivoire"
     ],
     "series": {
      "Côte d'Ivoire": [
-      1,
       1,
       1,
       1,
@@ -48,13 +46,13 @@
    "all": [
     {
      "name": "L'Écho d'Abidjan",
-     "total": 5,
-     "articles": 5,
+     "total": 4,
+     "articles": 4,
      "publications": 0,
      "references": 0,
      "country": "Côte d'Ivoire",
      "year_min": 1997,
-     "year_max": 2017
+     "year_max": 2012
     },
     {
      "name": "L'Harmattan",
@@ -74,7 +72,7 @@
    "all": [
     {
      "name": "Côte d'Ivoire",
-     "count": 6
+     "count": 5
     }
    ]
   }
@@ -105,13 +103,6 @@
       "score": 3.0928
      },
      {
-      "o_id": 1308,
-      "title": "Femmes",
-      "type": "Sujets",
-      "cooc": 3,
-      "score": 2.5806
-     },
-     {
       "o_id": 1306,
       "title": "Pèlerinage",
       "type": "Sujets",
@@ -119,11 +110,11 @@
       "score": 2.0794
      },
      {
-      "o_id": 1301,
-      "title": "Ramadan",
+      "o_id": 1308,
+      "title": "Femmes",
       "type": "Sujets",
       "cooc": 2,
-      "score": 1.5464
+      "score": 1.911
      }
     ],
     "edges": [
@@ -143,13 +134,6 @@
      },
      {
       "source": 1203,
-      "target": 1308,
-      "weight": 2.5806,
-      "cooc": 3,
-      "kind": "ego"
-     },
-     {
-      "source": 1203,
       "target": 1306,
       "weight": 2.0794,
       "cooc": 3,
@@ -157,8 +141,8 @@
      },
      {
       "source": 1203,
-      "target": 1301,
-      "weight": 1.5464,
+      "target": 1308,
+      "weight": 1.911,
       "cooc": 2,
       "kind": "ego"
      },
@@ -181,13 +165,6 @@
       "target": 1306,
       "weight": 3,
       "cooc": 3,
-      "kind": "cross"
-     },
-     {
-      "source": 1301,
-      "target": 1308,
-      "weight": 2,
-      "cooc": 2,
       "kind": "cross"
      }
     ],
@@ -260,13 +237,6 @@
         "score": 3.0928
        },
        {
-        "o_id": 1308,
-        "title": "Femmes",
-        "type": "Sujets",
-        "cooc": 3,
-        "score": 2.5806
-       },
-       {
         "o_id": 1306,
         "title": "Pèlerinage",
         "type": "Sujets",
@@ -274,11 +244,11 @@
         "score": 2.0794
        },
        {
-        "o_id": 1301,
-        "title": "Ramadan",
+        "o_id": 1308,
+        "title": "Femmes",
         "type": "Sujets",
         "cooc": 2,
-        "score": 1.5464
+        "score": 1.911
        }
       ],
       "edges": [
@@ -291,13 +261,6 @@
        },
        {
         "source": 1203,
-        "target": 1308,
-        "weight": 2.5806,
-        "cooc": 3,
-        "kind": "ego"
-       },
-       {
-        "source": 1203,
         "target": 1306,
         "weight": 2.0794,
         "cooc": 3,
@@ -305,8 +268,8 @@
        },
        {
         "source": 1203,
-        "target": 1301,
-        "weight": 1.5464,
+        "target": 1308,
+        "weight": 1.911,
         "cooc": 2,
         "kind": "ego"
        },
@@ -315,13 +278,6 @@
         "target": 1306,
         "weight": 3,
         "cooc": 3,
-        "kind": "cross"
-       },
-       {
-        "source": 1301,
-        "target": 1308,
-        "weight": 2,
-        "cooc": 2,
         "kind": "cross"
        }
       ]
@@ -341,8 +297,8 @@
     },
     "over_time": {
      "year_min": 1997,
-     "year_max": 2017,
-     "dated_items": 6,
+     "year_max": 2012,
+     "dated_items": 5,
      "undated_items": 0,
      "entities": {
       "1004": [
@@ -377,20 +333,6 @@
         1
        ]
       ],
-      "1308": [
-       [
-        1997,
-        1
-       ],
-       [
-        2009,
-        1
-       ],
-       [
-        2017,
-        1
-       ]
-      ],
       "1306": [
        [
         2002,
@@ -405,13 +347,13 @@
         1
        ]
       ],
-      "1301": [
+      "1308": [
        [
         1997,
         1
        ],
        [
-        2017,
+        2009,
         1
        ]
       ]
@@ -428,15 +370,8 @@
      "name": "Côte d'Ivoire",
      "lat": 7.54,
      "lng": -5.55,
-     "count": 6,
+     "count": 5,
      "articles": [
-      {
-       "o_id": 5007,
-       "subset": "articles",
-       "title": "Article de synthèse numéro 8",
-       "publisher": "L'Écho d'Abidjan",
-       "date": "2017-12-23"
-      },
       {
        "o_id": 5022,
        "subset": "articles",
@@ -487,22 +422,6 @@
        "title": "Article de synthèse numéro 3",
        "publisher": "L'Écho d'Abidjan",
        "date": "2002-11-15"
-      }
-     ]
-    },
-    {
-     "o_id": 1212,
-     "name": "Ouagadougou",
-     "lat": 12.37,
-     "lng": -1.52,
-     "count": 1,
-     "articles": [
-      {
-       "o_id": 5007,
-       "subset": "articles",
-       "title": "Article de synthèse numéro 8",
-       "publisher": "L'Écho d'Abidjan",
-       "date": "2017-12-23"
       }
      ]
     },
@@ -565,10 +484,6 @@
      "count": 2
     },
     {
-     "label": "sécurité terrorisme attaque armée",
-     "count": 1
-    },
-    {
      "label": "mosquée prière fidèle imam",
      "count": 1
     },
@@ -603,7 +518,7 @@
        },
        {
         "name": "Neutre",
-        "count": 2
+        "count": 1
        },
        {
         "name": "Négatif",
@@ -625,7 +540,7 @@
        },
        {
         "name": "Secondaire",
-        "count": 5
+        "count": 4
        }
       ],
       "subjectivite": [
@@ -639,7 +554,7 @@
        },
        {
         "name": "3",
-        "count": 5
+        "count": 4
        },
        {
         "name": "4",
@@ -651,7 +566,7 @@
        }
       ],
       "subjectivite_avg": 3.0,
-      "rated_articles": 5
+      "rated_articles": 4
      },
      "mistral_small_2603": {
       "polarite": [
@@ -669,7 +584,7 @@
        },
        {
         "name": "Négatif",
-        "count": 2
+        "count": 1
        },
        {
         "name": "Très négatif",
@@ -695,7 +610,7 @@
        },
        {
         "name": "Marginal",
-        "count": 4
+        "count": 3
        }
       ],
       "subjectivite": [
@@ -717,11 +632,11 @@
        },
        {
         "name": "5",
-        "count": 4
+        "count": 3
        }
       ],
       "subjectivite_avg": 5.0,
-      "rated_articles": 4
+      "rated_articles": 3
      },
      "deepseek_v4_flash_0731": {
       "polarite": [
@@ -743,7 +658,7 @@
        },
        {
         "name": "Très négatif",
-        "count": 2
+        "count": 1
        }
       ],
       "centralite": [
@@ -765,7 +680,7 @@
        },
        {
         "name": "Non abordé",
-        "count": 5
+        "count": 4
        }
       ],
       "subjectivite": [
@@ -775,7 +690,7 @@
        },
        {
         "name": "2",
-        "count": 5
+        "count": 4
        },
        {
         "name": "3",
@@ -791,7 +706,7 @@
        }
       ],
       "subjectivite_avg": 2.0,
-      "rated_articles": 5
+      "rated_articles": 4
      },
      "gemma_4_31b_it": {
       "polarite": [
@@ -817,13 +732,13 @@
        },
        {
         "name": "Non applicable",
-        "count": 2
+        "count": 1
        }
       ],
       "centralite": [
        {
         "name": "Très central",
-        "count": 5
+        "count": 4
        }
       ],
       "subjectivite": [
@@ -841,7 +756,7 @@
        },
        {
         "name": "4",
-        "count": 5
+        "count": 4
        },
        {
         "name": "5",
@@ -849,13 +764,13 @@
        }
       ],
       "subjectivite_avg": 4.0,
-      "rated_articles": 5
+      "rated_articles": 4
      },
      "qwen3_8_27b": {
       "polarite": [
        {
         "name": "Très positif",
-        "count": 1
+        "count": 0
        },
        {
         "name": "Positif",
@@ -881,13 +796,13 @@
        },
        {
         "name": "Central",
-        "count": 4
+        "count": 3
        }
       ],
       "subjectivite": [
        {
         "name": "1",
-        "count": 4
+        "count": 3
        },
        {
         "name": "2",
@@ -907,7 +822,7 @@
        }
       ],
       "subjectivite_avg": 1.0,
-      "rated_articles": 4
+      "rated_articles": 3
      },
      "claude_haiku_5_5": {
       "polarite": [
@@ -917,7 +832,7 @@
        },
        {
         "name": "Positif",
-        "count": 2
+        "count": 1
        },
        {
         "name": "Neutre",
@@ -947,7 +862,7 @@
        },
        {
         "name": "Secondaire",
-        "count": 5
+        "count": 4
        }
       ],
       "subjectivite": [
@@ -961,7 +876,7 @@
        },
        {
         "name": "3",
-        "count": 5
+        "count": 4
        },
        {
         "name": "4",
@@ -973,10 +888,10 @@
        }
       ],
       "subjectivite_avg": 3.0,
-      "rated_articles": 5
+      "rated_articles": 4
      }
     },
-    "articles_total": 5
+    "articles_total": 4
    }
   }
  },
@@ -999,12 +914,7 @@
      2009,
      2010,
      2011,
-     2012,
-     2013,
-     2014,
-     2015,
-     2016,
-     2017
+     2012
     ],
     "months": [
      1,
@@ -1040,14 +950,9 @@
       15,
       2,
       1
-     ],
-     [
-      20,
-      11,
-      1
      ]
     ],
-    "items": 5,
+    "items": 4,
     "hijri": {
      "years": [
       1417,
@@ -1065,12 +970,7 @@
       1429,
       1430,
       1431,
-      1432,
-      1433,
-      1434,
-      1435,
-      1436,
-      1437
+      1432
      ],
      "months": [
       1,
@@ -1106,14 +1006,9 @@
        15,
        4,
        1
-      ],
-      [
-       20,
-       4,
-       1
       ]
      ],
-     "items": 5
+     "items": 4
     }
    }
   }
@@ -1126,12 +1021,11 @@
      "Aïcha Mama",
      "Pèlerinage",
      "Femmes",
-     "Ramadan",
      "Abidjan",
-     "Ouagadougou",
      "Association des élèves musulmans",
      "Cotonou",
      "Bobo-Dioulasso",
+     "Ramadan",
      "Lomé"
     ],
     "matrix": [
@@ -1140,11 +1034,10 @@
       3,
       3,
       1,
-      0,
+      1,
+      1,
       1,
       0,
-      1,
-      1,
       0,
       1
      ],
@@ -1153,11 +1046,10 @@
       0,
       3,
       0,
-      0,
+      1,
+      1,
       1,
       0,
-      1,
-      1,
       0,
       1
      ],
@@ -1166,11 +1058,10 @@
       3,
       0,
       0,
-      0,
+      1,
+      1,
       1,
       0,
-      1,
-      1,
       0,
       1
      ],
@@ -1179,24 +1070,10 @@
       0,
       0,
       0,
-      2,
       0,
-      1,
       0,
       0,
       1,
-      0
-     ],
-     [
-      0,
-      0,
-      0,
-      2,
-      0,
-      0,
-      1,
-      0,
-      0,
       1,
       0
      ],
@@ -1205,20 +1082,6 @@
       1,
       1,
       0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0
-     ],
-     [
-      0,
-      0,
-      0,
-      1,
-      1,
       0,
       0,
       0,
@@ -1233,6 +1096,41 @@
       0,
       0,
       0,
+      1,
+      0,
+      0,
+      0
+     ],
+     [
+      1,
+      1,
+      1,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      1,
+      0,
       0,
       0,
       1,
@@ -1243,33 +1141,6 @@
       1,
       1,
       1,
-      0,
-      0,
-      0,
-      0,
-      1,
-      0,
-      0,
-      0
-     ],
-     [
-      0,
-      0,
-      0,
-      1,
-      1,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0
-     ],
-     [
-      1,
-      1,
-      1,
-      0,
       0,
       0,
       0,

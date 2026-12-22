@@ -176,6 +176,13 @@
       "score": 3.9366
      },
      {
+      "o_id": 1203,
+      "title": "Côte d'Ivoire",
+      "type": "Lieux",
+      "cooc": 3,
+      "score": 3.1826
+     },
+     {
       "o_id": 1303,
       "title": "Mosquées",
       "type": "Sujets",
@@ -190,13 +197,6 @@
       "score": 3.0928
      },
      {
-      "o_id": 1203,
-      "title": "Côte d'Ivoire",
-      "type": "Lieux",
-      "cooc": 3,
-      "score": 2.8665
-     },
-     {
       "o_id": 1309,
       "title": "Jeunesse",
       "type": "Sujets",
@@ -208,7 +208,7 @@
       "title": "Ramadan",
       "type": "Sujets",
       "cooc": 2,
-      "score": 1.5464
+      "score": 1.7204
      },
      {
       "o_id": 1215,
@@ -228,6 +228,13 @@
      },
      {
       "source": 1306,
+      "target": 1203,
+      "weight": 3.1826,
+      "cooc": 3,
+      "kind": "ego"
+     },
+     {
+      "source": 1306,
       "target": 1303,
       "weight": 3.0928,
       "cooc": 4,
@@ -242,13 +249,6 @@
      },
      {
       "source": 1306,
-      "target": 1203,
-      "weight": 2.8665,
-      "cooc": 3,
-      "kind": "ego"
-     },
-     {
-      "source": 1306,
       "target": 1309,
       "weight": 1.8571,
       "cooc": 3,
@@ -257,7 +257,7 @@
      {
       "source": 1306,
       "target": 1301,
-      "weight": 1.5464,
+      "weight": 1.7204,
       "cooc": 2,
       "kind": "ego"
      },
@@ -354,18 +354,18 @@
         "score": null
        },
        {
+        "o_id": 1203,
+        "title": "Côte d'Ivoire",
+        "type": "Lieux",
+        "cooc": 3,
+        "score": 3.1826
+       },
+       {
         "o_id": 1201,
         "title": "Bénin",
         "type": "Lieux",
         "cooc": 4,
         "score": 3.0928
-       },
-       {
-        "o_id": 1203,
-        "title": "Côte d'Ivoire",
-        "type": "Lieux",
-        "cooc": 3,
-        "score": 2.8665
        },
        {
         "o_id": 1215,
@@ -378,16 +378,16 @@
       "edges": [
        {
         "source": 1306,
-        "target": 1201,
-        "weight": 3.0928,
-        "cooc": 4,
+        "target": 1203,
+        "weight": 3.1826,
+        "cooc": 3,
         "kind": "ego"
        },
        {
         "source": 1306,
-        "target": 1203,
-        "weight": 2.8665,
-        "cooc": 3,
+        "target": 1201,
+        "weight": 3.0928,
+        "cooc": 4,
         "kind": "ego"
        },
        {
@@ -427,7 +427,7 @@
         "title": "Ramadan",
         "type": "Sujets",
         "cooc": 2,
-        "score": 1.5464
+        "score": 1.7204
        }
       ],
       "edges": [
@@ -448,7 +448,7 @@
        {
         "source": 1306,
         "target": 1301,
-        "weight": 1.5464,
+        "weight": 1.7204,
         "cooc": 2,
         "kind": "ego"
        }
@@ -474,6 +474,20 @@
      "undated_items": 0,
      "entities": {
       "1004": [
+       [
+        2002,
+        1
+       ],
+       [
+        2007,
+        1
+       ],
+       [
+        2012,
+        1
+       ]
+      ],
+      "1203": [
        [
         2002,
         1
@@ -520,20 +534,6 @@
        ],
        [
         2016,
-        1
-       ]
-      ],
-      "1203": [
-       [
-        2002,
-        1
-       ],
-       [
-        2007,
-        1
-       ],
-       [
-        2012,
         1
        ]
       ],

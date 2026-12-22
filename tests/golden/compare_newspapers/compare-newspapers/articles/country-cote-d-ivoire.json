@@ -4,27 +4,25 @@
  "scope": "country",
  "name": "Côte d'Ivoire",
  "summary": {
-  "total_items": 5,
-  "total_words": 434,
-  "total_pages": 11,
+  "total_items": 4,
+  "total_words": 354,
+  "total_pages": 9,
   "year_min": 1997,
-  "year_max": 2017,
+  "year_max": 2012,
   "unique_subjects": 6,
-  "unique_spatial": 6,
+  "unique_spatial": 5,
   "unique_languages": 1,
   "unique_newspapers": 1,
-  "unique_geocoded_places": 6
+  "unique_geocoded_places": 5
  },
  "timeline": {
   "years": [
    1997,
    2002,
    2007,
-   2012,
-   2017
+   2012
   ],
   "counts": [
-   1,
    1,
    1,
    1,
@@ -48,36 +46,31 @@
    "o_id": 1004
   },
   {
+   "name": "Association des élèves musulmans",
+   "count": 1,
+   "o_id": 1101
+  },
+  {
    "name": "Femmes",
-   "count": 2,
+   "count": 1,
    "o_id": 1308
   },
   {
    "name": "Ramadan",
-   "count": 2,
-   "o_id": 1301
-  },
-  {
-   "name": "Association des élèves musulmans",
    "count": 1,
-   "o_id": 1101
+   "o_id": 1301
   }
  ],
  "spatial": [
   {
    "name": "Côte d'Ivoire",
-   "count": 5,
+   "count": 4,
    "o_id": 1203
   },
   {
    "name": "Abidjan",
    "count": 1,
    "o_id": 1213
-  },
-  {
-   "name": "Ouagadougou",
-   "count": 1,
-   "o_id": 1212
   },
   {
    "name": "Cotonou",
@@ -98,13 +91,13 @@
  "languages": [
   {
    "name": "Français",
-   "count": 5
+   "count": 4
   }
  ],
  "newspapers": [
   {
    "name": "L'Écho d'Abidjan",
-   "count": 5
+   "count": 4
   }
  ],
  "wordcloud": [
@@ -146,39 +139,7 @@
   ],
   [
    "union",
-   19
-  ],
-  [
-   "dialogue",
-   18
-  ],
-  [
-   "mosquée",
-   18
-  ],
-  [
-   "communauté",
-   18
-  ],
-  [
-   "jeûne",
-   18
-  ],
-  [
-   "laïcité",
-   18
-  ],
-  [
-   "paix",
-   18
-  ],
-  [
-   "jeunesse",
-   17
-  ],
-  [
-   "terrorisme",
-   17
+   10
   ],
   [
    "imam",
@@ -215,12 +176,44 @@
   [
    "musulmans",
    9
+  ],
+  [
+   "terrorisme",
+   9
+  ],
+  [
+   "dialogue",
+   9
+  ],
+  [
+   "mosquée",
+   9
+  ],
+  [
+   "communauté",
+   9
+  ],
+  [
+   "jeûne",
+   9
+  ],
+  [
+   "laïcité",
+   9
+  ],
+  [
+   "paix",
+   9
+  ],
+  [
+   "jeunesse",
+   8
   ]
  ],
  "geo_points": [
   {
    "name": "Côte d'Ivoire",
-   "count": 5,
+   "count": 4,
    "lat": 7.54,
    "lng": -5.55,
    "o_id": 1203,
@@ -233,14 +226,6 @@
    "lng": -4.01,
    "o_id": 1213,
    "country": "Côte d'Ivoire"
-  },
-  {
-   "name": "Ouagadougou",
-   "count": 1,
-   "lat": 12.37,
-   "lng": -1.52,
-   "o_id": 1212,
-   "country": "Burkina Faso"
   },
   {
    "name": "Cotonou",
@@ -268,7 +253,7 @@
   }
  ],
  "sentiment": {
-  "rated": 5,
+  "rated": 4,
   "models": {
    "gpt_5_6_luna": {
     "polarite": [
@@ -278,7 +263,7 @@
      },
      {
       "label": "Neutre",
-      "count": 2
+      "count": 1
      },
      {
       "label": "Très négatif",
@@ -288,23 +273,23 @@
     "centralite": [
      {
       "label": "Secondaire",
-      "count": 5
+      "count": 4
      }
     ],
     "subjectivite": [
      {
       "label": "3",
-      "count": 5
+      "count": 4
      }
     ],
     "subjectivite_avg": 3.0,
-    "subjectivite_n": 5
+    "subjectivite_n": 4
    },
    "mistral_small_2603": {
     "polarite": [
      {
       "label": "Négatif",
-      "count": 2
+      "count": 1
      },
      {
       "label": "Non applicable",
@@ -314,17 +299,17 @@
     "centralite": [
      {
       "label": "Marginal",
-      "count": 4
+      "count": 3
      }
     ],
     "subjectivite": [
      {
       "label": "5",
-      "count": 4
+      "count": 3
      }
     ],
     "subjectivite_avg": 5.0,
-    "subjectivite_n": 4
+    "subjectivite_n": 3
    },
    "deepseek_v4_flash_0731": {
     "polarite": [
@@ -338,23 +323,23 @@
      },
      {
       "label": "Très négatif",
-      "count": 2
+      "count": 1
      }
     ],
     "centralite": [
      {
       "label": "Non abordé",
-      "count": 5
+      "count": 4
      }
     ],
     "subjectivite": [
      {
       "label": "2",
-      "count": 5
+      "count": 4
      }
     ],
     "subjectivite_avg": 2.0,
-    "subjectivite_n": 5
+    "subjectivite_n": 4
    },
    "gemma_4_31b_it": {
     "polarite": [
@@ -368,30 +353,26 @@
      },
      {
       "label": "Non applicable",
-      "count": 2
+      "count": 1
      }
     ],
     "centralite": [
      {
       "label": "Très central",
-      "count": 5
+      "count": 4
      }
     ],
     "subjectivite": [
      {
       "label": "4",
-      "count": 5
+      "count": 4
      }
     ],
     "subjectivite_avg": 4.0,
-    "subjectivite_n": 5
+    "subjectivite_n": 4
    },
    "qwen3_8_27b": {
     "polarite": [
-     {
-      "label": "Très positif",
-      "count": 1
-     },
      {
       "label": "Neutre",
       "count": 2
@@ -404,23 +385,23 @@
     "centralite": [
      {
       "label": "Central",
-      "count": 4
+      "count": 3
      }
     ],
     "subjectivite": [
      {
       "label": "1",
-      "count": 4
+      "count": 3
      }
     ],
     "subjectivite_avg": 1.0,
-    "subjectivite_n": 4
+    "subjectivite_n": 3
    },
    "claude_haiku_5_5": {
     "polarite": [
      {
       "label": "Positif",
-      "count": 2
+      "count": 1
      },
      {
       "label": "Négatif",
@@ -434,17 +415,17 @@
     "centralite": [
      {
       "label": "Secondaire",
-      "count": 5
+      "count": 4
      }
     ],
     "subjectivite": [
      {
       "label": "3",
-      "count": 5
+      "count": 4
      }
     ],
     "subjectivite_avg": 3.0,
-    "subjectivite_n": 5
+    "subjectivite_n": 4
    }
   }
  }

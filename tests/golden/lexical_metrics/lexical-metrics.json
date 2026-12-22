@@ -1,6 +1,6 @@
 {
  "metadata": {
-  "totalRecords": 24,
+  "totalRecords": 23,
   "dataSource": "fmadore/islam-west-africa-collection-full",
   "generatedAt": "2026-01-01T00:00:00Z",
   "script": "generate_lexical_metrics.py",
@@ -8,15 +8,15 @@
   "minArticlesPerNewspaper": 3
  },
  "summary": {
-  "articles": 24,
+  "articles": 23,
   "year_min": 1996,
   "year_max": 2020,
-  "readability_mean": 51.6,
-  "readability_n": 24,
-  "richness_mean": 0.659,
-  "richness_n": 24,
+  "readability_mean": 51.3,
+  "readability_n": 23,
+  "richness_mean": 0.654,
+  "richness_n": 23,
   "words_mean": 89,
-  "words_n": 24
+  "words_n": 23
  },
  "by_year": {
   "years": [
@@ -41,12 +41,10 @@
    2014,
    2015,
    2016,
-   2017,
    2019,
    2020
   ],
   "count": [
-   1,
    1,
    1,
    1,
@@ -93,7 +91,6 @@
    55.0,
    42.5,
    50.0,
-   57.5,
    52.5,
    60.0
   ],
@@ -120,7 +117,6 @@
    0.7,
    0.73,
    0.76,
-   0.76,
    0.79
   ],
   "words": [
@@ -145,20 +141,11 @@
    87,
    90,
    77,
-   80,
    70,
    90
   ]
  },
  "newspapers": [
-  {
-   "name": "L'Écho d'Abidjan",
-   "country": "Côte d'Ivoire",
-   "count": 5,
-   "readability": 48.0,
-   "richness": 0.694,
-   "words": 87
-  },
   {
    "name": "La Gazette du Golfe",
    "country": "Bénin",
@@ -182,6 +169,14 @@
    "readability": 51.0,
    "richness": 0.664,
    "words": 84
+  },
+  {
+   "name": "L'Écho d'Abidjan",
+   "country": "Côte d'Ivoire",
+   "count": 4,
+   "readability": 45.6,
+   "richness": 0.677,
+   "words": 88
   },
   {
    "name": "La Voix de Lomé",
@@ -208,18 +203,18 @@
    "words": 84
   },
   {
-   "name": "Côte d'Ivoire",
-   "count": 5,
-   "readability": 48.0,
-   "richness": 0.694,
-   "words": 87
-  },
-  {
    "name": "Niger",
    "count": 5,
    "readability": 50.5,
    "richness": 0.67,
    "words": 100
+  },
+  {
+   "name": "Côte d'Ivoire",
+   "count": 4,
+   "readability": 45.6,
+   "richness": 0.677,
+   "words": 88
   },
   {
    "name": "Togo",

@@ -26,6 +26,7 @@ from __future__ import annotations
 import json
 import math
 import os
+import re
 import shutil
 import sys
 import tempfile
@@ -222,6 +223,19 @@ class GoldenOutputTest(unittest.TestCase):
                     difference = _first_difference(expected[rel], written[rel])
                     self.assertIsNone(difference,
                                       f"{name}/{rel} differs at {difference} (UPDATE_GOLDEN=1 to accept)")
+
+    def test_no_output_mentions_a_non_public_item(self):
+        """The corpus hides one article and one periodical issue. Neither may
+        reach a file: not as a dashboard, a neighbour card or a list row."""
+        hidden = {str(self.frames[subset]["o:id"].iloc[row])
+                  for subset, row in golden_corpus.HIDDEN.items()}
+        leaks = [
+            f"{path.relative_to(GOLDEN_DIR)}: {o_id}"
+            for path in sorted(GOLDEN_DIR.rglob("*.json"))
+            for o_id in re.findall(r"(?<![\d.])\d{4}(?![\d.])", path.stem + "\n" + path.read_text(encoding="utf-8"))
+            if o_id in hidden
+        ]
+        self.assertEqual(leaks, [])
 
     def test_the_runner_converts_articles_and_index_once(self):
         """Replay the covered generators' loads, in run_all order, through

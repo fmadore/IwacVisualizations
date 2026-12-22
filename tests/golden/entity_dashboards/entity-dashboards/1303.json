@@ -141,18 +141,18 @@
       "score": null
      },
      {
+      "o_id": 1203,
+      "title": "Côte d'Ivoire",
+      "type": "Lieux",
+      "cooc": 4,
+      "score": 4.2435
+     },
+     {
       "o_id": 1004,
       "title": "Aïcha Mama",
       "type": "Personnes",
       "cooc": 3,
       "score": 3.9366
-     },
-     {
-      "o_id": 1203,
-      "title": "Côte d'Ivoire",
-      "type": "Lieux",
-      "cooc": 4,
-      "score": 3.822
      },
      {
       "o_id": 1306,
@@ -169,33 +169,33 @@
       "score": 2.1217
      },
      {
+      "o_id": 1212,
+      "title": "Ouagadougou",
+      "type": "Lieux",
+      "cooc": 2,
+      "score": 1.7204
+     },
+     {
       "o_id": 1310,
       "title": "Radicalisation",
       "type": "Sujets",
       "cooc": 2,
       "score": 1.3863
-     },
-     {
-      "o_id": 1212,
-      "title": "Ouagadougou",
-      "type": "Lieux",
-      "cooc": 2,
-      "score": 1.2381
      }
     ],
     "edges": [
      {
       "source": 1303,
-      "target": 1004,
-      "weight": 3.9366,
-      "cooc": 3,
+      "target": 1203,
+      "weight": 4.2435,
+      "cooc": 4,
       "kind": "ego"
      },
      {
       "source": 1303,
-      "target": 1203,
-      "weight": 3.822,
-      "cooc": 4,
+      "target": 1004,
+      "weight": 3.9366,
+      "cooc": 3,
       "kind": "ego"
      },
      {
@@ -214,15 +214,15 @@
      },
      {
       "source": 1303,
-      "target": 1310,
-      "weight": 1.3863,
+      "target": 1212,
+      "weight": 1.7204,
       "cooc": 2,
       "kind": "ego"
      },
      {
       "source": 1303,
-      "target": 1212,
-      "weight": 1.2381,
+      "target": 1310,
+      "weight": 1.3863,
       "cooc": 2,
       "kind": "ego"
      },
@@ -309,7 +309,7 @@
         "title": "Côte d'Ivoire",
         "type": "Lieux",
         "cooc": 4,
-        "score": 3.822
+        "score": 4.2435
        },
        {
         "o_id": 1205,
@@ -323,14 +323,14 @@
         "title": "Ouagadougou",
         "type": "Lieux",
         "cooc": 2,
-        "score": 1.2381
+        "score": 1.7204
        }
       ],
       "edges": [
        {
         "source": 1303,
         "target": 1203,
-        "weight": 3.822,
+        "weight": 4.2435,
         "cooc": 4,
         "kind": "ego"
        },
@@ -344,7 +344,7 @@
        {
         "source": 1303,
         "target": 1212,
-        "weight": 1.2381,
+        "weight": 1.7204,
         "cooc": 2,
         "kind": "ego"
        }
@@ -410,20 +410,6 @@
      "dated_items": 7,
      "undated_items": 0,
      "entities": {
-      "1004": [
-       [
-        2002,
-        1
-       ],
-       [
-        2007,
-        1
-       ],
-       [
-        2012,
-        1
-       ]
-      ],
       "1203": [
        [
         2002,
@@ -435,6 +421,20 @@
        ],
        [
         2009,
+        1
+       ],
+       [
+        2012,
+        1
+       ]
+      ],
+      "1004": [
+       [
+        2002,
+        1
+       ],
+       [
+        2007,
         1
        ],
        [
@@ -470,16 +470,6 @@
         1
        ]
       ],
-      "1310": [
-       [
-        1998,
-        1
-       ],
-       [
-        2003,
-        1
-       ]
-      ],
       "1212": [
        [
         2003,
@@ -487,6 +477,16 @@
        ],
        [
         2004,
+        1
+       ]
+      ],
+      "1310": [
+       [
+        1998,
+        1
+       ],
+       [
+        2003,
         1
        ]
       ]

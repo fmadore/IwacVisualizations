@@ -309,88 +309,130 @@
       "score": null
      },
      {
-      "o_id": 1301,
-      "title": "Ramadan",
-      "type": "Sujets",
-      "cooc": 3,
-      "score": 1.5325
-     },
-     {
       "o_id": 1001,
       "title": "Amadou Diallo",
       "type": "Personnes",
       "cooc": 4,
-      "score": 0.8926
+      "score": 1.6219
      },
      {
       "o_id": 1003,
       "title": "Moussa Koné",
       "type": "Personnes",
       "cooc": 4,
-      "score": 0.8926
+      "score": 1.6219
      },
      {
       "o_id": 1305,
       "title": "Laïcité",
       "type": "Sujets",
       "cooc": 4,
-      "score": 0.8926
+      "score": 1.6219
+     },
+     {
+      "o_id": 1301,
+      "title": "Ramadan",
+      "type": "Sujets",
+      "cooc": 3,
+      "score": 1.2164
      },
      {
       "o_id": 1304,
       "title": "Éducation",
       "type": "Sujets",
       "cooc": 3,
-      "score": 0.6694
+      "score": 1.2164
      },
      {
       "o_id": 1307,
       "title": "Islam",
       "type": "Sujets",
       "cooc": 2,
-      "score": 0.4463
+      "score": 0.8109
+     },
+     {
+      "o_id": 1302,
+      "title": "Tabaski",
+      "type": "Sujets",
+      "cooc": 3,
+      "score": 0.547
+     },
+     {
+      "o_id": 1401,
+      "title": "Congrès islamique de 2004",
+      "type": "Événements",
+      "cooc": 2,
+      "score": 0.3646
+     },
+     {
+      "o_id": 1310,
+      "title": "Radicalisation",
+      "type": "Sujets",
+      "cooc": 2,
+      "score": 0.3646
      }
     ],
     "edges": [
      {
       "source": 1002,
-      "target": 1301,
-      "weight": 1.5325,
-      "cooc": 3,
-      "kind": "ego"
-     },
-     {
-      "source": 1002,
       "target": 1001,
-      "weight": 0.8926,
+      "weight": 1.6219,
       "cooc": 4,
       "kind": "ego"
      },
      {
       "source": 1002,
       "target": 1003,
-      "weight": 0.8926,
+      "weight": 1.6219,
       "cooc": 4,
       "kind": "ego"
      },
      {
       "source": 1002,
       "target": 1305,
-      "weight": 0.8926,
+      "weight": 1.6219,
       "cooc": 4,
       "kind": "ego"
      },
      {
       "source": 1002,
+      "target": 1301,
+      "weight": 1.2164,
+      "cooc": 3,
+      "kind": "ego"
+     },
+     {
+      "source": 1002,
       "target": 1304,
-      "weight": 0.6694,
+      "weight": 1.2164,
       "cooc": 3,
       "kind": "ego"
      },
      {
       "source": 1002,
       "target": 1307,
-      "weight": 0.4463,
+      "weight": 0.8109,
+      "cooc": 2,
+      "kind": "ego"
+     },
+     {
+      "source": 1002,
+      "target": 1302,
+      "weight": 0.547,
+      "cooc": 3,
+      "kind": "ego"
+     },
+     {
+      "source": 1002,
+      "target": 1401,
+      "weight": 0.3646,
+      "cooc": 2,
+      "kind": "ego"
+     },
+     {
+      "source": 1002,
+      "target": 1310,
+      "weight": 0.3646,
       "cooc": 2,
       "kind": "ego"
      },
@@ -416,6 +458,13 @@
       "kind": "cross"
      },
      {
+      "source": 1302,
+      "target": 1305,
+      "weight": 3,
+      "cooc": 3,
+      "kind": "cross"
+     },
+     {
       "source": 1001,
       "target": 1003,
       "weight": 2,
@@ -442,6 +491,27 @@
       "weight": 2,
       "cooc": 2,
       "kind": "cross"
+     },
+     {
+      "source": 1003,
+      "target": 1310,
+      "weight": 2,
+      "cooc": 2,
+      "kind": "cross"
+     },
+     {
+      "source": 1003,
+      "target": 1401,
+      "weight": 2,
+      "cooc": 2,
+      "kind": "cross"
+     },
+     {
+      "source": 1307,
+      "target": 1310,
+      "weight": 2,
+      "cooc": 2,
+      "kind": "cross"
      }
     ],
     "by_type": {
@@ -459,28 +529,28 @@
         "title": "Amadou Diallo",
         "type": "Personnes",
         "cooc": 4,
-        "score": 0.8926
+        "score": 1.6219
        },
        {
         "o_id": 1003,
         "title": "Moussa Koné",
         "type": "Personnes",
         "cooc": 4,
-        "score": 0.8926
+        "score": 1.6219
        }
       ],
       "edges": [
        {
         "source": 1002,
         "target": 1001,
-        "weight": 0.8926,
+        "weight": 1.6219,
         "cooc": 4,
         "kind": "ego"
        },
        {
         "source": 1002,
         "target": 1003,
-        "weight": 0.8926,
+        "weight": 1.6219,
         "cooc": 4,
         "kind": "ego"
        },
@@ -527,60 +597,88 @@
         "score": null
        },
        {
-        "o_id": 1301,
-        "title": "Ramadan",
-        "type": "Sujets",
-        "cooc": 3,
-        "score": 1.5325
-       },
-       {
         "o_id": 1305,
         "title": "Laïcité",
         "type": "Sujets",
         "cooc": 4,
-        "score": 0.8926
+        "score": 1.6219
+       },
+       {
+        "o_id": 1301,
+        "title": "Ramadan",
+        "type": "Sujets",
+        "cooc": 3,
+        "score": 1.2164
        },
        {
         "o_id": 1304,
         "title": "Éducation",
         "type": "Sujets",
         "cooc": 3,
-        "score": 0.6694
+        "score": 1.2164
        },
        {
         "o_id": 1307,
         "title": "Islam",
         "type": "Sujets",
         "cooc": 2,
-        "score": 0.4463
+        "score": 0.8109
+       },
+       {
+        "o_id": 1302,
+        "title": "Tabaski",
+        "type": "Sujets",
+        "cooc": 3,
+        "score": 0.547
+       },
+       {
+        "o_id": 1310,
+        "title": "Radicalisation",
+        "type": "Sujets",
+        "cooc": 2,
+        "score": 0.3646
        }
       ],
       "edges": [
        {
         "source": 1002,
-        "target": 1301,
-        "weight": 1.5325,
-        "cooc": 3,
-        "kind": "ego"
-       },
-       {
-        "source": 1002,
         "target": 1305,
-        "weight": 0.8926,
+        "weight": 1.6219,
         "cooc": 4,
         "kind": "ego"
        },
        {
         "source": 1002,
+        "target": 1301,
+        "weight": 1.2164,
+        "cooc": 3,
+        "kind": "ego"
+       },
+       {
+        "source": 1002,
         "target": 1304,
-        "weight": 0.6694,
+        "weight": 1.2164,
         "cooc": 3,
         "kind": "ego"
        },
        {
         "source": 1002,
         "target": 1307,
-        "weight": 0.4463,
+        "weight": 0.8109,
+        "cooc": 2,
+        "kind": "ego"
+       },
+       {
+        "source": 1002,
+        "target": 1302,
+        "weight": 0.547,
+        "cooc": 3,
+        "kind": "ego"
+       },
+       {
+        "source": 1002,
+        "target": 1310,
+        "weight": 0.3646,
         "cooc": 2,
         "kind": "ego"
        },
@@ -589,6 +687,20 @@
         "target": 1304,
         "weight": 3,
         "cooc": 3,
+        "kind": "cross"
+       },
+       {
+        "source": 1302,
+        "target": 1305,
+        "weight": 3,
+        "cooc": 3,
+        "kind": "cross"
+       },
+       {
+        "source": 1307,
+        "target": 1310,
+        "weight": 2,
+        "cooc": 2,
         "kind": "cross"
        }
       ]
@@ -601,9 +713,24 @@
         "type": "center",
         "cooc": null,
         "score": null
+       },
+       {
+        "o_id": 1401,
+        "title": "Congrès islamique de 2004",
+        "type": "Événements",
+        "cooc": 2,
+        "score": 0.3646
        }
       ],
-      "edges": []
+      "edges": [
+       {
+        "source": 1002,
+        "target": 1401,
+        "weight": 0.3646,
+        "cooc": 2,
+        "kind": "ego"
+       }
+      ]
      }
     },
     "over_time": {
@@ -612,20 +739,6 @@
      "dated_items": 10,
      "undated_items": 0,
      "entities": {
-      "1301": [
-       [
-        1996,
-        1
-       ],
-       [
-        2001,
-        1
-       ],
-       [
-        2006,
-        1
-       ]
-      ],
       "1001": [
        [
         1996,
@@ -680,6 +793,20 @@
         1
        ]
       ],
+      "1301": [
+       [
+        1996,
+        1
+       ],
+       [
+        2001,
+        1
+       ],
+       [
+        2006,
+        1
+       ]
+      ],
       "1304": [
        [
         1996,
@@ -695,6 +822,40 @@
        ]
       ],
       "1307": [
+       [
+        2014,
+        1
+       ],
+       [
+        2019,
+        1
+       ]
+      ],
+      "1302": [
+       [
+        1999,
+        1
+       ],
+       [
+        2004,
+        1
+       ],
+       [
+        2009,
+        1
+       ]
+      ],
+      "1401": [
+       [
+        1996,
+        1
+       ],
+       [
+        2019,
+        1
+       ]
+      ],
+      "1310": [
        [
         2014,
         1
@@ -721,56 +882,56 @@
       "title": "Ramadan",
       "type": "Sujets",
       "cooc": 3,
-      "score": 1.5325
+      "score": 1.2164
      },
      {
       "o_id": 1304,
       "title": "Éducation",
       "type": "Sujets",
       "cooc": 3,
-      "score": 0.6694
+      "score": 1.2164
      },
      {
       "o_id": 1001,
       "title": "Amadou Diallo",
       "type": "Personnes",
       "cooc": 3,
-      "score": 0.6694
+      "score": 1.2164
      },
      {
       "o_id": 1003,
       "title": "Moussa Koné",
       "type": "Personnes",
       "cooc": 2,
-      "score": 0.4463
+      "score": 0.8109
      }
     ],
     "edges": [
      {
       "source": 1002,
       "target": 1301,
-      "weight": 1.5325,
+      "weight": 1.2164,
       "cooc": 3,
       "kind": "ego"
      },
      {
       "source": 1002,
       "target": 1304,
-      "weight": 0.6694,
+      "weight": 1.2164,
       "cooc": 3,
       "kind": "ego"
      },
      {
       "source": 1002,
       "target": 1001,
-      "weight": 0.6694,
+      "weight": 1.2164,
       "cooc": 3,
       "kind": "ego"
      },
      {
       "source": 1002,
       "target": 1003,
-      "weight": 0.4463,
+      "weight": 0.8109,
       "cooc": 2,
       "kind": "ego"
      },
@@ -832,28 +993,28 @@
         "title": "Amadou Diallo",
         "type": "Personnes",
         "cooc": 3,
-        "score": 0.6694
+        "score": 1.2164
        },
        {
         "o_id": 1003,
         "title": "Moussa Koné",
         "type": "Personnes",
         "cooc": 2,
-        "score": 0.4463
+        "score": 0.8109
        }
       ],
       "edges": [
        {
         "source": 1002,
         "target": 1001,
-        "weight": 0.6694,
+        "weight": 1.2164,
         "cooc": 3,
         "kind": "ego"
        },
        {
         "source": 1002,
         "target": 1003,
-        "weight": 0.4463,
+        "weight": 0.8109,
         "cooc": 2,
         "kind": "ego"
        },
@@ -904,28 +1065,28 @@
         "title": "Ramadan",
         "type": "Sujets",
         "cooc": 3,
-        "score": 1.5325
+        "score": 1.2164
        },
        {
         "o_id": 1304,
         "title": "Éducation",
         "type": "Sujets",
         "cooc": 3,
-        "score": 0.6694
+        "score": 1.2164
        }
       ],
       "edges": [
        {
         "source": 1002,
         "target": 1301,
-        "weight": 1.5325,
+        "weight": 1.2164,
         "cooc": 3,
         "kind": "ego"
        },
        {
         "source": 1002,
         "target": 1304,
-        "weight": 0.6694,
+        "weight": 1.2164,
         "cooc": 3,
         "kind": "ego"
        },
@@ -1026,48 +1187,97 @@
       "title": "Laïcité",
       "type": "Sujets",
       "cooc": 4,
-      "score": 0.8926
+      "score": 1.6219
      },
      {
       "o_id": 1307,
       "title": "Islam",
       "type": "Sujets",
       "cooc": 2,
-      "score": 0.4463
+      "score": 0.8109
      },
      {
       "o_id": 1003,
       "title": "Moussa Koné",
       "type": "Personnes",
       "cooc": 2,
-      "score": 0.4463
+      "score": 0.8109
+     },
+     {
+      "o_id": 1302,
+      "title": "Tabaski",
+      "type": "Sujets",
+      "cooc": 3,
+      "score": 0.547
+     },
+     {
+      "o_id": 1310,
+      "title": "Radicalisation",
+      "type": "Sujets",
+      "cooc": 2,
+      "score": 0.3646
      }
     ],
     "edges": [
      {
       "source": 1002,
       "target": 1305,
-      "weight": 0.8926,
+      "weight": 1.6219,
       "cooc": 4,
       "kind": "ego"
      },
      {
       "source": 1002,
       "target": 1307,
-      "weight": 0.4463,
+      "weight": 0.8109,
       "cooc": 2,
       "kind": "ego"
      },
      {
       "source": 1002,
       "target": 1003,
-      "weight": 0.4463,
+      "weight": 0.8109,
       "cooc": 2,
       "kind": "ego"
      },
      {
+      "source": 1002,
+      "target": 1302,
+      "weight": 0.547,
+      "cooc": 3,
+      "kind": "ego"
+     },
+     {
+      "source": 1002,
+      "target": 1310,
+      "weight": 0.3646,
+      "cooc": 2,
+      "kind": "ego"
+     },
+     {
+      "source": 1302,
+      "target": 1305,
+      "weight": 3,
+      "cooc": 3,
+      "kind": "cross"
+     },
+     {
       "source": 1003,
       "target": 1307,
+      "weight": 2,
+      "cooc": 2,
+      "kind": "cross"
+     },
+     {
+      "source": 1003,
+      "target": 1310,
+      "weight": 2,
+      "cooc": 2,
+      "kind": "cross"
+     },
+     {
+      "source": 1307,
+      "target": 1310,
       "weight": 2,
       "cooc": 2,
       "kind": "cross"
@@ -1088,14 +1298,14 @@
         "title": "Moussa Koné",
         "type": "Personnes",
         "cooc": 2,
-        "score": 0.4463
+        "score": 0.8109
        }
       ],
       "edges": [
        {
         "source": 1002,
         "target": 1003,
-        "weight": 0.4463,
+        "weight": 0.8109,
         "cooc": 2,
         "kind": "ego"
        }
@@ -1139,30 +1349,72 @@
         "title": "Laïcité",
         "type": "Sujets",
         "cooc": 4,
-        "score": 0.8926
+        "score": 1.6219
        },
        {
         "o_id": 1307,
         "title": "Islam",
         "type": "Sujets",
         "cooc": 2,
-        "score": 0.4463
+        "score": 0.8109
+       },
+       {
+        "o_id": 1302,
+        "title": "Tabaski",
+        "type": "Sujets",
+        "cooc": 3,
+        "score": 0.547
+       },
+       {
+        "o_id": 1310,
+        "title": "Radicalisation",
+        "type": "Sujets",
+        "cooc": 2,
+        "score": 0.3646
        }
       ],
       "edges": [
        {
         "source": 1002,
         "target": 1305,
-        "weight": 0.8926,
+        "weight": 1.6219,
         "cooc": 4,
         "kind": "ego"
        },
        {
         "source": 1002,
         "target": 1307,
-        "weight": 0.4463,
+        "weight": 0.8109,
         "cooc": 2,
         "kind": "ego"
+       },
+       {
+        "source": 1002,
+        "target": 1302,
+        "weight": 0.547,
+        "cooc": 3,
+        "kind": "ego"
+       },
+       {
+        "source": 1002,
+        "target": 1310,
+        "weight": 0.3646,
+        "cooc": 2,
+        "kind": "ego"
+       },
+       {
+        "source": 1302,
+        "target": 1305,
+        "weight": 3,
+        "cooc": 3,
+        "kind": "cross"
+       },
+       {
+        "source": 1307,
+        "target": 1310,
+        "weight": 2,
+        "cooc": 2,
+        "kind": "cross"
        }
       ]
      },
@@ -1214,6 +1466,30 @@
        ]
       ],
       "1003": [
+       [
+        2014,
+        1
+       ],
+       [
+        2019,
+        1
+       ]
+      ],
+      "1302": [
+       [
+        1999,
+        1
+       ],
+       [
+        2004,
+        1
+       ],
+       [
+        2009,
+        1
+       ]
+      ],
+      "1310": [
        [
         2014,
         1

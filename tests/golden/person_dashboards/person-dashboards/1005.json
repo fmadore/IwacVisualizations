@@ -266,70 +266,112 @@
       "title": "Amadou Diallo",
       "type": "Personnes",
       "cooc": 3,
-      "score": 0.6694
+      "score": 1.2164
      },
      {
       "o_id": 1004,
       "title": "Aïcha Mama",
       "type": "Personnes",
       "cooc": 3,
-      "score": 0.6694
+      "score": 1.2164
      },
      {
       "o_id": 1303,
       "title": "Mosquées",
       "type": "Sujets",
       "cooc": 3,
-      "score": 0.6694
+      "score": 1.2164
      },
      {
       "o_id": 1305,
       "title": "Laïcité",
       "type": "Sujets",
       "cooc": 2,
-      "score": 0.4463
+      "score": 0.8109
      },
      {
       "o_id": 1309,
       "title": "Jeunesse",
       "type": "Sujets",
       "cooc": 2,
-      "score": 0.4463
+      "score": 0.8109
+     },
+     {
+      "o_id": 1308,
+      "title": "Femmes",
+      "type": "Sujets",
+      "cooc": 2,
+      "score": 0.3646
+     },
+     {
+      "o_id": 1302,
+      "title": "Tabaski",
+      "type": "Sujets",
+      "cooc": 2,
+      "score": 0.3646
+     },
+     {
+      "o_id": 1310,
+      "title": "Radicalisation",
+      "type": "Sujets",
+      "cooc": 2,
+      "score": 0.3646
      }
     ],
     "edges": [
      {
       "source": 1005,
       "target": 1001,
-      "weight": 0.6694,
+      "weight": 1.2164,
       "cooc": 3,
       "kind": "ego"
      },
      {
       "source": 1005,
       "target": 1004,
-      "weight": 0.6694,
+      "weight": 1.2164,
       "cooc": 3,
       "kind": "ego"
      },
      {
       "source": 1005,
       "target": 1303,
-      "weight": 0.6694,
+      "weight": 1.2164,
       "cooc": 3,
       "kind": "ego"
      },
      {
       "source": 1005,
       "target": 1305,
-      "weight": 0.4463,
+      "weight": 0.8109,
       "cooc": 2,
       "kind": "ego"
      },
      {
       "source": 1005,
       "target": 1309,
-      "weight": 0.4463,
+      "weight": 0.8109,
+      "cooc": 2,
+      "kind": "ego"
+     },
+     {
+      "source": 1005,
+      "target": 1308,
+      "weight": 0.3646,
+      "cooc": 2,
+      "kind": "ego"
+     },
+     {
+      "source": 1005,
+      "target": 1302,
+      "weight": 0.3646,
+      "cooc": 2,
+      "kind": "ego"
+     },
+     {
+      "source": 1005,
+      "target": 1310,
+      "weight": 0.3646,
       "cooc": 2,
       "kind": "ego"
      },
@@ -341,8 +383,43 @@
       "kind": "cross"
      },
      {
+      "source": 1001,
+      "target": 1308,
+      "weight": 2,
+      "cooc": 2,
+      "kind": "cross"
+     },
+     {
+      "source": 1004,
+      "target": 1302,
+      "weight": 2,
+      "cooc": 2,
+      "kind": "cross"
+     },
+     {
       "source": 1004,
       "target": 1309,
+      "weight": 2,
+      "cooc": 2,
+      "kind": "cross"
+     },
+     {
+      "source": 1302,
+      "target": 1309,
+      "weight": 2,
+      "cooc": 2,
+      "kind": "cross"
+     },
+     {
+      "source": 1303,
+      "target": 1310,
+      "weight": 2,
+      "cooc": 2,
+      "kind": "cross"
+     },
+     {
+      "source": 1305,
+      "target": 1308,
       "weight": 2,
       "cooc": 2,
       "kind": "cross"
@@ -363,28 +440,28 @@
         "title": "Amadou Diallo",
         "type": "Personnes",
         "cooc": 3,
-        "score": 0.6694
+        "score": 1.2164
        },
        {
         "o_id": 1004,
         "title": "Aïcha Mama",
         "type": "Personnes",
         "cooc": 3,
-        "score": 0.6694
+        "score": 1.2164
        }
       ],
       "edges": [
        {
         "source": 1005,
         "target": 1001,
-        "weight": 0.6694,
+        "weight": 1.2164,
         "cooc": 3,
         "kind": "ego"
        },
        {
         "source": 1005,
         "target": 1004,
-        "weight": 0.6694,
+        "weight": 1.2164,
         "cooc": 3,
         "kind": "ego"
        }
@@ -428,44 +505,107 @@
         "title": "Mosquées",
         "type": "Sujets",
         "cooc": 3,
-        "score": 0.6694
+        "score": 1.2164
        },
        {
         "o_id": 1305,
         "title": "Laïcité",
         "type": "Sujets",
         "cooc": 2,
-        "score": 0.4463
+        "score": 0.8109
        },
        {
         "o_id": 1309,
         "title": "Jeunesse",
         "type": "Sujets",
         "cooc": 2,
-        "score": 0.4463
+        "score": 0.8109
+       },
+       {
+        "o_id": 1308,
+        "title": "Femmes",
+        "type": "Sujets",
+        "cooc": 2,
+        "score": 0.3646
+       },
+       {
+        "o_id": 1302,
+        "title": "Tabaski",
+        "type": "Sujets",
+        "cooc": 2,
+        "score": 0.3646
+       },
+       {
+        "o_id": 1310,
+        "title": "Radicalisation",
+        "type": "Sujets",
+        "cooc": 2,
+        "score": 0.3646
        }
       ],
       "edges": [
        {
         "source": 1005,
         "target": 1303,
-        "weight": 0.6694,
+        "weight": 1.2164,
         "cooc": 3,
         "kind": "ego"
        },
        {
         "source": 1005,
         "target": 1305,
-        "weight": 0.4463,
+        "weight": 0.8109,
         "cooc": 2,
         "kind": "ego"
        },
        {
         "source": 1005,
         "target": 1309,
-        "weight": 0.4463,
+        "weight": 0.8109,
         "cooc": 2,
         "kind": "ego"
+       },
+       {
+        "source": 1005,
+        "target": 1308,
+        "weight": 0.3646,
+        "cooc": 2,
+        "kind": "ego"
+       },
+       {
+        "source": 1005,
+        "target": 1302,
+        "weight": 0.3646,
+        "cooc": 2,
+        "kind": "ego"
+       },
+       {
+        "source": 1005,
+        "target": 1310,
+        "weight": 0.3646,
+        "cooc": 2,
+        "kind": "ego"
+       },
+       {
+        "source": 1302,
+        "target": 1309,
+        "weight": 2,
+        "cooc": 2,
+        "kind": "cross"
+       },
+       {
+        "source": 1303,
+        "target": 1310,
+        "weight": 2,
+        "cooc": 2,
+        "kind": "cross"
+       },
+       {
+        "source": 1305,
+        "target": 1308,
+        "weight": 2,
+        "cooc": 2,
+        "kind": "cross"
        }
       ]
      },
@@ -549,6 +689,36 @@
         2020,
         1
        ]
+      ],
+      "1308": [
+       [
+        2008,
+        1
+       ],
+       [
+        2013,
+        1
+       ]
+      ],
+      "1302": [
+       [
+        2000,
+        1
+       ],
+       [
+        2020,
+        1
+       ]
+      ],
+      "1310": [
+       [
+        1998,
+        1
+       ],
+       [
+        2003,
+        1
+       ]
       ]
      }
     }
@@ -567,33 +737,61 @@
       "title": "Jeunesse",
       "type": "Sujets",
       "cooc": 2,
-      "score": 0.4463
+      "score": 0.8109
      },
      {
       "o_id": 1004,
       "title": "Aïcha Mama",
       "type": "Personnes",
       "cooc": 2,
-      "score": 0.4463
+      "score": 0.8109
+     },
+     {
+      "o_id": 1302,
+      "title": "Tabaski",
+      "type": "Sujets",
+      "cooc": 2,
+      "score": 0.3646
      }
     ],
     "edges": [
      {
       "source": 1005,
       "target": 1309,
-      "weight": 0.4463,
+      "weight": 0.8109,
       "cooc": 2,
       "kind": "ego"
      },
      {
       "source": 1005,
       "target": 1004,
-      "weight": 0.4463,
+      "weight": 0.8109,
+      "cooc": 2,
+      "kind": "ego"
+     },
+     {
+      "source": 1005,
+      "target": 1302,
+      "weight": 0.3646,
       "cooc": 2,
       "kind": "ego"
      },
      {
       "source": 1004,
+      "target": 1302,
+      "weight": 2,
+      "cooc": 2,
+      "kind": "cross"
+     },
+     {
+      "source": 1004,
+      "target": 1309,
+      "weight": 2,
+      "cooc": 2,
+      "kind": "cross"
+     },
+     {
+      "source": 1302,
       "target": 1309,
       "weight": 2,
       "cooc": 2,
@@ -615,14 +813,14 @@
         "title": "Aïcha Mama",
         "type": "Personnes",
         "cooc": 2,
-        "score": 0.4463
+        "score": 0.8109
        }
       ],
       "edges": [
        {
         "source": 1005,
         "target": 1004,
-        "weight": 0.4463,
+        "weight": 0.8109,
         "cooc": 2,
         "kind": "ego"
        }
@@ -666,16 +864,37 @@
         "title": "Jeunesse",
         "type": "Sujets",
         "cooc": 2,
-        "score": 0.4463
+        "score": 0.8109
+       },
+       {
+        "o_id": 1302,
+        "title": "Tabaski",
+        "type": "Sujets",
+        "cooc": 2,
+        "score": 0.3646
        }
       ],
       "edges": [
        {
         "source": 1005,
         "target": 1309,
-        "weight": 0.4463,
+        "weight": 0.8109,
         "cooc": 2,
         "kind": "ego"
+       },
+       {
+        "source": 1005,
+        "target": 1302,
+        "weight": 0.3646,
+        "cooc": 2,
+        "kind": "ego"
+       },
+       {
+        "source": 1302,
+        "target": 1309,
+        "weight": 2,
+        "cooc": 2,
+        "kind": "cross"
        }
       ]
      },
@@ -717,6 +936,16 @@
         2020,
         1
        ]
+      ],
+      "1302": [
+       [
+        2000,
+        1
+       ],
+       [
+        2020,
+        1
+       ]
       ]
      }
     }
@@ -735,48 +964,97 @@
       "title": "Mosquées",
       "type": "Sujets",
       "cooc": 3,
-      "score": 0.6694
+      "score": 1.2164
      },
      {
       "o_id": 1305,
       "title": "Laïcité",
       "type": "Sujets",
       "cooc": 2,
-      "score": 0.4463
+      "score": 0.8109
      },
      {
       "o_id": 1001,
       "title": "Amadou Diallo",
       "type": "Personnes",
       "cooc": 2,
-      "score": 0.4463
+      "score": 0.8109
+     },
+     {
+      "o_id": 1308,
+      "title": "Femmes",
+      "type": "Sujets",
+      "cooc": 2,
+      "score": 0.3646
+     },
+     {
+      "o_id": 1310,
+      "title": "Radicalisation",
+      "type": "Sujets",
+      "cooc": 2,
+      "score": 0.3646
      }
     ],
     "edges": [
      {
       "source": 1005,
       "target": 1303,
-      "weight": 0.6694,
+      "weight": 1.2164,
       "cooc": 3,
       "kind": "ego"
      },
      {
       "source": 1005,
       "target": 1305,
-      "weight": 0.4463,
+      "weight": 0.8109,
       "cooc": 2,
       "kind": "ego"
      },
      {
       "source": 1005,
       "target": 1001,
-      "weight": 0.4463,
+      "weight": 0.8109,
+      "cooc": 2,
+      "kind": "ego"
+     },
+     {
+      "source": 1005,
+      "target": 1308,
+      "weight": 0.3646,
+      "cooc": 2,
+      "kind": "ego"
+     },
+     {
+      "source": 1005,
+      "target": 1310,
+      "weight": 0.3646,
       "cooc": 2,
       "kind": "ego"
      },
      {
       "source": 1001,
       "target": 1305,
+      "weight": 2,
+      "cooc": 2,
+      "kind": "cross"
+     },
+     {
+      "source": 1001,
+      "target": 1308,
+      "weight": 2,
+      "cooc": 2,
+      "kind": "cross"
+     },
+     {
+      "source": 1303,
+      "target": 1310,
+      "weight": 2,
+      "cooc": 2,
+      "kind": "cross"
+     },
+     {
+      "source": 1305,
+      "target": 1308,
       "weight": 2,
       "cooc": 2,
       "kind": "cross"
@@ -797,14 +1075,14 @@
         "title": "Amadou Diallo",
         "type": "Personnes",
         "cooc": 2,
-        "score": 0.4463
+        "score": 0.8109
        }
       ],
       "edges": [
        {
         "source": 1005,
         "target": 1001,
-        "weight": 0.4463,
+        "weight": 0.8109,
         "cooc": 2,
         "kind": "ego"
        }
@@ -848,30 +1126,72 @@
         "title": "Mosquées",
         "type": "Sujets",
         "cooc": 3,
-        "score": 0.6694
+        "score": 1.2164
        },
        {
         "o_id": 1305,
         "title": "Laïcité",
         "type": "Sujets",
         "cooc": 2,
-        "score": 0.4463
+        "score": 0.8109
+       },
+       {
+        "o_id": 1308,
+        "title": "Femmes",
+        "type": "Sujets",
+        "cooc": 2,
+        "score": 0.3646
+       },
+       {
+        "o_id": 1310,
+        "title": "Radicalisation",
+        "type": "Sujets",
+        "cooc": 2,
+        "score": 0.3646
        }
       ],
       "edges": [
        {
         "source": 1005,
         "target": 1303,
-        "weight": 0.6694,
+        "weight": 1.2164,
         "cooc": 3,
         "kind": "ego"
        },
        {
         "source": 1005,
         "target": 1305,
-        "weight": 0.4463,
+        "weight": 0.8109,
         "cooc": 2,
         "kind": "ego"
+       },
+       {
+        "source": 1005,
+        "target": 1308,
+        "weight": 0.3646,
+        "cooc": 2,
+        "kind": "ego"
+       },
+       {
+        "source": 1005,
+        "target": 1310,
+        "weight": 0.3646,
+        "cooc": 2,
+        "kind": "ego"
+       },
+       {
+        "source": 1303,
+        "target": 1310,
+        "weight": 2,
+        "cooc": 2,
+        "kind": "cross"
+       },
+       {
+        "source": 1305,
+        "target": 1308,
+        "weight": 2,
+        "cooc": 2,
+        "kind": "cross"
        }
       ]
      },
@@ -925,6 +1245,26 @@
        ],
        [
         2013,
+        1
+       ]
+      ],
+      "1308": [
+       [
+        2008,
+        1
+       ],
+       [
+        2013,
+        1
+       ]
+      ],
+      "1310": [
+       [
+        1998,
+        1
+       ],
+       [
+        2003,
         1
        ]
       ]

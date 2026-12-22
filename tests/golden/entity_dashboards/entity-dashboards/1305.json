@@ -165,18 +165,18 @@
       "score": 3.1826
      },
      {
+      "o_id": 1308,
+      "title": "Femmes",
+      "type": "Sujets",
+      "cooc": 3,
+      "score": 2.8665
+     },
+     {
       "o_id": 1302,
       "title": "Tabaski",
       "type": "Sujets",
       "cooc": 4,
       "score": 2.7726
-     },
-     {
-      "o_id": 1308,
-      "title": "Femmes",
-      "type": "Sujets",
-      "cooc": 3,
-      "score": 2.5806
      },
      {
       "o_id": 1202,
@@ -210,16 +210,16 @@
      },
      {
       "source": 1305,
-      "target": 1302,
-      "weight": 2.7726,
-      "cooc": 4,
+      "target": 1308,
+      "weight": 2.8665,
+      "cooc": 3,
       "kind": "ego"
      },
      {
       "source": 1305,
-      "target": 1308,
-      "weight": 2.5806,
-      "cooc": 3,
+      "target": 1302,
+      "weight": 2.7726,
+      "cooc": 4,
       "kind": "ego"
      },
      {
@@ -370,33 +370,33 @@
         "score": null
        },
        {
+        "o_id": 1308,
+        "title": "Femmes",
+        "type": "Sujets",
+        "cooc": 3,
+        "score": 2.8665
+       },
+       {
         "o_id": 1302,
         "title": "Tabaski",
         "type": "Sujets",
         "cooc": 4,
         "score": 2.7726
-       },
-       {
-        "o_id": 1308,
-        "title": "Femmes",
-        "type": "Sujets",
-        "cooc": 3,
-        "score": 2.5806
        }
       ],
       "edges": [
        {
         "source": 1305,
-        "target": 1302,
-        "weight": 2.7726,
-        "cooc": 4,
+        "target": 1308,
+        "weight": 2.8665,
+        "cooc": 3,
         "kind": "ego"
        },
        {
         "source": 1305,
-        "target": 1308,
-        "weight": 2.5806,
-        "cooc": 3,
+        "target": 1302,
+        "weight": 2.7726,
+        "cooc": 4,
         "kind": "ego"
        }
       ]
@@ -440,6 +440,20 @@
         2
        ]
       ],
+      "1308": [
+       [
+        2008,
+        1
+       ],
+       [
+        2010,
+        1
+       ],
+       [
+        2013,
+        1
+       ]
+      ],
       "1302": [
        [
         1999,
@@ -455,20 +469,6 @@
        ],
        [
         2009,
-        1
-       ]
-      ],
-      "1308": [
-       [
-        2008,
-        1
-       ],
-       [
-        2010,
-        1
-       ],
-       [
-        2013,
         1
        ]
       ],

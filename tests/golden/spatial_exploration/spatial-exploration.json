@@ -1,6 +1,6 @@
 {
  "_meta": {
-  "totalRecords": 31,
+  "totalRecords": 32,
   "dataSource": "fmadore/islam-west-africa-collection-full",
   "generatedAt": "2026-01-01T00:00:00Z",
   "columns": {
@@ -52,28 +52,12 @@
    0
   ],
   [
-   1212,
-   "Ouagadougou",
-   12.37,
-   -1.52,
-   7,
-   1
-  ],
-  [
    1202,
    "Burkina Faso",
    12.24,
    -1.56,
    6,
    1
-  ],
-  [
-   1203,
-   "Côte d'Ivoire",
-   7.54,
-   -5.55,
-   6,
-   2
   ],
   [
    1204,
@@ -84,12 +68,12 @@
    3
   ],
   [
-   1213,
-   "Abidjan",
-   5.35,
-   -4.01,
+   1212,
+   "Ouagadougou",
+   12.37,
+   -1.52,
    6,
-   2
+   1
   ],
   [
    1214,
@@ -100,12 +84,28 @@
    3
   ],
   [
+   1203,
+   "Côte d'Ivoire",
+   7.54,
+   -5.55,
+   5,
+   2
+  ],
+  [
    1205,
    "Togo",
    8.62,
    0.82,
    5,
    5
+  ],
+  [
+   1213,
+   "Abidjan",
+   5.35,
+   -4.01,
+   5,
+   2
   ],
   [
    1215,
@@ -137,19 +137,24 @@
     11
    ],
    [
-    1003,
-    "Moussa Koné",
-    11
-   ],
-   [
     1001,
     "Amadou Diallo",
     10
    ],
    [
+    1003,
+    "Moussa Koné",
+    8
+   ],
+   [
     1005,
     "Issa Sow",
     7
+   ],
+   [
+    1006,
+    "Moussa Koné",
+    2
    ]
   ],
   "Organisations": [
@@ -183,18 +188,13 @@
   ],
   "Sujets": [
    [
-    1307,
-    "Islam",
-    9
-   ],
-   [
     1306,
     "Pèlerinage",
     9
    ],
    [
-    1308,
-    "Femmes",
+    1307,
+    "Islam",
     8
    ],
    [
@@ -208,19 +208,14 @@
     8
    ],
    [
-    1301,
-    "Ramadan",
-    8
-   ],
-   [
     1302,
     "Tabaski",
     8
    ],
    [
-    1304,
-    "Éducation",
-    8
+    1308,
+    "Femmes",
+    7
    ],
    [
     1303,
@@ -230,6 +225,16 @@
    [
     1310,
     "Radicalisation",
+    7
+   ],
+   [
+    1301,
+    "Ramadan",
+    7
+   ],
+   [
+    1304,
+    "Éducation",
     7
    ]
   ],
@@ -245,23 +250,8 @@
     7
    ],
    [
-    1212,
-    "Ouagadougou",
-    7
-   ],
-   [
-    1213,
-    "Abidjan",
-    6
-   ],
-   [
     1202,
     "Burkina Faso",
-    6
-   ],
-   [
-    1203,
-    "Côte d'Ivoire",
     6
    ],
    [
@@ -275,8 +265,23 @@
     6
    ],
    [
+    1212,
+    "Ouagadougou",
+    6
+   ],
+   [
+    1213,
+    "Abidjan",
+    5
+   ],
+   [
     1216,
     "Bobo-Dioulasso",
+    5
+   ],
+   [
+    1203,
+    "Côte d'Ivoire",
     5
    ],
    [
@@ -292,9 +297,9 @@
   ]
  },
  "country_counts": {
-  "Burkina Faso": 13,
+  "Burkina Faso": 12,
   "Bénin": 14,
-  "Côte d'Ivoire": 8,
+  "Côte d'Ivoire": 7,
   "Niger": 6,
   "Nigeria": 1,
   "Togo": 6
@@ -395,31 +400,31 @@
    "Burkina Faso": {
     "regions": {
      "countsMentions": {
-      "Central-Plateau": 13,
+      "Central-Plateau": 12,
       "Upper-Basins": 5
      },
      "matchedLocations": 3,
-     "total": 18,
+     "total": 17,
      "units": 13
     },
     "prefectures": {
      "countsMentions": {
       "Houet": 5,
-      "Kadiogo": 13
+      "Kadiogo": 12
      },
      "matchedLocations": 3,
-     "total": 18,
+     "total": 17,
      "units": 44
     }
    },
    "Côte d'Ivoire": {
     "regions": {
      "countsMentions": {
-      "Belier": 6,
-      "District Autonome D'Abidjan": 6
+      "Belier": 5,
+      "District Autonome D'Abidjan": 5
      },
      "matchedLocations": 2,
-     "total": 12,
+     "total": 10,
      "units": 33
     }
    },

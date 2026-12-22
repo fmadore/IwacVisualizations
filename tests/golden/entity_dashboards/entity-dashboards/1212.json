@@ -8,11 +8,11 @@
  "summary": {
   "by_role": {
    "all": {
-    "total_mentions": 6,
+    "total_mentions": 5,
     "year_min": 1999,
     "year_max": 2022,
-    "newspapers_count": 5,
-    "countries_count": 5
+    "newspapers_count": 4,
+    "countries_count": 4
    }
   }
  },
@@ -24,20 +24,17 @@
      2003,
      2004,
      2010,
-     2017,
      2022
     ],
     "countries": [
      "Burkina Faso",
      "Bénin",
-     "Côte d'Ivoire",
      "Niger",
      "Togo"
     ],
     "series": {
      "Burkina Faso": [
       1,
-      0,
       0,
       0,
       0,
@@ -48,29 +45,18 @@
       0,
       1,
       0,
-      0,
       1
-     ],
-     "Côte d'Ivoire": [
-      0,
-      0,
-      0,
-      0,
-      1,
-      0
      ],
      "Niger": [
       0,
       0,
       0,
       1,
-      0,
       0
      ],
      "Togo": [
       0,
       1,
-      0,
       0,
       0,
       0
@@ -101,16 +87,6 @@
      "country": "Burkina Faso",
      "year_min": 1999,
      "year_max": 1999
-    },
-    {
-     "name": "L'Écho d'Abidjan",
-     "total": 1,
-     "articles": 1,
-     "publications": 0,
-     "references": 0,
-     "country": "Côte d'Ivoire",
-     "year_min": 2017,
-     "year_max": 2017
     },
     {
      "name": "Le Courrier du Sahel",
@@ -144,10 +120,6 @@
     },
     {
      "name": "Burkina Faso",
-     "count": 1
-    },
-    {
-     "name": "Côte d'Ivoire",
      "count": 1
     },
     {
@@ -297,7 +269,7 @@
     "over_time": {
      "year_min": 1999,
      "year_max": 2022,
-     "dated_items": 6,
+     "dated_items": 5,
      "undated_items": 0,
      "entities": {
       "1303": [
@@ -333,7 +305,7 @@
      "name": "Ouagadougou",
      "lat": 12.37,
      "lng": -1.52,
-     "count": 6,
+     "count": 5,
      "articles": [
       {
        "o_id": 6007,
@@ -341,13 +313,6 @@
        "title": "Al-Hikma, numéro 8",
        "publisher": "Al-Hikma",
        "date": "2022-12-23"
-      },
-      {
-       "o_id": 5007,
-       "subset": "articles",
-       "title": "Article de synthèse numéro 8",
-       "publisher": "L'Écho d'Abidjan",
-       "date": "2017-12-23"
       },
       {
        "o_id": 5013,
@@ -396,22 +361,6 @@
      ]
     },
     {
-     "o_id": 1203,
-     "name": "Côte d'Ivoire",
-     "lat": 7.54,
-     "lng": -5.55,
-     "count": 1,
-     "articles": [
-      {
-       "o_id": 5007,
-       "subset": "articles",
-       "title": "Article de synthèse numéro 8",
-       "publisher": "L'Écho d'Abidjan",
-       "date": "2017-12-23"
-      }
-     ]
-    },
-    {
      "o_id": 1204,
      "name": "Niger",
      "lat": 17.61,
@@ -452,10 +401,6 @@
     {
      "label": "école enseignement élève franco-arabe",
      "count": 2
-    },
-    {
-     "label": "sécurité terrorisme attaque armée",
-     "count": 1
     }
    ]
   }
@@ -484,6 +429,212 @@
        },
        {
         "name": "Neutre",
+        "count": 2
+       }
+      ],
+      "centralite": [
+       {
+        "name": "Très central",
+        "count": 0
+       },
+       {
+        "name": "Central",
+        "count": 1
+       },
+       {
+        "name": "Secondaire",
+        "count": 0
+       },
+       {
+        "name": "Marginal",
+        "count": 0
+       },
+       {
+        "name": "Non abordé",
+        "count": 1
+       }
+      ],
+      "subjectivite": [
+       {
+        "name": "1",
+        "count": 0
+       },
+       {
+        "name": "2",
+        "count": 1
+       },
+       {
+        "name": "3",
+        "count": 0
+       },
+       {
+        "name": "4",
+        "count": 0
+       },
+       {
+        "name": "5",
+        "count": 1
+       }
+      ],
+      "subjectivite_avg": 3.5,
+      "rated_articles": 2
+     },
+     "mistral_small_2603": {
+      "polarite": [
+       {
+        "name": "Très positif",
+        "count": 0
+       },
+       {
+        "name": "Positif",
+        "count": 0
+       },
+       {
+        "name": "Neutre",
+        "count": 0
+       },
+       {
+        "name": "Négatif",
+        "count": 3
+       }
+      ],
+      "centralite": [
+       {
+        "name": "Très central",
+        "count": 1
+       },
+       {
+        "name": "Central",
+        "count": 0
+       },
+       {
+        "name": "Secondaire",
+        "count": 1
+       },
+       {
+        "name": "Marginal",
+        "count": 0
+       },
+       {
+        "name": "Non abordé",
+        "count": 1
+       }
+      ],
+      "subjectivite": [
+       {
+        "name": "1",
+        "count": 1
+       },
+       {
+        "name": "2",
+        "count": 1
+       },
+       {
+        "name": "3",
+        "count": 0
+       },
+       {
+        "name": "4",
+        "count": 1
+       },
+       {
+        "name": "5",
+        "count": 0
+       }
+      ],
+      "subjectivite_avg": 2.33,
+      "rated_articles": 3
+     },
+     "deepseek_v4_flash_0731": {
+      "polarite": [
+       {
+        "name": "Très positif",
+        "count": 0
+       },
+       {
+        "name": "Positif",
+        "count": 0
+       },
+       {
+        "name": "Neutre",
+        "count": 0
+       },
+       {
+        "name": "Négatif",
+        "count": 0
+       },
+       {
+        "name": "Très négatif",
+        "count": 3
+       }
+      ],
+      "centralite": [
+       {
+        "name": "Très central",
+        "count": 1
+       },
+       {
+        "name": "Central",
+        "count": 1
+       },
+       {
+        "name": "Secondaire",
+        "count": 0
+       },
+       {
+        "name": "Marginal",
+        "count": 1
+       }
+      ],
+      "subjectivite": [
+       {
+        "name": "1",
+        "count": 1
+       },
+       {
+        "name": "2",
+        "count": 0
+       },
+       {
+        "name": "3",
+        "count": 1
+       },
+       {
+        "name": "4",
+        "count": 1
+       },
+       {
+        "name": "5",
+        "count": 0
+       }
+      ],
+      "subjectivite_avg": 2.67,
+      "rated_articles": 3
+     },
+     "gemma_4_31b_it": {
+      "polarite": [
+       {
+        "name": "Très positif",
+        "count": 0
+       },
+       {
+        "name": "Positif",
+        "count": 0
+       },
+       {
+        "name": "Neutre",
+        "count": 0
+       },
+       {
+        "name": "Négatif",
+        "count": 0
+       },
+       {
+        "name": "Très négatif",
+        "count": 0
+       },
+       {
+        "name": "Non applicable",
         "count": 3
        }
       ],
@@ -512,6 +663,56 @@
       "subjectivite": [
        {
         "name": "1",
+        "count": 1
+       },
+       {
+        "name": "2",
+        "count": 0
+       },
+       {
+        "name": "3",
+        "count": 1
+       },
+       {
+        "name": "4",
+        "count": 0
+       },
+       {
+        "name": "5",
+        "count": 1
+       }
+      ],
+      "subjectivite_avg": 3.0,
+      "rated_articles": 3
+     },
+     "qwen3_8_27b": {
+      "polarite": [
+       {
+        "name": "Très positif",
+        "count": 3
+       }
+      ],
+      "centralite": [
+       {
+        "name": "Très central",
+        "count": 1
+       },
+       {
+        "name": "Central",
+        "count": 0
+       },
+       {
+        "name": "Secondaire",
+        "count": 1
+       },
+       {
+        "name": "Marginal",
+        "count": 1
+       }
+      ],
+      "subjectivite": [
+       {
+        "name": "1",
         "count": 0
        },
        {
@@ -534,266 +735,6 @@
       "subjectivite_avg": 3.33,
       "rated_articles": 3
      },
-     "mistral_small_2603": {
-      "polarite": [
-       {
-        "name": "Très positif",
-        "count": 0
-       },
-       {
-        "name": "Positif",
-        "count": 0
-       },
-       {
-        "name": "Neutre",
-        "count": 0
-       },
-       {
-        "name": "Négatif",
-        "count": 4
-       }
-      ],
-      "centralite": [
-       {
-        "name": "Très central",
-        "count": 1
-       },
-       {
-        "name": "Central",
-        "count": 0
-       },
-       {
-        "name": "Secondaire",
-        "count": 1
-       },
-       {
-        "name": "Marginal",
-        "count": 1
-       },
-       {
-        "name": "Non abordé",
-        "count": 1
-       }
-      ],
-      "subjectivite": [
-       {
-        "name": "1",
-        "count": 1
-       },
-       {
-        "name": "2",
-        "count": 1
-       },
-       {
-        "name": "3",
-        "count": 0
-       },
-       {
-        "name": "4",
-        "count": 1
-       },
-       {
-        "name": "5",
-        "count": 1
-       }
-      ],
-      "subjectivite_avg": 3.0,
-      "rated_articles": 4
-     },
-     "deepseek_v4_flash_0731": {
-      "polarite": [
-       {
-        "name": "Très positif",
-        "count": 0
-       },
-       {
-        "name": "Positif",
-        "count": 0
-       },
-       {
-        "name": "Neutre",
-        "count": 0
-       },
-       {
-        "name": "Négatif",
-        "count": 0
-       },
-       {
-        "name": "Très négatif",
-        "count": 4
-       }
-      ],
-      "centralite": [
-       {
-        "name": "Très central",
-        "count": 1
-       },
-       {
-        "name": "Central",
-        "count": 1
-       },
-       {
-        "name": "Secondaire",
-        "count": 0
-       },
-       {
-        "name": "Marginal",
-        "count": 1
-       },
-       {
-        "name": "Non abordé",
-        "count": 1
-       }
-      ],
-      "subjectivite": [
-       {
-        "name": "1",
-        "count": 1
-       },
-       {
-        "name": "2",
-        "count": 1
-       },
-       {
-        "name": "3",
-        "count": 1
-       },
-       {
-        "name": "4",
-        "count": 1
-       },
-       {
-        "name": "5",
-        "count": 0
-       }
-      ],
-      "subjectivite_avg": 2.5,
-      "rated_articles": 4
-     },
-     "gemma_4_31b_it": {
-      "polarite": [
-       {
-        "name": "Très positif",
-        "count": 0
-       },
-       {
-        "name": "Positif",
-        "count": 0
-       },
-       {
-        "name": "Neutre",
-        "count": 0
-       },
-       {
-        "name": "Négatif",
-        "count": 0
-       },
-       {
-        "name": "Très négatif",
-        "count": 0
-       },
-       {
-        "name": "Non applicable",
-        "count": 4
-       }
-      ],
-      "centralite": [
-       {
-        "name": "Très central",
-        "count": 1
-       },
-       {
-        "name": "Central",
-        "count": 1
-       },
-       {
-        "name": "Secondaire",
-        "count": 1
-       },
-       {
-        "name": "Marginal",
-        "count": 0
-       },
-       {
-        "name": "Non abordé",
-        "count": 1
-       }
-      ],
-      "subjectivite": [
-       {
-        "name": "1",
-        "count": 1
-       },
-       {
-        "name": "2",
-        "count": 0
-       },
-       {
-        "name": "3",
-        "count": 1
-       },
-       {
-        "name": "4",
-        "count": 1
-       },
-       {
-        "name": "5",
-        "count": 1
-       }
-      ],
-      "subjectivite_avg": 3.25,
-      "rated_articles": 4
-     },
-     "qwen3_8_27b": {
-      "polarite": [
-       {
-        "name": "Très positif",
-        "count": 4
-       }
-      ],
-      "centralite": [
-       {
-        "name": "Très central",
-        "count": 1
-       },
-       {
-        "name": "Central",
-        "count": 1
-       },
-       {
-        "name": "Secondaire",
-        "count": 1
-       },
-       {
-        "name": "Marginal",
-        "count": 1
-       }
-      ],
-      "subjectivite": [
-       {
-        "name": "1",
-        "count": 1
-       },
-       {
-        "name": "2",
-        "count": 1
-       },
-       {
-        "name": "3",
-        "count": 1
-       },
-       {
-        "name": "4",
-        "count": 0
-       },
-       {
-        "name": "5",
-        "count": 1
-       }
-      ],
-      "subjectivite_avg": 2.75,
-      "rated_articles": 4
-     },
      "claude_haiku_5_5": {
       "polarite": [
        {
@@ -802,7 +743,7 @@
        },
        {
         "name": "Positif",
-        "count": 4
+        "count": 3
        }
       ],
       "centralite": [
@@ -816,7 +757,7 @@
        },
        {
         "name": "Secondaire",
-        "count": 1
+        "count": 0
        },
        {
         "name": "Marginal",
@@ -838,7 +779,7 @@
        },
        {
         "name": "3",
-        "count": 1
+        "count": 0
        },
        {
         "name": "4",
@@ -849,11 +790,11 @@
         "count": 1
        }
       ],
-      "subjectivite_avg": 3.5,
-      "rated_articles": 4
+      "subjectivite_avg": 3.67,
+      "rated_articles": 3
      }
     },
-    "articles_total": 4
+    "articles_total": 3
    }
   }
  },
@@ -922,17 +863,12 @@
       1
      ],
      [
-      18,
-      11,
-      1
-     ],
-     [
       23,
       11,
       1
      ]
     ],
-    "items": 6,
+    "items": 5,
     "hijri": {
      "years": [
       1419,
@@ -946,14 +882,7 @@
       1427,
       1428,
       1429,
-      1430,
-      1431,
-      1432,
-      1433,
-      1434,
-      1435,
-      1436,
-      1437
+      1430
      ],
      "months": [
       1,
@@ -994,14 +923,9 @@
        11,
        4,
        1
-      ],
-      [
-       18,
-       4,
-       1
       ]
      ],
-     "items": 6
+     "items": 5
     }
    }
   }
@@ -1014,9 +938,6 @@
      "Mosquées",
      "Laïcité",
      "Burkina Faso",
-     "Côte d'Ivoire",
-     "Femmes",
-     "Ramadan",
      "Éducation",
      "Niger",
      "Islam",
@@ -1037,9 +958,6 @@
       0,
       0,
       0,
-      0,
-      0,
-      0,
       1
      ],
      [
@@ -1050,9 +968,6 @@
       0,
       0,
       0,
-      0,
-      0,
-      0,
       1,
       1,
       1,
@@ -1069,18 +984,12 @@
       0,
       0,
       0,
-      0,
-      0,
-      0,
       0
      ],
      [
       1,
       0,
       1,
-      0,
-      0,
-      0,
       0,
       0,
       0,
@@ -1101,9 +1010,6 @@
       0,
       0,
       0,
-      0,
-      0,
-      0,
       0
      ],
      [
@@ -1117,63 +1023,9 @@
       0,
       0,
       0,
-      0,
-      0,
-      0,
       0
      ],
      [
-      0,
-      0,
-      0,
-      0,
-      1,
-      1,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0
-     ],
-     [
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      1,
-      1,
-      0,
-      0,
-      0,
-      0
-     ],
-     [
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      1,
-      0,
-      1,
-      0,
-      0,
-      0,
-      0
-     ],
-     [
-      0,
-      0,
-      0,
       0,
       0,
       0,
@@ -1195,10 +1047,20 @@
       0,
       0,
       0,
+      1,
+      0,
+      0
+     ],
+     [
+      0,
+      1,
+      0,
+      0,
       0,
       0,
       0,
       1,
+      0,
       0,
       0
      ],
@@ -1213,32 +1075,10 @@
       0,
       0,
       0,
-      1,
-      0,
-      0,
-      0
-     ],
-     [
-      0,
-      1,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
       0
      ],
      [
       1,
-      0,
-      0,
-      0,
       0,
       0,
       0,

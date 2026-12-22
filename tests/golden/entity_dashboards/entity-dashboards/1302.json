@@ -183,18 +183,18 @@
       "score": 1.8571
      },
      {
+      "o_id": 1212,
+      "title": "Ouagadougou",
+      "type": "Lieux",
+      "cooc": 2,
+      "score": 1.7204
+     },
+     {
       "o_id": 1204,
       "title": "Niger",
       "type": "Lieux",
       "cooc": 2,
       "score": 1.5464
-     },
-     {
-      "o_id": 1212,
-      "title": "Ouagadougou",
-      "type": "Lieux",
-      "cooc": 2,
-      "score": 1.2381
      },
      {
       "o_id": 1211,
@@ -235,15 +235,15 @@
      },
      {
       "source": 1302,
-      "target": 1204,
-      "weight": 1.5464,
+      "target": 1212,
+      "weight": 1.7204,
       "cooc": 2,
       "kind": "ego"
      },
      {
       "source": 1302,
-      "target": 1212,
-      "weight": 1.2381,
+      "target": 1204,
+      "weight": 1.5464,
       "cooc": 2,
       "kind": "ego"
      },
@@ -340,18 +340,18 @@
         "score": 3.0928
        },
        {
+        "o_id": 1212,
+        "title": "Ouagadougou",
+        "type": "Lieux",
+        "cooc": 2,
+        "score": 1.7204
+       },
+       {
         "o_id": 1204,
         "title": "Niger",
         "type": "Lieux",
         "cooc": 2,
         "score": 1.5464
-       },
-       {
-        "o_id": 1212,
-        "title": "Ouagadougou",
-        "type": "Lieux",
-        "cooc": 2,
-        "score": 1.2381
        },
        {
         "o_id": 1211,
@@ -371,15 +371,15 @@
        },
        {
         "source": 1302,
-        "target": 1204,
-        "weight": 1.5464,
+        "target": 1212,
+        "weight": 1.7204,
         "cooc": 2,
         "kind": "ego"
        },
        {
         "source": 1302,
-        "target": 1212,
-        "weight": 1.2381,
+        "target": 1204,
+        "weight": 1.5464,
         "cooc": 2,
         "kind": "ego"
        },
@@ -512,16 +512,6 @@
         1
        ]
       ],
-      "1204": [
-       [
-        2000,
-        1
-       ],
-       [
-        2020,
-        1
-       ]
-      ],
       "1212": [
        [
         1999,
@@ -529,6 +519,16 @@
        ],
        [
         2022,
+        1
+       ]
+      ],
+      "1204": [
+       [
+        2000,
+        1
+       ],
+       [
+        2020,
         1
        ]
       ],
