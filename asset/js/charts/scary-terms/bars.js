@@ -100,7 +100,9 @@
         // One frame's animation ends just before the next arrives; a longer
         // one would be cut off mid-flight and read as a stutter.
         var frameMs = Math.max(200, tick - 100);
-        var xAxis = { type: 'value', axisLabel: { formatter: function (v) { return fmt(v); } } };
+        // minInterval: an early frame counts to 1 or 2, and the axis printed
+        // 0.2, 0.4 … of an occurrence under it.
+        var xAxis = { type: 'value', minInterval: 1, axisLabel: { formatter: function (v) { return fmt(v); } } };
         if (cfg.fixedMax != null) {
             xAxis.max = cfg.fixedMax;
         } else if (race) {

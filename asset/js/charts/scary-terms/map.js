@@ -55,7 +55,7 @@
                 var topFamilies = Object.keys(place.by_family || {}).slice(0, 3);
                 var lines = [P.t('scary.matrix_articles', { count: count })];
                 if (topFamilies.length) {
-                    lines.push(P.t('scary.map_top_families') + ': ' + topFamilies.join(', '));
+                    lines.push(P.labelled(P.t('scary.map_top_families'), topFamilies.join(', ')));
                 }
                 if (place.first_year && place.last_year) {
                     lines.push(place.first_year + ' – ' + place.last_year);

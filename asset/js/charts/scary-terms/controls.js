@@ -68,6 +68,7 @@
      * @param {HTMLElement} ctx.controlsEl   host the row renders into
      * @param {Object} ctx.store             the orchestrator's P.createStore
      * @param {Array<number>} ctx.years
+     * @param {number} [ctx.raceStart=0]     the frame Reset goes back to
      * @param {Array<string>} ctx.availableCountries
      * @param {Array<string>} ctx.matrixCountries
      * @param {Array<string>} ctx.trendsCountries
@@ -333,7 +334,7 @@
                 stepTo(Math.min(state.yearIdx + 1, years.length - 1));
             }));
             group.appendChild(ctrlButton('reset', 'rotate-ccw', P.t('scary.reset'), function () {
-                stepTo(0);
+                stepTo(ctx.raceStart || 0);
             }));
             var yearLabel = P.el('span', 'iwac-vis-scary-year-label',
                 String(years[state.yearIdx] || ''));
