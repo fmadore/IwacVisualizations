@@ -8,7 +8,7 @@ declare(strict_types=1);
  * stay suppressed.
  *
  * Deprecations are ours to fix only when this module raises them. The
- * integration suites boot a real Omeka S (4.0.0 on PHP 8.1, 4.2.1 on 8.5),
+ * integration suites boot a real Omeka S (4.0.0 on PHP 8.1, 4.2.1 and 4.3.0 on 8.5),
  * whose own code and vendor/ tree may deprecate things on a newer PHP; those
  * are ignored. A warning or notice fails wherever it is raised, since the
  * module's own call can be what provokes one inside the core. CI mounts the

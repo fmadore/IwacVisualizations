@@ -227,8 +227,9 @@ class Catalog
         if (count($parts) === 2) {
             return $month . ' ' . $parts[0];
         }
+        // French writes the first of the month as an ordinal: 1er janvier.
         return $locale === 'fr'
-            ? (int) $parts[2] . ' ' . $month . ' ' . $parts[0]
+            ? ((int) $parts[2] === 1 ? '1er' : (int) $parts[2]) . ' ' . $month . ' ' . $parts[0]
             : $month . ' ' . (int) $parts[2] . ', ' . $parts[0];
     }
 
