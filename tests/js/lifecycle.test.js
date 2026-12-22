@@ -477,3 +477,19 @@ test('an option with media rules beside its keys is rebuilt, not merged', () => 
     assert.equal(ns.repaint(instance, option()), false);
     assert.equal(instance.calls[instance.calls.length - 1][1].notMerge, true);
 });
+
+test('containLabel becomes the label bounds, in the base option and in every media rule', () => {
+    const { ns } = loadCore();
+    const own = { left: 176, containLabel: false };
+    const option = {
+        baseOption: { grid: [{ left: 8, containLabel: true }, own], xAxis: {}, series: [{ data: [1] }] },
+        media: [{ query: { maxWidth: 599 }, option: { grid: { left: 4, containLabel: true } } }, { option: {} }],
+    };
+    ns.registerChart(element(), (_host, chart) => chart.setOption(option, true));
+    for (const grid of [option.baseOption.grid[0], option.media[0].option.grid]) {
+        assert.equal(grid.containLabel, false);
+        assert.equal(grid.outerBoundsMode, 'same');
+        assert.equal(grid.outerBoundsContain, 'axisLabel');
+    }
+    assert.deepEqual(own, { left: 176, containLabel: false });
+});

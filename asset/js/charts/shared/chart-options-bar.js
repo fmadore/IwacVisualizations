@@ -91,7 +91,9 @@
                 nameLocation: 'middle',
                 nameGap: useZoom ? 34 : 26
             },
-            yAxis: Object.assign({ type: 'value' }, C._valueAxisName(opts.valueName || t('Count'))),
+            // Whole ticks: there is no half article.
+            yAxis: Object.assign({ type: 'value', minInterval: 1 },
+                C._valueAxisName(opts.valueName || t('Count'))),
             dataZoom: dataZoom,
             series: series
         };

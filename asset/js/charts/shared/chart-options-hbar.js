@@ -155,6 +155,11 @@
             return item.value == null ? '' : valueFormat(item.value);
         }));
         gridOpts.right = Math.max(gridOpts.right || 0, gutter);
+        // Whole ticks for a tally ("0.5 articles" is not one); a rate or a
+        // share keeps its fractions.
+        var whole = values.every(function (item) {
+            return item.value == null || Number(item.value) % 1 === 0;
+        });
         var base = {
             grid: C._grid(gridOpts),
             tooltip: {
@@ -174,7 +179,7 @@
             xAxis: opts.log
                 ? { type: 'log', min: 1, minorSplitLine: { show: false },
                     splitNumber: 5, axisLabel: { formatter: function (v) { return fmt(v); } } }
-                : { type: 'value', splitNumber: 5 },
+                : { type: 'value', splitNumber: 5, minInterval: whole ? 1 : 0 },
             yAxis: {
                 type: 'category',
                 data: names,
