@@ -89,9 +89,15 @@ test('the legend prints no reversed class when most units tie at the maximum', (
     }
 });
 
-test('one class is drawn in the colour the map fills it with', () => {
-    const items = load().ns.spatialExploration.map.buildLegendItems({ a: 6, b: 6 }, 'quantile');
-    assert.deepEqual(plain(items), [{ color: 'c1', label: '6' }]);
+test('one class is drawn in the colour the map fills it with', async () => {
+    const { map, choose } = mountMap(DATA);
+    choose(1, 'Togo');   // two regions, five mentions each
+    choose(0, 'admin');
+    await new Promise(setImmediate);
+    const fill = map.getLayer('spatial-admin-boundaries-fill').paint['fill-color'];
+    assert.deepEqual(plain(fill).slice(3), [1, 'c3']);
+    const items = load().ns.spatialExploration.map.buildLegendItems({ a: 5, b: 5 }, 'quantile');
+    assert.deepEqual(plain(items), [{ color: 'c3', label: '5' }]);
 });
 
 test('the administrative map counts place mentions, not items', () => {

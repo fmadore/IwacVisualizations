@@ -102,13 +102,23 @@
         return uniqueSorted(raw).filter(function (v) { return v < max; });
     }
 
+    /**
+     * The shade of the i-th class, for the fill and the legend alike. A map
+     * with one class takes the middle of the ramp: the first shade is all
+     * but the panel's own colour, and alone it would read as "no data".
+     */
+    function classColor(ramp, thresholds, i) {
+        var at = thresholds.length ? i : Math.floor(ramp.length / 2);
+        return ramp[Math.min(at, ramp.length - 1)];
+    }
+
     function buildAdminFillExpression(counts, scaleType) {
         var ramp = resolveAdminRamp();
         var zero = resolveSurface();
         var thresholds = adminThresholds(counts, scaleType, ramp.length);
-        var expr = ['step', ['get', '_iwac_count'], zero, 1, ramp[0]];
+        var expr = ['step', ['get', '_iwac_count'], zero, 1, classColor(ramp, thresholds, 0)];
         for (var i = 0; i < thresholds.length; i++) {
-            expr.push(thresholds[i] + 1, ramp[Math.min(i + 1, ramp.length - 1)]);
+            expr.push(thresholds[i] + 1, classColor(ramp, thresholds, i + 1));
         }
         return expr;
     }
@@ -130,7 +140,7 @@
         for (var i = 0; i <= thresholds.length; i++) {
             var end = i < thresholds.length ? thresholds[i] : max;
             items.push({
-                color: ramp[Math.min(i, ramp.length - 1)],
+                color: classColor(ramp, thresholds, i),
                 label: start === end
                     ? P.formatNumber(start)
                     : P.formatNumber(start) + '–' + P.formatNumber(end)
