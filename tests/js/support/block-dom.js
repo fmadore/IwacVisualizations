@@ -45,6 +45,7 @@ function makeDocument(lang) {
             this.ownerDocument = doc;
             this.hidden = false;
             this.text = '';
+            if (this.tagName === 'INPUT') this.value = '';
             this.offsetHeight = 0;
             this.clientWidth = 800;
         }

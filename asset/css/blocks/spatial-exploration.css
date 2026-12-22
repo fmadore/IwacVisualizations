@@ -126,6 +126,17 @@
 
 /*  Toolbar labels are the shared `.iwac-vis-toolbar__label` (iwac-core.css). */
 
+/*  "Country focus" broke over two lines beside its select. */
+.iwac-vis-spatial-toolbar__label {
+    white-space: nowrap;
+}
+
+/*  What the administrative map leaves out. */
+.iwac-vis-spatial-note {
+    margin: 0 0 var(--space-3, 0.75rem);
+    font-size: var(--text-sm, 0.9375rem);
+}
+
 .iwac-vis-spatial-toolbar__select {
     max-width: min(14rem, 100vw);
 }
