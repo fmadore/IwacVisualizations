@@ -88,7 +88,7 @@ test('every figure carries the data file’s numbers', async ({ page }) => {
     await expect(what.locator('.iwac-vis-intro__second dd .iwac-vis-intro__count')).toHaveText([grouped(s.index_entries), grouped(s.total_words)]);
     const types = what.locator('.iwac-vis-intro__ledger .iwac-vis-intro__row');
     await expect(types.locator('.iwac-vis-intro__name')).toHaveText([
-        'Newspaper articles', 'Islamic periodicals', 'Audiovisual recordings', 'Archival documents', 'Scholarly references', 'Photographs',
+        'News articles', 'Islamic publications', 'Audiovisual recordings', 'Archival documents', 'Scholarly references', 'Photographs',
     ]);
     // Every type from its exact summary total, so the ledger accounts for
     // every item the numeral counts.
@@ -148,7 +148,7 @@ test('every figure carries the data file’s numbers', async ({ page }) => {
     await expect(refs.locator('.iwac-vis-intro__column-track').first()).toHaveAttribute('aria-hidden', 'true');
     // Types through the module's one translation table, in the data's order.
     const refTypes = refs.locator('.iwac-vis-intro__ledger--bars .iwac-vis-intro__row');
-    const english = { 'Article de revue': 'Journal article', Chapitre: 'Book chapter', Livre: 'Book', 'Ouvrage collectif': 'Edited volume', Rapport: 'Report', 'Thèse': 'Thesis' };
+    const english = { 'Article de revue': 'Journal article', Chapitre: 'Chapter', Livre: 'Book', 'Ouvrage collectif': 'Edited volume', Rapport: 'Report', 'Thèse': 'Thesis' };
     await expect(refTypes.locator('.iwac-vis-intro__name')).toHaveText(r.types.map((t) => english[t.name]));
     await expect(refTypes.locator('.iwac-vis-intro__num')).toHaveText(r.types.map((t) => grouped(t.count)));
     // The bibliography comes last, so the chapter counter numbers it fifth

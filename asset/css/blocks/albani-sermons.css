@@ -28,8 +28,6 @@
 
 .iwac-vis-albani__section > .iwac-vis-section-heading {
     margin-bottom: 0;
-    /* A jump from the contents lands below the theme's sticky header. */
-    scroll-margin-top: calc(var(--header-height, 133px) + var(--space-4, 1rem));
 }
 
 /*  The curatorial lead under each section heading: prose, at reading

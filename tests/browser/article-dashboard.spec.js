@@ -131,7 +131,7 @@ for (const theme of ['light', 'dark']) {
         expect(canvas.width).toBeGreaterThan(300);
         expect(canvas.height).toBeGreaterThan(300);
         await expect(page.locator('.iwac-vis-graph-legend .iwac-vis-type-chip')).toHaveText([
-            'People', 'Organisations', 'Places', 'Subjects', 'Events', 'Newspaper article',
+            'People', 'Organisations', 'Places', 'Subjects', 'Events', 'News article',
         ]);
 
         // Further reading opens on the shared-tag cards.

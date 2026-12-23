@@ -60,7 +60,7 @@
         'compare.timeline_desc': 'Documents de chaque sélection par année de publication. Il s’agit de nombres\u00a0: le volume et la période couverte par chaque sélection affectent la comparaison. Un article et un numéro de périodique constituent des unités différentes.',
         'Corpus A':                      'Corpus A',
         'Corpus B':                      'Corpus B',
-        'Newspaper articles':            'Articles de presse',
+        'News articles':                 'Articles de presse',
         'Islamic publications':          'Publications islamiques',
         'Scope':                         'P\u00e9rim\u00e8tre',
         'Whole country':                 'Pays entier',

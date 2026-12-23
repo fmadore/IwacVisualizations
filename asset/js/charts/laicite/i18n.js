@@ -137,8 +137,8 @@
         'laicite.routes_title_hit_one': '{count} of these carries a core term in the title.',
 
         // Subsets
-        'laicite.subset_articles': 'Press articles',
-        'laicite.subset_publications': 'Islamic periodicals',
+        'laicite.subset_articles': 'News articles',
+        'laicite.subset_publications': 'Islamic publications',
         'laicite.subset_documents': 'Archival documents',
         'laicite.subset_references': 'Scholarship',
         // Glosses shown under each corpus name. The first three are all
@@ -518,7 +518,7 @@
         'laicite.routes_title_hit_one': '{count} d’entre elles porte un terme central dans le titre.',
 
         'laicite.subset_articles': 'Articles de presse',
-        'laicite.subset_publications': 'Périodiques islamiques',
+        'laicite.subset_publications': 'Publications islamiques',
         'laicite.subset_documents': 'Documents d’archives',
         'laicite.subset_references': 'Travaux scientifiques',
         'laicite.subset_gloss_articles': 'Couverture de la presse écrite et en ligne.',

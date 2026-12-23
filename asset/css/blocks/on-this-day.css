@@ -956,9 +956,6 @@
     margin-top: var(--space-4, 1rem);
     padding-top: var(--space-6, 1.5rem);
     border-top: 1px solid var(--border-light, #e2e5e8);
-    /*  A promoted brief scrolls the lead into view: clear the theme's
-     *  sticky masthead. */
-    scroll-margin-top: calc(var(--header-height, 133px) + var(--space-4, 1rem));
 }
 
 /*  4 : 7 — a 4:5 page plate ~420 px wide (~520 tall) at 1280 px. At 5 : 7

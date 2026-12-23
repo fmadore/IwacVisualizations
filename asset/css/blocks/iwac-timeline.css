@@ -231,7 +231,6 @@
     gap: var(--space-8, 2rem);
     padding-block: var(--space-6, 1.5rem);
     border-bottom: 1px solid var(--border, #ced1d6);
-    scroll-margin-top: var(--space-40, 10rem);
 }
 
 .iwac-vis-timeline__event:not(:has(.iwac-vis-timeline__media, .iwac-vis-timeline__collage)) { grid-template-columns: minmax(0, 1fr); }

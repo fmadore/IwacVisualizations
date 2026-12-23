@@ -73,9 +73,6 @@
     margin: 0;
     padding: 0;
     border-top: 1px solid var(--border-light, #e2e5e8);
-    /*  A page turn scrolls the list's top into view; clear the sticky
-     *  masthead rather than tuck the first record under it. */
-    scroll-margin-top: var(--header-height, 133px);
 }
 
 /*  Two newspaper columns once there is room for them: an index entry is a
