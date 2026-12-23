@@ -55,6 +55,7 @@ link to the historical documents preserved in Git.
 - Alarmist vocabulary opens on the finished ranking; Play starts it from the first year.
 - Audiovisual coverage is shown as percentages, and the Sentiment Atlas states its AI caveat once instead of in every panel.
 - French labels put the space before the colon, timelines write "1er", and the embed credit reads "Source :".
+- **French texts name the collection "CIAO"** (Collection Islam Afrique de l'Ouest) instead of "IWAC", and the pipeline explainer and References Overview texts are corrected: the references map compares titles and abstracts, not full texts.
 
 **Accessibility**
 

@@ -681,8 +681,8 @@ msgstr "Découverte des thèmes"
 msgid "LDA infers 30 topics, each a list of words weighted by how strongly they belong to it."
 msgstr "La LDA infère 30 thèmes, chacun composé d’une liste de mots pondérés selon leur force d’appartenance au thème."
 
-msgid "A topic’s label is simply its most characteristic words."
-msgstr "L’intitulé d’un thème se compose simplement de ses mots les plus caractéristiques."
+msgid "A topic’s label is its most characteristic words."
+msgstr "L’intitulé d’un thème se compose de ses mots les plus caractéristiques."
 
 msgid "Topic mixtures"
 msgstr "Mélanges de thèmes"
@@ -703,7 +703,7 @@ msgid "How AI turns scanned pages into searchable text"
 msgstr "Comment l’IA transforme des pages numérisées en texte consultable"
 
 msgid "IWAC uses one of two routes, depending on what a document already has. New scans go to a multimodal model that reads the page image itself; noisy text from conventional OCR can be corrected instead. A document takes one route, not both."
-msgstr "IWAC emprunte l’une de deux voies, selon ce dont dispose déjà un document. Les nouvelles numérisations sont confiées à un modèle multimodal qui lit lui-même l’image de la page ; un texte bruité issu d’un OCR classique peut plutôt être corrigé. Un document suit une seule voie, pas les deux."
+msgstr "La CIAO emprunte l’une de deux voies, selon ce dont dispose déjà un document. Les nouvelles numérisations sont confiées à un modèle multimodal qui lit lui-même l’image de la page ; un texte bruité issu d’un OCR classique peut plutôt être corrigé. Un document suit une seule voie, pas les deux."
 
 msgid "Direct extraction, the current workflow"
 msgstr "Extraction directe, la chaîne actuelle"
@@ -781,7 +781,7 @@ msgid "How names in articles become links to authority records"
 msgstr "Comment les noms cités dans les articles deviennent des liens vers des notices d’autorité"
 
 msgid "An AI model reads each newspaper article and lists the persons, organisations, places and subjects it mentions. A name is only a mention until it is matched with IWAC’s authority files, which gather variant spellings under one record."
-msgstr "Un modèle d’IA lit chaque article de presse et relève les personnes, organisations, lieux et sujets qu’il mentionne. Un nom n’est qu’une mention tant qu’il n’est pas rapproché des fichiers d’autorité d’IWAC, qui réunissent les variantes orthographiques sous une même notice."
+msgstr "Un modèle d’IA lit chaque article de presse et relève les personnes, organisations, lieux et sujets qu’il mentionne. Un nom n’est qu’une mention tant qu’il n’est pas rapproché des fichiers d’autorité de la CIAO, qui réunissent les variantes orthographiques sous une même notice."
 
 msgid "Extraction and normalisation"
 msgstr "Extraction et normalisation"
@@ -790,7 +790,7 @@ msgid "The model lists the names it finds, without titles such as El Hadj and wi
 msgstr "Le modèle relève les noms qu’il trouve, sans titres comme El Hadj et avec les sigles écrits en toutes lettres."
 
 msgid "Subjects are chosen from IWAC’s own vocabulary."
-msgstr "Les sujets sont choisis dans le vocabulaire propre à IWAC."
+msgstr "Les sujets sont choisis dans le vocabulaire propre à la CIAO."
 
 msgid "Reconciliation"
 msgstr "Réconciliation"
@@ -823,7 +823,7 @@ msgid "A highlighted name is a mention, not yet a link. A model can miss a name 
 msgstr "Un nom surligné est une mention, pas encore un lien. Un modèle peut manquer un nom ou le rapprocher de la mauvaise notice, et les changements de nom et scissions des organisations demandent une connaissance historique : les correspondances incertaines sont donc vérifiées et chaque mise à jour peut être annulée."
 
 msgid "Illustrative example: the name variants are those of a real person in the IWAC index; the sentence around them is invented."
-msgstr "Exemple illustratif : les variantes du nom sont celles d’une personne réelle de l’index d’IWAC ; la phrase qui les entoure est inventée."
+msgstr "Exemple illustratif : les variantes du nom sont celles d’une personne réelle de l’index de la CIAO ; la phrase qui les entoure est inventée."
 
 msgid "Article"
 msgstr "Article"
@@ -877,7 +877,7 @@ msgid "Replay animation"
 msgstr "Rejouer l’animation"
 
 msgid "Explain one IWAC processing workflow — topic modelling, OCR with AI, entity extraction and metadata enrichment, the Albani Zaria sermons analysis, tables of contents for Islamic publications, Ask AI, press attitudes, embeddings and reprint detection, or how places reach the maps — as a short animated diagram with captions. It uses illustrative examples and requests no data."
-msgstr "Expliquer une chaîne de traitement d’IWAC — modélisation thématique, OCR par IA, extraction d’entités et enrichissement des métadonnées, analyse des sermons d’Albani Zaria, tables des matières des publications islamiques, interrogation avec l’IA, attitudes de la presse, plongements vectoriels et repérage des reprises, ou placement des lieux sur les cartes — par un court schéma animé et légendé. Il s’appuie sur des exemples illustratifs et ne demande aucune donnée."
+msgstr "Expliquer une chaîne de traitement de la CIAO — modélisation thématique, OCR par IA, extraction d’entités et enrichissement des métadonnées, analyse des sermons d’Albani Zaria, tables des matières des publications islamiques, interrogation avec l’IA, attitudes de la presse, plongements vectoriels et repérage des reprises, ou placement des lieux sur les cartes — par un court schéma animé et légendé. Il s’appuie sur des exemples illustratifs et ne demande aucune donnée."
 
 msgid "Albani Zaria sermons: from recordings to figures"
 msgstr "Sermons d’Albani Zaria : des enregistrements aux chiffres"
@@ -1012,16 +1012,16 @@ msgid "Press attitudes: how language models rate the articles"
 msgstr "Attitudes de la presse : comment des modèles de langage évaluent les articles"
 
 msgid "How an AI assistant answers a question with IWAC"
-msgstr "Comment un assistant d’IA répond à une question avec IWAC"
+msgstr "Comment un assistant d’IA répond à une question avec la CIAO"
 
 msgid "The IWAC MCP server lets an AI assistant you already use search the collection for you. The server supplies records and figures, read-only; the assistant plans the searches, reads what comes back and writes the answer."
-msgstr "Le serveur MCP d’IWAC permet à un assistant d’IA que vous utilisez déjà d’interroger la collection pour vous. Le serveur fournit des notices et des chiffres, en lecture seule ; l’assistant planifie les recherches, lit les résultats et rédige la réponse."
+msgstr "Le serveur MCP de la CIAO permet à un assistant d’IA que vous utilisez déjà d’interroger la collection pour vous. Le serveur fournit des notices et des chiffres, en lecture seule ; l’assistant planifie les recherches, lit les résultats et rédige la réponse."
 
 msgid "Your question"
 msgstr "Votre question"
 
-msgid "You ask in any language, in Claude, ChatGPT or another assistant connected to IWAC; the assistant decides which IWAC tools to call."
-msgstr "Vous posez votre question dans la langue de votre choix, dans Claude, ChatGPT ou un autre assistant connecté à IWAC ; l’assistant choisit les outils d’IWAC à appeler."
+msgid "You ask in any language, in Claude, ChatGPT, Gemini or another assistant connected to IWAC; the assistant decides which IWAC tools to call."
+msgstr "Vous posez votre question dans la langue de votre choix, dans Claude, ChatGPT, Gemini ou un autre assistant connecté à la CIAO ; l’assistant choisit les outils de la CIAO à appeler."
 
 msgid "Most sources are in French, so the instructions have it search in French, with spelling variants, whatever language you write in."
 msgstr "La plupart des sources sont en français : les instructions lui font donc chercher en français, avec les variantes orthographiques, quelle que soit votre langue."
@@ -1032,14 +1032,14 @@ msgstr "Appels d’outils"
 msgid "The server offers 39 read-only tools: search the collection, read one record, look up a person or a place, count over time, compare countries."
 msgstr "Le serveur propose 39 outils en lecture seule : chercher dans la collection, lire une notice, retrouver une personne ou un lieu, compter dans le temps, comparer les pays."
 
-msgid "Built-in instructions, and an optional research skill, tell the assistant how to search, read and cite."
-msgstr "Des instructions intégrées, et une compétence de recherche facultative, indiquent à l’assistant comment chercher, lire et citer."
+msgid "Built-in instructions and a bundled research skill tell the assistant how to search, read and cite."
+msgstr "Des instructions intégrées et une compétence de recherche fournie avec le serveur indiquent à l’assistant comment chercher, lire et citer."
 
 msgid "The dataset"
 msgstr "Le jeu de données"
 
 msgid "Each call is answered from IWAC’s research dataset on Hugging Face; the Claude Desktop extension keeps a copy on your computer."
-msgstr "Chaque appel est traité à partir du jeu de données de recherche d’IWAC sur Hugging Face ; l’extension Claude Desktop en garde une copie sur votre ordinateur."
+msgstr "Chaque appel est traité à partir du jeu de données de recherche de la CIAO sur Hugging Face ; l’extension Claude Desktop en garde une copie sur votre ordinateur."
 
 msgid "Search matches the words of the metadata and the OCR text, so a misread word stays hidden."
 msgstr "La recherche porte sur les mots des métadonnées et du texte OCR : un mot mal reconnu reste donc introuvable."
@@ -1048,7 +1048,7 @@ msgid "Results with their sources"
 msgstr "Des résultats avec leurs sources"
 
 msgid "Each result comes back with the link to its IWAC record, and each call records the version of the dataset that answered it."
-msgstr "Chaque résultat revient avec le lien vers sa notice d’IWAC, et chaque appel consigne la version du jeu de données qui y a répondu."
+msgstr "Chaque résultat revient avec le lien vers sa notice de la CIAO, et chaque appel consigne la version du jeu de données qui y a répondu."
 
 msgid "A warning says when a list was cut short or a kind of material could not be searched."
 msgstr "Un avertissement signale une liste tronquée ou un type de document qui n’a pas pu être interrogé."
@@ -1057,13 +1057,13 @@ msgid "The answer"
 msgstr "La réponse"
 
 msgid "The assistant may search again or open records, then writes the answer, citing each source by its IWAC link."
-msgstr "L’assistant peut relancer une recherche ou ouvrir des notices, puis rédige la réponse en citant chaque source par son lien vers IWAC."
+msgstr "L’assistant peut relancer une recherche ou ouvrir des notices, puis rédige la réponse en citant chaque source par son lien vers la CIAO."
 
 msgid "The wording is the model’s, not IWAC’s: follow the links before relying on a claim."
-msgstr "La formulation est celle du modèle, non d’IWAC : suivez les liens avant de vous fier à une affirmation."
+msgstr "La formulation est celle du modèle, non de la CIAO : suivez les liens avant de vous fier à une affirmation."
 
 msgid "The server returns records; the assistant interprets them. A count describes what IWAC holds, not everything that was ever published, and an assistant can miss a spelling variant or misread a source: open the linked records before quoting them."
-msgstr "Le serveur renvoie des notices ; l’assistant les interprète. Un comptage décrit ce que contient IWAC, non tout ce qui a été publié, et un assistant peut manquer une variante orthographique ou mal lire une source : ouvrez les notices liées avant de les citer."
+msgstr "Le serveur renvoie des notices ; l’assistant les interprète. Un comptage décrit ce que contient la CIAO, non tout ce qui a été publié, et un assistant peut manquer une variante orthographique ou mal lire une source : ouvrez les notices liées avant de les citer."
 
 msgid "Illustrative example: the question, the tool calls and the results in the drawings are invented to show the method."
 msgstr "Exemple illustratif : la question, les appels d’outils et les résultats des dessins sont inventés pour montrer la méthode."
@@ -1129,7 +1129,7 @@ msgid "Searched as"
 msgstr "Cherché sous"
 
 msgid "IWAC dataset"
-msgstr "Données d’IWAC"
+msgstr "Données CIAO"
 
 msgid "Dataset version recorded"
 msgstr "Version des données consignée"
@@ -1147,22 +1147,22 @@ msgid "Disagree"
 msgstr "Désaccord"
 
 msgid "Embeddings: similar meaning and possible reprints"
-msgstr "Plongements vectoriels : sens voisin et reprises possibles"
+msgstr "Plongements vectoriels : sens voisin et reprises possibles"
 
 msgid "Places on the map: from a linked place to a bubble"
-msgstr "Lieux sur la carte : du lieu lié à la bulle"
+msgstr "Lieux sur la carte : du lieu lié à la bulle"
 
 msgid "How IWAC measures similar meaning, and finds possible reprints"
-msgstr "Comment IWAC mesure la proximité de sens et repère des reprises possibles"
+msgstr "Comment la CIAO mesure la proximité de sens et repère des reprises possibles"
 
 msgid "An embedding model turns each text into a vector, a long list of numbers, so that texts about the same thing sit close together. Those distances give the related articles on an article’s page, arrange the Semantic Landscape and flag possible reprints across newspapers."
-msgstr "Un modèle de plongement transforme chaque texte en vecteur, une longue liste de nombres, de sorte que les textes qui parlent de la même chose se retrouvent proches. Ces distances donnent les articles apparentés sur la page d’un article, organisent le Paysage sémantique et signalent des reprises possibles d’un journal à l’autre."
+msgstr "Un modèle de plongement transforme chaque texte en vecteur, une longue liste de nombres, de sorte que les textes qui parlent de la même chose se retrouvent proches. Ces distances donnent les articles apparentés sur la page d’un article, organisent le paysage sémantique et signalent des reprises possibles d’un journal à l’autre."
 
 msgid "Passages"
 msgstr "Passages"
 
 msgid "An article’s OCR text is read with its title; a long text is cut into overlapping passages the model can read whole."
-msgstr "Le texte OCR d’un article est lu avec son titre ; un texte long est découpé en passages qui se chevauchent, assez courts pour que le modèle les lise en entier."
+msgstr "Le texte OCR d’un article est lu avec son titre ; un texte long est découpé en passages qui se chevauchent, assez courts pour que le modèle les lise en entier."
 
 msgid "Islamic publications are compared by their table of contents, references by their abstract."
 msgstr "Les publications islamiques sont comparées par leur table des matières, les références par leur résumé."
@@ -1171,10 +1171,10 @@ msgid "Vector"
 msgstr "Vecteur"
 
 msgid "The model, run locally rather than through an online service, turns each passage into several hundred numbers; a text’s passages are averaged into one vector."
-msgstr "Le modèle, exécuté en local et non par un service en ligne, transforme chaque passage en plusieurs centaines de nombres ; les passages d’un texte sont moyennés en un seul vecteur."
+msgstr "Le modèle, exécuté en local et non par un service en ligne, transforme chaque passage en plusieurs centaines de nombres ; les passages d’un texte sont moyennés en un seul vecteur."
 
 msgid "Photographs are placed in the same space, so a written query can find pictures as well as texts."
-msgstr "Les photographies sont placées dans le même espace : une requête écrite peut ainsi retrouver des images comme des textes."
+msgstr "Les photographies sont placées dans le même espace : une requête écrite peut ainsi retrouver des images comme des textes."
 
 msgid "Similar meaning"
 msgstr "Sens voisin"
@@ -1183,7 +1183,7 @@ msgid "Texts that say similar things get vectors pointing in similar directions,
 msgstr "Des textes qui disent des choses semblables reçoivent des vecteurs orientés dans des directions proches, même s’ils n’ont presque aucun mot en commun."
 
 msgid "The real space has hundreds of dimensions; a flat picture, here or in the Semantic Landscape, is a projection that distorts distances."
-msgstr "L’espace réel compte des centaines de dimensions ; une image plane, ici ou dans le Paysage sémantique, en est une projection qui déforme les distances."
+msgstr "L’espace réel compte des centaines de dimensions ; une image plane, ici ou dans le paysage sémantique, en est une projection qui déforme les distances."
 
 msgid "Similarity score"
 msgstr "Score de similarité"
@@ -1201,13 +1201,13 @@ msgid "Two articles from different newspapers become a candidate pair at a score
 msgstr "Deux articles de journaux différents forment une paire candidate à partir d’un score de 0,97, ou de 0,91 s’ils partagent aussi de nombreuses suites de trois mots."
 
 msgid "The thresholds were calibrated against shared wording on test pairs; a reader decides whether a pair is a reprint."
-msgstr "Les seuils ont été calibrés sur le vocabulaire commun de paires de test ; c’est un lecteur qui décide si une paire est une reprise."
+msgstr "Les seuils ont été calibrés sur le vocabulaire commun de paires de test ; c’est un lecteur qui décide si une paire est une reprise."
 
 msgid "Similarity is measured, not understood. A high score can mean a shared dispatch, a press release printed twice, or only the same subject and stock phrases, while OCR errors and abridged versions can hide a real reprint. The thresholds are choices calibrated on IWAC’s articles, not facts about the texts: read both articles before calling one a reprint."
-msgstr "La similarité est mesurée, non comprise. Un score élevé peut signaler une dépêche commune, un communiqué publié deux fois ou seulement le même sujet et des formules toutes faites, tandis que des erreurs d’OCR ou des versions abrégées peuvent masquer une vraie reprise. Les seuils sont des choix calibrés sur les articles d’IWAC, non des faits sur les textes : lisez les deux articles avant de parler de reprise."
+msgstr "La similarité est mesurée, non comprise. Un score élevé peut signaler une dépêche commune, un communiqué publié deux fois ou seulement le même sujet et des formules toutes faites, tandis que des erreurs d’OCR ou des versions abrégées peuvent masquer une vraie reprise. Les seuils sont des choix calibrés sur les articles de la CIAO, non des faits sur les textes : lisez les deux articles avant de parler de reprise."
 
 msgid "Illustrative example: the headlines, positions and scores in the drawings are invented to show the method."
-msgstr "Exemple illustratif : les titres, les positions et les scores des dessins sont inventés pour montrer la méthode."
+msgstr "Exemple illustratif : les titres, les positions et les scores des dessins sont inventés pour montrer la méthode."
 
 msgid "How a place gets onto IWAC’s maps"
 msgstr "Comment un lieu apparaît sur les cartes de la CIAO"
