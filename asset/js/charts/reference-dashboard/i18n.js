@@ -28,7 +28,7 @@
         'This work in the bibliography': 'Ce travail dans la bibliographie',
         'Closest works in the bibliography': 'Travaux les plus proches dans la bibliographie',
         'Press coverage this resembles': 'Couverture de presse comparable',
-        'desc_reference_activity':      'Position de ce travail dans la chronologie de publication de la bibliographie IWAC. Le point indique son ann\u00e9e.',
+        'desc_reference_activity':      'Position de ce travail dans la chronologie de publication de la bibliographie de la CIAO. Le point indique son ann\u00e9e.',
         'desc_reference_similar':       'Travaux classés par comparaison de leurs titres et résumés au moyen d’une IA. Seules les références pourvues d’un résumé peuvent apparaître. Ces rapprochements donnent des pistes de lecture, sans établir que les travaux partagent un argument ou se citent.',
         'desc_reference_press':         'Articles de presse classés par comparaison de leur texte intégral avec le titre et le résumé de ce travail au moyen d’une IA. Un résumé couvre l’ensemble d’un travail ; un rapprochement peut donc refléter un sujet général. Vérifiez chaque rapprochement par la lecture\u202f; la similarité n’établit pas que le travail traite de cet article.',
         'reference_topic_label':        'Th\u00e8me',

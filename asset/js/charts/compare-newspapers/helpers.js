@@ -95,7 +95,7 @@
         if (dataA.name === dataB.name) {
             suffix = dataA.type !== dataB.type
                 ? [dataA, dataB].map(function (d) {
-                    return P.t(d.type === 'publications' ? 'Islamic publications' : 'Newspaper articles');
+                    return P.t(d.type === 'publications' ? 'Islamic publications' : 'News articles');
                 })
                 : dataA.scope !== dataB.scope
                     ? [dataA, dataB].map(function (d) {

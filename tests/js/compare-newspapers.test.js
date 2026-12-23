@@ -83,7 +83,7 @@ test('two corpora of the same name stay apart', () => {
     const { ns } = loadBlock(PARTS);
     const names = (a, b) => plain(ns.compareNewspapers.distinctNames(a, b)).map((d) => d.name);
     assert.deepEqual(names(corpus(), corpus({ type: 'publications' })),
-        ['Benin (Newspaper articles)', 'Benin (Islamic publications)']);
+        ['Benin (News articles)', 'Benin (Islamic publications)']);
     assert.deepEqual(names(corpus(), corpus()), ['Benin (A)', 'Benin (B)']);
     assert.deepEqual(names(corpus(), corpus({ name: 'Togo' })), ['Benin', 'Togo']);
 });

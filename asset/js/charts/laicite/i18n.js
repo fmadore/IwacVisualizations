@@ -137,8 +137,8 @@
         'laicite.routes_title_hit_one': '{count} of these carries a core term in the title.',
 
         // Subsets
-        'laicite.subset_articles': 'Press articles',
-        'laicite.subset_publications': 'Islamic periodicals',
+        'laicite.subset_articles': 'News articles',
+        'laicite.subset_publications': 'Islamic publications',
         'laicite.subset_documents': 'Archival documents',
         'laicite.subset_references': 'Scholarship',
         // Glosses shown under each corpus name. The first three are all
@@ -491,7 +491,7 @@
             'laicite.frame_note.concurrence': 'Termes associés au radicalisme, comptés dans les documents du dossier. Leur présence aux côtés de la laïcité suggère des passages à comparer, sans classer les personnes ou organisations évoquées.',
             'laicite.frame_note.secularisme': 'Vocabulaire du sécularisme et de la sécularisation. Les faibles nombres décrivent les termes sélectionnés et les champs disponibles, sans établir l’absence de ces concepts dans le débat public.',
             'laicite.frame_note.laicite': 'Vocabulaire central de la laïcité et de l’État laïque. Les correspondances contribuent à sélectionner le dossier\u202f; leur sens dépend du passage.',
-        'laicite.title': 'La laïcité dans IWAC',
+        'laicite.title': 'La laïcité dans la CIAO',
         "laicite.description": "Comment les sources décrivent-elles les rapports entre religion et État\u202f? Examinez d’abord ce que la collection permet d’observer, puis lisez les sources et comparez les tendances.",
 
         'laicite.view_overview': 'Vue d’ensemble',
@@ -518,7 +518,7 @@
         'laicite.routes_title_hit_one': '{count} d’entre elles porte un terme central dans le titre.',
 
         'laicite.subset_articles': 'Articles de presse',
-        'laicite.subset_publications': 'Périodiques islamiques',
+        'laicite.subset_publications': 'Publications islamiques',
         'laicite.subset_documents': 'Documents d’archives',
         'laicite.subset_references': 'Travaux scientifiques',
         'laicite.subset_gloss_articles': 'Couverture de la presse écrite et en ligne.',
@@ -597,7 +597,7 @@
         'laicite.collocate_stats': 'effet {lr} · {count} occurrences · {docs} documents',
         'laicite.collocate_stats_one': 'effet {lr} · {count} occurrence · {docs} documents',
         'laicite.is_name': 'nom',
-        'laicite.is_name_hint': 'Ce mot appartient \u00e0 une personne, un lieu, une organisation ou un \u00e9v\u00e9nement r\u00e9pertori\u00e9 dans l\u2019index IWAC. Ces mots sont signal\u00e9s plut\u00f4t que supprim\u00e9s, car savoir qui est nomm\u00e9 fait partie de ce que montre ce panneau.',
+        'laicite.is_name_hint': 'Ce mot appartient \u00e0 une personne, un lieu, une organisation ou un \u00e9v\u00e9nement r\u00e9pertori\u00e9 dans l\u2019index de la CIAO. Ces mots sont signal\u00e9s plut\u00f4t que supprim\u00e9s, car savoir qui est nomm\u00e9 fait partie de ce que montre ce panneau.',
         'laicite.scope_slice': 'Sélection',
         'laicite.scope_showing': 'Affiché',
         'laicite.colscope_global': 'Tout confondu',

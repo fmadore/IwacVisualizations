@@ -74,7 +74,7 @@ final class PipelinePresets
                         'art' => 'topics',
                         'name' => 'Topic discovery', // @translate
                         'caption' => 'LDA infers 30 topics, each a list of words weighted by how strongly they belong to it.', // @translate
-                        'note' => 'A topic’s label is simply its most characteristic words.', // @translate
+                        'note' => 'A topic’s label is its most characteristic words.', // @translate
                     ],
                     [
                         'art' => 'mixtures',
@@ -293,14 +293,14 @@ final class PipelinePresets
                     [
                         'art' => 'question',
                         'name' => 'Your question', // @translate
-                        'caption' => 'You ask in any language, in Claude, ChatGPT or another assistant connected to IWAC; the assistant decides which IWAC tools to call.', // @translate
+                        'caption' => 'You ask in any language, in Claude, ChatGPT, Gemini or another assistant connected to IWAC; the assistant decides which IWAC tools to call.', // @translate
                         'note' => 'Most sources are in French, so the instructions have it search in French, with spelling variants, whatever language you write in.', // @translate
                     ],
                     [
                         'art' => 'tools',
                         'name' => 'Tool calls', // @translate
                         'caption' => 'The server offers 39 read-only tools: search the collection, read one record, look up a person or a place, count over time, compare countries.', // @translate
-                        'note' => 'Built-in instructions, and an optional research skill, tell the assistant how to search, read and cite.', // @translate
+                        'note' => 'Built-in instructions and a bundled research skill tell the assistant how to search, read and cite.', // @translate
                     ],
                     [
                         'art' => 'dataset',

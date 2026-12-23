@@ -47,7 +47,7 @@
             options: ['articles', 'publications'].map(function (key) {
                 return {
                     key: key,
-                    label: P.t(key === 'articles' ? 'Newspaper articles' : 'Islamic publications')
+                    label: P.t(key === 'articles' ? 'News articles' : 'Islamic publications')
                 };
             }),
             active: state.type,

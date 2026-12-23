@@ -111,7 +111,7 @@
 
             // Reference type labels (values come from `o:resource_class` in French)
             'ref_type_Article de revue':    'Journal article',
-            'ref_type_Chapitre':            'Book chapter',
+            'ref_type_Chapitre':            'Chapter',
             'ref_type_Livre':               'Book',
             'ref_type_Ouvrage collectif':   'Edited volume',
             'ref_type_Th\u00e8se':          'Thesis',
@@ -170,11 +170,13 @@
             'mentions_count_one': '{count} mention',
             'mentions_count_other': '{count} mentions',
 
-            // Item type badges (labels match user's preferred wording for the dataset)
+            // Item type badges. What a record type is called is the theme's to
+            // decide (config/type-names.json there, `typeNames` in tokens.json);
+            // tests/js/type-names.test.js holds these labels to it.
             'item_type_article':     'News article',
-            'item_type_publication': 'Islamic periodical',
+            'item_type_publication': 'Islamic publication',
             'item_type_document':    'Document',
-            'item_type_audiovisual': 'Audio-visual recording',
+            'item_type_audiovisual': 'Audiovisual',
             'item_type_reference':   'Reference',
             'item_type_image':       'Photograph',
 
@@ -191,9 +193,9 @@
             // precomputed JSON ships the French label and the JS localizes it.
             // Keep them byte-identical to the generator's map.
             'doc_type_Article de presse':               'News article',
-            'doc_type_Périodique islamique':       'Islamic periodical',
+            'doc_type_Périodique islamique':       'Islamic publication',
             'doc_type_Document':                        'Document',
-            'doc_type_Enregistrement audio-visuel':     'Audio-visual recording',
+            'doc_type_Enregistrement audio-visuel':     'Audiovisual',
             'doc_type_Photographie':                    'Photograph',
 
             // Person dashboard — labels + panels
@@ -285,7 +287,7 @@
             'entity_type_Lieux': 'Places',
             'entity_type_Sujets': 'Subjects',
             'entity_type_\u00c9v\u00e9nements': 'Events',
-            'entity_type_article': 'Newspaper article',
+            'entity_type_article': 'News article',
 
             // Layout renderer (horizontal bar) and the LDA-topic legends
             'desc_horizontal_bar':          'Top values by count, ranked from highest to lowest.',
@@ -505,21 +507,20 @@
             'Loading map': 'Chargement de la carte',
             'Drawing the network': 'Trac\u00e9 du r\u00e9seau en cours',
 
-            // Item type badges (user's preferred French labels)
+            // Item type badges (see the English block)
             'item_type_article':     'Article de presse',
-            'item_type_publication': 'P\u00e9riodique islamique',
+            'item_type_publication': 'Publication islamique',
             'item_type_document':    'Document',
-            'item_type_audiovisual': 'Enregistrement audio-visuel',
+            'item_type_audiovisual': 'Audiovisuel',
             'item_type_reference':   'R\u00e9f\u00e9rence',
             'item_type_image':       'Photographie',
 
             // Document types as the bundle spells them (see the English block).
-            // Identity mappings: the source labels are already French, and the
-            // parity guard requires the key to exist in both dictionaries.
+            // The key is the generator's spelling, the value the site's name.
             'doc_type_Article de presse':               'Article de presse',
-            'doc_type_P\u00e9riodique islamique':       'P\u00e9riodique islamique',
+            'doc_type_P\u00e9riodique islamique':       'Publication islamique',
             'doc_type_Document':                        'Document',
-            'doc_type_Enregistrement audio-visuel':     'Enregistrement audio-visuel',
+            'doc_type_Enregistrement audio-visuel':     'Audiovisuel',
             'doc_type_Photographie':                    'Photographie',
 
             // Person dashboard — labels + panels

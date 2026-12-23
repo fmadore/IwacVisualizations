@@ -106,8 +106,8 @@ final class CollectionIntroText
         'before'      => 'Before {year}', // @translate
         'undated'     => 'Undated: {count}', // @translate
         'asOf'        => 'Figures from the collection’s data as of {date}.', // @translate
-        'type.article'     => 'Newspaper articles', // @translate
-        'type.publication' => 'Islamic periodicals', // @translate
+        'type.article'     => 'News articles', // @translate
+        'type.publication' => 'Islamic publications', // @translate
         'type.audiovisual' => 'Audiovisual recordings', // @translate
         'type.document'    => 'Archival documents', // @translate
         'type.reference'   => 'Scholarly references', // @translate

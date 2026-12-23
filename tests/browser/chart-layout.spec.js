@@ -217,7 +217,7 @@ test('language type facets retain finite visible bars when their category count 
         } }, {});
     });
     await page.getByText('By type', { exact: true }).click();
-    for (const label of ['Islamic periodical', 'Document', 'Reference', 'News article']) {
+    for (const label of ['Islamic publication', 'Document', 'Reference', 'News article']) {
         await page.getByText(label, { exact: true }).click();
         await expect.poll(() => page.evaluate(() => {
             const chart = window.echarts.getInstanceByDom(window.languageHost);

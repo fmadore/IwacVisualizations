@@ -55,6 +55,10 @@ link to the historical documents preserved in Git.
 - Alarmist vocabulary opens on the finished ranking; Play starts it from the first year.
 - Audiovisual coverage is shown as percentages, and the Sentiment Atlas states its AI caveat once instead of in every panel.
 - French labels put the space before the colon, timelines write "1er", and the embed credit reads "Source :".
+- **Record types carry the same names as on record pages and in the search:** "News article", "Islamic publication", "Audiovisual" and "Chapter" (in French "Publication islamique", "Audiovisuel"), instead of "Newspaper article", "Islamic periodical", "Audio-visual recording" and "Book chapter".
+- A heading reached from a list of contents, a page turn or a timeline lands just below the site's header, not a header's height too low.
+- The module's French no longer changes Omeka's own "Vocabulaire" label in the admin.
+- **French texts name the collection "CIAO"** (Collection Islam Afrique de l'Ouest) instead of "IWAC", and the pipeline explainer and References Overview texts are corrected: the references map compares titles and abstracts, not full texts.
 
 **Accessibility**
 

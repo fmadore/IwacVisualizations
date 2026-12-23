@@ -62,9 +62,9 @@
         });
         ns.addTranslations('fr', {
             'periodicals.subjects_desc': 'Mots-clés de sujets les plus fréquemment attribués aux numéros dans le catalogue. Chaque numéro peut en porter plusieurs\u202f; ils sont distincts des thèmes identifiés par le modèle statistique ci-dessous.',
-            'periodicals.countries_desc': 'Numéros par pays de publication enregistré. Les nombres reflètent les périodiques et les années représentés dans IWAC.',
+            'periodicals.countries_desc': 'Numéros par pays de publication enregistré. Les nombres reflètent les périodiques et les années représentés dans la CIAO.',
             'periodicals.languages_desc': 'Numéros selon leurs langues enregistrées. Les numéros multilingues peuvent contribuer à plusieurs catégories.',
-            'periodicals.years_desc': 'Numéros conservés dans IWAC par année de publication et par pays. Les années manquantes peuvent refléter des lacunes de la collection plutôt que des interruptions de publication.',
+            'periodicals.years_desc': 'Numéros conservés dans la CIAO par année de publication et par pays. Les années manquantes peuvent refléter des lacunes de la collection plutôt que des interruptions de publication.',
             'periodicals.issues':                 'Numéros',
             'periodicals.periodicals':            'Périodiques',
             'periodicals.runs_title':             'Parutions des périodiques',
