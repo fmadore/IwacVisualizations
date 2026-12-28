@@ -16,10 +16,11 @@
  *   lead       the chosen item at real size: the scan as a large clipping,
  *              top-anchored in a 4:5 hairline frame, beside a display
  *              headline, the dateline (type, source, country, date), a
- *              four-line lede (excerpt or summary, AI text marked), up to
- *              three subjects and a link to the record — or, when the item
- *              has no scan, set in type alone, larger, with no image slot.
- *              A year with several items gets a pager ("2 / 4 in 2011");
+ *              four-line lede (excerpt or summary, AI text marked), the
+ *              record's subjects and places (a long list folds) and a link
+ *              to the record — or, when the item has no scan, set in type
+ *              alone, larger, with no image slot. A year with several items
+ *              gets a pager ("2 / 4 in 2011");
  *   briefs     six more items as typeset briefs in ruled newspaper columns,
  *              each of which can be promoted to the lead.
  *
@@ -660,27 +661,84 @@
         return label;
     }
 
-    /** Up to three index records, each a link to its page — the lead only. */
-    function subjectList(it, ctx) {
-        var subjects = (it.subjects || []).slice(0, 3);
-        if (!subjects.length) return null;
-        var list = P.el('ul', 'iwac-vis-otd-subjects');
-        list.setAttribute('aria-label', P.t('otd.ed_subjects'));
-        subjects.forEach(function (s) {
-            var li = P.el('li');
-            var chip;
-            if (s.oId) {
-                chip = document.createElement('a');
-                chip.href = S.itemUrl(ctx, s.oId);
-            } else {
-                chip = document.createElement('span');
-            }
-            chip.className = 'iwac-vis-otd-subject';
-            chip.textContent = s.label;
+    /**
+     * How many tags a row shows before it folds: beside the scan on a wide
+     * block, and at 900 px or less, where the column is narrow (the
+     * stylesheet's container query decides which one applies). Seven items
+     * in ten have at most eight subjects; a council of ministers report can
+     * name 85 places.
+     */
+    var TAGS_WIDE = 20;
+    var TAGS_NARROW = 8;
+
+    /** How many of `n` tags stay out of the fold: never all but one. */
+    function foldAt(n, limit) {
+        return n > limit + 1 ? limit : n;
+    }
+
+    /**
+     * "Show all 18" / "Close the list", at the end of a folded row. Its name
+     * carries the row's, so the two on one lead are told apart.
+     */
+    function tagToggle(list, label, count) {
+        var btn = P.el('button', 'iwac-vis-otd-tags__toggle');
+        btn.type = 'button';
+        function paint(open) {
+            var text = open ? P.t('otd.collapse') : P.t('window_show_all', { total: count });
+            list.classList.toggle('is-open', open);
+            btn.textContent = text;
+            btn.setAttribute('aria-expanded', String(open));
+            btn.setAttribute('aria-label', P.t('otd.ed_tags_named', { action: text, list: label }));
+        }
+        btn.addEventListener('click', function () {
+            var open = btn.getAttribute('aria-expanded') !== 'true';
+            // The tags it reveals come before the button, so focus moves to
+            // the first of them; Tab would otherwise go on past them all.
+            var first = open && [].filter.call(list.querySelectorAll('a'), function (a) {
+                return !a.getClientRects().length;
+            })[0];
+            paint(open);
+            if (first) first.focus();
+            else if (!open) btn.scrollIntoView({ block: 'nearest' });
+        });
+        paint(false);
+        return btn;
+    }
+
+    /** One label and its tags, each a link when it has an index record. */
+    function tagRow(label, tags, ctx) {
+        var wide = foldAt(tags.length, TAGS_WIDE);
+        var narrow = foldAt(tags.length, TAGS_NARROW);
+        var list = P.el('ul', 'iwac-vis-otd-tags__list');
+        list.setAttribute('aria-label', label);
+        tags.forEach(function (tag, i) {
+            var li = P.el('li', i >= wide ? 'is-past-wide' : (i >= narrow ? 'is-past-narrow' : ''));
+            var chip = P.el(tag.oId ? 'a' : 'span', 'iwac-vis-otd-tag', tag.label);
+            if (tag.oId) chip.href = S.itemUrl(ctx, tag.oId);
             li.appendChild(chip);
             list.appendChild(li);
         });
-        return list;
+        if (narrow < tags.length) {
+            var fold = P.el('li', 'iwac-vis-otd-tags__fold' + (wide < tags.length ? ' is-wide' : ''));
+            fold.appendChild(tagToggle(list, label, tags.length));
+            list.appendChild(fold);
+        }
+        var row = P.el('div', 'iwac-vis-otd-tags__row');
+        row.appendChild(P.el('dt', null, label));
+        row.appendChild(P.el('dd')).appendChild(list);
+        return row;
+    }
+
+    /**
+     * The record's subjects and places, as its own page lists them — the
+     * lead only. A day file from before v3 has three subjects at most and
+     * no places.
+     */
+    function tagRows(it, ctx) {
+        var rows = P.el('dl', 'iwac-vis-otd-tags');
+        if (it.subjects.length) rows.appendChild(tagRow(P.t('otd.ed_subjects'), it.subjects, ctx));
+        if (it.places.length) rows.appendChild(tagRow(P.t('otd.ed_places'), it.places, ctx));
+        return rows.firstChild ? rows : null;
     }
 
     /**
@@ -798,8 +856,8 @@
             body.appendChild(para);
         }
 
-        var subjects = subjectList(it, ctx);
-        if (subjects) body.appendChild(subjects);
+        var tags = tagRows(it, ctx);
+        if (tags) body.appendChild(tags);
 
         // A second way into the record, worded by what the reader will find
         // there. Out of the tab order and the accessibility tree, like the
@@ -1360,6 +1418,7 @@
         layoutTicks: layoutTicks,
         axisFrom: axisFrom,
         scaleSentence: scaleSentence,
-        bestOf: bestOf
+        bestOf: bestOf,
+        foldAt: foldAt
     };
 })();

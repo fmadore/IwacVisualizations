@@ -20,16 +20,17 @@ Output
     on-this-day/{MM-DD}.json      Gregorian, one file per calendar day::
 
         {
-          "day": "07-29", "v": 2,
+          "day": "07-29", "v": 3,
           "items": [[year, o_id, title, source, type, thumb, excerpt,
-                     hYear, country, summaryFr, summaryEn, subjects], ...]
+                     hYear, country, summaryFr, summaryEn, subjects,
+                     places], ...]
         }
 
     on-this-day/h/{MM-DD}.json    Hijri (Umm al-Qura), one file per lunar
                                   day — the same items rebucketed by their
                                   stored Hijri date, in the same row shape::
 
-        {"day": "02-15", "v": 2, "calendar": "islamic-umalqura", "items": [...]}
+        {"day": "02-15", "v": 3, "calendar": "islamic-umalqura", "items": [...]}
 
       Rows are compact positional arrays, year-ascending. Indices 0–6 kept
       their meaning from version 1 (an old client reads by position), so new
@@ -63,8 +64,8 @@ Output
                       ``descriptionAI_en``), clipped to ~300 characters at a
                       sentence end. Only ``articles`` and ``documents`` have
                       them; ``""`` elsewhere.
-      11 ``subjects`` Up to three ``[label, index_o_id]`` pairs, the item's
-                      most specific linked subjects (see SUBJECT RULE).
+      11 ``subjects`` / 12 ``places``  The item's subjects and places, all of
+                      them, as ``[label, index_o_id]`` pairs (see TAG RULE).
 
     on-this-day/metadata.json     dir-level provenance for both fan-outs
                                   (per-file ``_meta`` blocks would cost more
@@ -116,26 +117,32 @@ shared loader applies before this script sees a frame
 (``iwac_utils.apply_public_projection``): a row whose item is not public
 (``item_is_public``) never arrives, any cell its ``private_fields`` names
 (``title``, ``thumbnail``, ``description``, ``tableOfContents``, ``country``,
-``subject_ids``, the source column, the AI summaries…) arrives blank, and
-``"OCR"`` there arrives as ``OCR_is_public = False``. The AI summaries are
-**not** content columns: the public dataset carries them on every
-private-OCR article (measured 2026-11-24: 9,169 of 9,169), so they need no
-OCR gate.
+``subject`` and ``spatial`` with their ids, the source column, the AI
+summaries…) arrives blank, and ``"OCR"`` there arrives as
+``OCR_is_public = False``. The AI summaries are **not** content columns: the
+public dataset carries them on every private-OCR article (measured
+2026-11-24: 9,169 of 9,169), so they need no OCR gate.
 
-SUBJECT RULE
-------------
-Candidates are the row's ``subject_ids`` that resolve to an ``index``
-record (labels from ``index.Titre``; the placeholder type "Notices
-d'autorité" is skipped). Each candidate's weight is the number of fan-out
-items carrying it. A subject carried by more than ``UBIQUITOUS_SHARE`` of
-the items (Paix, Prière, Terrorisme, Hadj, …) says little about any one of
-them, and a subject carried by ``RARE_MAX`` item(s) or fewer may be a
-stray link; so candidates sort in three bands — mid-frequency, then rare,
-then ubiquitous. Inside the mid band the one nearest (on a log scale) to
-the band's geometric middle comes first: a named organisation or a
-recurring figure, rather than a one-off name or a near-ubiquitous theme.
-The other two bands sort by ascending weight. Ties keep the curator's own
-order. The first ``MAX_SUBJECTS`` win.
+TAG RULE
+--------
+``subjects`` and ``places`` list every ``subject`` / ``spatial`` value of the
+item, in the record's own order, so the block names what the record page
+names. How many show at once is the client's decision. Up to version 2 the
+row carried three subjects, picked for being neither common nor rare; on
+56 % of the items with more than three whose headline names one of their own
+subjects, none of the three was one the headline names (measured 2026-11-25).
+
+* Labels and ids pair up through ``iwac_utils.resolve_linked_pairs``, and a
+  linked tag prints its ``index`` title.
+* A value with no ``index`` record (free text, a record without a class, a
+  placeholder) keeps its label and carries the id ``0``: the client names it
+  without a link.
+* A label is listed once. An item tagged with two records of one name
+  (*Ahmadiyya* the subject and the organisation) links the first; two
+  identical tags with different targets would read as a mistake.
+* ``places`` leaves out the row's own ``country`` (index 8), which the
+  dateline prints already. Two items in three carry it as a place, and for
+  nearly every recording it is the only one.
 
 Stale-file note: regeneration overwrites the day files in place; CI builds
 from a clean checkout so orphans cannot ship. If you regenerate locally
@@ -161,12 +168,12 @@ import math
 import re
 from collections import Counter, defaultdict
 from pathlib import Path
-from typing import Any, Dict, Iterable, List, Optional, Sequence, Tuple
+from typing import Any, Dict, Iterable, List, Optional, Tuple
 
 from iwac_utils import (
-    AUTHORITY_PLACEHOLDER_TYPE,
     FULL_DATE_RE,
     add_standard_args,
+    build_entity_index,
     clean_str,
     create_metadata_block,
     expect_item_outputs,
@@ -174,17 +181,20 @@ from iwac_utils import (
     fold_plain,
     is_public_flag,
     load_dataset_safe,
+    normalize_location_name,
     parse_pipe_separated,
     parse_standard_args,
     read_hijri,
+    resolve_linked_pairs,
     save_json,
 )
 
 logger = logging.getLogger(__name__)
 
 # Day-file format version, written into every file as "v". 2 appended
-# hYear … subjects (indices 7–11) and put hYear in the Gregorian files too.
-FORMAT_VERSION = 2
+# hYear … subjects (indices 7–11) and put hYear in the Gregorian files too;
+# 3 lists every subject instead of three, and appends places (12).
+FORMAT_VERSION = 3
 
 # Subset -> (type flag, source column, excerpt mode, has AI summary).
 #
@@ -215,7 +225,8 @@ SOURCES = [
 ]
 TYPE_FLAGS = [flag for _, flag, *_ in SOURCES]
 
-COLUMNS = ["pub_date", "o:id", "title", "thumbnail", "country", "subject_ids",
+COLUMNS = ["pub_date", "o:id", "title", "thumbnail", "country",
+           "subject", "subject_ids", "spatial", "spatial_ids",
            "hijri_year", "hijri_month", "hijri_day"]
 MODE_COLUMNS = {"ocr": ["OCR", "OCR_is_public"], "contents": ["tableOfContents"],
                 "description": ["description"]}
@@ -257,11 +268,6 @@ EXCERPT_MIN_CHARS = 40
 # word boundary with an ellipsis.
 SUMMARY_CHARS = 300
 SUMMARY_MIN_SENTENCE = 120
-
-# Subject selection (see SUBJECT RULE in the module docstring).
-MAX_SUBJECTS = 3
-UBIQUITOUS_SHARE = 0.05
-RARE_MAX = 1
 
 # Share of Gregorian days listed in metadata.json `rich`.
 RICH_SHARE = 0.4
@@ -599,43 +605,38 @@ def summary(value: Any) -> str:
 
 
 # ---------------------------------------------------------------------------
-# Subjects
+# Subjects and places
 # ---------------------------------------------------------------------------
 
-def load_subject_labels(repo_id: str) -> Dict[str, str]:
-    """index ``o:id`` (string) -> ``Titre``, placeholders left out."""
-    idx = load_dataset_safe("index", repo_id=repo_id, columns=["o:id", "Titre", "Type"])
+def load_index_lookups(repo_id: str) -> Tuple[Dict[str, Any], Dict[int, Any]]:
+    """The index as ``(name key -> entity, o:id -> entity)`` lookups."""
+    idx = load_dataset_safe("index", repo_id=repo_id,
+                            columns=["o:id", "Titre", "Titre alternatif", "Type"])
     if idx is None or idx.empty:
         raise RuntimeError("Could not load the index subset")
-    labels = {}
-    for oid, titre, kind in zip(idx["o:id"], idx["Titre"], idx["Type"]):
-        oid, titre = clean_str(oid), clean_str(titre)
-        if oid and titre and clean_str(kind) != AUTHORITY_PLACEHOLDER_TYPE:
-            labels[oid] = titre
-    return labels
+    lookup, by_id, _ = build_entity_index(idx)
+    return lookup, by_id
 
 
-def pick_subjects(ids: Sequence[str], labels: Dict[str, str], weight: Counter,
-                  population: int, limit: int = MAX_SUBJECTS) -> List[List[Any]]:
-    """The ``limit`` most specific resolvable subjects (SUBJECT RULE)."""
-    ubiquitous = UBIQUITOUS_SHARE * population
-    # Geometric middle of the mid-frequency band: the weight a subject is
-    # "most mid-frequency" at.
-    target = math.sqrt((RARE_MAX + 1) * max(ubiquitous, RARE_MAX + 1))
-    seen: List[str] = []
-    for sid in ids:
-        if sid in labels and sid not in seen:
-            seen.append(sid)
+def tag_list(labels_cell: Any, ids_cell: Any, lookup: Dict[str, Any],
+             by_id: Dict[int, Any], skip: str = "") -> List[List[Any]]:
+    """Every tag of one linked cell as ``[label, index o_id]`` (TAG RULE).
 
-    def key(pair):
-        order, sid = pair
-        w = weight.get(sid, 0)
-        band = 2 if w > ubiquitous else (1 if w <= RARE_MAX else 0)
-        distance = abs(math.log(max(w, 1) / target)) if band == 0 else w
-        return (band, round(distance, 9), order)
-
-    ranked = sorted(enumerate(seen), key=key)[:limit]
-    return [[labels[sid], int(sid) if sid.isdigit() else sid] for _, sid in ranked]
+    ``skip`` is a label to leave out whatever its accents: the item's own
+    country, which the index spells "Nigéria" and the dateline "Nigeria".
+    """
+    skip = fold_plain(skip)
+    tags: Dict[str, List[Any]] = {}
+    for label, info in resolve_linked_pairs(labels_cell, ids_cell, lookup, by_id):
+        o_id = 0
+        if info is not None:
+            label, o_id = info["title"], info["o_id"]
+        if fold_plain(label) == skip:
+            continue
+        tag = tags.setdefault(normalize_location_name(label), [label, o_id])
+        if not tag[1]:
+            tag[1] = o_id       # its linked namesake came second
+    return list(tags.values())
 
 
 # ---------------------------------------------------------------------------
@@ -647,10 +648,10 @@ def _first(value: Any) -> str:
     return values[0] if values else ""
 
 
-def collect_rows(repo_id: str) -> Tuple[List[Dict[str, Any]], Counter, Dict[str, int]]:
-    """Every fully-dated public item, as a dict, before subject selection."""
+def collect_rows(repo_id: str) -> Tuple[List[Dict[str, Any]], Dict[str, int]]:
+    """Every fully-dated public item: its row and the two days it falls on."""
+    lookup, by_id = load_index_lookups(repo_id)
     records: List[Dict[str, Any]] = []
-    weight: Counter = Counter()
     stats: Dict[str, int] = Counter()
 
     for subset, flag, source_col, mode, has_summary in SOURCES:
@@ -670,11 +671,12 @@ def collect_rows(repo_id: str) -> Tuple[List[Dict[str, Any]], Counter, Dict[str,
         kept = 0
         for (pub_date, oid_raw, title_raw, source_raw, thumb_raw, ocr_raw, pub_ok,
              contents_raw, desc_raw, ai_fr, ai_en, country_raw, subj_raw,
-             hy, hm, hd) in zip(
+             subj_ids, place_raw, place_ids, hy, hm, hd) in zip(
                 col("pub_date"), col("o:id"), col("title"), col(source_col),
                 col("thumbnail"), col("OCR"), col("OCR_is_public"),
                 col("tableOfContents"), col("description"), col("descriptionAI"),
-                col("descriptionAI_en"), col("country"), col("subject_ids"),
+                col("descriptionAI_en"), col("country"), col("subject"),
+                col("subject_ids"), col("spatial"), col("spatial_ids"),
                 col("hijri_year"), col("hijri_month"), col("hijri_day")):
             m = FULL_DATE_RE.match(clean_str(pub_date))
             if not m:
@@ -690,8 +692,11 @@ def collect_rows(repo_id: str) -> Tuple[List[Dict[str, Any]], Counter, Dict[str,
                 desc_raw = _first(desc_raw)
             if not o_id or not title:
                 continue
-            subject_ids = parse_pipe_separated(subj_raw)
-            weight.update(set(subject_ids))
+            country = first_country(country_raw)
+            subjects = tag_list(subj_raw, subj_ids, lookup, by_id)
+            places = tag_list(place_raw, place_ids, lookup, by_id, skip=country)
+            stats["tags"] += len(subjects) + len(places)
+            stats["unlinked"] += sum(1 for _, tag_id in subjects + places if not tag_id)
             hijri = read_hijri(hy, hm, hd)
             if hijri is None:
                 stats["hijri_missing"] += 1
@@ -699,7 +704,6 @@ def collect_rows(repo_id: str) -> Tuple[List[Dict[str, Any]], Counter, Dict[str,
             records.append({
                 "greg": f"{month:02d}-{day:02d}",
                 "hij": f"{hijri[1]:02d}-{hijri[2]:02d}" if hijri else None,
-                "subject_ids": subject_ids,
                 "row": [
                     year,
                     int(o_id) if o_id.isdigit() else o_id,
@@ -710,36 +714,41 @@ def collect_rows(repo_id: str) -> Tuple[List[Dict[str, Any]], Counter, Dict[str,
                     excerpt(mode, ocr_raw, pub_ok, title, contents_raw,
                             desc_raw),
                     hijri[0] if hijri else 0,
-                    first_country(country_raw),
+                    country,
                     summary(ai_fr) if has_summary else "",
                     summary(ai_en) if has_summary else "",
+                    subjects,
+                    places,
                 ],
             })
             kept += 1
         stats[f"type_{flag}"] = kept
         logger.info("  %d fully-dated items kept", kept)
-    return records, weight, stats
+    return records, stats
 
 
 def collect_days(repo_id: str, hijri: bool = True
                  ) -> Tuple[Dict[str, List[List[Any]]], Dict[str, List[List[Any]]], Dict[str, int]]:
     """Bucket every fully-dated item by its Gregorian and Hijri MM-DD."""
-    records, weight, stats = collect_rows(repo_id)
-    labels = load_subject_labels(repo_id)
+    records, stats = collect_rows(repo_id)
     greg: Dict[str, List[List[Any]]] = defaultdict(list)
     hij: Dict[str, List[List[Any]]] = defaultdict(list)
     for rec in records:
-        row = rec["row"] + [pick_subjects(rec["subject_ids"], labels, weight, len(records))]
+        row = rec["row"]
         greg[rec["greg"]].append(row)
         if hijri and rec["hij"]:
             hij[rec["hij"]].append(row)
-        for i, field in ((5, "thumb"), (6, "excerpt"), (9, "summary"), (11, "subjects")):
+        for i, field in ((5, "thumb"), (6, "excerpt"), (9, "summary"),
+                         (11, "subjects"), (12, "places")):
             if row[i]:
                 stats[field] += 1
 
     logger.info("Per type: %s", ", ".join(f"{f}={stats[f'type_{f}']}" for f in TYPE_FLAGS))
-    logger.info("Thumbnails: %d · excerpts: %d · summaries: %d · with subjects: %d",
-                stats["thumb"], stats["excerpt"], stats["summary"], stats["subjects"])
+    logger.info("Thumbnails: %d · excerpts: %d · summaries: %d · with subjects: %d "
+                "· with places: %d", stats["thumb"], stats["excerpt"],
+                stats["summary"], stats["subjects"], stats["places"])
+    logger.info("Tags: %d, of which %d have no index record and stay unlinked",
+                stats["tags"], stats["unlinked"])
     if stats["hijri_missing"]:
         logger.warning(
             "%d fully-dated items carry no Hijri date and are absent from the "
@@ -794,7 +803,9 @@ def _spread(days: Dict[str, Iterable[Any]]) -> Dict[str, int]:
 ROW_COLUMNS = ["year", "o_id", "title", "source", "type(a|p|v|d|i)",
                "thumb(storage id)", "excerpt(public OCR / contents / description)",
                "hYear(0 = unknown)", "country", "summaryFr(descriptionAI)",
-               "summaryEn(descriptionAI_en)", "subjects([label, index o_id] ×≤3)"]
+               "summaryEn(descriptionAI_en)",
+               "subjects([label, index o_id; 0 = no index record])",
+               "places(same shape, without the row's own country)"]
 
 
 def main() -> None:

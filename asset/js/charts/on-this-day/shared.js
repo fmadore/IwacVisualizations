@@ -378,26 +378,21 @@
      * Missing thumb / excerpt simply render as absent, not as blanks.
      */
     /**
-     * The row grew twice: v1.27 added thumb / excerpt / hijri year (5 -> 8),
-     * and On This Day v2 adds country, the two AI summaries and up to three
-     * subject chips (-> 12):
+     * The row grew three times: v1.27 added thumb / excerpt / hijri year
+     * (5 -> 8), On This Day v2 country, the two AI summaries and up to three
+     * subjects (-> 12), and v3 lists every subject and adds the places
+     * (-> 13):
      *
      *   [year, o_id, title, source, type, thumb, excerpt, hYear,
-     *    country, summaryFr, summaryEn, subjects]
+     *    country, summaryFr, summaryEn, subjects, places]
      *
      * `type` is 'a' article, 'p' periodical issue, 'v' audiovisual, 'd'
      * document, 'i' image; anything else reads as an article, as it always
-     * has. `hYear` 0 means unknown. `subjects` is a list of
-     * `[label, indexOId]`, read here as `{label, oId}`.
+     * has. `hYear` 0 means unknown. `places` leaves out the row's own
+     * `country`.
      */
     function readRow(row) {
         row = row || [];
-        var subjects = [];
-        if (Array.isArray(row[11])) {
-            row[11].forEach(function (s) {
-                if (Array.isArray(s) && s[0]) subjects.push({ label: String(s[0]), oId: s[1] || null });
-            });
-        }
         return {
             year:      row[0],
             oId:       row[1],
@@ -410,8 +405,18 @@
             country:   row[8] || '',
             summaryFr: row[9] || '',
             summaryEn: row[10] || '',
-            subjects:  subjects
+            subjects:  readTags(row[11]),
+            places:    readTags(row[12])
         };
+    }
+
+    /** `[label, indexOId]` pairs as `{label, oId}`; 0 is no index record. */
+    function readTags(cell) {
+        return (Array.isArray(cell) ? cell : []).filter(function (tag) {
+            return Array.isArray(tag) && tag[0];
+        }).map(function (tag) {
+            return { label: String(tag[0]), oId: tag[1] || null };
+        });
     }
 
     /**

@@ -1194,23 +1194,64 @@
     font-size: var(--text-2xs, 0.6875rem);
 }
 
-/*  The record's index entries: square, hairline, quiet — links to the
- *  index records, not filters. (`.iwac-vis-chip` is the module's selected-
- *  and-removable chip; borrowing its primary wash would say "on".) */
-.iwac-vis-otd-subjects {
+/*  The record's subjects and places: a label column, then the tags. */
+.iwac-vis-otd-tags {
+    display: grid;
+    gap: var(--space-3, 0.75rem);
+    margin: var(--space-4, 1rem) 0 0;
+}
+
+.iwac-vis-otd-tags__row {
+    display: grid;
+    grid-template-columns: 4.5rem minmax(0, 1fr);
+    column-gap: var(--space-3, 0.75rem);
+}
+
+/*  As tall as a tag, so the label sits on the first line of them. */
+.iwac-vis-otd-tags dt {
+    display: flex;
+    align-items: center;
+    align-self: start;
+    min-height: var(--size-control-xs, 1.75rem);
+    font-size: var(--text-xs, 0.8125rem);
+    font-weight: 600;
+    line-height: var(--line-height-tight, 1.25);
+    color: var(--ink-light, #3f4349);
+}
+
+.iwac-vis-otd-tags dd {
+    margin: 0;
+}
+
+.iwac-vis-otd-tags__list {
     display: flex;
     flex-wrap: wrap;
     gap: var(--space-2, 0.5rem);
-    margin: var(--space-4, 1rem) 0 0;
+    margin: 0;
     padding: 0;
     list-style: none;
 }
 
-.iwac-vis-otd-subject {
+/*  A long row folds after its twentieth tag, or its eighth in a narrow
+ *  block (see Responsive); edition.js marks the tags past each limit. */
+.iwac-vis-otd-tags__fold,
+.iwac-vis-otd-tags__list:not(.is-open) > .is-past-wide {
+    display: none;
+}
+
+.iwac-vis-otd-tags__fold.is-wide {
+    display: block;
+}
+
+/*  Square, hairline, quiet: links to the index records, not filters.
+ *  (`.iwac-vis-chip` is the module's selected-and-removable chip; borrowing
+ *  its primary wash would say "on".) The block padding shows on a long name
+ *  that takes two lines on a phone. */
+.iwac-vis-otd-tag {
     display: inline-flex;
     align-items: center;
     min-height: var(--size-control-xs, 1.75rem);
-    padding: 0 var(--space-2, 0.5rem);
+    padding: 0.1875rem var(--space-2, 0.5rem);
     border: 1px solid var(--border, #ced1d6);
     border-radius: 0;
     font-size: var(--text-xs, 0.8125rem);
@@ -1223,12 +1264,12 @@
         border-color var(--transition-fast, 150ms cubic-bezier(0.25, 1, 0.5, 1));
 }
 
-a.iwac-vis-otd-subject:hover {
+a.iwac-vis-otd-tag:hover {
     border-color: var(--border-strong, #aeb1b7);
     color: var(--primary-hover, #132278);
 }
 
-a.iwac-vis-otd-subject:focus-visible {
+a.iwac-vis-otd-tag:focus-visible {
     outline: var(--focus-outline, 2px solid #18298d);
     outline-offset: 2px;
 }
@@ -1373,9 +1414,11 @@ a.iwac-vis-otd-subject:focus-visible {
     line-clamp: 3;
 }
 
-/*  "Show as lead": a text control in the feast shortcuts' grammar —
- *  secondary to the headline, which still goes to the record. */
-.iwac-vis-otd-brief__promote {
+/*  "Show as lead", and a long tag row's "Show all": text controls in the
+ *  feast shortcuts' grammar — secondary to the headline, which still goes to
+ *  the record. */
+.iwac-vis-otd-brief__promote,
+.iwac-vis-otd-tags__toggle {
     display: inline-flex;
     align-items: center;
     min-height: 1.5rem;
@@ -1398,13 +1441,20 @@ a.iwac-vis-otd-subject:focus-visible {
     cursor: pointer;
 }
 
-.iwac-vis-otd-brief__promote:hover {
+.iwac-vis-otd-tags__toggle {
+    min-height: var(--size-control-xs, 1.75rem);
+    margin: 0;
+}
+
+.iwac-vis-otd-brief__promote:hover,
+.iwac-vis-otd-tags__toggle:hover {
     background: transparent;
     color: var(--primary-hover, #132278);
     text-decoration-color: currentColor;
 }
 
-.iwac-vis-otd-brief__promote:focus-visible {
+.iwac-vis-otd-brief__promote:focus-visible,
+.iwac-vis-otd-tags__toggle:focus-visible {
     outline: var(--focus-outline, 2px solid #18298d);
     outline-offset: 2px;
 }
@@ -1638,6 +1688,14 @@ a.iwac-vis-otd-subject:focus-visible {
         grid-template-columns: minmax(0, 1fr);
     }
 
+    .iwac-vis-otd-tags__fold {
+        display: block;
+    }
+
+    .iwac-vis-otd-tags__list:not(.is-open) > .is-past-narrow {
+        display: none;
+    }
+
     .iwac-vis-otd-briefs__list {
         column-count: 2;
     }
@@ -1759,6 +1817,16 @@ a.iwac-vis-otd-subject:focus-visible {
         font-size: var(--text-lg, 1.1875rem);
     }
 
+    /*  The label goes above its tags, which need the width. */
+    .iwac-vis-otd-tags__row {
+        grid-template-columns: minmax(0, 1fr);
+        row-gap: var(--space-1, 0.25rem);
+    }
+
+    .iwac-vis-otd-tags dt {
+        min-height: 0;
+    }
+
     .iwac-vis-otd-briefs__list {
         column-count: 1;
     }
@@ -1783,7 +1851,7 @@ a.iwac-vis-otd-subject:focus-visible {
     .iwac-vis-otd-lead,
     .iwac-vis-otd-tick__dot,
     .iwac-vis-otd-feast,
-    .iwac-vis-otd-subject,
+    .iwac-vis-otd-tag,
     .iwac-vis-otd-lead__title a,
     .iwac-vis-otd-brief__title a {
         transition: none;

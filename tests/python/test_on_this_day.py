@@ -3,13 +3,12 @@
 The generator fans out a file per calendar day, so it is not in the golden
 run; these tests pin the parts that have regressed or leak: the excerpt's
 title-restatement filter and page-marker stripping, the OCR privacy gate
-(fail closed), the summary clip, the subject rule, and the 12-field row.
+(fail closed), the summary clip, the tag lists, and the 13-field row.
 """
 from __future__ import annotations
 
 import sys
 import unittest
-from collections import Counter
 from pathlib import Path
 from unittest.mock import patch
 
@@ -144,36 +143,59 @@ class SummaryTests(unittest.TestCase):
         self.assertFalse(out[:-1].endswith(" "))
 
 
-class SubjectRuleTests(unittest.TestCase):
-    labels = {"1": "Paix", "2": "CERFI", "3": "Un tel", "4": "Laïcité", "5": "Coran"}
+class TagListTests(unittest.TestCase):
+    """TAG RULE: every tag, in the record's order, each name once."""
 
-    def test_mid_band_before_rare_before_ubiquitous(self):
-        # population 1000: ubiquitous above 50, rare at 1, target sqrt(2*50)=10.
-        weight = Counter({"1": 400, "2": 12, "3": 1, "4": 45, "5": 60})
-        picked = otd.pick_subjects(["1", "3", "4", "2", "5", "99"], self.labels, weight, 1000)
-        self.assertEqual(picked, [["CERFI", 2], ["Laïcité", 4], ["Un tel", 3]])
+    def setUp(self):
+        index = pd.DataFrame({
+            "o:id": ["1", "2", "3", "4", "5", "6"],
+            "Titre": ["Paix", "CERFI", "Ahmadiyya", "Ahmadiyya", "Nigéria", "Notice"],
+            "Titre alternatif": ["", "Cercle d'études", "", "", "", ""],
+            "Type": ["Sujets", "Organisations", "Sujets", "Organisations", "Lieux",
+                     iwac_utils.AUTHORITY_PLACEHOLDER_TYPE]})
+        self.lookup, self.by_id, _ = iwac_utils.build_entity_index(index)
 
-    def test_ubiquitous_only_when_nothing_else(self):
-        weight = Counter({"1": 400, "5": 60})
-        self.assertEqual(otd.pick_subjects(["1", "5"], self.labels, weight, 1000),
-                         [["Coran", 5], ["Paix", 1]])
+    def tags(self, labels, ids, skip=""):
+        return otd.tag_list(labels, ids, self.lookup, self.by_id, skip=skip)
 
-    def test_unresolved_and_duplicates_are_skipped(self):
-        self.assertEqual(otd.pick_subjects(["99", "2", "2"], self.labels, Counter({"2": 9}), 1000),
-                         [["CERFI", 2]])
-        self.assertEqual(otd.pick_subjects([], self.labels, Counter(), 1000), [])
+    def test_all_tags_in_the_record_order(self):
+        self.assertEqual(self.tags("CERFI|Paix", "2|1"), [["CERFI", 2], ["Paix", 1]])
+        many = [f"Sujet {i}" for i in range(110)]
+        self.assertEqual([t[0] for t in self.tags("|".join(many), "")], many)
 
-    def test_ties_keep_curator_order(self):
-        weight = Counter({"2": 10, "4": 10})
-        self.assertEqual([s[0] for s in otd.pick_subjects(["4", "2"], self.labels, weight, 1000)],
-                         ["Laïcité", "CERFI"])
+    def test_a_tag_without_an_index_record_is_named_unlinked(self):
+        # A classless stub (99), a placeholder record (6) and free text.
+        self.assertEqual(self.tags("Un tel|Notice|CERFI", "99|6|2"),
+                         [["Un tel", 0], ["Notice", 0], ["CERFI", 2]])
+        self.assertEqual(self.tags("Texte libre|CERFI", "2"),
+                         [["Texte libre", 0], ["CERFI", 2]])
+        # A row with no ids at all links by title, as every other join does.
+        self.assertEqual(self.tags("CERFI", ""), [["CERFI", 2]])
+
+    def test_a_name_is_listed_once_and_linked_if_either_record_is(self):
+        self.assertEqual(self.tags("Ahmadiyya|Paix|Ahmadiyya", "4|1|3"),
+                         [["Ahmadiyya", 4], ["Paix", 1]])
+        self.assertEqual(self.tags("Paix|CERFI|Paix", "99|2|1"), [["Paix", 1], ["CERFI", 2]])
+        self.assertEqual(self.tags("Paix|Paix", "1|99"), [["Paix", 1]])
+
+    def test_the_items_own_country_is_left_out_whatever_its_accents(self):
+        self.assertEqual(self.tags("Nigéria|Kano", "5|98", skip="Nigeria"), [["Kano", 0]])
+        self.assertEqual(self.tags("Nigéria|Kano", "5|98", skip="Bénin"),
+                         [["Nigéria", 5], ["Kano", 0]])
+        self.assertEqual(self.tags("Nigéria", "5", skip=""), [["Nigéria", 5]])
+
+    def test_empty_cells(self):
+        for cell in ("", None, float("nan")):
+            self.assertEqual(self.tags(cell, cell), [], repr(cell))
 
 
 def _frames():
     base = {"o:id": ["10", "11"], "pub_date": ["1997-11-24", "2001"],
             "title": ["Un titre", "Sans date"], "thumbnail":
             ["https://islam.zmo.de/files/medium/" + "a" * 40 + ".jpg", ""],
-            "country": ["Benin|Togo", ""], "subject_ids": ["7|8", ""],
+            "country": ["Benin|Togo", ""],
+            "subject": ["Sujet A|Notice", ""], "subject_ids": ["7|8", ""],
+            "spatial": ["Bénin|Cotonou|Togo", ""], "spatial_ids": ["17|18|19", ""],
             "item_is_public": [True, True], "private_fields": [np.array([]), np.array([])],
             "hijri_year": [1418.0, None], "hijri_month": [7.0, None], "hijri_day": [23.0, None]}
     articles = pd.DataFrame({**base, "newspaper": ["Togo-Presse", "X"],
@@ -184,20 +206,25 @@ def _frames():
                            "description": ["", "", "Légende privée"],
                            "pub_date": ["1997-11-24", "2001", "1997-11-24"],
                            "thumbnail": ["", "", "https://islam.zmo.de/files/medium/" + "b" * 40 + ".jpg"],
-                           "country": ["", "", ""], "subject_ids": ["", "", "7"],
+                           "country": ["", "", ""],
+                           "subject": ["", "", "Sujet A"], "subject_ids": ["", "", "7"],
+                           "spatial": ["", "", ""], "spatial_ids": ["", "", ""],
                            "item_is_public": [True, None, True],
                            "private_fields": [np.array([]), np.array([]),
                                               np.array(["title", "thumbnail", "description"])],
                            "hijri_year": [1418.0, None, 1418.0], "hijri_month": [7.0, None, 7.0],
                            "hijri_day": [23.0, None, 23.0]})
-    index = pd.DataFrame({"o:id": ["7", "8"], "Titre": ["Sujet A", "Notice"],
-                          "Type": ["Sujets", otd.AUTHORITY_PLACEHOLDER_TYPE]})
+    index = pd.DataFrame({"o:id": ["7", "8", "17", "18", "19"],
+                          "Titre": ["Sujet A", "Notice", "Bénin", "Cotonou", "Togo"],
+                          "Titre alternatif": [""] * 5,
+                          "Type": ["Sujets", iwac_utils.AUTHORITY_PLACEHOLDER_TYPE,
+                                   "Lieux", "Lieux", "Lieux"]})
     return {"articles": articles, "images": images, "index": index}
 
 
 class RowContractTests(unittest.TestCase):
-    def collect(self):
-        frames = _frames()
+    def collect(self, frames=None):
+        frames = frames or _frames()
 
         def fake_load(subset, repo_id=None, columns=None, **_):
             # The loader's projection, as load_dataset_safe applies it: On
@@ -210,16 +237,19 @@ class RowContractTests(unittest.TestCase):
                 patch.object(otd, "SOURCES", sources):
             return otd.collect_days("repo")
 
-    def test_rows_have_twelve_fields_in_both_fan_outs(self):
+    def test_rows_have_thirteen_fields_in_both_fan_outs(self):
         greg, hij, stats = self.collect()
         self.assertEqual(sorted(greg), ["11-24"])
         self.assertEqual(sorted(hij), ["07-23"])
         for row in greg["11-24"] + hij["07-23"]:
-            self.assertEqual(len(row), 12)
+            self.assertEqual(len(row), 13)
         article = greg["11-24"][0]
         self.assertEqual(article, [1997, 10, "Un titre", "Togo-Presse", "a", "a" * 40,
-                                   "", 1418, "Bénin", "Résumé.", "Summary.", [["Sujet A", 7]]])
+                                   "", 1418, "Bénin", "Résumé.", "Summary.",
+                                   [["Sujet A", 7], ["Notice", 0]],
+                                   [["Cotonou", 18], ["Togo", 19]]])
         self.assertIs(type(article[7]), int)
+        self.assertEqual((stats["tags"], stats["unlinked"]), (4, 1))
 
     def test_private_item_is_dropped_and_image_title_is_one_variant(self):
         greg, _, stats = self.collect()
@@ -243,6 +273,15 @@ class RowContractTests(unittest.TestCase):
         self.assertNotIn("Privé", flat)
         self.assertNotIn("Légende privée", flat)
         self.assertNotIn("b" * 40, flat)
+
+    def test_private_tags_reach_no_day_file(self):
+        frames = _frames()
+        frames["articles"]["private_fields"] = [
+            np.array(["subject", "subject_ids", "spatial", "spatial_ids"]), np.array([])]
+        greg, _, _ = self.collect(frames)
+        article = next(r for r in greg["11-24"] if r[4] == "a")
+        self.assertEqual(article[11:], [[], []])
+        self.assertNotIn("Cotonou", repr(greg))
 
     def test_rich_days_are_deterministic(self):
         days = {"01-01": [[1990, 1, "", "", "a", "x", "", 0, "", "", "", []],

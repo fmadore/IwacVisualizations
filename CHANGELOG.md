@@ -13,6 +13,10 @@ for how it is put together, and the [consolidated roadmap](https://github.com/fm
 for current maintenance status and decisions. Audit references in older entries
 link to the historical documents preserved in Git.
 
+### v2.21.0 — On This Day names every subject and place (2026-12-28)
+
+- **On This Day's front page names every subject of its lead item, and its places.** It showed three subjects, picked by how common they are, and often missed what the headline was about. Subjects and places now stand in two labelled rows, complete and in the record page's order, each name linked to its index record when it has one. The country already printed under the headline is not repeated among the places. A row stops at 20 names on a wide screen and at 8 on a tablet or phone, with "Show all" for the rest. **This needs new data:** until the data has been regenerated and pulled, the block shows the three subjects it has and no places.
+
 ### v2.20.0 — full review: truer figures, phone layouts, Omeka S 4.3 (2026-12-28)
 
 **Before you compare figures:** items marked † change published numbers or lists once the data has been regenerated and pulled. Everything else applies as soon as the module is updated.

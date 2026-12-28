@@ -427,17 +427,19 @@ Fans out `asset/data/on-this-day/{MM-DD}.json` (366 files) and the Hijri
 `on-this-day/h/{MM-DD}.json` (360) for the On This Day page block: every
 public, fully-dated (`YYYY-MM-DD`) article (`a`), periodical issue (`p`),
 recording (`v`), document (`d`) and photo (`i`), bucketed by calendar day.
-Files are `{"day", "v": 2, ["calendar"], "items"}`; each item is a
-12-field positional row, `[year, o_id, title, source, type, thumb, excerpt,
-hYear, country, summaryFr, summaryEn, subjects]` (indices 0–6 unchanged
-from version 1). About 38 KB raw / 15 KB gzip per Gregorian day at the
-median, 71 KB / 24 KB at most; the Hijri files peak at 227 KB / 66 KB
-on `h/10-02`, the day after Eid al-Fitr. The two AI summaries are half of
-the bytes. The OCR excerpt is
+Files are `{"day", "v": 3, ["calendar"], "items"}`; each item is a
+13-field positional row, `[year, o_id, title, source, type, thumb, excerpt,
+hYear, country, summaryFr, summaryEn, subjects, places]` (indices 0–6
+unchanged from version 1). `subjects` and `places` list every tag of the
+record as `[label, index o_id]`, `0` for one with no index record; `places`
+leaves out the row's own country. About 47 KB raw / 17 KB gzip per Gregorian
+day at the median, 88 KB / 29 KB at most; the Hijri files peak at 279 KB /
+77 KB on `h/10-02`, the day after Eid al-Fitr. The two AI summaries are two
+fifths of the bytes, the tags a quarter. The OCR excerpt is
 gated on `OCR_is_public` (fail closed); every other field arrives already
 projected by the loader (below). `metadata.json` carries provenance, per-type counts and
 `rich`, the day keys for a "random date" button. The module docstring
-documents every field, the privacy rules and the subject rule. Standard
+documents every field, the privacy rules and the tag rule. Standard
 flags (`--repo`, `--output-dir`, `--minify/--no-minify`, `-v`) plus
 `--no-hijri`. Tests: `tests/python/test_on_this_day.py`.
 

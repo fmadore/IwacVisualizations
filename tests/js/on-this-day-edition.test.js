@@ -13,8 +13,10 @@
 //   * gregKeyForHijri: a Hijri MM-DD lands on the Gregorian day file it
 //     falls on this cycle — the upcoming occurrence of a date that falls
 //     twice, a missing 30th clamped to the 29th.
-//   * pickRandomDay, readRow (old 5- and 8-field rows, the v2 12-field
-//     row) and the folio's scale sentence with and without geography.
+//   * pickRandomDay, readRow (old 5- and 8-field rows, the v2 12-field and
+//     v3 13-field rows) and the folio's scale sentence with and without
+//     geography.
+//   * foldAt: a tag row folds at its limit, but never to hide one tag.
 
 const assert = require('node:assert/strict');
 const { readFileSync } = require('node:fs');
@@ -172,12 +174,13 @@ test('pickRandomDay draws from the rich days, never today, and falls back to any
     }
 });
 
-test('readRow reads old 5- and 8-field rows and the v2 12-field row', () => {
+test('readRow reads old 5- and 8-field rows, the v2 12-field row and the v3 13-field row', () => {
     const old5 = S.readRow([1990, 7, 'T', 'Src', 'p']);
     assert.equal(old5.type, 'p');
     assert.equal(old5.country, '');
     assert.equal(old5.summaryEn, '');
     assert.equal(old5.subjects.length, 0);
+    assert.equal(old5.places.length, 0);
     const old8 = S.readRow([1990, 7, 'T', 'Src', 'x', 'thumb', 'ex', 1410]);
     assert.equal(old8.type, 'a');
     assert.equal(old8.hYear, 1410);
@@ -190,9 +193,27 @@ test('readRow reads old 5- and 8-field rows and the v2 12-field row', () => {
     assert.equal(v2.summaryEn, 'en');
     assert.deepEqual(JSON.parse(JSON.stringify(v2.subjects)),
         [{ label: 'Tabaski', oId: 123 }, { label: 'Laïcité', oId: 456 }, { label: 'bad', oId: null }]);
+    assert.equal(v2.places.length, 0);
+    // v3: as many subjects as the record has, then the places; 0 is no record.
+    const many = Array.from({ length: 25 }, (_, i) => ['Sujet ' + i, i]);
+    const v3 = S.readRow([2011, 9, 'T', 'Src', 'a', '', '', 0, 'Bénin', '', '', many,
+        [['Cotonou', 18], ['Quartier Zongo', 0], null]]);
+    assert.equal(v3.subjects.length, 25);
+    assert.deepEqual({ ...v3.subjects[0] }, { label: 'Sujet 0', oId: null });
+    assert.deepEqual(JSON.parse(JSON.stringify(v3.places)),
+        [{ label: 'Cotonou', oId: 18 }, { label: 'Quartier Zongo', oId: null }]);
     for (const t of ['a', 'p', 'v', 'd', 'i']) assert.equal(S.readRow([2000, 1, '', '', t]).type, t);
     assert.equal(S.countryLabel('Bénin'), 'Benin');
     assert.equal(S.countryLabel('Côte d’Ivoire'), 'Côte d’Ivoire');
+});
+
+test('foldAt folds a long tag row at its limit, but never to hide a single tag', () => {
+    assert.equal(E.foldAt(3, 8), 3);
+    assert.equal(E.foldAt(8, 8), 8);
+    assert.equal(E.foldAt(9, 8), 9);
+    assert.equal(E.foldAt(10, 8), 8);
+    assert.equal(E.foldAt(21, 20), 21);
+    assert.equal(E.foldAt(85, 20), 20);
 });
 
 test('scaleSentence: geography when the rows carry it, the old sentence when they do not', () => {

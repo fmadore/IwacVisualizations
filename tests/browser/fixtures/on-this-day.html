@@ -32,17 +32,22 @@
             set(tokens[theme]);
         })();
 
-        // Today's two day files, served from memory. Rows are the v2 shape,
+        // Today's two day files, served from memory. Rows are the v3 shape,
         // [year, o_id, title, source, type, thumb, excerpt, hijriYear,
-        //  country, summaryFr, summaryEn, subjects], with all five types
-        // ('a' article, 'p' periodical, 'v' audiovisual, 'd' document,
+        //  country, summaryFr, summaryEn, subjects, places], with all five
+        // types ('a' article, 'p' periodical, 'v' audiovisual, 'd' document,
         // 'i' image) and five countries. `?old=1` cuts every row back to the
-        // eight fields a pre-v2 fan-out carries (no country, two types).
+        // eight fields a pre-v2 fan-out carries (no country, two types),
+        // `?v2=1` to the twelve before places. `?tags=N` gives every row N
+        // subjects and N places.
         // `?thumbs=1` gives every third row a scan id (the spec routes the
         // image requests); without it no row has one, so the Lighthouse page
         // loads no images.
         const withThumbs = fixtureParams.get('thumbs') === '1';
         const oldRows = fixtureParams.get('old') === '1';
+        const v2Rows = fixtureParams.get('v2') === '1';
+        const tags = Number(fixtureParams.get('tags'));
+        const tagsOf = (name, base) => Array.from({ length: tags }, (_, k) => [name + ' ' + (k + 1), base + k]);
         // `?countries=2`: a day from two countries only (no country filter).
         const COUNTRIES = fixtureParams.get('countries') === '2'
             ? ['Burkina Faso', 'Togo']
@@ -68,16 +73,18 @@
                     SOURCES[i % 3], typeOf(i), thumb,
                     'Un extrait du texte de ' + year + '.', 1385 + (i % 60),
                     COUNTRIES[i % COUNTRIES.length], 'Résumé ' + year + '.', 'Summary ' + year + '.',
-                    [['Tabaski', 900 + i], ['Laïcité', 950 + i], ['Hajj', 0]]];
-                out.push(oldRows ? row.slice(0, 8).map((v, k) => (k === 4 && v !== 'p' ? 'a' : v)) : row);
+                    tags ? tagsOf('Sujet', 100) : [['Tabaski', 900 + i], ['Laïcité', 950 + i], ['Hajj', 0]],
+                    tags ? tagsOf('Lieu', 300) : [['Abidjan', 800 + i], ['Quartier Zongo', 0]]];
+                out.push(oldRows ? row.slice(0, 8).map((v, k) => (k === 4 && v !== 'p' ? 'a' : v))
+                    : v2Rows ? row.slice(0, 12) : row);
             }
             if (multi && !offset) {
                 out.push([1986, 7001, 'Deuxième article de 1986', 'Sidwaya', 'a', '', '', 1406,
-                    'Burkina Faso', 'Résumé seul.', '', [['Tabaski', 990]]]);
+                    'Burkina Faso', 'Résumé seul.', '', [['Tabaski', 990]], []]);
                 out.push([1986, 7002, 'Troisième article de 1986', 'Sidwaya', 'a', '', '', 1406,
-                    'Burkina Faso', '', '', []]);
+                    'Burkina Faso', '', '', [], []]);
                 out.push([1986, 7003, 'Une image de 1986', 'Sidwaya', 'i', '', 'Légende de l’image.', 1406,
-                    'Burkina Faso', '', '', []]);
+                    'Burkina Faso', '', '', [], []]);
             }
             return out;
         }

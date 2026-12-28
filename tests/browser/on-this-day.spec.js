@@ -329,7 +329,7 @@ test.describe('Edition', () => {
 
     for (const theme of ['light', 'dark']) {
         test(`passes axe (${theme})`, async ({ page }) => {
-            await openEdition(page, `&theme=${theme}&thumbs=1&multi=1`);
+            await openEdition(page, `&theme=${theme}&thumbs=1&multi=1&tags=25`);
             await expect(page.locator('.iwac-vis-otd-edition.is-drawing')).toHaveCount(0, { timeout: 3000 });
             const results = await new AxeBuilder({ page })
                 .include('.iwac-vis-on-this-day')
@@ -633,20 +633,69 @@ test.describe('Edition v2, the lead', () => {
         await expect(lead(page).locator('.iwac-vis-otd-lead__cta')).toHaveText(/Lire le document/);
     });
 
-    test('dateline country, subject chips to the index records, and the call to action', async ({ page }) => {
+    test('dateline country, subjects and places linked to the index records, and the call to action', async ({ page }) => {
         await openEdition(page);
         await expect(lead(page).locator('.iwac-vis-otd-lead__dateline')).toContainText('Niger');
         const subjects = page.getByRole('list', { name: 'Subjects' });
-        await expect(subjects.getByRole('link')).toHaveCount(2);
+        await expect(subjects.locator('li')).toHaveText(['Tabaski', 'Laïcité', 'Hajj']);
         await expect(subjects.getByRole('link', { name: 'Tabaski' })).toHaveAttribute('href', '/s/iwac/item/903');
         await expect(subjects.getByRole('link', { name: 'Laïcité' })).toHaveAttribute('href', '/s/iwac/item/953');
-        // A subject with no index record is named, not linked.
-        await expect(subjects.locator('li')).toHaveCount(3);
+        // A tag with no index record is named, not linked.
+        await expect(subjects.getByRole('link')).toHaveCount(2);
+        const places = page.getByRole('list', { name: 'Places' });
+        await expect(places.locator('li')).toHaveText(['Abidjan', 'Quartier Zongo']);
+        await expect(places.getByRole('link')).toHaveCount(1);
+        await expect(places.getByRole('link', { name: 'Abidjan' })).toHaveAttribute('href', '/s/iwac/item/803');
+        await expect(lead(page).locator('.iwac-vis-otd-tags dt')).toHaveText(['Subjects', 'Places']);
+        await expect(lead(page).locator('.iwac-vis-otd-tags button')).toHaveCount(0);
         const cta = lead(page).locator('.iwac-vis-otd-lead__cta');
         await expect(cta).toHaveText(/Read the item/);
         await expect(cta).toHaveAttribute('href', '/s/iwac/item/5003');
         await expect(cta).toHaveAttribute('aria-hidden', 'true');
         await expect(cta).toHaveAttribute('tabindex', '-1');
+    });
+
+    test('a long tag row folds at 20 on a wide block and at 8 on a narrow one', async ({ page }) => {
+        const shown = (name) => page.getByRole('list', { name }).locator('li:not(.iwac-vis-otd-tags__fold):visible');
+        const toggle = (name) => page.getByRole('button', { name });
+
+        // Eighteen: all of them beside a wide lead, with no button.
+        await openEdition(page, '&tags=18');
+        await expect(shown('Subjects')).toHaveCount(18);
+        await expect(lead(page).locator('.iwac-vis-otd-tags button:visible')).toHaveCount(0);
+        // The same page made narrow: eight, and the way to the rest.
+        await page.setViewportSize({ width: 390, height: 844 });
+        await expect(shown('Subjects')).toHaveCount(8);
+        await expect(shown('Places')).toHaveCount(8);
+        await expect(toggle('Show all 18: Subjects')).toHaveText('Show all 18');
+        await expect(toggle('Show all 18: Subjects')).toHaveAttribute('aria-expanded', 'false');
+
+        // From the keyboard: focus goes to the first tag it revealed.
+        await toggle('Show all 18: Subjects').focus();
+        await page.keyboard.press('Enter');
+        await expect(shown('Subjects')).toHaveCount(18);
+        await expect(page.getByRole('link', { name: 'Sujet 9', exact: true })).toBeFocused();
+        await expect(shown('Places')).toHaveCount(8);
+        const close = toggle('Close the list: Subjects');
+        await expect(close).toHaveAttribute('aria-expanded', 'true');
+        await close.click();
+        await expect(shown('Subjects')).toHaveCount(8);
+        await expect(toggle('Show all 18: Subjects')).toBeInViewport();
+        expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+
+        // Nine on a phone: a button would only stand in for the ninth.
+        await openEdition(page, '&tags=9');
+        await expect(shown('Subjects')).toHaveCount(9);
+        await expect(lead(page).locator('.iwac-vis-otd-tags button')).toHaveCount(0);
+
+        // Twenty-five: the wide block folds too. In French.
+        await page.setViewportSize({ width: 1280, height: 900 });
+        await openEdition(page, '&tags=25&lang=fr');
+        await expect(shown('Sujets')).toHaveCount(20);
+        await toggle('Afficher les 25\u00a0: Lieux').click();
+        await expect(shown('Lieux')).toHaveCount(25);
+        await expect(toggle('Fermer la liste\u00a0: Lieux')).toHaveText('Fermer la liste');
+        await expect(shown('Sujets')).toHaveCount(20);
     });
 
     test('the country filter: offered at three countries or more, it narrows the spine, lead and briefs', async ({ page }) => {
@@ -681,7 +730,11 @@ test.describe('Edition v2, the lead', () => {
     test('an old-format day renders with none of the new furniture', async ({ page }) => {
         await openEdition(page, '&old=1');
         await expect(page.locator('.iwac-vis-otd-lead')).toHaveCount(1);
-        await expect(page.locator('.iwac-vis-otd-countries, .iwac-vis-otd-pager, .iwac-vis-otd-subjects, .iwac-vis-otd-ai, .iwac-vis-otd-meta__country')).toHaveCount(0);
+        await expect(page.locator('.iwac-vis-otd-countries, .iwac-vis-otd-pager, .iwac-vis-otd-tags, .iwac-vis-otd-ai, .iwac-vis-otd-meta__country')).toHaveCount(0);
         await expect(lead(page).locator('.iwac-vis-otd-lead__lede')).toHaveText('Un extrait du texte de 1986.');
+        // A v2 day: its three subjects, and no row for the places it lacks.
+        await openEdition(page, '&v2=1');
+        await expect(lead(page).locator('.iwac-vis-otd-tags dt')).toHaveText(['Subjects']);
+        await expect(page.getByRole('list', { name: 'Subjects' }).locator('li')).toHaveCount(3);
     });
 });
