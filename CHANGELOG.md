@@ -13,7 +13,7 @@ for how it is put together, and the [consolidated roadmap](https://github.com/fm
 for current maintenance status and decisions. Audit references in older entries
 link to the historical documents preserved in Git.
 
-### Unreleased — full review: truer figures, phone layouts, Omeka S 4.3
+### v2.20.0 — full review: truer figures, phone layouts, Omeka S 4.3 (2026-12-28)
 
 **Before you compare figures:** items marked † change published numbers or lists once the data has been regenerated and pulled. Everything else applies as soon as the module is updated.
 
