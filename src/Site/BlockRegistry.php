@@ -182,6 +182,15 @@ final class BlockRegistry
                 'loading'    => 'Loading entity networks', // @translate
             ],
         ],
+        // Server-rendered editorial index of the five exhibitions (featured
+        // choice + heading level), so it keeps its own template and needs no
+        // embed parameter.
+        'exhibition-index' => [
+            'invokable'   => 'exhibitionIndex',
+            'class'       => BlockLayout\ExhibitionIndex::class,
+            'label'       => 'Exhibitions', // @translate
+            'description' => 'Present the five curated IWAC exhibitions as an editorial broadsheet front with a featured lead story, archival page scans and links resolved strictly from published pages on the current site.', // @translate
+        ],
         'index-overview' => [
             'invokable'   => 'indexOverview',
             'class'       => BlockLayout\IndexOverview::class,

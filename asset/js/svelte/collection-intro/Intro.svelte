@@ -25,14 +25,22 @@
 	const PLATES = { what: TypesPlate, where: MapPlate, when: YearsPlate, voices: VoicesPlate, references: ReferencesPlate };
 	const labels = $derived(content.labels);
 	const titleId = $derived(`${instance}-title`);
+	const almanacId = $derived(`${instance}-almanac`);
 	const number = (n) => fmt.number(n);
 	const chapters = $derived(content.chapters.filter((chapter) => !chapter.optional || model[chapter.id]));
-	const drawn = $derived(chapters.some((chapter) => model[chapter.id]));
-	const asOf = $derived(
-		model.asOf
-			? labels.asOf.replace('{date}', fmt.date(model.asOf, { year: 'numeric', month: 'long', day: 'numeric' }))
-			: ''
+	const firstDrawnId = $derived(chapters.find((chapter) => Boolean(model[chapter.id]))?.id ?? null);
+	const drawn = $derived(firstDrawnId !== null);
+	const formattedDate = $derived(
+		model.asOf ? fmt.date(model.asOf, { year: 'numeric', month: 'long', day: 'numeric' }) : ''
 	);
+	const foot = $derived.by(() => {
+		if (model.indexSource === 'omeka') {
+			return formattedDate
+				? labels.asOfLiveIndex.replace('{date}', formattedDate)
+				: labels.asOfLiveIndexNoDate;
+		}
+		return formattedDate ? labels.asOf.replace('{date}', formattedDate) : labels.asOfSnapshotNoDate;
+	});
 
 	/** Times each chapter has started playing: 0 until it is first seen. */
 	let runs = $state({ what: 0, where: 0, when: 0, voices: 0, references: 0 });
@@ -94,9 +102,6 @@
 		<svelte:element this={content.headingLevel} class="iwac-vis-intro__title" id={titleId}
 			>{content.title}</svelte:element
 		>
-		{#if drawn && !reduced}
-			<button type="button" class="iwac-vis-btn iwac-vis-intro__replay" onclick={replay}>{content.replay}</button>
-		{/if}
 	</div>
 	<p class="iwac-vis-intro__lede">{content.lede}</p>
 	<div class="iwac-vis-intro__chapters">
@@ -125,7 +130,7 @@
 						{#if data.secondary.length}
 							<dl class="iwac-vis-intro__seconds">
 								{#each data.secondary as figure (figure.key)}
-									<div class="iwac-vis-intro__second">
+									<div class="iwac-vis-intro__second" data-index-source={figure.source || undefined}>
 										<dt>{labels[figure.key]}</dt>
 										<dd><Count value={figure.value} run={runs.what} {reduced} format={number} /></dd>
 									</div>
@@ -177,16 +182,36 @@
 					{/if}
 				</div>
 				{#if data}
-					{#key runs[chapter.id]}
-						<div class="iwac-vis-intro__plate">
+					<div class="iwac-vis-intro__plate">
+						{#key runs[chapter.id]}
 							<Plate {data} {labels} {fmt} {siteBase} />
-						</div>
-					{/key}
+						{/key}
+						{#if drawn && !reduced && chapter.id === firstDrawnId}
+							<div class="iwac-vis-intro__plate-actions">
+								<button type="button" class="iwac-vis-btn iwac-vis-intro__replay" onclick={replay}
+									>{content.replay}</button
+								>
+							</div>
+						{/if}
+					</div>
 				{/if}
 			</div>
 		{/each}
 	</div>
-	{#if asOf}
-		<p class="iwac-vis-intro__foot">{asOf}</p>
+	{#if model.almanac.length}
+		<div class="iwac-vis-intro__almanac" role="group" aria-labelledby={almanacId}>
+			<p class="iwac-vis-intro__almanac-title" id={almanacId}>{labels.almanacHeading}</p>
+			<dl class="iwac-vis-intro__almanac-list">
+				{#each model.almanac as entry (entry.field)}
+					<div class="iwac-vis-intro__almanac-item" data-measure={entry.field}>
+						<dt>{labels[entry.key]}</dt>
+						<dd>{fmt.number(entry.value)}</dd>
+					</div>
+				{/each}
+			</dl>
+		</div>
+	{/if}
+	{#if foot}
+		<p class="iwac-vis-intro__foot" data-index-source={model.indexSource || undefined}>{foot}</p>
 	{/if}
 </section>

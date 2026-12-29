@@ -18,9 +18,7 @@
     var P = ns.panels = ns.panels || {};
 
     /**
-     * The one step down from the theme's base chart type size, for axis
-     * labels that must fit a dense grid — heatmap rows, matrix columns,
-     * calendar month names.
+     * Compact axis / interpretive chart label size, in px.
      *
      * It lives HERE, in panels.js, rather than in chart-options.js: this
      * file is in `shared.core` and loads first, so a block that skips the
@@ -30,17 +28,12 @@
      * A number, not a token: `readTokens()` reads colours and the body font
      * family, and the theme's `--text-*` scale is expressed in `rem`, which
      * ECharts cannot consume (a canvas has no cascade to resolve it against).
-     * What this replaces is the literal appearing at four different values —
-     * 15 in `special`, 7 in `hbar`, 3 in `bar`, 3 in `graph` — for what is
-     * one decision.
      *
-     * 11, not 10: the theme's type floor is --text-2xs (11px), and chart
-     * text is text. Several builders went to 9–10px (the growth chart's
-     * phone axes, the calendar's day and month labels, the collaboration
-     * network, graph edge labels); `npm run lint:theme` now fails on a
-     * numeric chart `fontSize` under 11.
+     * 13 (--text-xs): interpretive chart data labels stay at or above the
+     * theme's readable metadata step (`ns.CHART_FONT`), never dropping to
+     * 11px (`--text-2xs`).
      */
-    P.AXIS_FONT_SM = 11;
+    P.AXIS_FONT_SM = 13;
 
     /**
      * Below this width a chart is drawn in its compact form — fewer labels,

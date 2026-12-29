@@ -1,19 +1,11 @@
 /**
  * IWAC Visualizations — On This Day: "Edition" layout
  *
- * The day composed as one front page rather than a list:
+ * The day composed as one front page rather than a list, source-first on
+ * phones and desktop alike:
  *
- *   folio      the scale of the day in one sentence, between a double rule
- *              and a hairline, beside previous / next day, a day + month
- *              picker in the calendar on show, "Today" and "Random date";
- *              in the Hijri calendar, a row of shortcuts to the major
- *              dates under it;
- *   spine      one hairline axis from the decade of the day's first year to
- *              this year, a stack of dots for every year that has an item
- *              on this date, coloured by type — how the day recurs across
- *              the decades, at a glance. Each year is a button: choosing
- *              one makes that year's item the lead;
- *   lead       the chosen item at real size: the scan as a large clipping,
+ *   lead       the chosen item at real size, directly under the context
+ *              heading and other-calendar date: the scan as a large clipping,
  *              top-anchored in a 4:5 hairline frame, beside a display
  *              headline, the dateline (type, source, country, date), a
  *              four-line lede (excerpt or summary, AI text marked), the
@@ -21,6 +13,17 @@
  *              to the record — or, when the item has no scan, set in type
  *              alone, larger, with no image slot. A year with several items
  *              gets a pager ("2 / 4 in 2011");
+ *   folio      compact controls desk beneath the lead: the scale of the day
+ *              in one sentence, the Gregorian / Hijri calendar switch,
+ *              previous / next day, a day + month picker in the calendar on
+ *              show, "Today", "Random date", the country filter (when the
+ *              day spans three countries or more), and in the Hijri calendar
+ *              shortcuts to the major dates;
+ *   spine      one hairline axis from the decade of the day's first year to
+ *              this year, a stack of dots for every year that has an item
+ *              on this date, coloured by type — how the day recurs across
+ *              the decades, at a glance. Each year is a button: choosing
+ *              one makes that year's item the lead;
  *   briefs     six more items as typeset briefs in ruled newspaper columns,
  *              each of which can be promoted to the lead.
  *
@@ -551,6 +554,12 @@
         }
         folio.appendChild(scale);
 
+        // Single calendar switch, moved here from the masthead in Edition
+        // mode so no interactive control sits ahead of the featured source.
+        if (mode.calendarSwitch) {
+            folio.appendChild(mode.calendarSwitch);
+        }
+
         var nav = mode.nav;
         if (!nav) {
             if (mode.filter) folio.appendChild(buildCountryFilter(mode.filter));
@@ -948,9 +957,8 @@
         if (!items.length) return 0;
 
         var root = P.el('div', 'iwac-vis-otd-edition' + (mode.animate && !reducedMotion() ? ' is-drawing' : ''));
-        root.appendChild(buildFolio(items, mode));
 
-        /* -- spine ------------------------------------------------------ */
+        /* -- years & initial lead --------------------------------------- */
         var years = [], byYear = {};
         items.forEach(function (it) {
             if (!byYear[it.year]) { byYear[it.year] = []; years.push(it.year); }
@@ -968,6 +976,33 @@
         if ((resolved.stale || (mode.leadYear && !mode.leadItem)) && mode.onResolve) {
             mode.onResolve(leadIndex === defaultLead ? 0 : items[leadIndex].oId);
         }
+
+        /* -- lead (first: featured actual source ahead of controls) ----- */
+        var leadSlot = P.el('div', 'iwac-vis-otd-lead-slot');
+        leadSlot.setAttribute('aria-live', 'polite');
+
+        /** The lead for `items[index]`, with its year's pager when it has one. */
+        function leadFor(index) {
+            var it = items[index];
+            var ranked = rankYear(items, it.year, mode);
+            var pager = null;
+            if (ranked.length > 1) {
+                var pos = ranked.indexOf(index);
+                pager = buildPager(pos, ranked.length, it.year, function (dir) {
+                    setLead(ranked[(pos + dir + ranked.length) % ranked.length], { fromReader: true });
+                });
+            }
+            return buildLead(it, ctx, mode, pager);
+        }
+
+        var currentLead = leadFor(leadIndex);
+        leadSlot.appendChild(currentLead);
+        root.appendChild(leadSlot);
+
+        /* -- folio (compact controls desk beneath the featured source) -- */
+        root.appendChild(buildFolio(items, mode));
+
+        /* -- spine (year timeline beneath the controls desk) ------------ */
 
         var spine = P.el('div', 'iwac-vis-otd-spine');
         var scroller = P.el('div', 'iwac-vis-otd-spine__scroller');
@@ -1212,28 +1247,6 @@
             positionTip();
             return true;
         }
-
-        /* -- lead ------------------------------------------------------- */
-        var leadSlot = P.el('div', 'iwac-vis-otd-lead-slot');
-        leadSlot.setAttribute('aria-live', 'polite');
-
-        /** The lead for `items[index]`, with its year's pager when it has one. */
-        function leadFor(index) {
-            var it = items[index];
-            var ranked = rankYear(items, it.year, mode);
-            var pager = null;
-            if (ranked.length > 1) {
-                var pos = ranked.indexOf(index);
-                pager = buildPager(pos, ranked.length, it.year, function (dir) {
-                    setLead(ranked[(pos + dir + ranked.length) % ranked.length], { fromReader: true });
-                });
-            }
-            return buildLead(it, ctx, mode, pager);
-        }
-
-        var currentLead = leadFor(leadIndex);
-        leadSlot.appendChild(currentLead);
-        root.appendChild(leadSlot);
 
         /* -- briefs ----------------------------------------------------- */
         // Seven drawn, six shown: when the reader lifts one of them into

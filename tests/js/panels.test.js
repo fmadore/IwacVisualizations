@@ -437,3 +437,90 @@ test('fetchOptionalJSON resolves to null instead of rejecting', async () => {
     assert.equal(await missing, null);
     assert.deepEqual(await present, { ok: true });
 });
+
+test('P.AXIS_FONT_SM stays at or above the 13px (--text-xs) floor for interpretive data', () => {
+    const { P } = loadPanels();
+    assert.ok(P.AXIS_FONT_SM >= 13, `expected P.AXIS_FONT_SM >= 13, got ${P.AXIS_FONT_SM}`);
+});
+
+/* ------------------------------------------------------------------ */
+/*  Collection Introduction model (live index + 7-measure almanac)     */
+/* ------------------------------------------------------------------ */
+
+function loadCollectionIntroModel() {
+    const esbuild = require('esbuild');
+    const built = esbuild.buildSync({
+        entryPoints: [join(ROOT, 'asset', 'js', 'svelte', 'collection-intro', 'model.js')],
+        bundle: true,
+        format: 'cjs',
+        write: false,
+    });
+    const mod = { exports: {} };
+    vm.runInNewContext(built.outputFiles[0].text, { module: mod, exports: mod.exports });
+    return mod.exports;
+}
+
+test('collection-intro model prefers live Omeka index count and falls back gracefully to snapshot', () => {
+    const { buildModel } = loadCollectionIntroModel();
+    const golden = JSON.parse(readFileSync(join(ROOT, 'tests', 'golden', 'collection_overview', 'collection-overview.json'), 'utf8'));
+
+    const snapshot = buildModel(golden, null);
+    assert.equal(snapshot.indexSource, 'snapshot');
+    assert.equal(snapshot.asOf, '2026-01-01');
+    assert.deepEqual(structuredClone(snapshot.what.secondary), [
+        { key: 'indexEntries', value: golden.summary.index_entries, source: 'snapshot' },
+    ]);
+
+    const live = buildModel(golden, null, { liveIndexCount: 5123 });
+    assert.equal(live.indexSource, 'omeka');
+    assert.deepEqual(structuredClone(live.what.secondary), [
+        { key: 'indexEntries', value: 5123, source: 'omeka' },
+    ]);
+
+    for (const invalid of [null, undefined, 0, -4, 'nope']) {
+        const fallback = buildModel(golden, null, { liveIndexCount: invalid });
+        assert.equal(fallback.indexSource, 'snapshot', `expected fallback for ${String(invalid)}`);
+        assert.equal(fallback.what.secondary[0].value, golden.summary.index_entries);
+    }
+});
+
+test('collection-intro almanac exposes the 7 secondary hero measures without duplicating chapter numerals', () => {
+    const { buildModel, ALMANAC_MEASURES } = loadCollectionIntroModel();
+    const golden = JSON.parse(readFileSync(join(ROOT, 'tests', 'golden', 'collection_overview', 'collection-overview.json'), 'utf8'));
+
+    assert.deepEqual(Array.from(ALMANAC_MEASURES, m => m.field), [
+        'total_words', 'total_pages', 'references_count', 'unique_sources',
+        'document_types', 'audiovisual_minutes', 'languages',
+    ]);
+
+    // Full 5-chapter snapshot: languages (chapter 4) and references_count
+    // (chapter 5) are already headline numerals, and total_words moved out of
+    // what.secondary into the almanac — zero duplicate numbers.
+    const full = buildModel(golden, null);
+    assert.deepEqual(Array.from(full.almanac, item => item.field), [
+        'total_words', 'total_pages', 'unique_sources', 'document_types', 'audiovisual_minutes',
+    ]);
+    for (const item of full.almanac) {
+        assert.equal(item.value, golden.summary[item.field]);
+    }
+    assert.equal(full.what.secondary.some((f) => f.key === 'words'), false);
+
+    // Older snapshot without the references section: references_count is no
+    // longer shown by chapter 5, so the almanac surfaces it automatically.
+    const withoutRefs = JSON.parse(JSON.stringify(golden));
+    delete withoutRefs.references;
+    const noRefModel = buildModel(withoutRefs, null);
+    assert.equal(noRefModel.references, null);
+    assert.ok(noRefModel.almanac.some((item) => item.field === 'references_count' && item.value === golden.summary.references_count));
+
+    // Snapshot without language rows or with missing/zero fields: languages
+    // surfaces in the almanac while absent/zero fields are omitted dynamically.
+    const partial = JSON.parse(JSON.stringify(golden));
+    partial.languages = { global: [] };
+    delete partial.summary.total_pages;
+    partial.summary.audiovisual_minutes = 0;
+    const partialModel = buildModel(partial, null);
+    assert.ok(partialModel.almanac.some((item) => item.field === 'languages' && item.value === golden.summary.languages));
+    assert.equal(partialModel.almanac.some((item) => item.field === 'total_pages'), false);
+    assert.equal(partialModel.almanac.some((item) => item.field === 'audiovisual_minutes'), false);
+});

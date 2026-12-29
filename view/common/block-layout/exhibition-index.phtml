@@ -1,0 +1,206 @@
+<?php
+/**
+ * Exhibitions index page block (`iwac-exhibitionIndex`).
+ *
+ * Server-rendered broadsheet contents front for the five IWAC exhibitions:
+ * one high-impact featured story (the Hajj chronology by default, or the
+ * editor's choice) beside a large archival page scan, over press-rule-led
+ * contrasting bands for the remaining published exhibitions. Requires no
+ * client-side JavaScript.
+ *
+ * @var \Laminas\View\Renderer\PhpRenderer $this
+ * @var \Omeka\Api\Representation\SitePageBlockRepresentation|null $block
+ * @var array|null  $model     ExhibitionCatalog::build() output, already translated.
+ * @var string|null $instance  Unique per block on the page, for section heading IDs.
+ */
+
+$escapeHtml = $this->plugin('escapeHtml');
+$escapeAttr = $this->plugin('escapeHtmlAttr');
+
+if (!isset($model) || !is_array($model)) {
+    $model = \IwacVisualizations\Site\BlockLayout\ExhibitionIndex::resolveForView(
+        $this,
+        isset($block) && $block instanceof \Omeka\Api\Representation\SitePageBlockRepresentation ? $block : null
+    );
+}
+if (!isset($instance) || !is_string($instance) || $instance === '') {
+    $instance = 'exhibitions-' . (isset($block) && $block instanceof \Omeka\Api\Representation\SitePageBlockRepresentation ? $block->id() : 'default');
+}
+
+$lead = $model['lead'] ?? null;
+$others = is_array($model['others'] ?? null) ? $model['others'] : [];
+$count = (int) ($model['count'] ?? 0);
+$leadLevel = \IwacVisualizations\Site\ExhibitionCatalog::headingLevel($model['leadLevel'] ?? null);
+$entryLevel = \IwacVisualizations\Site\ExhibitionCatalog::secondaryHeadingLevel($leadLevel);
+
+$openLabel = $this->translate('Open the exhibition');
+$countLabel = $count === 1
+    ? $this->translate('1 exhibition')
+    : sprintf($this->translate('%d exhibitions'), $count);
+
+// Lucide arrow-right (24px grid, 2px stroke), matching the module's icon grammar.
+$arrowSvg = '<svg class="iwac-vis-exhibitions__arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false">'
+    . '<path d="M5 12h14"/>'
+    . '<path d="m12 5 7 7-7 7"/>'
+    . '</svg>';
+
+$renderDateline = static function (array $item) use ($escapeHtml): string {
+    $parts = array_values(array_filter(
+        [$item['format'] ?? '', $item['period'] ?? '', $item['place'] ?? ''],
+        static fn ($value): bool => is_string($value) && $value !== ''
+    ));
+    $html = '<p class="iwac-vis-exhibitions__dateline">';
+    $html .= '<span class="iwac-vis-exhibitions__num" aria-hidden="true">' . $escapeHtml($item['number']) . '</span>';
+    if ($parts) {
+        $html .= '<span class="iwac-vis-exhibitions__meta">';
+        foreach ($parts as $i => $part) {
+            if ($i > 0) {
+                $html .= '<span class="iwac-vis-exhibitions__sep" aria-hidden="true">&middot;</span>';
+            }
+            $html .= '<span class="iwac-vis-exhibitions__meta-part">' . $escapeHtml($part) . '</span>';
+        }
+        $html .= '</span>';
+    }
+    $html .= '</p>';
+    return $html;
+};
+
+// Explicit per-slot class names so scripts/check-css-dead.js tracks every
+// modifier statically without runtime string concatenation.
+$upperSlots = [
+    ['entry' => 'iwac-vis-exhibitions__entry--wide',   'frame' => 'iwac-vis-exhibitions__plate-frame--wide'],
+    ['entry' => 'iwac-vis-exhibitions__entry--column', 'frame' => 'iwac-vis-exhibitions__plate-frame--column'],
+];
+$lowerSlots = [
+    ['entry' => 'iwac-vis-exhibitions__entry--brief',      'frame' => 'iwac-vis-exhibitions__plate-frame--tall'],
+    ['entry' => 'iwac-vis-exhibitions__entry--brief-wide', 'frame' => 'iwac-vis-exhibitions__plate-frame--landscape'],
+];
+
+ob_start();
+?>
+<section class="iwac-vis-exhibitions__front block--self-ruled" aria-label="<?= $escapeAttr($this->translate('Exhibitions')) ?>">
+<?php if (!is_array($lead)): ?>
+    <p class="iwac-vis-exhibitions__empty"><?= $escapeHtml($this->translate('No published exhibitions are available on this site yet.')) ?></p>
+<?php else: ?>
+    <div class="iwac-vis-exhibitions__folio">
+        <span class="iwac-vis-exhibitions__eyebrow"><?= $escapeHtml($this->translate('Featured exhibition')) ?></span>
+        <span class="iwac-vis-exhibitions__count"><?= $escapeHtml($countLabel) ?></span>
+    </div>
+
+    <article class="iwac-vis-exhibitions__lead<?= $lead['thumbnail'] === '' ? ' iwac-vis-exhibitions__lead--no-media' : '' ?>" data-exhibition="<?= $escapeAttr($lead['id']) ?>">
+        <div class="iwac-vis-exhibitions__lead-copy">
+            <?= $renderDateline($lead) ?>
+            <<?= $leadLevel ?> class="iwac-vis-exhibitions__lead-title">
+                <a class="iwac-vis-exhibitions__link" href="<?= $escapeAttr($lead['url']) ?>"><?= $escapeHtml($lead['title']) ?></a>
+            </<?= $leadLevel ?>>
+            <p class="iwac-vis-exhibitions__lead-lede"><?= $escapeHtml($lead['description']) ?></p>
+            <p class="iwac-vis-exhibitions__cta" aria-hidden="true"><span><?= $escapeHtml($openLabel) ?></span><?= $arrowSvg ?></p>
+        </div>
+<?php if ($lead['thumbnail'] !== ''): ?>
+        <figure class="iwac-vis-exhibitions__lead-plate">
+            <div class="iwac-vis-exhibitions__plate-frame iwac-vis-exhibitions__plate-frame--lead">
+                <img class="iwac-vis-exhibitions__img iwac-vis-exhibitions__img--lead"
+                     src="<?= $escapeAttr($lead['thumbnail']) ?>"
+                     alt=""
+                     loading="eager"
+                     fetchpriority="high"
+                     decoding="async">
+            </div>
+<?php if ($lead['caption'] !== ''): ?>
+            <figcaption class="iwac-vis-exhibitions__caption"><?= $escapeHtml($lead['caption']) ?></figcaption>
+<?php endif; ?>
+        </figure>
+<?php endif; ?>
+    </article>
+
+<?php if ($others):
+    $upperBand = array_slice($others, 0, 2);
+    $lowerBand = array_slice($others, 2);
+    $moreId = $instance . '-more';
+?>
+    <div class="iwac-vis-exhibitions__more" aria-labelledby="<?= $escapeAttr($moreId) ?>">
+        <<?= $leadLevel ?> class="iwac-vis-exhibitions__more-heading" id="<?= $escapeAttr($moreId) ?>"><?= $escapeHtml($this->translate('More exhibitions')) ?></<?= $leadLevel ?>>
+
+        <div class="iwac-vis-exhibitions__band iwac-vis-exhibitions__band--upper<?= count($upperBand) === 1 ? ' iwac-vis-exhibitions__band--solo' : '' ?>">
+<?php foreach ($upperBand as $idx => $item):
+    $slot = $upperSlots[$idx] ?? $upperSlots[1];
+    $hasThumb = $item['thumbnail'] !== '';
+?>
+            <article class="iwac-vis-exhibitions__entry <?= $slot['entry'] ?><?= $hasThumb ? '' : ' iwac-vis-exhibitions__entry--no-media' ?>" data-exhibition="<?= $escapeAttr($item['id']) ?>">
+<?php if ($hasThumb): ?>
+                <figure class="iwac-vis-exhibitions__entry-plate">
+                    <div class="iwac-vis-exhibitions__plate-frame <?= $slot['frame'] ?>">
+                        <img class="iwac-vis-exhibitions__img"
+                             src="<?= $escapeAttr($item['thumbnail']) ?>"
+                             alt=""
+                             loading="lazy"
+                             decoding="async">
+                    </div>
+                </figure>
+<?php endif; ?>
+                <div class="iwac-vis-exhibitions__entry-copy">
+                    <?= $renderDateline($item) ?>
+                    <<?= $entryLevel ?> class="iwac-vis-exhibitions__entry-title">
+                        <a class="iwac-vis-exhibitions__link" href="<?= $escapeAttr($item['url']) ?>"><?= $escapeHtml($item['title']) ?></a>
+                    </<?= $entryLevel ?>>
+                    <p class="iwac-vis-exhibitions__entry-lede"><?= $escapeHtml($item['description']) ?></p>
+                    <p class="iwac-vis-exhibitions__cta" aria-hidden="true"><span><?= $escapeHtml($openLabel) ?></span><?= $arrowSvg ?></p>
+                </div>
+            </article>
+<?php endforeach; ?>
+        </div>
+
+<?php if ($lowerBand): ?>
+        <div class="iwac-vis-exhibitions__band iwac-vis-exhibitions__band--lower<?= count($lowerBand) === 1 ? ' iwac-vis-exhibitions__band--solo' : '' ?>">
+<?php foreach ($lowerBand as $idx => $item):
+    $slot = $lowerSlots[$idx] ?? $lowerSlots[1];
+    $hasThumb = $item['thumbnail'] !== '';
+?>
+            <article class="iwac-vis-exhibitions__entry <?= $slot['entry'] ?><?= $hasThumb ? '' : ' iwac-vis-exhibitions__entry--no-media' ?>" data-exhibition="<?= $escapeAttr($item['id']) ?>">
+<?php if ($hasThumb): ?>
+                <figure class="iwac-vis-exhibitions__entry-plate">
+                    <div class="iwac-vis-exhibitions__plate-frame <?= $slot['frame'] ?>">
+                        <img class="iwac-vis-exhibitions__img"
+                             src="<?= $escapeAttr($item['thumbnail']) ?>"
+                             alt=""
+                             loading="lazy"
+                             decoding="async">
+                    </div>
+                </figure>
+<?php endif; ?>
+                <div class="iwac-vis-exhibitions__entry-copy">
+                    <?= $renderDateline($item) ?>
+                    <<?= $entryLevel ?> class="iwac-vis-exhibitions__entry-title">
+                        <a class="iwac-vis-exhibitions__link" href="<?= $escapeAttr($item['url']) ?>"><?= $escapeHtml($item['title']) ?></a>
+                    </<?= $entryLevel ?>>
+                    <p class="iwac-vis-exhibitions__entry-lede"><?= $escapeHtml($item['description']) ?></p>
+                    <p class="iwac-vis-exhibitions__cta" aria-hidden="true"><span><?= $escapeHtml($openLabel) ?></span><?= $arrowSvg ?></p>
+                </div>
+            </article>
+<?php endforeach; ?>
+        </div>
+<?php endif; ?>
+    </div>
+<?php endif; ?>
+<?php endif; ?>
+</section>
+<?php
+$markup = ob_get_clean();
+
+echo $this->partial('common/iwac-block-shell', [
+    'assets' => [
+        'blockCss' => 'exhibition-index',
+        // Pure server-rendered HTML + CSS; no chart library or block bundle.
+        'needs'    => ['echarts' => false],
+    ],
+    'blockClass'  => 'iwac-vis-exhibitions',
+    'prerendered' => $markup,
+    'data'        => [
+        // Editorial homepage index: suppress the auto-injected "Copy embed
+        // code" button on site pages while keeping `/iwac-embed/exhibition-index`
+        // live in the embed gallery and single-panel reveal path.
+        'embed-own' => '1',
+    ],
+    'embedSlug'   => 'exhibition-index',
+    'embedWhole'  => true,
+]);

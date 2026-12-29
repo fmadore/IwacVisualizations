@@ -105,7 +105,15 @@ final class CollectionIntroText
         'otherTypes'  => 'Other types', // @translate
         'before'      => 'Before {year}', // @translate
         'undated'     => 'Undated: {count}', // @translate
-        'asOf'        => 'Figures from the collection’s data as of {date}.', // @translate
+        'almanacHeading' => 'Also in the collection', // @translate
+        'pages'       => 'pages', // @translate
+        'sources'     => 'unique sources', // @translate
+        'documentTypes' => 'document types', // @translate
+        'audiovisualMinutes' => 'audiovisual minutes', // @translate
+        'asOf'        => 'Figures from the Hugging Face dataset as of {date}.', // @translate
+        'asOfLiveIndex' => 'Omeka supplies the current index total. Other figures come from the Hugging Face dataset as of {date}.', // @translate
+        'asOfLiveIndexNoDate' => 'Omeka supplies the current index total. Other figures come from the Hugging Face dataset.', // @translate
+        'asOfSnapshotNoDate' => 'Figures from the Hugging Face dataset.', // @translate
         'type.article'     => 'News articles', // @translate
         'type.publication' => 'Islamic publications', // @translate
         'type.audiovisual' => 'Audiovisual recordings', // @translate
@@ -113,6 +121,13 @@ final class CollectionIntroText
         'type.reference'   => 'Scholarly references', // @translate
         'type.image'       => 'Photographs', // @translate
     ];
+
+    /**
+     * Omeka resource classes that make up the IWAC index: people (94), places
+     * (9), organisations (96), events (54) and subjects (244). Matches
+     * `typeNames` in tokens.json and `scripts/generate_collection_overview.py`.
+     */
+    const INDEX_CLASS_IDS = [94, 9, 96, 54, 244];
 
     /** Heading levels an editor may give the block title; chapters go one below. */
     const HEADING_LEVELS = ['h2', 'h3', 'h4'];
@@ -126,6 +141,36 @@ final class CollectionIntroText
     public static function headingLevel(?string $level): string
     {
         return in_array($level, self::HEADING_LEVELS, true) ? $level : self::DEFAULT_HEADING_LEVEL;
+    }
+
+    /**
+     * Count public IWAC index items through an Omeka API helper (`limit => 0`,
+     * no pagination side effects), or return null when the API cannot be
+     * queried or yields no positive integer so the client falls back to the
+     * overview snapshot.
+     *
+     * Pure over any `$api` object exposing `search()` so unit tests can assert
+     * the exact query parameters without Omeka's container.
+     */
+    public static function liveIndexCountFromApi(object $api): ?int
+    {
+        if (!method_exists($api, 'search')) {
+            return null;
+        }
+        try {
+            $response = $api->search('items', [
+                'is_public' => true,
+                'resource_class_id' => self::INDEX_CLASS_IDS,
+                'limit' => 0,
+            ]);
+            if (!is_object($response) || !method_exists($response, 'getTotalResults')) {
+                return null;
+            }
+            $total = $response->getTotalResults();
+            return is_int($total) && $total > 0 ? $total : null;
+        } catch (\Throwable $e) {
+            return null;
+        }
     }
 
     /**

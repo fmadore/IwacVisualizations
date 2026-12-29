@@ -1938,7 +1938,7 @@ body {
     align-items: center;
     gap: 0.35rem;
     color: var(--ink-light, #3f4349);
-    font-size: var(--text-2xs, 0.6875rem);
+    font-size: var(--text-xs, 0.8125rem);
     line-height: var(--line-height-snug, 1.4);
 }
 
@@ -2499,7 +2499,7 @@ select.iwac-vis-control:hover {
         /*  Tighter than the gap BETWEEN data (--space-3), so a label
          *  groups with its own value rather than with its neighbour. */
         margin-right: 0.4em;
-        font-size: var(--text-2xs, 0.6875rem);
+        font-size: var(--text-xs, 0.8125rem);
         font-weight: 600;
         color: var(--muted, #66696e);
     }
@@ -2831,7 +2831,7 @@ select.iwac-vis-control:hover {
 
 .iwac-vis-sparkline__year {
     fill: var(--ink-light, #3f4349);
-    font-size: var(--text-2xs, 0.6875rem);
+    font-size: var(--text-xs, 0.8125rem);
     font-family: inherit;
 }
 
@@ -3151,7 +3151,7 @@ select.iwac-vis-control:hover {
 .iwac-vis-graph-tooltip__hint {
     margin-top: 0.15rem;
     color: var(--muted, #66696e);
-    font-size: var(--text-2xs, 0.6875rem);
+    font-size: var(--text-xs, 0.8125rem);
 }
 
 /* ---- Legend -------------------------------------------------------- */
@@ -3289,7 +3289,7 @@ select.iwac-vis-control:hover {
 
 .iwac-vis-graph-card__kind {
     margin: 0 0 var(--space-2, 0.5rem);
-    font-size: var(--text-2xs, 0.6875rem);
+    font-size: var(--text-xs, 0.8125rem);
     color: var(--muted, #66696e);
 }
 
@@ -3319,7 +3319,7 @@ select.iwac-vis-control:hover {
 
 .iwac-vis-graph-card__label {
     margin: 0 0 0.2rem;
-    font-size: var(--text-2xs, 0.6875rem);
+    font-size: var(--text-xs, 0.8125rem);
     color: var(--muted, #66696e);
 }
 

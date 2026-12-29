@@ -24,8 +24,8 @@ ns.mountCollectionIntro = function (root, { data, geo, siteBase, format }) {
     // A malformed island, or data with no figure in it, leaves the server's
     // reading in place: it says everything but the numbers.
     const content = JSON.parse(island.textContent);
-    const model = buildModel(data, geo);
-    if (!model.what && !model.where && !model.when && !model.voices && !model.references) return;
+    const model = buildModel(data, geo, { liveIndexCount: content.liveIndexCount });
+    if (!model.what && !model.where && !model.when && !model.voices && !model.references && !model.almanac.length) return;
     mount(Intro, {
         target: root,
         anchor: reading,

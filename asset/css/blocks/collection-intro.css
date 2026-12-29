@@ -70,9 +70,15 @@
     color: var(--ink, #13161c);
 }
 
-/*  The control itself is `.iwac-vis-btn` (size, border, hover, focus):
- *  with only this class it was a default grey browser button on the embed
- *  route, which renders without the theme (issue #58). */
+/*  The control sits next to the graphic (never ahead of the introduction).
+ *  It borrows `.iwac-vis-btn` (size, border, hover, focus) so the embed
+ *  route, which renders without the theme, still styles it cleanly (issue #58). */
+.iwac-vis-intro__plate-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: var(--space-3, 0.75rem);
+}
+
 .iwac-vis-intro__replay {
     flex: none;
     font-size: var(--text-xs, 0.8125rem);
@@ -111,7 +117,7 @@
     display: block;
     margin-bottom: var(--space-1, 0.25rem);
     font-family: var(--font-mono, ui-monospace, "SF Mono", "Cascadia Mono", "Roboto Mono", monaco, consolas, "Andale Mono", "DejaVu Sans Mono", monospace);
-    font-size: var(--text-2xs, 0.6875rem);
+    font-size: var(--text-xs, 0.8125rem);
     font-weight: 400;
     letter-spacing: var(--tracking-wider, 0.08em);
     color: var(--primary, #18298d);
@@ -122,6 +128,54 @@
     font-size: var(--text-base, 1.0625rem);
     line-height: var(--line-height-relaxed, 1.7);
     color: var(--ink, #13161c);
+}
+
+/*  Compact almanac of secondary hero measures from the overview snapshot:
+ *  square, hairline-ruled cells, zero cards or shadows. */
+.iwac-vis-intro__almanac {
+    padding: var(--space-4, 1rem) 0 var(--space-5, 1.25rem);
+    border-top: 1px solid var(--border, #ced1d6);
+}
+
+.iwac-vis-intro__almanac-title {
+    margin: 0 0 var(--space-3, 0.75rem);
+    font-family: var(--font-condensed, "Fira Sans Condensed", "Public Sans", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif);
+    font-size: var(--text-xs, 0.8125rem);
+    font-weight: 600;
+    letter-spacing: var(--tracking-wider, 0.08em);
+    text-transform: uppercase;
+    color: var(--muted, #66696e);
+}
+
+.iwac-vis-intro__almanac-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+    gap: var(--space-3, 0.75rem) var(--space-4, 1rem);
+    margin: 0;
+}
+
+.iwac-vis-intro__almanac-item {
+    padding-top: var(--space-2, 0.5rem);
+    border-top: 1px solid var(--border-strong, #aeb1b7);
+}
+
+.iwac-vis-intro__almanac-item dt {
+    font-family: var(--font-body, "Public Sans", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif);
+    font-size: var(--text-xs, 0.8125rem);
+    font-weight: 600;
+    line-height: var(--line-height-snug, 1.4);
+    color: var(--ink-light, #3f4349);
+}
+
+.iwac-vis-intro__almanac-item dd {
+    margin: var(--space-1, 0.25rem) 0 0;
+    font-family: var(--font-headings, "Besley", "Source Serif 4", Georgia, "Times New Roman", serif);
+    font-size: var(--text-xl, 1.5rem);
+    font-weight: 600;
+    font-variant-numeric: lining-nums proportional-nums;
+    line-height: var(--line-height-tight, 1.25);
+    color: var(--ink-strong, #05070c);
+    white-space: nowrap;
 }
 
 .iwac-vis-intro__foot {
@@ -170,7 +224,7 @@
 .iwac-vis-intro__peak-label,
 .iwac-vis-intro__axis-note {
     font-family: var(--font-body, "Public Sans", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif);
-    font-size: var(--text-2xs, 0.6875rem);
+    font-size: var(--text-xs, 0.8125rem);
     font-weight: 600;
     color: var(--ink-light, #3f4349);
 }
@@ -423,8 +477,10 @@
 }
 
 .iwac-vis-intro__tick {
-    font-family: var(--font-mono, ui-monospace, "SF Mono", "Cascadia Mono", "Roboto Mono", monaco, consolas, "Andale Mono", "DejaVu Sans Mono", monospace);
-    font-size: var(--text-2xs, 0.6875rem);
+    font-family: var(--font-condensed, "Fira Sans Condensed", "Public Sans", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif);
+    font-size: var(--text-xs, 0.8125rem);
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
     color: var(--muted, #66696e);
 }
 
@@ -620,29 +676,21 @@ a.iwac-vis-intro__entry-name:focus-visible {
         grid-template-columns: minmax(5rem, 7rem) minmax(0, 1fr) auto;
     }
 
-    /*  A decade is ~5 px a year here: its total steps down to the
-     *  smallest size, and the last one, the shortest span, hangs from the
-     *  axis's end rather than running off it. */
-    .iwac-vis-intro__decade .iwac-vis-intro__num {
-        font-size: var(--text-2xs, 0.6875rem);
-    }
-
+    /*  The last decade (shortest span) hangs from the axis's end rather than
+     *  running off it; counts stay at --text-xs so interpretive data never
+     *  drops below 13 px. */
     .iwac-vis-intro__decade:last-child:not(:first-child) {
         justify-items: end;
         padding-right: 0;
     }
 
-    /*  Seven decade columns share ~21rem: their counts step down too. */
     .iwac-vis-intro__columns {
         gap: var(--space-1, 0.25rem);
-    }
-
-    .iwac-vis-intro__column .iwac-vis-intro__num {
-        font-size: var(--text-2xs, 0.6875rem);
     }
 }
 
 @media print {
+    .iwac-vis-intro__plate-actions,
     .iwac-vis-intro__replay {
         display: none;
     }

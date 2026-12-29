@@ -732,6 +732,7 @@
                 gregKey: data.gregKey,
                 isToday: data.gregKey === todayKey,
                 country: country,
+                calendarSwitch: edition && calendarSwitch ? calendarSwitch.root : null,
                 filter: offered ? {
                     countries: countries,
                     total: dayCount,
@@ -769,6 +770,24 @@
                 : S.subset(S.pickCast(items, mode.dayKey, S.MAX_CAST), layout.count);
 
             P.withFocusRestored(panel.panel, function () {
+                if (calendarSwitch) {
+                    if (edition) {
+                        // In Edition mode the calendar switch joins the
+                        // compact controls desk below the featured source so
+                        // no control sits ahead of the actual source.
+                        if (calendarSwitch.root.parentNode) {
+                            calendarSwitch.root.parentNode.removeChild(calendarSwitch.root);
+                        }
+                        controls.hidden = true;
+                    } else {
+                        controls.hidden = false;
+                        if (calendarSwitch.root.parentNode !== controls) {
+                            controls.appendChild(calendarSwitch.root);
+                        }
+                    }
+                } else {
+                    controls.hidden = edition;
+                }
                 body.innerHTML = '';
                 body.className = 'iwac-vis-otd-body iwac-vis-otd-body--' + state.layout;
                 var count = layout.render(body, shown, ctx, mode);

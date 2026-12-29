@@ -52,6 +52,23 @@ const DECADES_SHOWN = 7;
 const LANGUAGES_LISTED = 12;
 const LANGUAGES_KEPT = 10;
 
+/**
+ * The seven secondary hero measures read from `collection-overview.json`'s
+ * `summary` object, in broadsheet almanac order. Missing or non-positive
+ * measures drop out dynamically (no hardcoding), and any measure whose exact
+ * number is already shown as a chapter headline numeral is omitted so the
+ * introduction never prints the same figure twice.
+ */
+export const ALMANAC_MEASURES = [
+    { key: 'words', field: 'total_words' },
+    { key: 'pages', field: 'total_pages' },
+    { key: 'references', field: 'references_count' },
+    { key: 'sources', field: 'unique_sources' },
+    { key: 'documentTypes', field: 'document_types' },
+    { key: 'audiovisualMinutes', field: 'audiovisual_minutes' },
+    { key: 'languages', field: 'languages' },
+];
+
 /** A finite number, or null: the file is read, not trusted. */
 export function num(value) {
     const n = typeof value === 'number' ? value
@@ -73,7 +90,7 @@ function sum(values) {
     return total;
 }
 
-function what(d, s) {
+function what(d, s, liveIndexCount) {
     const dated = obj(obj(d.types_over_time).series_global);
     const types = TYPES.map(([key, exact, token]) => ({
         key,
@@ -84,11 +101,16 @@ function what(d, s) {
     })).filter((t) => t.count > 0);
     const total = positive(s.total_items) || types.reduce((a, t) => a + t.count, 0);
     if (!total) return null;
-    const secondary = [
-        { key: 'indexEntries', value: positive(s.index_entries) },
-        { key: 'words', value: positive(s.total_words) },
-    ].filter((x) => x.value !== null);
-    return { total, types: types.map((t) => ({ ...t, share: (t.count / total) * 100 })), secondary };
+    const liveIndex = positive(liveIndexCount);
+    const snapshotIndex = positive(s.index_entries);
+    const indexValue = liveIndex !== null ? liveIndex : snapshotIndex;
+    const indexSource = liveIndex !== null ? 'omeka' : (snapshotIndex !== null ? 'snapshot' : null);
+    // `total_words` lives in the compact almanac below rather than here so
+    // the same figure is never printed twice in one introduction.
+    const secondary = indexValue !== null
+        ? [{ key: 'indexEntries', value: indexValue, source: indexSource }]
+        : [];
+    return { total, types: types.map((t) => ({ ...t, share: (t.count / total) * 100 })), secondary, indexSource };
 }
 
 function where(d, s, geo) {
@@ -242,19 +264,47 @@ function references(d) {
 }
 
 /**
+ * Compact almanac of the seven secondary hero measures from `summary`,
+ * omitting absent/non-positive values and any measure already displayed as a
+ * chapter numeral in the same introduction.
+ */
+function almanac(s, shown) {
+    const items = [];
+    for (const { key, field } of ALMANAC_MEASURES) {
+        const value = positive(s[field]);
+        if (value === null) continue;
+        if (shown[field] === value) continue;
+        items.push({ key, field, value });
+    }
+    return items;
+}
+
+/**
  * @param {object} data  collection-overview.json
  * @param {object|null} geo  iwac-countries.geojson, or null when it failed
+ * @param {{liveIndexCount?: number|null}} [options]  render-scoped live Omeka count
  */
-export function buildModel(data, geo) {
+export function buildModel(data, geo, options = {}) {
     const d = obj(data);
     const s = obj(d.summary);
     const generated = String(obj(d.metadata).generatedAt || '');
+    const whatData = what(d, s, obj(options).liveIndexCount);
+    const whereData = where(d, s, geo);
+    const whenData = when(d, s);
+    const voicesData = voices(d, s);
+    const referencesData = references(d);
+    const shown = {
+        languages: voicesData ? voicesData.count : null,
+        references_count: referencesData ? referencesData.total : null,
+    };
     return {
-        what: what(d, s),
-        where: where(d, s, geo),
-        when: when(d, s),
-        voices: voices(d, s),
-        references: references(d),
+        what: whatData,
+        where: whereData,
+        when: whenData,
+        voices: voicesData,
+        references: referencesData,
+        almanac: almanac(s, shown),
+        indexSource: whatData ? whatData.indexSource : null,
         asOf: /^\d{4}-\d{2}-\d{2}/.test(generated) ? generated.slice(0, 10) : '',
     };
 }

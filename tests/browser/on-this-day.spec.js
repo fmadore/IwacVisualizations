@@ -185,6 +185,66 @@ test.describe('Edition', () => {
         await expect(page.locator('.iwac-vis-otd-folio__scale')).toHaveText('24 items from 5 countries and 3 newspapers, 1965–2024.');
     });
 
+    for (const [label, viewport] of [['desktop', { width: 1280, height: 900 }], ['phone', { width: 390, height: 844 }]]) {
+        test(`featured actual source sits ahead of controls and timeline on ${label}, with no duplicate controls`, async ({ page }) => {
+            await page.setViewportSize(viewport);
+            await openEdition(page, '&thumbs=1');
+            // Context heading + other-calendar subline stay at the top; no
+            // interactive controls precede the featured actual source.
+            await expect(page.locator('.iwac-vis-otd-panel > h2')).toContainText('On this day');
+            await expect(page.locator('.iwac-vis-otd-panel > h2')).toContainText('15 November');
+            await expect(page.locator('.iwac-vis-otd-head__sub')).toBeVisible();
+            await expect(page.locator('.iwac-vis-otd-head button:visible')).toHaveCount(0);
+            // Exactly one calendar switch, mounted inside the controls desk below the lead.
+            await expect(page.getByRole('group', { name: 'Calendar' })).toHaveCount(1);
+            await expect(page.locator('.iwac-vis-otd-folio').getByRole('group', { name: 'Calendar' })).toHaveCount(1);
+
+            const layout = await page.evaluate(() => {
+                const ed = document.querySelector('.iwac-vis-otd-edition');
+                const h2 = document.querySelector('.iwac-vis-otd-panel > h2').getBoundingClientRect();
+                const leadEl = ed.querySelector('.iwac-vis-otd-lead-slot').getBoundingClientRect();
+                const folio = ed.querySelector('.iwac-vis-otd-folio').getBoundingClientRect();
+                const spine = ed.querySelector('.iwac-vis-otd-spine').getBoundingClientRect();
+                const decade = ed.querySelector('.iwac-vis-otd-spine__decade');
+                return {
+                    order: Array.from(ed.children).map((c) => c.classList[0]),
+                    h2Bottom: h2.bottom,
+                    leadTop: leadEl.top,
+                    leadBottom: leadEl.bottom,
+                    folioTop: folio.top,
+                    folioBottom: folio.bottom,
+                    spineTop: spine.top,
+                    decadePx: decade ? parseFloat(getComputedStyle(decade).fontSize) : null,
+                };
+            });
+            expect(layout.order).toEqual([
+                'iwac-vis-otd-lead-slot',
+                'iwac-vis-otd-folio',
+                'iwac-vis-otd-spine',
+                'iwac-vis-otd-briefs',
+            ]);
+            expect(layout.leadTop).toBeGreaterThanOrEqual(layout.h2Bottom - 1);
+            expect(layout.folioTop).toBeGreaterThanOrEqual(layout.leadBottom - 1);
+            expect(layout.spineTop).toBeGreaterThanOrEqual(layout.folioBottom - 1);
+            // Spine decade ticks meet the 13px (--text-xs) interpretive floor.
+            expect(layout.decadePx).toBeGreaterThanOrEqual(13);
+            // Featured source keeps its date, source and headline link.
+            await expect(page.locator('.iwac-vis-otd-lead__dateline')).toContainText('15 Nov 1986');
+            await expect(page.locator('.iwac-vis-otd-lead__title a')).toHaveAttribute('href', /\/s\/iwac\/item\//);
+
+            // Switching calendar keeps keyboard focus and avoids duplicates;
+            // switching back to Register returns the single switch to the masthead.
+            const hijriBtn = page.getByRole('group', { name: 'Calendar' }).getByRole('button', { name: /^Hijri/ });
+            await hijriBtn.focus();
+            await page.keyboard.press('Enter');
+            await expect(hijriBtn).toBeFocused();
+            await expect(page.getByRole('group', { name: 'Calendar' })).toHaveCount(1);
+            await page.getByLabel('Layout').selectOption('register');
+            await expect(page.locator('.iwac-vis-otd-head').getByRole('group', { name: 'Calendar' })).toHaveCount(1);
+            await expect(page.getByRole('group', { name: 'Calendar' })).toHaveCount(1);
+        });
+    }
+
     test('among equally furnished items the rarest round anniversary leads, and a tick makes its year the lead', async ({ page }) => {
         await openEdition(page);
         // 1986 is 40 years before NOW; 1996 (30) and 2006 (20) are round too,

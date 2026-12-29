@@ -24,15 +24,17 @@
  *
  * @var \Laminas\View\Renderer\PhpRenderer $this
  * @var \Omeka\Api\Representation\SitePageBlockRepresentation|null $block
- * @var array  $content   CollectionIntroText::content(), already translated.
- * @var string $instance  Unique per block on the page, for the heading ids.
+ * @var array    $content         CollectionIntroText::content(), already translated.
+ * @var string   $instance        Unique per block on the page, for the heading ids.
+ * @var int|null $liveIndexCount  Render-scoped live public index count from Omeka, or null.
  */
 
 $escapeHtml = $this->plugin('escapeHtml');
 $escapeAttr = $this->plugin('escapeHtmlAttr');
 // Rendered without the block layout's variables — on the embed route, which
 // passes only `block` and `slug`, or by a theme override that calls the
-// partial itself: the default heading level.
+// partial itself: the default heading level and a render-scoped live index
+// count when the Omeka API helper is available.
 if (!isset($content)) {
     $content = \IwacVisualizations\Site\CollectionIntroText::content('',
         fn (string $text): string => $this->translate($text));
@@ -40,6 +42,12 @@ if (!isset($content)) {
 if (!isset($instance)) {
     $instance = 'collection-intro-' . (isset($block) && $block ? $block->id() : 'default');
 }
+if (!array_key_exists('liveIndexCount', get_defined_vars())) {
+    $liveIndexCount = $this instanceof \Laminas\View\Renderer\PhpRenderer
+        ? \IwacVisualizations\Site\BlockLayout\CollectionIntro::liveIndexCount($this)
+        : null;
+}
+$liveIndexCount = is_int($liveIndexCount) && $liveIndexCount > 0 ? $liveIndexCount : null;
 $level = $content['headingLevel'];
 $chapterLevel = $content['chapterHeadingLevel'];
 $titleId = $instance . '-title';
@@ -63,7 +71,10 @@ ob_start();
     </div>
 </section>
 <script type="application/json" class="iwac-vis-intro__content"><?= json_encode(
-    $content + ['replay' => $this->translate('Replay animation')],
+    $content + [
+        'replay' => $this->translate('Replay animation'),
+        'liveIndexCount' => $liveIndexCount,
+    ],
     JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT
 ) ?></script>
 <?php

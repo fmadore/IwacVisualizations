@@ -38,6 +38,24 @@ class CollectionIntro extends AbstractIwacBlockLayout
         return parent::form($view, $site, $page, $block) . $view->formRow($heading);
     }
 
+    /**
+     * Render-scoped live count of public IWAC index items from Omeka's API
+     * (`limit => 0`, no pagination side effects), or null when the API cannot
+     * be queried so the block falls back gracefully to the overview snapshot.
+     */
+    public static function liveIndexCount(PhpRenderer $view): ?int
+    {
+        try {
+            if (!$view->getHelperPluginManager()->has('api')) {
+                return null;
+            }
+            $api = $view->api();
+            return is_object($api) ? CollectionIntroText::liveIndexCountFromApi($api) : null;
+        } catch (\Throwable $e) {
+            return null;
+        }
+    }
+
     public function render(PhpRenderer $view, SitePageBlockRepresentation $block,
         $templateViewScript = null)
     {
@@ -49,6 +67,7 @@ class CollectionIntro extends AbstractIwacBlockLayout
             'block' => $block,
             'content' => $content,
             'instance' => 'collection-intro-' . $block->id(),
+            'liveIndexCount' => self::liveIndexCount($view),
         ]);
     }
 }

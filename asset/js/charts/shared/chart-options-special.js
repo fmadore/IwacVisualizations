@@ -312,18 +312,18 @@
                 ? echarts.color.modifyAlpha(base, alpha)
                 : (deep ? 'rgba(255, 255, 255, 0.45)' : 'rgba(0, 0, 0, 0.34)');
         }
-        function leafInk(deep, size, pad) {
+        function leafInk(deep, size, pad, weight) {
             var style = {
                 fontFamily: fontFamily, fontSize: size,
                 color: deep ? deepInk : knockout,
                 textBorderColor: halo(deep), textBorderWidth: 2
             };
             if (pad) style.padding = pad;
+            if (weight) style.fontWeight = weight;
             return style;
         }
         function headerInk(deep) {
-            var style = leafInk(deep, 12);
-            style.fontWeight = 600;
+            var style = leafInk(deep, P.AXIS_FONT_SM || 13, null, 600);
             style.overflow = 'truncate';
             return style;
         }
@@ -492,17 +492,17 @@
                     show: true,
                     position: 'insideTopLeft',
                     overflow: 'truncate',
-                    lineHeight: 15,
+                    lineHeight: 17,
                     padding: [3, 4, 0, 4],
                     formatter: function (p) {
                         var k = inkFor(p.color);
                         return '{n' + k + '|' + p.name + '}\n{v' + k + '|' + shortNum(p.value) + '}';
                     },
                     rich: {
-                        n:  leafInk(false, 12),
-                        v:  leafInk(false, 11, [1, 0, 0, 0]),
-                        nd: leafInk(true, 12),
-                        vd: leafInk(true, 11, [1, 0, 0, 0])
+                        n:  leafInk(false, P.AXIS_FONT_SM || 13, null, 600),
+                        v:  leafInk(false, P.AXIS_FONT_SM || 13, [1, 0, 0, 0]),
+                        nd: leafInk(true, P.AXIS_FONT_SM || 13, null, 600),
+                        vd: leafInk(true, P.AXIS_FONT_SM || 13, [1, 0, 0, 0])
                     }
                 },
                 // Parent headers: bold name + abbreviated count.
@@ -522,7 +522,7 @@
                 // parent-level setting does not reach rich segments.
                 upperLabel: {
                     show: hasHeaders,
-                    height: 22,
+                    height: 24,
                     overflow: 'truncate',
                     formatter: function (p) {
                         return '{u' + headerKey + '|' + p.name + '   ' + shortNum(p.value) + '}';
@@ -834,11 +834,11 @@
                     top: 8, bottom: 48,
                     containLabel: false
                 },
-                yAxis: { axisLabel: { width: GANTT_LABEL_W_SM, fontSize: 11 } },
+                yAxis: { axisLabel: { width: GANTT_LABEL_W_SM, fontSize: P.AXIS_FONT_SM || 13 } },
                 xAxis: {
                     interval: Math.max(1, Math.ceil((yearMax - yearMin) / 5)),
                     nameGap: 24,
-                    axisLabel: { fontSize: P.AXIS_FONT_SM }
+                    axisLabel: { fontSize: P.AXIS_FONT_SM || 13 }
                 }
             }
         }];
@@ -1432,7 +1432,7 @@
                     // Contrast-picked against this segment's own fill —
                     // '#fff' measured 3.15:1 on the palette's orange.
                     color: inkOn(colors[seg.name] || fallback) || undefined,
-                    fontSize: 11,
+                    fontSize: P.AXIS_FONT_SM || 13,
                     fontWeight: 600
                 },
                 emphasis: { focus: 'series' }
@@ -1458,7 +1458,7 @@
                 bottom: 0,
                 itemWidth: 12,
                 itemHeight: 10,
-                textStyle: { fontSize: 11, color: labelInkLight }
+                textStyle: { fontSize: P.AXIS_FONT_SM || 13, color: labelInkLight }
             },
             xAxis: {
                 type: 'value',
@@ -1470,7 +1470,7 @@
                 data: [opts.axisLabel || ''],
                 axisLine: { show: false },
                 axisTick: { show: false },
-                axisLabel: { fontSize: 11, color: labelInk, fontWeight: 600 }
+                axisLabel: { fontSize: P.AXIS_FONT_SM || 13, color: labelInk, fontWeight: 600 }
             },
             series: series
         };
@@ -1500,7 +1500,7 @@
                 label: {
                     rotate: 'radial',
                     minAngle: 8,
-                    fontSize: 11
+                    fontSize: P.AXIS_FONT_SM || 13
                 },
                 emphasis: { focus: 'ancestor' },
                 levels: opts.levels || [
@@ -1871,7 +1871,7 @@
         // about 4.3), that label alone gets a halo of the other extreme.
         var richInks = tokens.surface && tokens.inkStrong;
         function richLabel(ink, halo) {
-            var style = { color: ink, fontSize: 11 };
+            var style = { color: ink, fontSize: P.AXIS_FONT_SM || 13 };
             if (halo) {
                 style.textBorderColor = halo;
                 style.textBorderWidth = 2;
@@ -1897,7 +1897,7 @@
                         return '{' + key + '|' + fmt(v) + '}';
                     },
                     color: tokens.ink,
-                    fontSize: 11,
+                    fontSize: P.AXIS_FONT_SM || 13,
                     rich: richInks
                         ? {
                             ko: richLabel(tokens.surface),

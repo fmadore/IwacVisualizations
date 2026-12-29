@@ -70,7 +70,7 @@
     R.labelMedia = function (opts) {
         opts = opts || {};
         var smWidth = opts.smWidth || 100;
-        var smFontSize = opts.smFontSize || 11;
+        var smFontSize = opts.smFontSize || P.AXIS_FONT_SM || 13;
         return [
             {
                 query: { maxWidth: R.below('sm') },
@@ -102,12 +102,13 @@
     R.valueChartMedia = function (opts) {
         opts = opts || {};
         var hasZoom = !!opts.hasZoom;
+        var axisFont = P.AXIS_FONT_SM || 13;
         var rule = {
             query: { maxWidth: R.below('sm') },
             option: {
                 grid: { left: 42, right: 14, top: 34, bottom: hasZoom ? 60 : 36, containLabel: true },
-                xAxis: { nameGap: hasZoom ? 28 : 22, axisLabel: { fontSize: P.AXIS_FONT_SM } },
-                yAxis: { nameGap: 28, nameTextStyle: { fontSize: P.AXIS_FONT_SM }, axisLabel: { fontSize: P.AXIS_FONT_SM } }
+                xAxis: { nameGap: hasZoom ? 28 : 22, axisLabel: { fontSize: axisFont } },
+                yAxis: { nameGap: 28, nameTextStyle: { fontSize: axisFont }, axisLabel: { fontSize: axisFont } }
             }
         };
         if (hasZoom) {

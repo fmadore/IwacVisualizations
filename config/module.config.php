@@ -11,6 +11,7 @@ $config = [
             'collectionIntro' => Site\BlockLayout\CollectionIntro::class,
             'distinctiveVocabulary' => Site\BlockLayout\DistinctiveVocabulary::class,
             'entityNetworks' => Site\BlockLayout\EntityNetworks::class,
+            'exhibitionIndex' => Site\BlockLayout\ExhibitionIndex::class,
             'indexOverview' => Site\BlockLayout\IndexOverview::class,
             'laicite' => Site\BlockLayout\Laicite::class,
             'lexicalMetrics' => Site\BlockLayout\LexicalMetrics::class,

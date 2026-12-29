@@ -13,6 +13,11 @@ for how it is put together, and the [consolidated roadmap](https://github.com/fm
 for current maintenance status and decisions. Audit references in older entries
 link to the historical documents preserved in Git.
 
+### v2.22.0 — Exhibitions front page and live Omeka index count (2026-12-29)
+
+- The new Exhibitions page block features a lead story and four illustrated paths into the collection, using published pages and Omeka thumbnails.
+- The collection introduction distinguishes current Omeka counts from the Hugging Face dataset. On This Day leads with the source on narrow screens.
+
 ### v2.21.1 — entity enrichment explainer updated to five steps (2026-12-29)
 
 - **Entity enrichment pipeline explainer matches the current five-step workflow.** Updated `entity-enrichment` in English and French from four to five stages (*Extract → Match → Check in context → Write → Proposals and curation*), adding a context-checking card (*Kassoum Coulibaly*, Burkina Faso vs Côte d’Ivoire) to illustrate cross-country disambiguation, `iwac:nerModel` provenance, and curator-reviewed authority proposals whose accepted variants feed back into matching.

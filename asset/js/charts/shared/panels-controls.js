@@ -351,7 +351,9 @@
         // escaped for the quoted selector.
         var next = container.querySelector('[data-iwac-control="'
             + handle.replace(/["\\]/g, '\\$&') + '"]');
-        if (!next || next === active || !doc.contains(next)) return;
+        // Moving the same switch to a new parent can blur it. Check focus
+        // after the rebuild, even if the DOM node itself was reused.
+        if (!next || next === doc.activeElement || !doc.contains(next)) return;
         try {
             next.focus({ preventScroll: true });
             if (selection && typeof next.setSelectionRange === 'function') {

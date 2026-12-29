@@ -11,7 +11,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: config/module.config.php:58 view/iwac-visualizations/admin/data/index.phtml:22
+#: config/module.config.php:59 view/iwac-visualizations/admin/data/index.phtml:22
 msgid "IWAC Visualizations"
 msgstr ""
 
@@ -175,12 +175,20 @@ msgstr ""
 msgid "Which sections this block shows. Leave all unticked to show the whole exhibition. To spread it over sub-pages, add this block to each page with the sections that page should show: the contents and the links between pages follow by themselves. Or tick \"Landing page\" alone: the block shows the introduction, the figures and a card for each chapter, and opens the chapter a reader picks on the same page, with no other page to create."
 msgstr ""
 
-#: src/Site/BlockLayout/CollectionIntro.php:33 src/Site/BlockLayout/PipelineExplainer.php:72
+#: src/Site/BlockLayout/CollectionIntro.php:33 src/Site/BlockLayout/ExhibitionIndex.php:54 src/Site/BlockLayout/PipelineExplainer.php:72
 msgid "Title heading level"
 msgstr ""
 
-#: src/Site/BlockLayout/CollectionIntro.php:34
+#: src/Site/BlockLayout/CollectionIntro.php:34 src/Site/BlockLayout/ExhibitionIndex.php:57
 msgid "Match the page outline: H2 when the block opens the page, one level below the heading of the section it sits in otherwise."
+msgstr ""
+
+#: src/Site/BlockLayout/ExhibitionIndex.php:37 view/common/block-layout/exhibition-index.phtml:86
+msgid "Featured exhibition"
+msgstr ""
+
+#: src/Site/BlockLayout/ExhibitionIndex.php:40
+msgid "Which exhibition opens the page as the lead story. If that destination page is unpublished on this site, the first published exhibition leads instead."
 msgstr ""
 
 #: src/Site/BlockLayout/IwacTimeline.php:80
@@ -343,195 +351,203 @@ msgstr ""
 msgid "Loading entity networks"
 msgstr ""
 
-#: src/Site/BlockRegistry.php:188
+#: src/Site/BlockRegistry.php:191 view/common/block-layout/exhibition-index.phtml:81
+msgid "Exhibitions"
+msgstr ""
+
+#: src/Site/BlockRegistry.php:192
+msgid "Present the five curated IWAC exhibitions as an editorial broadsheet front with a featured lead story, archival page scans and links resolved strictly from published pages on the current site."
+msgstr ""
+
+#: src/Site/BlockRegistry.php:197
 msgid "Index Overview"
 msgstr ""
 
-#: src/Site/BlockRegistry.php:189
+#: src/Site/BlockRegistry.php:198
 msgid "Explore the catalogue index and the use of subject and place tags over time. Counts describe recorded associations rather than word occurrences in the original texts."
 msgstr ""
 
-#: src/Site/BlockRegistry.php:202
+#: src/Site/BlockRegistry.php:211
 msgid "Loading index overview"
 msgstr ""
 
-#: src/Site/BlockRegistry.php:208
+#: src/Site/BlockRegistry.php:217
 msgid "Laïcité"
 msgstr ""
 
-#: src/Site/BlockRegistry.php:209
+#: src/Site/BlockRegistry.php:218
 msgid "Explore a dossier selected through the Laïcité subject tag and vocabulary in titles and available full text, including YouTube transcripts. Compare source types, terms in context, associated entries and AI ratings. Descriptive fields are excluded from vocabulary counts; extracts follow each field’s public status."
 msgstr ""
 
-#: src/Site/BlockRegistry.php:244
+#: src/Site/BlockRegistry.php:253
 msgid "Loading laïcité dossier"
 msgstr ""
 
-#: src/Site/BlockRegistry.php:250
+#: src/Site/BlockRegistry.php:259
 msgid "Press Language"
 msgstr ""
 
-#: src/Site/BlockRegistry.php:251
+#: src/Site/BlockRegistry.php:260
 msgid "Compare estimated reading ease, vocabulary diversity and article length over time and by newspaper. Measures use extracted text; the charts explain the scores and their limitations."
 msgstr ""
 
-#: src/Site/BlockRegistry.php:260
+#: src/Site/BlockRegistry.php:269
 msgid "Loading press language metrics"
 msgstr ""
 
-#: src/Site/BlockRegistry.php:266
+#: src/Site/BlockRegistry.php:275
 msgid "On This Day"
 msgstr ""
 
-#: src/Site/BlockRegistry.php:267
+#: src/Site/BlockRegistry.php:276
 msgid "Show articles and periodical issues published on today’s date in earlier years. Switch between Gregorian and converted Islamic-calendar dates, and between list, decade, clipping and front-page layouts, with day-by-day navigation in the front page. Only records with suitable dates can appear."
 msgstr ""
 
-#: src/Site/BlockRegistry.php:272
+#: src/Site/BlockRegistry.php:281
 msgid "Islamic Organisations Co-occurrence"
 msgstr ""
 
-#: src/Site/BlockRegistry.php:273
+#: src/Site/BlockRegistry.php:282
 msgid "Compare pairs of words found near the names of selected Islamic organisations in newspaper articles. Darker cells indicate pairs found together in more articles."
 msgstr ""
 
-#: src/Site/BlockRegistry.php:283
+#: src/Site/BlockRegistry.php:292
 msgid "Loading organisation co-occurrences"
 msgstr ""
 
-#: src/Site/BlockRegistry.php:289
+#: src/Site/BlockRegistry.php:298
 msgid "Periodicals Semantic Landscape"
 msgstr ""
 
-#: src/Site/BlockRegistry.php:290
+#: src/Site/BlockRegistry.php:299
 msgid "Explore Islamic periodical issues arranged by an AI comparison of their tables of contents. Nearby points suggest issues to compare; positions and distances are approximate."
 msgstr ""
 
-#: src/Site/BlockRegistry.php:302 src/Site/BlockRegistry.php:432
+#: src/Site/BlockRegistry.php:311 src/Site/BlockRegistry.php:441
 msgid "Loading semantic landscape"
 msgstr ""
 
-#: src/Site/BlockRegistry.php:308
+#: src/Site/BlockRegistry.php:317
 msgid "Periodicals Overview"
 msgstr ""
 
-#: src/Site/BlockRegistry.php:309
+#: src/Site/BlockRegistry.php:318
 msgid "Explore Islamic periodical holdings by year, publication, country, language and catalogue subject, with vocabulary and statistically modelled themes. Gaps in the collection do not establish gaps in publication."
 msgstr ""
 
-#: src/Site/BlockRegistry.php:319
+#: src/Site/BlockRegistry.php:328
 msgid "Loading periodicals overview"
 msgstr ""
 
-#: src/Site/BlockRegistry.php:327
+#: src/Site/BlockRegistry.php:336
 msgid "Pipeline Explainer"
 msgstr ""
 
-#: src/Site/BlockRegistry.php:328
+#: src/Site/BlockRegistry.php:337
 msgid "Explain one IWAC processing workflow — topic modelling, OCR with AI, entity extraction and metadata enrichment, the Albani Zaria sermons analysis, tables of contents for Islamic publications, Ask AI, press attitudes, embeddings and reprint detection, or how places reach the maps — as a short animated diagram with captions. It uses illustrative examples and requests no data."
 msgstr ""
 
-#: src/Site/BlockRegistry.php:334
+#: src/Site/BlockRegistry.php:343
 msgid "Press Bylines"
 msgstr ""
 
-#: src/Site/BlockRegistry.php:335
+#: src/Site/BlockRegistry.php:344
 msgid "Explore recorded journalists and press agencies, the share of articles with a byline, and their representation over time. A missing byline may reflect incomplete cataloguing."
 msgstr ""
 
-#: src/Site/BlockRegistry.php:345
+#: src/Site/BlockRegistry.php:354
 msgid "Loading press bylines"
 msgstr ""
 
-#: src/Site/BlockRegistry.php:351
+#: src/Site/BlockRegistry.php:360
 msgid "Press Reprints"
 msgstr ""
 
-#: src/Site/BlockRegistry.php:352
+#: src/Site/BlockRegistry.php:361
 msgid "Find articles from different newspapers with highly similar AI text representations. These candidate pairs may indicate shared dispatches, communiqués or reprints; read both articles before concluding that copying occurred."
 msgstr ""
 
-#: src/Site/BlockRegistry.php:363
+#: src/Site/BlockRegistry.php:372
 msgid "Loading press reprints"
 msgstr ""
 
-#: src/Site/BlockRegistry.php:369
+#: src/Site/BlockRegistry.php:378
 msgid "References Overview"
 msgstr ""
 
-#: src/Site/BlockRegistry.php:370
+#: src/Site/BlockRegistry.php:379
 msgid "Explore the bibliography by publication date, type, language, associated country, author and subject. Additional views show authorship links, available full text, modelled themes and text similarity."
 msgstr ""
 
-#: src/Site/BlockRegistry.php:385
+#: src/Site/BlockRegistry.php:394
 msgid "Loading references overview"
 msgstr ""
 
-#: src/Site/BlockRegistry.php:391
+#: src/Site/BlockRegistry.php:400
 msgid "Scary Terms"
 msgstr ""
 
-#: src/Site/BlockRegistry.php:392
+#: src/Site/BlockRegistry.php:401
 msgid "Explore selected vocabulary associated with radicalism and extremism in newspaper articles: occurrences, trends, countries, term pairs, surrounding vocabulary and tagged places. Counts describe language use, not the extremism of the people discussed."
 msgstr ""
 
-#: src/Site/BlockRegistry.php:413
+#: src/Site/BlockRegistry.php:422
 msgid "Loading scary terms"
 msgstr ""
 
-#: src/Site/BlockRegistry.php:419
+#: src/Site/BlockRegistry.php:428
 msgid "Semantic Landscape"
 msgstr ""
 
-#: src/Site/BlockRegistry.php:420
+#: src/Site/BlockRegistry.php:429
 msgid "Explore newspaper articles arranged by an AI comparison of their full texts, with colours for country, decade or modelled topic. Nearby points suggest texts to compare; distances are approximate."
 msgstr ""
 
-#: src/Site/BlockRegistry.php:438
+#: src/Site/BlockRegistry.php:447
 msgid "Sentiment Atlas"
 msgstr ""
 
-#: src/Site/BlockRegistry.php:439
+#: src/Site/BlockRegistry.php:448
 msgid "Compare AI assessments of tone towards Islam and Muslims, their prominence in articles, and subjectivity. Views show changes over time, differences between sources and model agreement. Ratings require checking against the texts, especially for subjectivity."
 msgstr ""
 
-#: src/Site/BlockRegistry.php:450
+#: src/Site/BlockRegistry.php:459
 msgid "Loading sentiment atlas"
 msgstr ""
 
-#: src/Site/BlockRegistry.php:456
+#: src/Site/BlockRegistry.php:465
 msgid "Spatial Exploration"
 msgstr ""
 
-#: src/Site/BlockRegistry.php:457
+#: src/Site/BlockRegistry.php:466
 msgid "Map places linked through catalogue records, with filters for countries and associated people, organisations, subjects or events. Only places with coordinates appear; the map does not include every location mentioned in the texts."
 msgstr ""
 
-#: src/Site/BlockRegistry.php:469
+#: src/Site/BlockRegistry.php:478
 msgid "Loading spatial exploration"
 msgstr ""
 
-#: src/Site/BlockRegistry.php:475
+#: src/Site/BlockRegistry.php:484
 msgid "Term Trends"
 msgstr ""
 
-#: src/Site/BlockRegistry.php:476
+#: src/Site/BlockRegistry.php:485
 msgid "Compare the number or share of dated newspaper articles containing selected words. Search the frequent-word vocabulary and compare up to eight terms. Each word counts once per article, and only articles with usable processed text enter the calculation."
 msgstr ""
 
-#: src/Site/BlockRegistry.php:486
+#: src/Site/BlockRegistry.php:495
 msgid "Loading term trends"
 msgstr ""
 
-#: src/Site/BlockRegistry.php:492
+#: src/Site/BlockRegistry.php:501
 msgid "Topic Explorer"
 msgstr ""
 
-#: src/Site/BlockRegistry.php:493
+#: src/Site/BlockRegistry.php:502
 msgid "Explore the themes a statistical topic model identifies in newspaper articles. Select a theme to examine its publication dates, countries, newspapers and example articles. Modelled themes differ from catalogue subject tags."
 msgstr ""
 
-#: src/Site/BlockRegistry.php:513
+#: src/Site/BlockRegistry.php:522
 msgid "Loading Topic Explorer"
 msgstr ""
 
@@ -676,31 +692,135 @@ msgid "Undated: {count}"
 msgstr ""
 
 #: src/Site/CollectionIntroText.php:108
-msgid "Figures from the collection’s data as of {date}."
+msgid "Also in the collection"
 msgstr ""
 
 #: src/Site/CollectionIntroText.php:109
-msgid "News articles"
+msgid "pages"
 msgstr ""
 
 #: src/Site/CollectionIntroText.php:110
-msgid "Islamic publications"
+msgid "unique sources"
 msgstr ""
 
 #: src/Site/CollectionIntroText.php:111
-msgid "Audiovisual recordings"
+msgid "document types"
 msgstr ""
 
 #: src/Site/CollectionIntroText.php:112
-msgid "Archival documents"
+msgid "audiovisual minutes"
 msgstr ""
 
 #: src/Site/CollectionIntroText.php:113
-msgid "Scholarly references"
+msgid "Figures from the Hugging Face dataset as of {date}."
 msgstr ""
 
 #: src/Site/CollectionIntroText.php:114
+msgid "Omeka supplies the current index total. Other figures come from the Hugging Face dataset as of {date}."
+msgstr ""
+
+#: src/Site/CollectionIntroText.php:115
+msgid "Omeka supplies the current index total. Other figures come from the Hugging Face dataset."
+msgstr ""
+
+#: src/Site/CollectionIntroText.php:116
+msgid "Figures from the Hugging Face dataset."
+msgstr ""
+
+#: src/Site/CollectionIntroText.php:117
+msgid "News articles"
+msgstr ""
+
+#: src/Site/CollectionIntroText.php:118
+msgid "Islamic publications"
+msgstr ""
+
+#: src/Site/CollectionIntroText.php:119
+msgid "Audiovisual recordings"
+msgstr ""
+
+#: src/Site/CollectionIntroText.php:120
+msgid "Archival documents"
+msgstr ""
+
+#: src/Site/CollectionIntroText.php:121
+msgid "Scholarly references"
+msgstr ""
+
+#: src/Site/CollectionIntroText.php:122
 msgid "Photographs"
+msgstr ""
+
+#: src/Site/ExhibitionCatalog.php:53
+msgid "The Hajj in Burkina Faso"
+msgstr ""
+
+#: src/Site/ExhibitionCatalog.php:54 src/Site/ExhibitionCatalog.php:87
+msgid "Chronology"
+msgstr ""
+
+#: src/Site/ExhibitionCatalog.php:59
+msgid "How did travel to Mecca change from overland journeys to organised flights?"
+msgstr ""
+
+#: src/Site/ExhibitionCatalog.php:64
+msgid "“Intégrisme” in the Ivorian Press"
+msgstr ""
+
+#: src/Site/ExhibitionCatalog.php:65
+msgid "Press dossier"
+msgstr ""
+
+#: src/Site/ExhibitionCatalog.php:66
+msgid "1990s"
+msgstr ""
+
+#: src/Site/ExhibitionCatalog.php:70
+msgid "Trace the political uses of the term “intégrisme” in debates of the 1990s."
+msgstr ""
+
+#: src/Site/ExhibitionCatalog.php:75
+msgid "Secularism and Laïcité"
+msgstr ""
+
+#: src/Site/ExhibitionCatalog.php:76
+msgid "Thematic dossier"
+msgstr ""
+
+#: src/Site/ExhibitionCatalog.php:77
+msgid "Six decades"
+msgstr ""
+
+#: src/Site/ExhibitionCatalog.php:79
+msgid "West Africa"
+msgstr ""
+
+#: src/Site/ExhibitionCatalog.php:81
+msgid "Compare six decades of debate on religion in public life."
+msgstr ""
+
+#: src/Site/ExhibitionCatalog.php:86
+msgid "Muslim Student Activism in Burkina Faso"
+msgstr ""
+
+#: src/Site/ExhibitionCatalog.php:92
+msgid "From the first groups of young Muslims to the thirtieth anniversary of the AEEMB."
+msgstr ""
+
+#: src/Site/ExhibitionCatalog.php:97
+msgid "The Sermons of Shaykh Albani Zaria"
+msgstr ""
+
+#: src/Site/ExhibitionCatalog.php:98
+msgid "Hausa sermons"
+msgstr ""
+
+#: src/Site/ExhibitionCatalog.php:99
+msgid "Recordings"
+msgstr ""
+
+#: src/Site/ExhibitionCatalog.php:103
+msgid "Explore the preacher’s vocabulary and rhetorical techniques in his Hausa sermons."
 msgstr ""
 
 #: src/Site/PipelinePresets.php:37
@@ -1595,8 +1715,28 @@ msgstr ""
 msgid "Loading the Albani Zaria sermons"
 msgstr ""
 
-#: view/common/block-layout/collection-intro.phtml:66 view/common/block-layout/pipeline-explainer.phtml:74
+#: view/common/block-layout/collection-intro.phtml:75 view/common/block-layout/pipeline-explainer.phtml:74
 msgid "Replay animation"
+msgstr ""
+
+#: view/common/block-layout/exhibition-index.phtml:36
+msgid "Open the exhibition"
+msgstr ""
+
+#: view/common/block-layout/exhibition-index.phtml:38
+msgid "1 exhibition"
+msgstr ""
+
+#: view/common/block-layout/exhibition-index.phtml:39
+msgid "%d exhibitions"
+msgstr ""
+
+#: view/common/block-layout/exhibition-index.phtml:83
+msgid "No published exhibitions are available on this site yet."
+msgstr ""
+
+#: view/common/block-layout/exhibition-index.phtml:122
+msgid "More exhibitions"
 msgstr ""
 
 #: view/common/block-layout/iwac-timeline.phtml:4

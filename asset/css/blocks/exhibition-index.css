@@ -1,0 +1,618 @@
+/* =================================================================== */
+/*  Exhibitions index — block-specific styles                           */
+/* =================================================================== */
+/*                                                                       */
+/*  Server-rendered broadsheet contents front for the five curated IWAC  */
+/*  exhibitions. Composed like a journal front page — never a grid of    */
+/*  uniform cards:                                                       */
+/*                                                                       */
+/*    1. Lead story (01): asymmetric two-column spread with strong       */
+/*       Besley display headline, Source Serif 4 lede and a tall         */
+/*       top-anchored documentary page scan.                             */
+/*    2. Upper press-rule band (02–03): asymmetric 7 : 5 split divided   */
+/*       by a vertical column rule, contrasting wide (16:10) and         */
+/*       editorial (4:3) documentary reproductions.                      */
+/*    3. Lower press-rule band (04–05): inverted 5 : 7 split beneath a   */
+/*       1px ink rule, pairing side-by-side archival scans (tall 3:4     */
+/*       press clipping and generous 4:3 documentary plate) with copy.   */
+/*                                                                       */
+/*  Square corners, zero shadows, flat surface, theme tokens only.       */
+/*  Layout keys off container inline size so the block adapts cleanly    */
+/*  in narrow columns, embeds and phones alike.                          */
+/*                                                                       */
+/*  Breakpoints (published contract in tokens.json):                     */
+/*    sm: 600px | md: 768px | lg: 1024px                                 */
+/* =================================================================== */
+
+.iwac-vis-exhibitions {
+    container-type: inline-size;
+    container-name: iwac-exhibitions;
+}
+
+.iwac-vis-exhibitions *,
+.iwac-vis-exhibitions *::before,
+.iwac-vis-exhibitions *::after {
+    box-sizing: border-box;
+}
+
+.iwac-vis-exhibitions__front {
+    border-top: var(--accent-line-sm, 2px) solid var(--ink-strong, #05070c);
+    border-bottom: 1px solid var(--border, #ced1d6);
+    padding-bottom: var(--space-8, 2rem);
+}
+
+.iwac-vis-exhibitions__empty {
+    margin: var(--space-4, 1rem) 0 0;
+    font-family: var(--font-serif-text, "Source Serif 4", "Source Serif Pro", Georgia, "Times New Roman", serif);
+    font-size: var(--text-base, 1.0625rem);
+    line-height: var(--line-height-relaxed, 1.7);
+    color: var(--ink-light, #3f4349);
+}
+
+
+/* ------------------------------------------------------------------- */
+/*  Folio strip                                                         */
+/* ------------------------------------------------------------------- */
+
+.iwac-vis-exhibitions__folio {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-2, 0.5rem) var(--space-4, 1rem);
+    padding: var(--space-3, 0.75rem) 0;
+    border-bottom: 1px solid var(--border-light, #e2e5e8);
+}
+
+.iwac-vis-exhibitions__eyebrow {
+    font-family: var(--font-condensed, "Fira Sans Condensed", "Public Sans", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif);
+    font-size: var(--text-xs, 0.8125rem);
+    font-weight: 600;
+    letter-spacing: var(--tracking-wider, 0.08em);
+    text-transform: uppercase;
+    color: var(--primary, #18298d);
+}
+
+.iwac-vis-exhibitions__count {
+    font-family: var(--font-condensed, "Fira Sans Condensed", "Public Sans", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif);
+    font-size: var(--text-xs, 0.8125rem);
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: var(--tracking-wide, 0.04em);
+    text-transform: uppercase;
+    color: var(--ink-subtle, #5a5e63);
+}
+
+
+/* ------------------------------------------------------------------- */
+/*  Shared editorial furniture: datelines, links, plates, CTA           */
+/* ------------------------------------------------------------------- */
+
+.iwac-vis-exhibitions__dateline {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--space-1, 0.25rem) var(--space-3, 0.75rem);
+    margin: 0 0 var(--space-2, 0.5rem);
+    line-height: var(--line-height-snug, 1.4);
+}
+
+.iwac-vis-exhibitions__num {
+    font-family: var(--font-mono, ui-monospace, "SF Mono", "Cascadia Mono", "Roboto Mono", monaco, consolas, "Andale Mono", "DejaVu Sans Mono", monospace);
+    font-size: var(--text-xs, 0.8125rem);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: var(--tracking-wider, 0.08em);
+    color: var(--primary, #18298d);
+}
+
+.iwac-vis-exhibitions__meta {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 var(--space-2, 0.5rem);
+    font-family: var(--font-condensed, "Fira Sans Condensed", "Public Sans", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif);
+    font-size: var(--text-xs, 0.8125rem);
+    font-weight: 600;
+    letter-spacing: var(--tracking-wide, 0.04em);
+    text-transform: uppercase;
+    color: var(--ink-subtle, #5a5e63);
+}
+
+.iwac-vis-exhibitions__meta-part {
+    font-variant-numeric: tabular-nums;
+}
+
+.iwac-vis-exhibitions__sep {
+    color: var(--primary, #18298d);
+}
+
+/*  Single stretched link per exhibition: one keyboard tab stop with the
+ *  exact heading as its accessible name, while clicks on the documentary
+ *  plate, lede or CTA open the exhibition. */
+.iwac-vis-exhibitions__link {
+    color: var(--ink-strong, #05070c);
+    text-decoration: none;
+    transition: color var(--transition-fast, 150ms cubic-bezier(0.25, 1, 0.5, 1));
+}
+
+/*  Keep visited exhibition headlines in full ink (IWAC-theme greys bare
+ *  `a:visited` at (0,1,1); this sits ahead of :hover). */
+.iwac-vis-exhibitions__link:visited {
+    color: var(--ink-strong, #05070c);
+}
+
+.iwac-vis-exhibitions__link::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+}
+
+.iwac-vis-exhibitions__link:focus-visible {
+    color: var(--primary-hover, #132278);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.14em;
+    outline: var(--focus-outline, 2px solid #18298d);
+    outline-offset: 2px;
+    border-radius: var(--radius-sm, 0);
+}
+
+.iwac-vis-exhibitions__cta {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2, 0.5rem);
+    margin: var(--space-4, 1rem) 0 0;
+    font-family: var(--font-body, "Public Sans", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif);
+    font-size: var(--text-sm, 0.9375rem);
+    font-weight: 600;
+    line-height: var(--line-height-snug, 1.4);
+    color: var(--primary-hover, #132278);
+    transition: color var(--transition-fast, 150ms cubic-bezier(0.25, 1, 0.5, 1));
+}
+
+.iwac-vis-exhibitions__arrow {
+    flex: none;
+    width: 1em;
+    height: 1em;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: transform var(--transition-fast, 150ms cubic-bezier(0.25, 1, 0.5, 1));
+}
+
+.iwac-vis-exhibitions__plate-frame {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid var(--border, #ced1d6);
+    border-radius: 0;
+    background: var(--surface-sunken, #f4f1ef);
+    transition: border-color var(--transition-fast, 150ms cubic-bezier(0.25, 1, 0.5, 1));
+}
+
+.iwac-vis-exhibitions__img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 16%;
+}
+
+/*  Original newspaper page scans anchor from the masthead and top columns. */
+.iwac-vis-exhibitions__img--lead {
+    object-position: top center;
+}
+
+.iwac-vis-exhibitions__caption {
+    margin: var(--space-2, 0.5rem) 0 0;
+    padding-top: var(--space-2, 0.5rem);
+    border-top: 1px solid var(--border-light, #e2e5e8);
+    font-family: var(--font-serif-text, "Source Serif 4", "Source Serif Pro", Georgia, "Times New Roman", serif);
+    font-size: var(--text-xs, 0.8125rem);
+    font-style: italic;
+    font-weight: 400;
+    line-height: var(--line-height-snug, 1.4);
+    color: var(--ink-subtle, #5a5e63);
+}
+
+/*  Coordinated hover and keyboard-focus response across the full region. */
+.iwac-vis-exhibitions__lead:hover .iwac-vis-exhibitions__link,
+.iwac-vis-exhibitions__entry:hover .iwac-vis-exhibitions__link {
+    color: var(--primary-hover, #132278);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.14em;
+}
+
+.iwac-vis-exhibitions__lead:hover .iwac-vis-exhibitions__plate-frame,
+.iwac-vis-exhibitions__entry:hover .iwac-vis-exhibitions__plate-frame,
+.iwac-vis-exhibitions__lead:focus-within .iwac-vis-exhibitions__plate-frame,
+.iwac-vis-exhibitions__entry:focus-within .iwac-vis-exhibitions__plate-frame {
+    border-color: var(--ink-strong, #05070c);
+}
+
+.iwac-vis-exhibitions__lead:hover .iwac-vis-exhibitions__arrow,
+.iwac-vis-exhibitions__entry:hover .iwac-vis-exhibitions__arrow {
+    transform: translateX(0.2rem);
+}
+
+
+/* ------------------------------------------------------------------- */
+/*  Featured exhibition (Lead story — 01)                               */
+/* ------------------------------------------------------------------- */
+
+.iwac-vis-exhibitions__lead {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-6, 1.5rem);
+    padding: var(--space-6, 1.5rem) 0 var(--space-8, 2rem);
+}
+
+.iwac-vis-exhibitions__lead-copy {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+/*  Chained to `.iwac-vis-exhibitions` at (0,2,0) so Besley display styling
+ *  beats `.iwac-vis-block h3` / `.iwac-vis-block > h2` at any chosen level. */
+.iwac-vis-exhibitions .iwac-vis-exhibitions__lead-title {
+    margin: 0;
+    font-family: var(--font-headings, "Besley", "Source Serif 4", Georgia, "Times New Roman", serif);
+    font-size: var(--text-3xl, clamp(2.25rem, 1.9rem + 1.8vw, 3rem));
+    font-weight: 800;
+    line-height: 1.12;
+    letter-spacing: var(--tracking-display, -0.01em);
+    font-feature-settings: "kern" 1, "liga" 1, "lnum" 1;
+    color: var(--ink-strong, #05070c);
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+    word-break: normal;
+}
+
+.iwac-vis-exhibitions__lead-lede {
+    margin: var(--space-4, 1rem) 0 0;
+    font-family: var(--font-serif-text, "Source Serif 4", "Source Serif Pro", Georgia, "Times New Roman", serif);
+    font-size: var(--text-lg, 1.1875rem);
+    font-weight: 400;
+    line-height: var(--line-height-relaxed, 1.7);
+    color: var(--ink, #13161c);
+}
+
+.iwac-vis-exhibitions__lead-copy .iwac-vis-exhibitions__cta {
+    margin-top: var(--space-5, 1.25rem);
+}
+
+.iwac-vis-exhibitions__lead-plate {
+    margin: 0;
+    min-width: 0;
+}
+
+.iwac-vis-exhibitions__plate-frame--lead {
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    max-height: 25rem;
+    border-color: var(--border-strong, #aeb1b7);
+}
+
+/*  Text-only lead fallback when the item's thumbnail is unavailable: keeps
+ *  the spread authoritative without an empty box or placeholder image. */
+.iwac-vis-exhibitions__lead--no-media .iwac-vis-exhibitions__lead-lede {
+    max-width: 62ch;
+}
+
+
+/* ------------------------------------------------------------------- */
+/*  More exhibitions — contrasting press-rule bands (02–05)             */
+/* ------------------------------------------------------------------- */
+
+.iwac-vis-exhibitions__more {
+    border-top: var(--accent-line-sm, 2px) solid var(--ink-strong, #05070c);
+    padding-top: var(--space-3, 0.75rem);
+}
+
+/*  Section divider eyebrow: styled consistently across h2 / h3 / h4. */
+.iwac-vis-exhibitions .iwac-vis-exhibitions__more-heading {
+    margin: 0 0 var(--space-6, 1.5rem);
+    padding-bottom: var(--space-3, 0.75rem);
+    border-bottom: 1px solid var(--border-light, #e2e5e8);
+    font-family: var(--font-condensed, "Fira Sans Condensed", "Public Sans", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif);
+    font-size: var(--text-xs, 0.8125rem);
+    font-weight: 600;
+    line-height: var(--line-height-snug, 1.4);
+    letter-spacing: var(--tracking-wider, 0.08em);
+    text-transform: uppercase;
+    color: var(--ink-subtle, #5a5e63);
+}
+
+.iwac-vis-exhibitions__band {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-6, 1.5rem);
+}
+
+.iwac-vis-exhibitions__band--lower {
+    margin-top: var(--space-8, 2rem);
+    padding-top: var(--space-6, 1.5rem);
+    border-top: 1px solid var(--ink-strong, #05070c);
+}
+
+.iwac-vis-exhibitions__entry {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    gap: var(--space-4, 1rem);
+    min-width: 0;
+}
+
+.iwac-vis-exhibitions__entry-plate {
+    margin: 0;
+    min-width: 0;
+}
+
+.iwac-vis-exhibitions__entry-copy {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.iwac-vis-exhibitions .iwac-vis-exhibitions__entry-title {
+    margin: 0;
+    font-family: var(--font-headings, "Besley", "Source Serif 4", Georgia, "Times New Roman", serif);
+    font-size: var(--text-xl, 1.5rem);
+    font-weight: 600;
+    line-height: var(--line-height-tight, 1.25);
+    letter-spacing: var(--tracking-display, -0.01em);
+    font-feature-settings: "kern" 1, "liga" 1, "lnum" 1;
+    color: var(--ink-strong, #05070c);
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+    word-break: normal;
+}
+
+/*  Secondary feature (02): stronger Besley weight and larger step so it
+ *  anchors the upper band against the tighter right-hand column (03). */
+.iwac-vis-exhibitions .iwac-vis-exhibitions__entry--wide .iwac-vis-exhibitions__entry-title {
+    font-size: var(--text-2xl, 1.875rem);
+    font-weight: 800;
+    line-height: 1.18;
+}
+
+.iwac-vis-exhibitions__entry-lede {
+    margin: var(--space-3, 0.75rem) 0 0;
+    font-family: var(--font-serif-text, "Source Serif 4", "Source Serif Pro", Georgia, "Times New Roman", serif);
+    font-size: var(--text-sm, 0.9375rem);
+    font-weight: 400;
+    line-height: var(--line-height-relaxed, 1.7);
+    color: var(--ink-light, #3f4349);
+}
+
+.iwac-vis-exhibitions__entry--wide .iwac-vis-exhibitions__entry-lede {
+    font-size: var(--text-base, 1.0625rem);
+    color: var(--ink, #13161c);
+}
+
+.iwac-vis-exhibitions__entry-copy .iwac-vis-exhibitions__cta {
+    margin-top: auto;
+    padding-top: var(--space-3, 0.75rem);
+}
+
+/*  Contrasting documentary reproduction ratios across the four exhibits. */
+.iwac-vis-exhibitions__plate-frame--wide {
+    aspect-ratio: 16 / 10;
+}
+
+.iwac-vis-exhibitions__plate-frame--column {
+    aspect-ratio: 4 / 3;
+}
+
+.iwac-vis-exhibitions__plate-frame--tall {
+    aspect-ratio: 3 / 4;
+}
+
+.iwac-vis-exhibitions__plate-frame--landscape {
+    aspect-ratio: 4 / 3;
+}
+
+/*  Lower band (04–05): side-by-side documentary scan beside the copy so the
+ *  second row breaks the upper band's vertical rhythm. Text-only entries opt
+ *  out via `--no-media` so a missing thumbnail never reserves blank space. */
+.iwac-vis-exhibitions__entry--brief:not(.iwac-vis-exhibitions__entry--no-media) {
+    grid-template-columns: minmax(6.5rem, 9.5rem) minmax(0, 1fr);
+    align-items: start;
+    gap: var(--space-4, 1rem) var(--space-5, 1.25rem);
+}
+
+.iwac-vis-exhibitions__entry--brief-wide:not(.iwac-vis-exhibitions__entry--no-media) {
+    grid-template-columns: minmax(7.5rem, 12.5rem) minmax(0, 1fr);
+    align-items: start;
+    gap: var(--space-4, 1rem) var(--space-5, 1.25rem);
+}
+
+.iwac-vis-exhibitions__entry--no-media {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+/*  Hairline divider between stacked entries inside a single-column band. */
+.iwac-vis-exhibitions__entry + .iwac-vis-exhibitions__entry {
+    padding-top: var(--space-6, 1.5rem);
+    border-top: 1px solid var(--border, #ced1d6);
+}
+
+
+/* ------------------------------------------------------------------- */
+/*  Responsive container breakpoints (md 768px, sm 600px, xs 400px)     */
+/* ------------------------------------------------------------------- */
+
+@container iwac-exhibitions (min-width: 768px) {
+    .iwac-vis-exhibitions__lead {
+        grid-template-columns: minmax(0, 11fr) minmax(0, 9fr);
+        gap: var(--space-8, 2rem);
+        align-items: center;
+        padding: var(--space-8, 2rem) 0 var(--space-10, 2.5rem);
+    }
+
+    .iwac-vis-exhibitions__lead--no-media {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    /*  Upper band: 7 : 5 asymmetric editorial pair. */
+    .iwac-vis-exhibitions__band--upper {
+        grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+        gap: var(--space-8, 2rem);
+    }
+
+    /*  Lower band: inverted 5 : 7 counter-balance beneath the ink rule. */
+    .iwac-vis-exhibitions__band--lower {
+        grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+        gap: var(--space-8, 2rem);
+    }
+
+    /*  A solo exhibition in either band spans cleanly with side-by-side art. */
+    .iwac-vis-exhibitions__band--solo {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .iwac-vis-exhibitions__band--solo .iwac-vis-exhibitions__entry--wide:not(.iwac-vis-exhibitions__entry--no-media) {
+        grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+        gap: var(--space-8, 2rem);
+        align-items: start;
+    }
+
+    /*  Switch from horizontal divider to a vertical press column rule. */
+    .iwac-vis-exhibitions__entry + .iwac-vis-exhibitions__entry {
+        padding-top: 0;
+        border-top: 0;
+        padding-inline-start: var(--space-8, 2rem);
+        border-inline-start: 1px solid var(--border, #ced1d6);
+    }
+
+    /*  Inside the narrower 5fr lower-left column, keep the portrait scan
+     *  compact enough that the Besley headline stays readable without awkward
+     *  single-word wraps. */
+    .iwac-vis-exhibitions__band--lower:not(.iwac-vis-exhibitions__band--solo) .iwac-vis-exhibitions__entry--brief:not(.iwac-vis-exhibitions__entry--no-media) {
+        grid-template-columns: minmax(6rem, 8.5rem) minmax(0, 1fr);
+    }
+}
+
+@container iwac-exhibitions (min-width: 1024px) {
+    .iwac-vis-exhibitions__lead {
+        column-gap: var(--space-10, 2.5rem);
+    }
+
+    .iwac-vis-exhibitions__band--lower:not(.iwac-vis-exhibitions__band--solo) .iwac-vis-exhibitions__entry--brief:not(.iwac-vis-exhibitions__entry--no-media) {
+        grid-template-columns: minmax(7rem, 10rem) minmax(0, 1fr);
+    }
+
+    .iwac-vis-exhibitions__band--lower:not(.iwac-vis-exhibitions__band--solo) .iwac-vis-exhibitions__entry--brief-wide:not(.iwac-vis-exhibitions__entry--no-media) {
+        grid-template-columns: minmax(9.5rem, 14rem) minmax(0, 1fr);
+    }
+}
+
+@container iwac-exhibitions (max-width: 599px) {
+    .iwac-vis-exhibitions .iwac-vis-exhibitions__lead-title {
+        font-size: var(--text-2xl, 1.875rem);
+    }
+
+    .iwac-vis-exhibitions__lead-lede {
+        font-size: var(--text-base, 1.0625rem);
+    }
+
+    .iwac-vis-exhibitions__plate-frame--lead {
+        aspect-ratio: 5 / 4;
+    }
+
+    .iwac-vis-exhibitions .iwac-vis-exhibitions__entry--wide .iwac-vis-exhibitions__entry-title {
+        font-size: var(--text-xl, 1.5rem);
+    }
+
+    .iwac-vis-exhibitions .iwac-vis-exhibitions__entry-title {
+        font-size: var(--text-lg, 1.1875rem);
+    }
+
+    .iwac-vis-exhibitions__entry--brief:not(.iwac-vis-exhibitions__entry--no-media),
+    .iwac-vis-exhibitions__entry--brief-wide:not(.iwac-vis-exhibitions__entry--no-media) {
+        grid-template-columns: minmax(5rem, 6.75rem) minmax(0, 1fr);
+        gap: var(--space-3, 0.75rem);
+    }
+}
+
+@container iwac-exhibitions (max-width: 399px) {
+    .iwac-vis-exhibitions__entry--brief:not(.iwac-vis-exhibitions__entry--no-media),
+    .iwac-vis-exhibitions__entry--brief-wide:not(.iwac-vis-exhibitions__entry--no-media) {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .iwac-vis-exhibitions__plate-frame--tall,
+    .iwac-vis-exhibitions__plate-frame--landscape {
+        aspect-ratio: 2 / 1;
+    }
+}
+
+
+/* ------------------------------------------------------------------- */
+/*  Reduced motion, forced colours and print                            */
+/* ------------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+    .iwac-vis-exhibitions__link,
+    .iwac-vis-exhibitions__cta,
+    .iwac-vis-exhibitions__arrow,
+    .iwac-vis-exhibitions__plate-frame {
+        transition: none;
+    }
+
+    .iwac-vis-exhibitions__lead:hover .iwac-vis-exhibitions__arrow,
+    .iwac-vis-exhibitions__entry:hover .iwac-vis-exhibitions__arrow {
+        transform: none;
+    }
+}
+
+@media (forced-colors: active) {
+    .iwac-vis-exhibitions__front,
+    .iwac-vis-exhibitions__folio,
+    .iwac-vis-exhibitions__more,
+    .iwac-vis-exhibitions__more-heading,
+    .iwac-vis-exhibitions__band--lower,
+    .iwac-vis-exhibitions__entry + .iwac-vis-exhibitions__entry,
+    .iwac-vis-exhibitions__plate-frame,
+    .iwac-vis-exhibitions__caption {
+        border-color: CanvasText;
+    }
+
+    .iwac-vis-exhibitions__eyebrow,
+    .iwac-vis-exhibitions__num,
+    .iwac-vis-exhibitions__sep {
+        color: Highlight;
+    }
+
+    .iwac-vis-exhibitions__link,
+    .iwac-vis-exhibitions__link:visited {
+        color: LinkText;
+    }
+}
+
+@media print {
+    .iwac-vis-exhibitions__front {
+        border-bottom-color: var(--ink-strong, #05070c);
+        padding-bottom: var(--space-4, 1rem);
+    }
+
+    .iwac-vis-exhibitions__lead,
+    .iwac-vis-exhibitions__entry {
+        break-inside: avoid;
+    }
+
+    .iwac-vis-exhibitions__link::after,
+    .iwac-vis-exhibitions__cta {
+        display: none;
+    }
+
+    .iwac-vis-exhibitions__plate-frame {
+        border-color: var(--ink-strong, #05070c);
+    }
+}

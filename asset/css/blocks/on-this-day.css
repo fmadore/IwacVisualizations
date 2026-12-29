@@ -131,6 +131,10 @@
     flex-wrap: wrap;
 }
 
+.iwac-vis-otd-head__controls[hidden] {
+    display: none;
+}
+
 .iwac-vis-otd-head__desc {
     margin: var(--space-3, 0.75rem) 0 0;
     font-family: var(--font-serif-text, "Source Serif 4", "Source Serif Pro", Georgia, "Times New Roman", serif);
@@ -518,39 +522,40 @@
 /*  Layout: edition                                                     */
 /* ------------------------------------------------------------------- */
 
-/*  The day as a front page. Nothing here is boxed: the masthead's 2 px ink
- *  rule opens it, a double rule and a hairline hold the folio line, the
- *  year spine is one hairline axis, the lead sits on a hairline and the
- *  briefs are set in ruled columns. Primary appears only on the lead's
- *  year (dots, axis marker) and in the dateline interpuncts. */
+/*  The day as a front page, source-first on phones and desktop. Nothing here
+ *  is boxed: the masthead's 2 px ink rule opens the context heading, a double
+ *  rule opens the featured actual source directly beneath it, hairlines frame
+ *  the compact controls desk and year spine below, and briefs close in ruled
+ *  columns. Primary appears only on the lead's year (dots, axis marker) and
+ *  in the dateline interpuncts. */
 
-/*  Folio: the newspaper's line under the nameplate — here the scale of the
- *  day on one side and the way to other days on the other. The double rule
- *  is the broadsheet's own: two hairlines from one 3 px border. */
+/*  Folio: compact controls desk beneath the featured source — the scale of
+ *  the day, the calendar switch, day navigation, country filter and Hijri
+ *  shortcuts, separated by crisp hairlines. */
 .iwac-vis-otd-folio {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: var(--space-3, 0.75rem) var(--space-6, 1.5rem);
-    margin-top: var(--space-4, 1rem);
+    gap: var(--space-2, 0.5rem) var(--space-4, 1rem);
+    margin-top: var(--space-5, 1.25rem);
     padding: var(--space-3, 0.75rem) 0;
-    border-top: var(--accent-line-md, 3px) double var(--ink-strong, #05070c);
+    border-top: 1px solid var(--border, #ced1d6);
     border-bottom: 1px solid var(--border-light, #e2e5e8);
 }
 
 .iwac-vis-otd-folio__scale {
-    flex: 1 1 22rem;
+    flex: 1 1 18rem;
     margin: 0;
     max-width: 62ch;
     font-family: var(--font-serif-text, "Source Serif 4", "Source Serif Pro", Georgia, "Times New Roman", serif);
-    font-size: var(--text-base, 1.0625rem);
+    font-size: var(--text-sm, 0.9375rem);
     line-height: var(--line-height-snug, 1.4);
     color: var(--ink, #13161c);
 }
 
 .iwac-vis-otd-folio__note {
-    font-size: var(--text-sm, 0.9375rem);
+    font-size: var(--text-xs, 0.8125rem);
     color: var(--ink-subtle, #5a5e63);
 }
 
@@ -561,20 +566,34 @@
     color: var(--ink-subtle, #5a5e63);
 }
 
+/*  Calendar and country chips inside the folio share one compact 28 px
+ *  target height (past WCAG 2.5.8's 24 px floor). */
+.iwac-vis-otd-folio .iwac-vis-facets__btn {
+    min-height: var(--size-control-xs, 1.75rem);
+    padding: var(--space-1, 0.25rem) var(--space-2, 0.5rem);
+}
+
 .iwac-vis-otd-daynav {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: var(--space-2, 0.5rem);
+    gap: var(--space-1, 0.25rem);
 }
 
 .iwac-vis-otd-daynav__step,
 .iwac-vis-otd-daynav__today,
 .iwac-vis-otd-daynav__random {
+    min-height: var(--size-control-xs, 1.75rem);
+    padding: var(--space-1, 0.25rem) var(--space-2, 0.5rem);
     gap: var(--space-1, 0.25rem);
     font-size: var(--text-xs, 0.8125rem);
     font-weight: 600;
     white-space: nowrap;
+}
+
+.iwac-vis-otd-daynav .iwac-vis-otd-select > select.iwac-vis-control {
+    height: var(--size-control-xs, 1.75rem);
+    font-size: var(--text-xs, 0.8125rem);
 }
 
 .iwac-vis-otd-daynav__step > .iwac-vis-icon,
@@ -665,7 +684,7 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: var(--space-1, 0.25rem) var(--space-4, 1rem);
+    gap: var(--space-1, 0.25rem) var(--space-3, 0.75rem);
     margin: 0;
     padding: 0;
     list-style: none;
@@ -718,7 +737,7 @@
  *  laid out through the same scale, so the two always agree. */
 .iwac-vis-otd-spine {
     position: relative;
-    margin-top: var(--space-5, 1.25rem);
+    margin-top: var(--space-4, 1rem);
 }
 
 .iwac-vis-otd-spine__scroller {
@@ -756,7 +775,7 @@
     position: absolute;
     top: 0.25rem;
     transform: translateX(-50%);
-    font-size: var(--text-2xs, 0.6875rem);
+    font-size: var(--text-xs, 0.8125rem);
     font-weight: 600;
     letter-spacing: var(--tracking-wide, 0.04em);
     font-variant-numeric: tabular-nums;
@@ -949,13 +968,15 @@
  *  (0,2,0) to out-rank iwac-core's `.iwac-vis-block h3` / `h4` (0,1,1),
  *  which would set them all as 19 px UI headings. */
 
-/*  Lead. Old and new share one grid cell while they cross-fade, so the
- *  box holds the taller of the two (edition.js keeps that as a floor). */
+/*  Lead. Opens the Edition directly under the masthead on the broadsheet's
+ *  double rule, ahead of controls and the year spine. Old and new share one
+ *  grid cell while they cross-fade, so the box holds the taller of the two
+ *  (edition.js keeps that as a floor). */
 .iwac-vis-otd-lead-slot {
     display: grid;
-    margin-top: var(--space-4, 1rem);
-    padding-top: var(--space-6, 1.5rem);
-    border-top: 1px solid var(--border-light, #e2e5e8);
+    margin-top: var(--space-3, 0.75rem);
+    padding-top: var(--space-5, 1.25rem);
+    border-top: var(--accent-line-md, 3px) double var(--ink-strong, #05070c);
 }
 
 /*  4 : 7 — a 4:5 page plate ~420 px wide (~520 tall) at 1280 px. At 5 : 7
@@ -1191,7 +1212,7 @@
 
 .iwac-vis-otd-brief__ai {
     margin: 0 0 var(--space-1, 0.25rem);
-    font-size: var(--text-2xs, 0.6875rem);
+    font-size: var(--text-xs, 0.8125rem);
 }
 
 /*  The record's subjects and places: a label column, then the tags. */
@@ -1353,7 +1374,7 @@ a.iwac-vis-otd-tag:focus-visible {
 /*  Briefs: typeset in newspaper columns, read down then across — which,
  *  with a chronological list, makes each column roughly an era. */
 .iwac-vis-otd-briefs {
-    margin-top: var(--space-8, 2rem);
+    margin-top: var(--space-6, 1.5rem);
 }
 
 .iwac-vis-otd-edition .iwac-vis-otd-briefs__head {
@@ -1459,23 +1480,19 @@ a.iwac-vis-otd-tag:focus-visible {
     outline-offset: 2px;
 }
 
-/*  The country filter: the calendar switch's chips, one step smaller, on
- *  a line of their own under the scale sentence. */
+/*  The country filter sits on its own full-width row inside the folio. */
 .iwac-vis-otd-countries {
     flex-basis: 100%;
-}
-
-.iwac-vis-otd-countries .iwac-vis-facets__btn {
-    min-height: var(--size-control-xs, 1.75rem);
 }
 
 .iwac-vis-otd-panel--edition .iwac-vis-otd-foot {
     margin-top: 0;
 }
 
-/*  First view only: the axis draws, the years rise onto it from left to
- *  right, the lead settles — under 1.2 s in all, once (edition.js drops
- *  `is-drawing` afterwards). Nothing loops, nothing waits on hover. */
+/*  First view only: the lead settles at once, then the axis draws and the
+ *  years rise onto it from left to right — under 1.2 s in all, once
+ *  (edition.js drops `is-drawing` afterwards). Nothing loops, nothing waits
+ *  on hover. */
 .iwac-vis-otd-edition.is-drawing .iwac-vis-otd-spine__axis {
     animation: iwac-vis-otd-draw calc(var(--duration-slow, 300ms) * 2) var(--ease-out-quart, cubic-bezier(0.25, 1, 0.5, 1)) both;
 }
@@ -1488,7 +1505,6 @@ a.iwac-vis-otd-tag:focus-visible {
 
 .iwac-vis-otd-edition.is-drawing .iwac-vis-otd-lead {
     animation: iwac-vis-otd-settle var(--duration-slow, 300ms) var(--ease-out-quart, cubic-bezier(0.25, 1, 0.5, 1)) both;
-    animation-delay: var(--duration-slow, 300ms);
 }
 
 @keyframes iwac-vis-otd-draw {
@@ -1740,6 +1756,15 @@ a.iwac-vis-otd-tag:focus-visible {
 
     .iwac-vis-otd-head__date {
         font-size: var(--text-3xl, clamp(2.25rem, 1.9rem + 1.8vw, 3rem));
+    }
+
+    .iwac-vis-otd-lead-slot {
+        margin-top: var(--space-2, 0.5rem);
+        padding-top: var(--space-4, 1rem);
+    }
+
+    .iwac-vis-otd-folio {
+        margin-top: var(--space-4, 1rem);
     }
 
     .iwac-vis-otd-folio__scale {

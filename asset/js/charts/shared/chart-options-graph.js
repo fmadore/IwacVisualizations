@@ -163,7 +163,7 @@
                 label: {
                     show: true,
                     position: 'outside',
-                    fontSize: 11,
+                    fontSize: P.AXIS_FONT_SM || 13,
                     // Long French subject labels are cut at the end on the
                     // perimeter; tooltips carry the full name.
                     formatter: function (p) { return C._truncateEnd(p.name, 28); }

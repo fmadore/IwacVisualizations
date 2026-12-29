@@ -335,3 +335,96 @@ test('Hijri years are counted from the last time the Hijri day came round', () =
     assert.match(nov.agoLabel({ hYear: 1408, year: 1988 }, h), /ed_ago_h.*39/);
     assert.equal(nov.yearsAgo({ hYear: null }, h), null);
 });
+
+test('Edition render places the featured lead ahead of controls (folio) and timeline (spine)', () => {
+    class MiniEl {
+        constructor(tag) {
+            this.tagName = tag.toUpperCase();
+            this.className = '';
+            this.children = [];
+            this.attributes = {};
+            this.style = { setProperty() {} };
+            this.hidden = false;
+            this.clientWidth = 900;
+            this.scrollWidth = 900;
+            this.scrollLeft = 0;
+            this.isConnected = true;
+            this.classList = {
+                add: (c) => { this.className = (this.className ? this.className + ' ' : '') + c; },
+                toggle: () => {},
+                contains: (c) => this.className.split(/\s+/).includes(c),
+            };
+        }
+        get firstChild() { return this.children[0] || null; }
+        appendChild(child) { this.children.push(child); child.parentNode = this; return child; }
+        setAttribute(k, v) { this.attributes[k] = String(v); }
+        getAttribute(k) { return this.attributes[k] || null; }
+        addEventListener() {}
+        querySelector() { return null; }
+    }
+    const doc = {
+        activeElement: null,
+        createElement: (tag) => new MiniEl(tag),
+        createTextNode: (text) => ({ nodeType: 3, textContent: String(text) }),
+    };
+    const context = {
+        console,
+        Intl,
+        Date,
+        Math,
+        String,
+        Number,
+        Infinity,
+        document: doc,
+        window: {
+            IWACVis: { locale: 'en' },
+            matchMedia: () => ({ matches: true }),
+            requestAnimationFrame: () => {},
+            setTimeout: () => {},
+        },
+    };
+    context.window.IWACVis.panels = {
+        t: (k) => k,
+        el: (tag, cls, text) => {
+            const node = new MiniEl(tag);
+            if (cls) node.className = cls;
+            if (text != null) node.textContent = String(text);
+            return node;
+        },
+        formatNumber: (v) => String(v),
+        itemUrl: (base, id) => `${base || ''}/item/${id}`,
+        setIcon: () => {},
+    };
+    vm.createContext(context);
+    vm.runInContext(read('shared/hijri.js'), context, { filename: 'hijri.js' });
+    vm.runInContext(read('on-this-day/shared.js'), context, { filename: 'shared.js' });
+    vm.runInContext(read('on-this-day/edition.js'), context, { filename: 'edition.js' });
+
+    const host = new MiniEl('div');
+    const calSwitch = new MiniEl('div');
+    calSwitch.className = 'iwac-vis-otd-switch';
+    const sampleRows = [
+        [1986, 5001, 'Lead article', 'Sidwaya', 'a', '', 'Excerpt 1986', 1406, 'Burkina Faso', '', '', [], []],
+        [1999, 5002, 'Second article', 'Fraternité Matin', 'a', '', 'Excerpt 1999', 1420, 'Togo', '', '', [], []],
+    ];
+    context.window.IWACVis.onThisDay.edition.render(host, sampleRows, { basePath: '', siteBase: '/s/iwac' }, {
+        calendar: 'g',
+        dayKey: '11-15',
+        gregKey: '11-15',
+        isToday: true,
+        calendarSwitch: calSwitch,
+        nav: { go: () => {}, today: () => {} },
+    });
+
+    const edition = host.children[0];
+    assert.equal(edition.className, 'iwac-vis-otd-edition');
+    assert.deepEqual(edition.children.map((c) => c.className), [
+        'iwac-vis-otd-lead-slot',
+        'iwac-vis-otd-folio',
+        'iwac-vis-otd-spine',
+        'iwac-vis-otd-briefs',
+    ]);
+    // Calendar switch lives once inside the controls desk (folio), after lead.
+    const folio = edition.children[1];
+    assert.equal(folio.children.filter((c) => c === calSwitch).length, 1);
+});

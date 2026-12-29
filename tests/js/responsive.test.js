@@ -57,3 +57,79 @@ test('the JS breakpoints are the theme’s, and a "below" rule ends one pixel sh
     }
     assert.equal(R.gridMedia[0].query.maxWidth, px(tokens.breakpoints.sm) - 1);
 });
+
+test('responsive presets and chart option builders keep interpretive labels at or above 13px (--text-xs)', () => {
+    const root = join(__dirname, '..', '..');
+    const context = {
+        console,
+        echarts: {},
+        window: {
+            IWACVis: {
+                locale: 'en',
+                CHART_FONT: 13,
+                t: (k) => k,
+                formatNumber: (v) => String(v),
+                formatPercent: (v) => String(v) + '%',
+                formatCompact: (v) => String(v),
+                getChartTokens: () => ({
+                    surface: '#fdfcfb',
+                    surfaceRaised: '#faf8f6',
+                    ink: '#13161c',
+                    inkStrong: '#05070c',
+                    inkLight: '#3f4349',
+                    muted: '#66696e',
+                    border: '#ced1d6',
+                    fontFamily: 'Public Sans, sans-serif',
+                }),
+                getPalette: () => ['#18298d', '#85253a', '#4f8751'],
+                getSeriesColor: () => '#18298d',
+                heatmapRamp: () => ['#fdfcfb', '#ced1d6', '#18298d'],
+                hijri: { monthLabels: () => ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'] },
+            },
+        },
+    };
+    vm.createContext(context);
+    for (const file of ['panels.js', 'responsive.js', 'chart-options.js', 'chart-options-special.js', 'chart-options-graph.js']) {
+        vm.runInContext(readFileSync(join(root, 'asset/js/charts/shared', file), 'utf8'), context, { filename: file });
+    }
+    const { panels: P, responsive: R, chartOptions: C } = context.window.IWACVis;
+
+    assert.ok(P.AXIS_FONT_SM >= 13);
+    assert.ok(R.labelMedia()[0].option.yAxis.axisLabel.fontSize >= 13);
+    const valRule = R.valueChartMedia({ hasZoom: true })[0].option;
+    assert.ok(valRule.xAxis.axisLabel.fontSize >= 13);
+    assert.ok(valRule.yAxis.axisLabel.fontSize >= 13);
+    assert.ok(valRule.yAxis.nameTextStyle.fontSize >= 13);
+
+    const gantt = C.gantt([{ name: 'Sidwaya', country: 'Burkina Faso', year_min: 1990, year_max: 2020, total: 10 }]);
+    assert.ok(gantt.media[0].option.yAxis.axisLabel.fontSize >= 13);
+    assert.ok(gantt.media[0].option.xAxis.axisLabel.fontSize >= 13);
+
+    const treemap = C.treemap({ name: 'Root', children: [{ name: 'Togo', children: [{ name: 'Article', value: 12 }] }] });
+    const tmSeries = treemap.series[0];
+    assert.ok(tmSeries.label.rich.n.fontSize >= 13);
+    assert.ok(tmSeries.label.rich.v.fontSize >= 13);
+    assert.ok(tmSeries.upperLabel.rich.u.fontSize >= 13);
+
+    const seg = C.segmentedBar([{ name: 'Positif', count: 8 }, { name: 'Neutre', count: 2 }], { axisLabel: 'Polarity', colors: { Positif: '#4f8751', Neutre: '#66696e' } });
+    assert.ok(seg.series[0].label.fontSize >= 13);
+    assert.ok(seg.legend.textStyle.fontSize >= 13);
+    assert.ok(seg.yAxis.axisLabel.fontSize >= 13);
+
+    const sun = C.sunburst([{ name: 'A', value: 5 }]);
+    assert.ok(sun.series[0].label.fontSize >= 13);
+
+    const hm = C.heatmap({ years: [2020, 2021], months: [1, 2], cells: [[0, 0, 3]] });
+    assert.ok(hm.xAxis.axisLabel.fontSize >= 13);
+    assert.ok(hm.yAxis.axisLabel.fontSize >= 13);
+    assert.ok(hm.visualMap.textStyle.fontSize >= 13);
+
+    const mat = C.heatmapMatrix({ xLabels: ['A', 'B'], yLabels: ['X', 'Y'], cells: [[0, 0, 4]] }, { cellLabels: true });
+    assert.ok(mat.series[0].label.fontSize >= 13);
+    assert.ok(mat.series[0].label.rich.deep.fontSize >= 13);
+    assert.ok(mat.xAxis.axisLabel.fontSize >= 13);
+    assert.ok(mat.yAxis.axisLabel.fontSize >= 13);
+
+    const chord = C.chord({ names: ['A', 'B'], matrix: [[0, 2], [2, 0]] });
+    assert.ok(chord.series[0].label.fontSize >= 13);
+});

@@ -85,7 +85,9 @@ test('every figure carries the data file’s numbers', async ({ page }) => {
 
     const what = block.locator('[data-chapter="what"]');
     await expect(what.locator('.iwac-vis-intro__numeral .iwac-vis-intro__count')).toHaveText(grouped(s.total_items));
-    await expect(what.locator('.iwac-vis-intro__second dd .iwac-vis-intro__count')).toHaveText([grouped(s.index_entries), grouped(s.total_words)]);
+    // `total_words` lives in the compact almanac below so it is not duplicated here.
+    await expect(what.locator('.iwac-vis-intro__second dd .iwac-vis-intro__count')).toHaveText([grouped(s.index_entries)]);
+    await expect(what.locator('.iwac-vis-intro__second')).toHaveAttribute('data-index-source', 'snapshot');
     const types = what.locator('.iwac-vis-intro__ledger .iwac-vis-intro__row');
     await expect(types.locator('.iwac-vis-intro__name')).toHaveText([
         'News articles', 'Islamic publications', 'Audiovisual recordings', 'Archival documents', 'Scholarly references', 'Photographs',
@@ -156,7 +158,22 @@ test('every figure carries the data file’s numbers', async ({ page }) => {
     expect(await block.locator('.iwac-vis-intro__chapter').evaluateAll((els) => els.map((e) => e.dataset.chapter)))
         .toEqual(['what', 'where', 'when', 'voices', 'references']);
 
-    await expect(block.locator('.iwac-vis-intro__foot')).toHaveText('Figures from the collection’s data as of January 1, 2026.');
+    // Compact almanac of secondary hero measures: omits `languages` (chapter 4)
+    // and `references_count` (chapter 5) so no number is shown twice.
+    const almanac = block.getByRole('group', { name: 'Also in the collection' });
+    await expect(almanac).toBeVisible();
+    const almanacMeasures = await almanac.locator('.iwac-vis-intro__almanac-item')
+        .evaluateAll((els) => els.map((e) => e.dataset.measure));
+    expect(almanacMeasures).toEqual([
+        'total_words', 'total_pages', 'unique_sources', 'document_types', 'audiovisual_minutes',
+    ]);
+    await expect(almanac.locator('.iwac-vis-intro__almanac-item dd')).toHaveText([
+        grouped(s.total_words), grouped(s.total_pages), grouped(s.unique_sources),
+        grouped(s.document_types), grouped(s.audiovisual_minutes),
+    ]);
+
+    await expect(block.locator('.iwac-vis-intro__foot')).toHaveText('Figures from the Hugging Face dataset as of January 1, 2026.');
+    await expect(block.locator('.iwac-vis-intro__foot')).toHaveAttribute('data-index-source', 'snapshot');
 });
 
 test('a data file without the references section reads complete in four chapters', async ({ page }) => {
@@ -174,9 +191,44 @@ test('a data file without the references section reads complete in four chapters
         'What it holds', 'Where it comes from', 'The years it covers', 'Languages and subjects',
     ]);
     await expect(block.locator('.iwac-vis-intro__plate')).toHaveCount(4);
+    // Without the references chapter, scholarly references surfaces in the almanac.
+    await expect(block.locator('.iwac-vis-intro__almanac [data-measure="references_count"] dd'))
+        .toHaveText(grouped(DATA.summary.references_count));
     // The lede promises no number of chapters.
     await expect(block.locator('.iwac-vis-intro__lede')).not.toContainText(/four|five/i);
     expect(errors).toEqual([]);
+});
+
+test('prefers live Omeka index count with provenance, and degrades cleanly without a snapshot date', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.route('**/collection-intro.en.html*', async (route) => {
+        const response = await route.fetch();
+        const body = (await response.text()).replace('"liveIndexCount":null', '"liveIndexCount":4217');
+        await route.fulfill({ response, body });
+    });
+    await open(page);
+    const block = page.locator(BLOCK);
+    const indexSecond = block.locator('[data-chapter="what"] .iwac-vis-intro__second');
+    await expect(indexSecond).toHaveAttribute('data-index-source', 'omeka');
+    await expect(indexSecond.locator('dd .iwac-vis-intro__count')).toHaveText(grouped(4217));
+    await expect(block.locator('.iwac-vis-intro__foot')).toHaveAttribute('data-index-source', 'omeka');
+    await expect(block.locator('.iwac-vis-intro__foot'))
+        .toHaveText('Omeka supplies the current index total. Other figures come from the Hugging Face dataset as of January 1, 2026.');
+
+    // Dateless snapshot with live count: still reports clear provenance.
+    const dateless = JSON.parse(JSON.stringify(DATA));
+    delete dateless.metadata.generatedAt;
+    await page.route('**/tests/golden/collection_overview/collection-overview.json',
+        (route) => route.fulfill({ contentType: 'application/json', body: JSON.stringify(dateless) }));
+    await open(page);
+    await expect(block.locator('.iwac-vis-intro__foot'))
+        .toHaveText('Omeka supplies the current index total. Other figures come from the Hugging Face dataset.');
+
+    // Dateless snapshot without live count: graceful snapshot provenance.
+    await page.unroute('**/collection-intro.en.html*');
+    await open(page);
+    await expect(block.locator('[data-chapter="what"] .iwac-vis-intro__second')).toHaveAttribute('data-index-source', 'snapshot');
+    await expect(block.locator('.iwac-vis-intro__foot')).toHaveText('Figures from the Hugging Face dataset.');
 });
 
 test('a data file from before the exact type totals falls back to the dated counts', async ({ page }) => {
@@ -210,8 +262,17 @@ test('each chapter plays once in view, Replay plays it again, and it rests on th
     await expect(what.locator('.iwac-vis-intro__numeral .iwac-vis-intro__count')).toHaveText(grouped(DATA.summary.total_items));
     await voices.scrollIntoViewIfNeeded();
     await expect(voices).toHaveClass(/--playing/);
-    // Replay from the keyboard restarts what is on screen.
+    // Replay sits next to the graphic (inside the plate), never ahead of the introduction.
     const replay = block.getByRole('button', { name: 'Replay animation' });
+    await expect(block.locator('.iwac-vis-intro__head .iwac-vis-intro__replay')).toHaveCount(0);
+    await expect(what.locator('.iwac-vis-intro__plate .iwac-vis-intro__replay')).toHaveCount(1);
+    const orderOk = await page.evaluate((sel) => {
+        const root = document.querySelector(sel);
+        const lede = root.querySelector('.iwac-vis-intro__lede');
+        const btn = root.querySelector('.iwac-vis-intro__replay');
+        return Boolean(lede && btn && (lede.compareDocumentPosition(btn) & Node.DOCUMENT_POSITION_FOLLOWING));
+    }, BLOCK);
+    expect(orderOk).toBe(true);
     await replay.scrollIntoViewIfNeeded();
     await page.waitForFunction(() => document.getAnimations().every((a) => a.playState === 'finished'), null, { timeout: 2500 });
     await replay.focus();
@@ -246,6 +307,23 @@ test('a phone reads one column, words before figure, with nothing overflowing', 
         const plate = await el.locator('.iwac-vis-intro__plate').boundingBox();
         expect(plate.y).toBeGreaterThanOrEqual(text.y + text.height - 1);
         expect(plate.x + plate.width).toBeLessThanOrEqual(376);
+    }
+    // Interpretive data labels never drop below --text-xs (13px), even on phones.
+    const labelSizes = await page.evaluate((sel) => {
+        const root = document.querySelector(sel);
+        const selectors = [
+            '.iwac-vis-intro__unit', '.iwac-vis-intro__caption', '.iwac-vis-intro__second dt',
+            '.iwac-vis-intro__peak-label', '.iwac-vis-intro__axis-note', '.iwac-vis-intro__tick',
+            '.iwac-vis-intro__decade .iwac-vis-intro__num', '.iwac-vis-intro__column .iwac-vis-intro__num',
+            '.iwac-vis-intro__almanac-title', '.iwac-vis-intro__almanac-item dt',
+        ];
+        return selectors.map((s) => {
+            const el = root.querySelector(s);
+            return { s, px: el ? parseFloat(getComputedStyle(el).fontSize) : null };
+        });
+    }, BLOCK);
+    for (const { s, px } of labelSizes) {
+        expect(px, `${s} fontSize`).toBeGreaterThanOrEqual(13);
     }
 });
 
@@ -284,7 +362,9 @@ test('French page: the words come from fr.po, the numbers follow the page locale
     await expect(block.getByRole('heading', { level: 2, name: 'La collection Islam Afrique de l’Ouest' })).toBeVisible();
     await expect(block.getByRole('heading', { level: 3, name: 'Ce qu’elle contient' })).toBeVisible();
     await expect(block.locator('[data-chapter="what"] .iwac-vis-intro__unit')).toHaveText('documents');
-    await expect(block.locator('[data-chapter="what"] .iwac-vis-intro__second dd .iwac-vis-intro__count').nth(1))
+    await expect(block.locator('[data-chapter="what"] .iwac-vis-intro__second dd .iwac-vis-intro__count').first())
+        .toHaveText(grouped(DATA.summary.index_entries));
+    await expect(block.locator('.iwac-vis-intro__almanac [data-measure="total_words"] dd'))
         .toHaveText(grouped(DATA.summary.total_words));
     // The decimal comma and the narrow space before the per cent sign.
     const share = (100 * DATA.summary.articles / DATA.summary.total_items).toFixed(1).replace('.', ',');
@@ -296,7 +376,7 @@ test('French page: the words come from fr.po, the numbers follow the page locale
     await expect(block.locator('[data-chapter="references"] .iwac-vis-intro__numeral .iwac-vis-intro__unit')).toHaveText('travaux scientifiques');
     await expect(block.locator('[data-chapter="references"] .iwac-vis-intro__ledger--bars .iwac-vis-intro__name').first()).toHaveText('Article de revue');
     await expect(block.locator('[data-chapter="references"] .iwac-vis-intro__column .iwac-vis-intro__sr').first()).toHaveText(`années ${DATA.references.decades[0].decade}`);
-    await expect(block.locator('.iwac-vis-intro__foot')).toHaveText('Chiffres tirés des données de la collection au 1 janvier 2026.');
+    await expect(block.locator('.iwac-vis-intro__foot')).toHaveText('Chiffres du jeu de données Hugging Face au 1 janvier 2026.');
     expect(errors).toEqual([]);
 });
 

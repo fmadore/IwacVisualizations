@@ -163,6 +163,7 @@ namespace {
     require $root . '/src/Site/PipelinePresets.php';
     require $root . '/src/Site/BlockLayout/AbstractIwacBlockLayout.php';
     require $root . '/src/Site/BlockLayout/AlbaniSermons.php';
+    require $root . '/src/Site/BlockLayout/CollectionIntro.php';
     require $root . '/src/Site/CollectionIntroText.php';
     require $root . '/src/Site/EmbedBrand.php';
     require $root . '/src/Site/ItemValue.php';
@@ -454,7 +455,7 @@ namespace {
     }
 
     // Registry/dispatch contracts used by both normal blocks and embeds.
-    check(count(BlockRegistry::slugs()) === 25, 'page-block registry count drifted');
+    check(count(BlockRegistry::slugs()) === 26, 'page-block registry count drifted');
     check(BlockRegistry::get('albani-sermons')['invokable'] === 'albaniSermons', 'albani-sermons registry entry drifted');
     check(BlockRegistry::get('laicite')['invokable'] === 'laicite', 'laicite registry entry drifted');
     check(isset(BlockRegistry::embeddable()['press-reprints']), 'press-reprints embed disappeared');
@@ -523,7 +524,7 @@ namespace {
         }
     }
     check($shellRows === 20, "expected 20 generic blocks, found $shellRows");
-    check($ownTemplate === 5, "expected 5 blocks with their own template (on-this-day, iwac-timeline, pipeline-explainer, collection-intro, albani-sermons), found $ownTemplate");
+    check($ownTemplate === 6, "expected 6 blocks with their own template (on-this-day, iwac-timeline, pipeline-explainer, collection-intro, albani-sermons, exhibition-index), found $ownTemplate");
     // Every block embeds. The two configured ones name their configuration in
     // the URL; their classes turn it into template variables, and their own
     // templates must say so on the wrapper (embedSlug, embedQuery,
@@ -758,9 +759,91 @@ namespace {
         'collection intro: the heading level is printed unescaped, so it must be whitelisted');
     check(BlockRegistry::embedParam('collection-intro') === null, 'the collection intro grew an embed parameter');
     $introTemplate = (string) file_get_contents($root . '/view/common/block-layout/collection-intro.phtml');
-    foreach (["'embedSlug' => 'collection-intro'", "'embedWhole' => true", "'echarts' => false"] as $needle) {
+    foreach (["'embedSlug' => 'collection-intro'", "'embedWhole' => true", "'echarts' => false", "'liveIndexCount'"] as $needle) {
         check(strpos($introTemplate, $needle) !== false, "collection-intro.phtml lost $needle");
     }
+    // Live Omeka public index count contract: exact public classes, limit => 0,
+    // no pagination side effects, and graceful null fallback on failure.
+    check(CollectionIntroText::INDEX_CLASS_IDS === [94, 9, 96, 54, 244],
+        'collection intro: INDEX_CLASS_IDS drifted from [94, 9, 96, 54, 244]');
+    foreach (['almanacHeading', 'words', 'pages', 'references', 'sources', 'documentTypes', 'audiovisualMinutes',
+        'languages', 'asOf', 'asOfLiveIndex', 'asOfLiveIndexNoDate', 'asOfSnapshotNoDate'] as $labelKey) {
+        check(isset(CollectionIntroText::LABELS[$labelKey]), "collection intro: missing label '$labelKey'");
+    }
+    $spyApi = new class {
+        public array $calls = [];
+        public function search(string $resource, array $query = []): object
+        {
+            $this->calls[] = [$resource, $query];
+            return new class {
+                public function getTotalResults(): int { return 4217; }
+            };
+        }
+    };
+    check(CollectionIntroText::liveIndexCountFromApi($spyApi) === 4217,
+        'collection intro: liveIndexCountFromApi() did not return the API total');
+    check($spyApi->calls === [[
+        'items',
+        ['is_public' => true, 'resource_class_id' => [94, 9, 96, 54, 244], 'limit' => 0],
+    ]], 'collection intro: liveIndexCountFromApi() changed its API query or touched pagination');
+    $zeroApi = new class {
+        public function search(string $resource, array $query = []): object
+        {
+            return new class {
+                public function getTotalResults(): int { return 0; }
+            };
+        }
+    };
+    $badApi = new class {
+        public function search(string $resource, array $query = []): object
+        {
+            throw new \RuntimeException('api down');
+        }
+    };
+    check(CollectionIntroText::liveIndexCountFromApi($zeroApi) === null,
+        'collection intro: zero live index count must fall back to snapshot');
+    check(CollectionIntroText::liveIndexCountFromApi($badApi) === null,
+        'collection intro: throwing API must fall back to snapshot');
+    check(CollectionIntroText::liveIndexCountFromApi(new \stdClass()) === null,
+        'collection intro: object without search() must fall back to snapshot');
+    $liveView = new class ($spyApi) extends PhpRenderer {
+        public bool $paginationTouched = false;
+        public function __construct(private object $api) {}
+        public function getHelperPluginManager(): object
+        {
+            return new class {
+                public function has(string $name): bool { return $name === 'api'; }
+            };
+        }
+        public function api(): object { return $this->api; }
+        public function pagination(): void { $this->paginationTouched = true; }
+    };
+    $noApiView = new class extends PhpRenderer {
+        public bool $apiCalled = false;
+        public function getHelperPluginManager(): object
+        {
+            return new class {
+                public function has(string $name): bool { return false; }
+            };
+        }
+        public function api(): object { $this->apiCalled = true; return new \stdClass(); }
+    };
+    $throwingView = new class ($badApi) extends PhpRenderer {
+        public function __construct(private object $api) {}
+        public function getHelperPluginManager(): object
+        {
+            return new class {
+                public function has(string $name): bool { return $name === 'api'; }
+            };
+        }
+        public function api(): object { return $this->api; }
+    };
+    check(\IwacVisualizations\Site\BlockLayout\CollectionIntro::liveIndexCount($liveView) === 4217 && !$liveView->paginationTouched,
+        'collection intro: CollectionIntro::liveIndexCount() must read the API without pagination side effects');
+    check(\IwacVisualizations\Site\BlockLayout\CollectionIntro::liveIndexCount($noApiView) === null && !$noApiView->apiCalled,
+        'collection intro: CollectionIntro::liveIndexCount() must guard missing api helper');
+    check(\IwacVisualizations\Site\BlockLayout\CollectionIntro::liveIndexCount($throwingView) === null,
+        'collection intro: CollectionIntro::liveIndexCount() must catch API errors cleanly');
     foreach (['en', 'fr'] as $locale) {
         $fixture = $root . "/tests/browser/fixtures/collection-intro.$locale.html";
         $fresh = shell_exec(escapeshellarg(PHP_BINARY) . ' '
@@ -1265,6 +1348,7 @@ namespace {
         'embed responses must be cacheable by the browser only (private)');
 
     require __DIR__ . '/timeline.php';
+    require __DIR__ . '/exhibition_index.php';
 
     if ($failures) {
         fwrite(STDERR, "\nPHP behavioral tests failed:\n");
