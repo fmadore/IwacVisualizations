@@ -187,11 +187,12 @@
         // leaves, whatever its height (the circle is sized on the shorter
         // side), less ECharts' 5px label distance and a 2px margin.
         if (R) {
-            // [widest canvas, narrowest canvas, outer radius]
+            // [widest canvas, narrowest canvas, outer radius]. Reserve about
+            // 90px on each side at 360px for 13px labels such as "Associations".
             var steps = [
                 [899, 768, 0.65], [R.below('md'), 680, 0.6], [679, 600, 0.6],
-                [R.below('sm'), 480, 0.55], [479, 430, 0.55], [429, 390, 0.55],
-                [389, 360, 0.55], [359, 320, 0.55], [319, 280, 0.55]
+                [R.below('sm'), 480, 0.55], [479, 430, 0.55], [429, 390, 0.50],
+                [389, 360, 0.46], [359, 320, 0.43], [319, 280, 0.43]
             ];
             option.media = R.withMedia(option, steps.map(function (step) {
                 return {
