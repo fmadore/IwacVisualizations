@@ -123,15 +123,15 @@ msgstr ""
 msgid "Very subjective"
 msgstr ""
 
-#: src/Site/BlockLayout/AlbaniSermons.php:43 src/Site/PipelinePresets.php:203
+#: src/Site/BlockLayout/AlbaniSermons.php:43 src/Site/PipelinePresets.php:209
 msgid "The recordings"
 msgstr ""
 
-#: src/Site/BlockLayout/AlbaniSermons.php:44 src/Site/PipelinePresets.php:209
+#: src/Site/BlockLayout/AlbaniSermons.php:44 src/Site/PipelinePresets.php:215
 msgid "Vocabulary"
 msgstr ""
 
-#: src/Site/BlockLayout/AlbaniSermons.php:45 src/Site/PipelinePresets.php:215
+#: src/Site/BlockLayout/AlbaniSermons.php:45 src/Site/PipelinePresets.php:221
 msgid "People and places"
 msgstr ""
 
@@ -747,7 +747,7 @@ msgstr ""
 msgid "IWAC trains a statistical topic model, Latent Dirichlet Allocation (LDA), on the text of its newspaper articles. The model is never told what the topics are: it finds groups of words that tend to appear in the same articles."
 msgstr ""
 
-#: src/Site/PipelinePresets.php:57 src/Site/PipelinePresets.php:343
+#: src/Site/PipelinePresets.php:57 src/Site/PipelinePresets.php:349
 msgid "Articles"
 msgstr ""
 
@@ -920,15 +920,15 @@ msgid "How names in articles become links to authority records"
 msgstr ""
 
 #: src/Site/PipelinePresets.php:156
-msgid "An AI model reads each newspaper article and lists the persons, organisations, places and subjects it mentions. A name is only a mention until it is matched with IWAC’s authority files, which gather variant spellings under one record."
+msgid "IWAC combines single-pass model calls, plain code and curator-reviewed proposals to link names in newspaper articles to authority records across six countries."
 msgstr ""
 
 #: src/Site/PipelinePresets.php:162
-msgid "Extraction and normalisation"
+msgid "Extract"
 msgstr ""
 
 #: src/Site/PipelinePresets.php:163
-msgid "The model lists the names it finds, without titles such as El Hadj and with acronyms written out in full."
+msgid "A model reads each article once and lists the persons, organisations, places and 1–6 subjects it mentions, without honorifics and with acronyms written out in full."
 msgstr ""
 
 #: src/Site/PipelinePresets.php:164
@@ -936,626 +936,642 @@ msgid "Subjects are chosen from IWAC’s own vocabulary."
 msgstr ""
 
 #: src/Site/PipelinePresets.php:168
-msgid "Reconciliation"
+msgid "Match"
 msgstr ""
 
 #: src/Site/PipelinePresets.php:169
-msgid "Each name is compared with the authority records and their alternative forms: exact matches are accepted, close spellings only suggested."
+msgid "Plain code compares each name with existing authority records and their alternative forms; acronyms match in capitals only."
 msgstr ""
 
 #: src/Site/PipelinePresets.php:170
-msgid "A name that fits several records is set aside rather than guessed."
+msgid "Ambiguous or fuzzy matches stay unlinked for the next step."
 msgstr ""
 
 #: src/Site/PipelinePresets.php:174
-msgid "Review"
+msgid "Check in context"
 msgstr ""
 
 #: src/Site/PipelinePresets.php:175
-msgid "A researcher checks ambiguous names, close spellings and unknown entities, and accepts, corrects or rejects each proposal."
+msgid "The model rereads each article alongside its candidate records and keeps, chooses or drops each link strictly among the offered IDs."
 msgstr ""
 
 #: src/Site/PipelinePresets.php:176
-msgid "A name with no record waits for a new authority record, created after curation."
+msgid "Candidates from another country, or with an incompatible role or impossible dates, are dropped."
 msgstr ""
 
 #: src/Site/PipelinePresets.php:180
-msgid "Linking"
+msgid "Write"
 msgstr ""
 
 #: src/Site/PipelinePresets.php:181
-msgid "Confirmed matches are added to the article as links: places under Spatial coverage, everything else under Subject."
+msgid "A script previews the changes, backs up each item and adds the new links: places under Spatial coverage, everything else under Subject."
 msgstr ""
 
 #: src/Site/PipelinePresets.php:182
-msgid "Each link records the model that proposed it; an update only adds links, after a backup."
+msgid "Each link records the model that proposed it (iwac:nerModel)."
 msgstr ""
 
 #: src/Site/PipelinePresets.php:186
-msgid "A highlighted name is a mention, not yet a link. A model can miss a name or match it to the wrong record, and the renamings and splits of organisations need historical knowledge, so uncertain matches are reviewed and every update can be reversed."
+msgid "Proposals and curation"
 msgstr ""
 
 #: src/Site/PipelinePresets.php:187
-msgid "Illustrative example: the name variants are those of a real person in the IWAC index; the sentence around them is invented."
+msgid "For unmatched names, AI reviewer agents inspect the articles and compile a workbook proposing new records, variants and descriptions."
 msgstr ""
 
-#: src/Site/PipelinePresets.php:194
+#: src/Site/PipelinePresets.php:188
+msgid "The curator decides every proposal; accepted variants return to step 2 as matching keys."
+msgstr ""
+
+#: src/Site/PipelinePresets.php:192
+msgid "A highlighted name is a mention, not yet a link. Models can miss a name or misread a homonym across countries, so the curator governs the rules, approves every new record, decides merges and splits, and writes only through previewed, reversible scripts."
+msgstr ""
+
+#: src/Site/PipelinePresets.php:193
+msgid "Illustrative example: the name variants and namesake pair come from real records in the IWAC index; the sentence around them is invented."
+msgstr ""
+
+#: src/Site/PipelinePresets.php:200
 msgid "How the Albani Zaria sermons become figures"
 msgstr ""
 
-#: src/Site/PipelinePresets.php:195
+#: src/Site/PipelinePresets.php:201
 msgid "The Albani Zaria exhibition counts words, terms and names across the transcribed sermons and lessons of Shaykh Muhammad Auwal Albani Zaria. Every figure leads back to a passage, and every passage to its recording."
 msgstr ""
 
-#: src/Site/PipelinePresets.php:204
+#: src/Site/PipelinePresets.php:210
 msgid "Speech recognition writes each recording out word for word, in 20-minute segments, and estimates who is speaking. Recordings not yet transcribed, and passages in English, are left out."
 msgstr ""
 
-#: src/Site/PipelinePresets.php:205
+#: src/Site/PipelinePresets.php:211
 msgid "Both can be wrong, so every passage links back to the recording."
 msgstr ""
 
-#: src/Site/PipelinePresets.php:210
+#: src/Site/PipelinePresets.php:216
 msgid "Spellings with and without the hooked letters (ɓ, ɗ, ƙ, ƴ) count as one word; the commonest words and the speaker’s fillers, such as wato, are left out."
 msgstr ""
 
-#: src/Site/PipelinePresets.php:211
+#: src/Site/PipelinePresets.php:217
 msgid "The stop words are those published by Bashir, Bichi and Adamu (2024); religious formulae are counted as whole phrases, and a simple rule tells Arabic passages from Hausa."
 msgstr ""
 
-#: src/Site/PipelinePresets.php:216
+#: src/Site/PipelinePresets.php:222
 msgid "A named-entity model proposed names once; only a list of names and spellings curated by hand is counted."
 msgstr ""
 
-#: src/Site/PipelinePresets.php:217
+#: src/Site/PipelinePresets.php:223
 msgid "A spelling with another meaning, such as shehu, is left out, so the counts are floors."
 msgstr ""
 
-#: src/Site/PipelinePresets.php:221
+#: src/Site/PipelinePresets.php:227
 msgid "Youth and politics"
 msgstr ""
 
-#: src/Site/PipelinePresets.php:222
+#: src/Site/PipelinePresets.php:228
 msgid "Terms for youth and for politics are found in the text, with the words that occur unusually often near them and the places where the two themes meet."
 msgstr ""
 
-#: src/Site/PipelinePresets.php:223
+#: src/Site/PipelinePresets.php:229
 msgid "The word lists are a draft that a Hausa-speaking specialist will check."
 msgstr ""
 
-#: src/Site/PipelinePresets.php:227
+#: src/Site/PipelinePresets.php:233
 msgid "Figures and passages"
 msgstr ""
 
-#: src/Site/PipelinePresets.php:228
+#: src/Site/PipelinePresets.php:234
 msgid "The counts become the page’s charts, its map and the words that set each recording apart; passages are quoted only from transcripts that are public."
 msgstr ""
 
-#: src/Site/PipelinePresets.php:229
+#: src/Site/PipelinePresets.php:235
 msgid "A count shows where to look; the passage and the recording are the evidence."
 msgstr ""
 
-#: src/Site/PipelinePresets.php:233
+#: src/Site/PipelinePresets.php:239
 msgid "The figures describe these recordings only: one preacher, the part of his teaching transcribed so far, and the errors the transcription contains. The word lists and translations are drafts awaiting a specialist’s review."
 msgstr ""
 
-#: src/Site/PipelinePresets.php:234
+#: src/Site/PipelinePresets.php:240
 msgid "Illustrative example: the drawings show the method with words the exhibition’s method section cites; the passages are lines, not quotations."
 msgstr ""
 
-#: src/Site/PipelinePresets.php:242
+#: src/Site/PipelinePresets.php:248
 msgid "How an issue of an Islamic magazine gets its table of contents"
 msgstr ""
 
-#: src/Site/PipelinePresets.php:243
+#: src/Site/PipelinePresets.php:249
 msgid "Digitised Islamic magazines were first searchable only as whole issues. An AI model reads each issue page by page, follows every article across the pages it spans, and writes a table of contents that makes each article findable on its own."
 msgstr ""
 
-#: src/Site/PipelinePresets.php:249
+#: src/Site/PipelinePresets.php:255
 msgid "Issue"
 msgstr ""
 
-#: src/Site/PipelinePresets.php:250
+#: src/Site/PipelinePresets.php:256
 msgid "Each digitised issue is split into single pages, and each page goes to a vision model on its own: Gemini, Claude or Mistral OCR."
 msgstr ""
 
-#: src/Site/PipelinePresets.php:251
+#: src/Site/PipelinePresets.php:257
 msgid "The issue itself stays whole in the collection."
 msgstr ""
 
-#: src/Site/PipelinePresets.php:255
+#: src/Site/PipelinePresets.php:261
 msgid "Articles on each page"
 msgstr ""
 
-#: src/Site/PipelinePresets.php:256
+#: src/Site/PipelinePresets.php:262
 msgid "The model lists every article on the page: its title as printed, with its section in brackets, its authors and a short summary of what the page shows."
 msgstr ""
 
-#: src/Site/PipelinePresets.php:257
+#: src/Site/PipelinePresets.php:263
 msgid "Covers, advertisements and short notices are set aside; Arabic terms read correctly are kept."
 msgstr ""
 
-#: src/Site/PipelinePresets.php:261
+#: src/Site/PipelinePresets.php:267
 msgid "Continuations"
 msgstr ""
 
-#: src/Site/PipelinePresets.php:262
+#: src/Site/PipelinePresets.php:268
 msgid "Markers such as “suite page 7” or “à suivre” are noted, so the parts of an article printed apart can be found again."
 msgstr ""
 
-#: src/Site/PipelinePresets.php:263
+#: src/Site/PipelinePresets.php:269
 msgid "An article that ends on a later page is listed there too, under its title or as a continuation."
 msgstr ""
 
-#: src/Site/PipelinePresets.php:267
+#: src/Site/PipelinePresets.php:273
 msgid "Consolidation"
 msgstr ""
 
-#: src/Site/PipelinePresets.php:268
+#: src/Site/PipelinePresets.php:274
 msgid "A second pass merges the parts of each article, gathers its pages and authors, and writes one summary of four to six sentences."
 msgstr ""
 
-#: src/Site/PipelinePresets.php:269
+#: src/Site/PipelinePresets.php:275
 msgid "Parts are joined by title, by continuation markers and by subject; a long series in several parts may not merge correctly."
 msgstr ""
 
-#: src/Site/PipelinePresets.php:273 src/Site/PipelinePresets.php:503
+#: src/Site/PipelinePresets.php:279 src/Site/PipelinePresets.php:510
 msgid "Table of contents"
 msgstr ""
 
-#: src/Site/PipelinePresets.php:274
+#: src/Site/PipelinePresets.php:280
 msgid "The index is saved to the issue’s Table of contents field: one entry per article, with its pages, title, authors and summary."
 msgstr ""
 
-#: src/Site/PipelinePresets.php:275
+#: src/Site/PipelinePresets.php:281
 msgid "The model that wrote it is recorded with the field; an update changes nothing else, after a backup and a confirmation."
 msgstr ""
 
-#: src/Site/PipelinePresets.php:279
+#: src/Site/PipelinePresets.php:285
 msgid "A table of contents read by a model guides a reader through the issue; it is not a catalogue record. An unusual layout can hide an article or turn an advertisement into one, a decorative heading can pass for a title, and every summary is selective: read the pages before citing an article."
 msgstr ""
 
-#: src/Site/PipelinePresets.php:280
+#: src/Site/PipelinePresets.php:286
 msgid "Illustrative example: the issue, its titles and its pages are invented to show the method."
 msgstr ""
 
-#: src/Site/PipelinePresets.php:288
+#: src/Site/PipelinePresets.php:294
 msgid "How an AI assistant answers a question with IWAC"
 msgstr ""
 
-#: src/Site/PipelinePresets.php:289
+#: src/Site/PipelinePresets.php:295
 msgid "The IWAC MCP server lets an AI assistant you already use search the collection for you. The server supplies records and figures, read-only; the assistant plans the searches, reads what comes back and writes the answer."
 msgstr ""
 
-#: src/Site/PipelinePresets.php:295
+#: src/Site/PipelinePresets.php:301
 msgid "Your question"
 msgstr ""
 
-#: src/Site/PipelinePresets.php:296
+#: src/Site/PipelinePresets.php:302
 msgid "You ask in any language, in Claude, ChatGPT, Gemini or another assistant connected to IWAC; the assistant decides which IWAC tools to call."
 msgstr ""
 
-#: src/Site/PipelinePresets.php:297
+#: src/Site/PipelinePresets.php:303
 msgid "Most sources are in French, so the instructions have it search in French, with spelling variants, whatever language you write in."
 msgstr ""
 
-#: src/Site/PipelinePresets.php:301
+#: src/Site/PipelinePresets.php:307
 msgid "Tool calls"
 msgstr ""
 
-#: src/Site/PipelinePresets.php:302
+#: src/Site/PipelinePresets.php:308
 msgid "The server offers 39 read-only tools: search the collection, read one record, look up a person or a place, count over time, compare countries."
 msgstr ""
 
-#: src/Site/PipelinePresets.php:303
+#: src/Site/PipelinePresets.php:309
 msgid "Built-in instructions and a bundled research skill tell the assistant how to search, read and cite."
 msgstr ""
 
-#: src/Site/PipelinePresets.php:307
+#: src/Site/PipelinePresets.php:313
 msgid "The dataset"
 msgstr ""
 
-#: src/Site/PipelinePresets.php:308
+#: src/Site/PipelinePresets.php:314
 msgid "Each call is answered from IWAC’s research dataset on Hugging Face; the Claude Desktop extension keeps a copy on your computer."
 msgstr ""
 
-#: src/Site/PipelinePresets.php:309
+#: src/Site/PipelinePresets.php:315
 msgid "Search matches the words of the metadata and the OCR text, so a misread word stays hidden."
 msgstr ""
 
-#: src/Site/PipelinePresets.php:313
+#: src/Site/PipelinePresets.php:319
 msgid "Results with their sources"
 msgstr ""
 
-#: src/Site/PipelinePresets.php:314
+#: src/Site/PipelinePresets.php:320
 msgid "Each result comes back with the link to its IWAC record, and each call records the version of the dataset that answered it."
 msgstr ""
 
-#: src/Site/PipelinePresets.php:315
+#: src/Site/PipelinePresets.php:321
 msgid "A warning says when a list was cut short or a kind of material could not be searched."
 msgstr ""
 
-#: src/Site/PipelinePresets.php:319
+#: src/Site/PipelinePresets.php:325
 msgid "The answer"
 msgstr ""
 
-#: src/Site/PipelinePresets.php:320
+#: src/Site/PipelinePresets.php:326
 msgid "The assistant may search again or open records, then writes the answer, citing each source by its IWAC link."
 msgstr ""
 
-#: src/Site/PipelinePresets.php:321
+#: src/Site/PipelinePresets.php:327
 msgid "The wording is the model’s, not IWAC’s: follow the links before relying on a claim."
 msgstr ""
 
-#: src/Site/PipelinePresets.php:325
+#: src/Site/PipelinePresets.php:331
 msgid "The server returns records; the assistant interprets them. A count describes what IWAC holds, not everything that was ever published, and an assistant can miss a spelling variant or misread a source: open the linked records before quoting them."
 msgstr ""
 
-#: src/Site/PipelinePresets.php:326
+#: src/Site/PipelinePresets.php:332
 msgid "Illustrative example: the question, the tool calls and the results in the drawings are invented to show the method."
 msgstr ""
 
-#: src/Site/PipelinePresets.php:336
+#: src/Site/PipelinePresets.php:342
 msgid "How language models rate the press’s portrayal of Islam"
 msgstr ""
 
-#: src/Site/PipelinePresets.php:337
+#: src/Site/PipelinePresets.php:343
 msgid "Several large language models read the same newspaper articles, and each rates on its own how central Islam and Muslims are to an article, how positively or negatively they are portrayed, and how subjective the writing is."
 msgstr ""
 
-#: src/Site/PipelinePresets.php:344
+#: src/Site/PipelinePresets.php:350
 msgid "The OCR text of each French- or English-language newspaper article is sent whole, one article at a time."
 msgstr ""
 
-#: src/Site/PipelinePresets.php:345
+#: src/Site/PipelinePresets.php:351
 msgid "Articles in Ewé, Kabiyè or Dendi, or with no language recorded, are left out: a few dozen in all."
 msgstr ""
 
-#: src/Site/PipelinePresets.php:349
+#: src/Site/PipelinePresets.php:355
 msgid "One task, several models"
 msgstr ""
 
-#: src/Site/PipelinePresets.php:350
+#: src/Site/PipelinePresets.php:356
 msgid "Every model receives the same instructions, in French, and rates the article independently of the others."
 msgstr ""
 
-#: src/Site/PipelinePresets.php:351
+#: src/Site/PipelinePresets.php:357
 msgid "Their settings are not identical: temperature and reasoning effort follow each provider."
 msgstr ""
 
-#: src/Site/PipelinePresets.php:355
+#: src/Site/PipelinePresets.php:361
 msgid "Three ratings"
 msgstr ""
 
-#: src/Site/PipelinePresets.php:356
+#: src/Site/PipelinePresets.php:362
 msgid "Centrality runs from very central to not addressed, polarity from very positive to very negative, subjectivity from very objective to very subjective."
 msgstr ""
 
-#: src/Site/PipelinePresets.php:357
+#: src/Site/PipelinePresets.php:363
 msgid "When Islam is not addressed, polarity is “not applicable” and subjectivity is left empty."
 msgstr ""
 
-#: src/Site/PipelinePresets.php:361
+#: src/Site/PipelinePresets.php:367
 msgid "Justifications"
 msgstr ""
 
-#: src/Site/PipelinePresets.php:362
+#: src/Site/PipelinePresets.php:368
 msgid "Each rating comes with a sentence or two citing the article, and every model’s ratings are saved to the article’s record, apart."
 msgstr ""
 
-#: src/Site/PipelinePresets.php:363
+#: src/Site/PipelinePresets.php:369
 msgid "An article’s page shows each model’s reasoning beside its rating."
 msgstr ""
 
-#: src/Site/PipelinePresets.php:367
+#: src/Site/PipelinePresets.php:373
 msgid "Comparison"
 msgstr ""
 
-#: src/Site/PipelinePresets.php:368
+#: src/Site/PipelinePresets.php:374
 msgid "The atlas follows each model across years, countries, topics and newspapers, and measures how often the models agree."
 msgstr ""
 
-#: src/Site/PipelinePresets.php:369
+#: src/Site/PipelinePresets.php:375
 msgid "The atlas takes no majority vote: where the models disagree, the disagreement is shown."
 msgstr ""
 
-#: src/Site/PipelinePresets.php:373
+#: src/Site/PipelinePresets.php:379
 msgid "The ratings are model outputs, not facts about the articles. The models agree most on centrality and least on subjectivity, one model reads centrality differently from the rest, and a model asked again can change its answer: read the article and the justification before drawing a conclusion."
 msgstr ""
 
-#: src/Site/PipelinePresets.php:374
+#: src/Site/PipelinePresets.php:380
 msgid "Illustrative example: the article, the ratings and the agreement in the drawings are invented to show the method."
 msgstr ""
 
-#: src/Site/PipelinePresets.php:387
+#: src/Site/PipelinePresets.php:393
 msgid "How IWAC measures similar meaning, and finds possible reprints"
 msgstr ""
 
-#: src/Site/PipelinePresets.php:388
+#: src/Site/PipelinePresets.php:394
 msgid "An embedding model turns each text into a vector, a long list of numbers, so that texts about the same thing sit close together. Those distances give the related articles on an article’s page, arrange the Semantic Landscape and flag possible reprints across newspapers."
 msgstr ""
 
-#: src/Site/PipelinePresets.php:394
+#: src/Site/PipelinePresets.php:400
 msgid "Passages"
 msgstr ""
 
-#: src/Site/PipelinePresets.php:395
+#: src/Site/PipelinePresets.php:401
 msgid "An article’s OCR text is read with its title; a long text is cut into overlapping passages the model can read whole."
 msgstr ""
 
-#: src/Site/PipelinePresets.php:396
+#: src/Site/PipelinePresets.php:402
 msgid "Islamic publications are compared by their table of contents, references by their abstract."
 msgstr ""
 
-#: src/Site/PipelinePresets.php:400
+#: src/Site/PipelinePresets.php:406
 msgid "Vector"
 msgstr ""
 
-#: src/Site/PipelinePresets.php:401
+#: src/Site/PipelinePresets.php:407
 msgid "The model, run locally rather than through an online service, turns each passage into several hundred numbers; a text’s passages are averaged into one vector."
 msgstr ""
 
-#: src/Site/PipelinePresets.php:402
+#: src/Site/PipelinePresets.php:408
 msgid "Photographs are placed in the same space, so a written query can find pictures as well as texts."
 msgstr ""
 
-#: src/Site/PipelinePresets.php:406
+#: src/Site/PipelinePresets.php:412
 msgid "Similar meaning"
 msgstr ""
 
-#: src/Site/PipelinePresets.php:407
+#: src/Site/PipelinePresets.php:413
 msgid "Texts that say similar things get vectors pointing in similar directions, even when they share almost no words."
 msgstr ""
 
-#: src/Site/PipelinePresets.php:408
+#: src/Site/PipelinePresets.php:414
 msgid "The real space has hundreds of dimensions; a flat picture, here or in the Semantic Landscape, is a projection that distorts distances."
 msgstr ""
 
-#: src/Site/PipelinePresets.php:412
+#: src/Site/PipelinePresets.php:418
 msgid "Similarity score"
 msgstr ""
 
-#: src/Site/PipelinePresets.php:413
+#: src/Site/PipelinePresets.php:419
 msgid "Cosine similarity compares two directions, up to 1 for identical ones. Each article’s ten closest texts become its related articles."
 msgstr ""
 
-#: src/Site/PipelinePresets.php:414
+#: src/Site/PipelinePresets.php:420
 msgid "A search is embedded the same way, marked as a query, and its results ranked by the same score."
 msgstr ""
 
-#: src/Site/PipelinePresets.php:418
+#: src/Site/PipelinePresets.php:424
 msgid "Reprint candidates"
 msgstr ""
 
-#: src/Site/PipelinePresets.php:419
+#: src/Site/PipelinePresets.php:425
 msgid "Two articles from different newspapers become a candidate pair at a score of 0.97, or from 0.91 if they also share many three-word sequences."
 msgstr ""
 
-#: src/Site/PipelinePresets.php:420
+#: src/Site/PipelinePresets.php:426
 msgid "The thresholds were calibrated against shared wording on test pairs; a reader decides whether a pair is a reprint."
 msgstr ""
 
-#: src/Site/PipelinePresets.php:424
+#: src/Site/PipelinePresets.php:430
 msgid "Similarity is measured, not understood. A high score can mean a shared dispatch, a press release printed twice, or only the same subject and stock phrases, while OCR errors and abridged versions can hide a real reprint. The thresholds are choices calibrated on IWAC’s articles, not facts about the texts: read both articles before calling one a reprint."
 msgstr ""
 
-#: src/Site/PipelinePresets.php:425
+#: src/Site/PipelinePresets.php:431
 msgid "Illustrative example: the headlines, positions and scores in the drawings are invented to show the method."
 msgstr ""
 
-#: src/Site/PipelinePresets.php:438
+#: src/Site/PipelinePresets.php:444
 msgid "How a place gets onto IWAC’s maps"
 msgstr ""
 
-#: src/Site/PipelinePresets.php:439
+#: src/Site/PipelinePresets.php:445
 msgid "IWAC’s maps do not search the texts for place names. They plot the places that catalogue records link to: each place is an entry in the index, and the coordinates on that entry determine where its bubble appears."
 msgstr ""
 
-#: src/Site/PipelinePresets.php:445
+#: src/Site/PipelinePresets.php:451
 msgid "A linked place"
 msgstr ""
 
-#: src/Site/PipelinePresets.php:446
+#: src/Site/PipelinePresets.php:452
 msgid "An item’s record links it to place entries in the index, under Spatial coverage or Subject. A town named only in the text has no link."
 msgstr ""
 
-#: src/Site/PipelinePresets.php:447
+#: src/Site/PipelinePresets.php:453
 msgid "Links are made in the catalogue; some are proposed by entity extraction and confirmed by a researcher."
 msgstr ""
 
-#: src/Site/PipelinePresets.php:451
+#: src/Site/PipelinePresets.php:457
 msgid "The place’s entry"
 msgstr ""
 
-#: src/Site/PipelinePresets.php:452
+#: src/Site/PipelinePresets.php:458
 msgid "Each place is an authority record of its own, with its name, the larger place it is part of, and its coordinates: a latitude and a longitude."
 msgstr ""
 
-#: src/Site/PipelinePresets.php:453
+#: src/Site/PipelinePresets.php:459
 msgid "Spelling variants of the name point to the same record."
 msgstr ""
 
-#: src/Site/PipelinePresets.php:457
+#: src/Site/PipelinePresets.php:463
 msgid "Items per place"
 msgstr ""
 
-#: src/Site/PipelinePresets.php:458
+#: src/Site/PipelinePresets.php:464
 msgid "For each place, the maps count the items linked to it; an item counts once, even if it links to the place twice."
 msgstr ""
 
-#: src/Site/PipelinePresets.php:459
+#: src/Site/PipelinePresets.php:465
 msgid "The count covers articles, Islamic publications, references and audiovisual items."
 msgstr ""
 
-#: src/Site/PipelinePresets.php:463
+#: src/Site/PipelinePresets.php:469
 msgid "Bubbles"
 msgstr ""
 
-#: src/Site/PipelinePresets.php:464
+#: src/Site/PipelinePresets.php:470
 msgid "Each place becomes a bubble at its coordinates. Its radius grows with the square root of the count, so its area is roughly proportional to the number of items."
 msgstr ""
 
-#: src/Site/PipelinePresets.php:465
+#: src/Site/PipelinePresets.php:471
 msgid "Nine times as many items produce a bubble about three times as wide, not nine."
 msgstr ""
 
-#: src/Site/PipelinePresets.php:469
+#: src/Site/PipelinePresets.php:475
 msgid "What stays off the map"
 msgstr ""
 
-#: src/Site/PipelinePresets.php:470
+#: src/Site/PipelinePresets.php:476
 msgid "A place whose entry has no coordinates, or an unreadable pair, is omitted however many items link to it; a town named only in the text is not counted."
 msgstr ""
 
-#: src/Site/PipelinePresets.php:471
+#: src/Site/PipelinePresets.php:477
 msgid "Country shading, where shown, counts items filed under each country: a different measure from the bubbles."
 msgstr ""
 
-#: src/Site/PipelinePresets.php:475
+#: src/Site/PipelinePresets.php:481
 msgid "A map shows what the catalogue links, not every place mentioned in the texts. Where indexing is fuller, places appear more prominent, and a place without coordinates is omitted however often items mention it. Read a bubble as a count of linked items, not as a measure of a town’s importance."
 msgstr ""
 
-#: src/Site/PipelinePresets.php:476
+#: src/Site/PipelinePresets.php:482
 msgid "Illustrative example: the towns and their approximate coordinates are real; the article, its links and the counts are invented to show the method."
 msgstr ""
 
-#: src/Site/PipelinePresets.php:485
+#: src/Site/PipelinePresets.php:491
 msgid "Article"
 msgstr ""
 
-#: src/Site/PipelinePresets.php:486
+#: src/Site/PipelinePresets.php:492
 msgid "Topic"
 msgstr ""
 
-#: src/Site/PipelinePresets.php:487
+#: src/Site/PipelinePresets.php:493
 msgid "Person"
 msgstr ""
 
-#: src/Site/PipelinePresets.php:488
+#: src/Site/PipelinePresets.php:494
 msgid "Organisation"
 msgstr ""
 
-#: src/Site/PipelinePresets.php:489
+#: src/Site/PipelinePresets.php:495
 msgid "Place"
 msgstr ""
 
-#: src/Site/PipelinePresets.php:490
+#: src/Site/PipelinePresets.php:496
 msgid "Subject"
 msgstr ""
 
-#: src/Site/PipelinePresets.php:491
+#: src/Site/PipelinePresets.php:497
 msgid "Authority record"
 msgstr ""
 
-#: src/Site/PipelinePresets.php:492
-msgid "Needs review"
-msgstr ""
-
-#: src/Site/PipelinePresets.php:493
-msgid "Accepted"
-msgstr ""
-
-#: src/Site/PipelinePresets.php:494
-msgid "New record"
-msgstr ""
-
-#: src/Site/PipelinePresets.php:495
-msgid "Spatial coverage"
-msgstr ""
-
-#: src/Site/PipelinePresets.php:496
-msgid "Scan"
-msgstr ""
-
-#: src/Site/PipelinePresets.php:497
-msgid "Text"
-msgstr ""
-
 #: src/Site/PipelinePresets.php:498
-msgid "OCR"
+msgid "Same name"
 msgstr ""
 
 #: src/Site/PipelinePresets.php:499
-msgid "Corrected"
+msgid "Needs review"
 msgstr ""
 
 #: src/Site/PipelinePresets.php:500
-msgid "Kept as printed"
+msgid "Accepted"
 msgstr ""
 
 #: src/Site/PipelinePresets.php:501
-msgid "Left out"
+msgid "New record"
 msgstr ""
 
 #: src/Site/PipelinePresets.php:502
-msgid "Advertisement"
+msgid "Spatial coverage"
+msgstr ""
+
+#: src/Site/PipelinePresets.php:503
+msgid "Scan"
 msgstr ""
 
 #: src/Site/PipelinePresets.php:504
-msgid "How did the press in Benin cover Tabaski?"
+msgid "Text"
 msgstr ""
 
 #: src/Site/PipelinePresets.php:505
-msgid "Searched as"
+msgid "OCR"
 msgstr ""
 
 #: src/Site/PipelinePresets.php:506
-msgid "IWAC dataset"
+msgid "Corrected"
 msgstr ""
 
 #: src/Site/PipelinePresets.php:507
-msgid "Dataset version recorded"
+msgid "Kept as printed"
 msgstr ""
 
 #: src/Site/PipelinePresets.php:508
-msgid "Answer"
+msgid "Left out"
 msgstr ""
 
-#: src/Site/PipelinePresets.php:509 view/common/resource-page-block-layout/visualizations/article.phtml:68
-msgid "Centrality"
+#: src/Site/PipelinePresets.php:509
+msgid "Advertisement"
 msgstr ""
 
-#: src/Site/PipelinePresets.php:510 view/common/resource-page-block-layout/visualizations/article.phtml:59
-msgid "Polarity"
-msgstr ""
-
-#: src/Site/PipelinePresets.php:511 view/common/resource-page-block-layout/visualizations/article.phtml:77
-msgid "Subjectivity"
+#: src/Site/PipelinePresets.php:511
+msgid "How did the press in Benin cover Tabaski?"
 msgstr ""
 
 #: src/Site/PipelinePresets.php:512
-msgid "Model"
+msgid "Searched as"
 msgstr ""
 
 #: src/Site/PipelinePresets.php:513
-msgid "Agree"
+msgid "IWAC dataset"
 msgstr ""
 
 #: src/Site/PipelinePresets.php:514
-msgid "Disagree"
+msgid "Dataset version recorded"
 msgstr ""
 
 #: src/Site/PipelinePresets.php:515
-msgid "To check"
+msgid "Answer"
 msgstr ""
 
-#: src/Site/PipelinePresets.php:516
-msgid "Part of"
+#: src/Site/PipelinePresets.php:516 view/common/resource-page-block-layout/visualizations/article.phtml:68
+msgid "Centrality"
 msgstr ""
 
-#: src/Site/PipelinePresets.php:517
-msgid "Coordinates"
+#: src/Site/PipelinePresets.php:517 view/common/resource-page-block-layout/visualizations/article.phtml:59
+msgid "Polarity"
 msgstr ""
 
-#: src/Site/PipelinePresets.php:518
-msgid "Linked items"
+#: src/Site/PipelinePresets.php:518 view/common/resource-page-block-layout/visualizations/article.phtml:77
+msgid "Subjectivity"
 msgstr ""
 
 #: src/Site/PipelinePresets.php:519
-msgid "No coordinates"
+msgid "Model"
 msgstr ""
 
 #: src/Site/PipelinePresets.php:520
+msgid "Agree"
+msgstr ""
+
+#: src/Site/PipelinePresets.php:521
+msgid "Disagree"
+msgstr ""
+
+#: src/Site/PipelinePresets.php:522
+msgid "To check"
+msgstr ""
+
+#: src/Site/PipelinePresets.php:523
+msgid "Part of"
+msgstr ""
+
+#: src/Site/PipelinePresets.php:524
+msgid "Coordinates"
+msgstr ""
+
+#: src/Site/PipelinePresets.php:525
+msgid "Linked items"
+msgstr ""
+
+#: src/Site/PipelinePresets.php:526
+msgid "No coordinates"
+msgstr ""
+
+#: src/Site/PipelinePresets.php:527
 msgid "Named in the text only"
 msgstr ""
 

@@ -153,38 +153,44 @@ final class PipelinePresets
         ],
         'entity-enrichment' => [
             'title' => 'How names in articles become links to authority records', // @translate
-            'lede' => 'An AI model reads each newspaper article and lists the persons, organisations, places and subjects it mentions. A name is only a mention until it is matched with IWAC’s authority files, which gather variant spellings under one record.', // @translate
+            'lede' => 'IWAC combines single-pass model calls, plain code and curator-reviewed proposals to link names in newspaper articles to authority records across six countries.', // @translate
             'routes' => [[
                 'id' => 'ner',
                 'stages' => [
                     [
                         'art' => 'mentions',
-                        'name' => 'Extraction and normalisation', // @translate
-                        'caption' => 'The model lists the names it finds, without titles such as El Hadj and with acronyms written out in full.', // @translate
+                        'name' => 'Extract', // @translate
+                        'caption' => 'A model reads each article once and lists the persons, organisations, places and 1–6 subjects it mentions, without honorifics and with acronyms written out in full.', // @translate
                         'note' => 'Subjects are chosen from IWAC’s own vocabulary.', // @translate
                     ],
                     [
                         'art' => 'reconcile',
-                        'name' => 'Reconciliation', // @translate
-                        'caption' => 'Each name is compared with the authority records and their alternative forms: exact matches are accepted, close spellings only suggested.', // @translate
-                        'note' => 'A name that fits several records is set aside rather than guessed.', // @translate
+                        'name' => 'Match', // @translate
+                        'caption' => 'Plain code compares each name with existing authority records and their alternative forms; acronyms match in capitals only.', // @translate
+                        'note' => 'Ambiguous or fuzzy matches stay unlinked for the next step.', // @translate
                     ],
                     [
-                        'art' => 'review',
-                        'name' => 'Review', // @translate
-                        'caption' => 'A researcher checks ambiguous names, close spellings and unknown entities, and accepts, corrects or rejects each proposal.', // @translate
-                        'note' => 'A name with no record waits for a new authority record, created after curation.', // @translate
+                        'art' => 'context',
+                        'name' => 'Check in context', // @translate
+                        'caption' => 'The model rereads each article alongside its candidate records and keeps, chooses or drops each link strictly among the offered IDs.', // @translate
+                        'note' => 'Candidates from another country, or with an incompatible role or impossible dates, are dropped.', // @translate
                     ],
                     [
                         'art' => 'linked',
-                        'name' => 'Linking', // @translate
-                        'caption' => 'Confirmed matches are added to the article as links: places under Spatial coverage, everything else under Subject.', // @translate
-                        'note' => 'Each link records the model that proposed it; an update only adds links, after a backup.', // @translate
+                        'name' => 'Write', // @translate
+                        'caption' => 'A script previews the changes, backs up each item and adds the new links: places under Spatial coverage, everything else under Subject.', // @translate
+                        'note' => 'Each link records the model that proposed it (iwac:nerModel).', // @translate
+                    ],
+                    [
+                        'art' => 'review',
+                        'name' => 'Proposals and curation', // @translate
+                        'caption' => 'For unmatched names, AI reviewer agents inspect the articles and compile a workbook proposing new records, variants and descriptions.', // @translate
+                        'note' => 'The curator decides every proposal; accepted variants return to step 2 as matching keys.', // @translate
                     ],
                 ],
             ]],
-            'caveat' => 'A highlighted name is a mention, not yet a link. A model can miss a name or match it to the wrong record, and the renamings and splits of organisations need historical knowledge, so uncertain matches are reviewed and every update can be reversed.', // @translate
-            'example' => 'Illustrative example: the name variants are those of a real person in the IWAC index; the sentence around them is invented.', // @translate
+            'caveat' => 'A highlighted name is a mention, not yet a link. Models can miss a name or misread a homonym across countries, so the curator governs the rules, approves every new record, decides merges and splits, and writes only through previewed, reversible scripts.', // @translate
+            'example' => 'Illustrative example: the name variants and namesake pair come from real records in the IWAC index; the sentence around them is invented.', // @translate
         ],
         // Follows the Albani Zaria sermons block's own method section
         // (asset/js/charts/albani-sermons/method.js) and the transcription
@@ -489,6 +495,7 @@ final class PipelinePresets
         'place'        => 'Place', // @translate
         'subject'      => 'Subject', // @translate
         'record'       => 'Authority record', // @translate
+        'sameName'     => 'Same name', // @translate
         'review'       => 'Needs review', // @translate
         'accepted'     => 'Accepted', // @translate
         'newRecord'    => 'New record', // @translate

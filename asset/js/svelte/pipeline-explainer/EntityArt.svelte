@@ -1,13 +1,14 @@
 <script>
-	// Entity extraction and enrichment, in four drawings: names found in an
-	// article, spelling variants converging on one authority record, a name a
-	// researcher has to settle, and the article's record with its links.
+	// Entity extraction and enrichment, in five drawings: names found in an
+	// article, spelling variants converging on one authority record, a
+	// cross-country namesake checked in context, the article's record with its
+	// links, and a curator-reviewed proposal for an unmatched name.
 	//
 	// A MENTION is drawn with a dashed outline and a LINK as a solid chip with
 	// a link mark — the difference the captions explain, kept visible. Each
 	// category has its theme colour (--type-entity-*) and its name beside it.
-	// The variants are those of a real IWAC index entry (the one the AI
-	// metadata enrichment page cites); the sentence around them is invented.
+	// The variants and namesake pair come from real IWAC index entries; the
+	// sentence around them is invented.
 	let { kind, labels } = $props();
 
 	const CATEGORIES = ['person', 'organisation', 'place', 'subject'];
@@ -60,6 +61,24 @@
 			<span class="iwac-vis-pipeline__record-type">{labels.record} · {labels.person}</span>
 			<span class="iwac-vis-pipeline__record-name">{RECORD}</span>
 		</span>
+	</div>
+{:else if kind === 'context'}
+	<div class="iwac-vis-pipeline__card">
+		<p class="iwac-vis-pipeline__card-head">
+			<span class="iwac-vis-pipeline__mention" data-cat="person">Kassoum Coulibaly</span>
+			<span class="iwac-vis-pipeline__flag">{labels.sameName}</span>
+		</p>
+		<ul class="iwac-vis-pipeline__candidates">
+			<li class="iwac-vis-pipeline__candidate iwac-vis-pipeline__candidate--chosen">
+				<span class="iwac-vis-pipeline__tick iwac-vis-pipeline__rise" style:--iwac-vis-pipeline-j="1">✓</span>
+				<span class="iwac-vis-pipeline__candidate-name">Burkina Faso</span>
+				<span class="iwac-vis-pipeline__accepted iwac-vis-pipeline__rise" style:--iwac-vis-pipeline-j="1.5">{labels.accepted}</span>
+			</li>
+			<li class="iwac-vis-pipeline__candidate">
+				<span class="iwac-vis-pipeline__tick"></span>
+				<span class="iwac-vis-pipeline__candidate-name">Côte d’Ivoire</span>
+			</li>
+		</ul>
 	</div>
 {:else if kind === 'review'}
 	<div class="iwac-vis-pipeline__card">

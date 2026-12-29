@@ -780,50 +780,59 @@ msgstr "Exemple illustratif : la page et ses erreurs de lecture sont inventées
 msgid "How names in articles become links to authority records"
 msgstr "Comment les noms cités dans les articles deviennent des liens vers des notices d’autorité"
 
-msgid "An AI model reads each newspaper article and lists the persons, organisations, places and subjects it mentions. A name is only a mention until it is matched with IWAC’s authority files, which gather variant spellings under one record."
-msgstr "Un modèle d’IA lit chaque article de presse et relève les personnes, organisations, lieux et sujets qu’il mentionne. Un nom n’est qu’une mention tant qu’il n’est pas rapproché des fichiers d’autorité de la CIAO, qui réunissent les variantes orthographiques sous une même notice."
+msgid "IWAC combines single-pass model calls, plain code and curator-reviewed proposals to link names in newspaper articles to authority records across six countries."
+msgstr "La CIAO combine des appels de modèle en une passe, du code déterministe et des propositions validées par le curateur pour relier les noms cités dans les articles de presse aux notices d’autorité de six pays."
 
-msgid "Extraction and normalisation"
-msgstr "Extraction et normalisation"
+msgid "Extract"
+msgstr "Extraction"
 
-msgid "The model lists the names it finds, without titles such as El Hadj and with acronyms written out in full."
-msgstr "Le modèle relève les noms qu’il trouve, sans titres comme El Hadj et avec les sigles écrits en toutes lettres."
+msgid "A model reads each article once and lists the persons, organisations, places and 1–6 subjects it mentions, without honorifics and with acronyms written out in full."
+msgstr "Un modèle lit chaque article une fois et relève les personnes, organisations, lieux et 1 à 6 sujets mentionnés, sans titres honorifiques et avec les sigles écrits en toutes lettres."
 
 msgid "Subjects are chosen from IWAC’s own vocabulary."
 msgstr "Les sujets sont choisis dans le vocabulaire propre à la CIAO."
 
-msgid "Reconciliation"
-msgstr "Réconciliation"
+msgid "Match"
+msgstr "Appariement"
 
-msgid "Each name is compared with the authority records and their alternative forms: exact matches are accepted, close spellings only suggested."
-msgstr "Chaque nom est comparé aux notices d’autorité et à leurs formes alternatives : les correspondances exactes sont retenues, les graphies proches seulement suggérées."
+msgid "Plain code compares each name with existing authority records and their alternative forms; acronyms match in capitals only."
+msgstr "Un script compare chaque nom aux notices d’autorité existantes et à leurs variantes ; les sigles ne correspondent qu’en majuscules."
 
-msgid "A name that fits several records is set aside rather than guessed."
-msgstr "Un nom qui correspond à plusieurs notices est mis de côté plutôt que deviné."
+msgid "Ambiguous or fuzzy matches stay unlinked for the next step."
+msgstr "Les correspondances ambiguës ou approchées restent non reliées pour l’étape suivante."
 
-msgid "Review"
-msgstr "Vérification"
+msgid "Check in context"
+msgstr "Vérification en contexte"
 
-msgid "A researcher checks ambiguous names, close spellings and unknown entities, and accepts, corrects or rejects each proposal."
-msgstr "Un chercheur ou une chercheuse examine les noms ambigus, les graphies proches et les entités inconnues, puis accepte, corrige ou rejette chaque proposition."
+msgid "The model rereads each article alongside its candidate records and keeps, chooses or drops each link strictly among the offered IDs."
+msgstr "Le modèle relit chaque article avec ses notices candidates, puis conserve, choisit ou écarte chaque lien strictement parmi les identifiants proposés."
 
-msgid "A name with no record waits for a new authority record, created after curation."
-msgstr "Un nom sans notice attend une nouvelle notice d’autorité, créée après examen."
+msgid "Candidates from another country, or with an incompatible role or impossible dates, are dropped."
+msgstr "Les candidats d’un autre pays, au rôle incompatible ou aux dates impossibles sont écartés."
 
-msgid "Linking"
-msgstr "Liaison"
+msgid "Write"
+msgstr "Écriture"
 
-msgid "Confirmed matches are added to the article as links: places under Spatial coverage, everything else under Subject."
-msgstr "Les correspondances confirmées sont ajoutées à l’article sous forme de liens : les lieux dans Couverture spatiale, tout le reste dans Sujet."
+msgid "A script previews the changes, backs up each item and adds the new links: places under Spatial coverage, everything else under Subject."
+msgstr "Un script prévisualise les ajouts, sauvegarde chaque notice et ajoute les nouveaux liens : les lieux dans Couverture spatiale, tout le reste dans Sujet."
 
-msgid "Each link records the model that proposed it; an update only adds links, after a backup."
-msgstr "Chaque lien garde la trace du modèle qui l’a proposé ; une mise à jour ne fait qu’ajouter des liens, après une sauvegarde."
+msgid "Each link records the model that proposed it (iwac:nerModel)."
+msgstr "Chaque lien consigne le modèle qui l’a proposé (iwac:nerModel)."
 
-msgid "A highlighted name is a mention, not yet a link. A model can miss a name or match it to the wrong record, and the renamings and splits of organisations need historical knowledge, so uncertain matches are reviewed and every update can be reversed."
-msgstr "Un nom surligné est une mention, pas encore un lien. Un modèle peut manquer un nom ou le rapprocher de la mauvaise notice, et les changements de nom et scissions des organisations demandent une connaissance historique : les correspondances incertaines sont donc vérifiées et chaque mise à jour peut être annulée."
+msgid "Proposals and curation"
+msgstr "Propositions et curation"
 
-msgid "Illustrative example: the name variants are those of a real person in the IWAC index; the sentence around them is invented."
-msgstr "Exemple illustratif : les variantes du nom sont celles d’une personne réelle de l’index de la CIAO ; la phrase qui les entoure est inventée."
+msgid "For unmatched names, AI reviewer agents inspect the articles and compile a workbook proposing new records, variants and descriptions."
+msgstr "Pour les noms sans correspondance, des agents réviseurs inspectent les articles et préparent un classeur proposant nouvelles notices, variantes et descriptions."
+
+msgid "The curator decides every proposal; accepted variants return to step 2 as matching keys."
+msgstr "Le curateur tranche chaque proposition ; les variantes acceptées reviennent à l’étape 2 comme clés d’appariement."
+
+msgid "A highlighted name is a mention, not yet a link. Models can miss a name or misread a homonym across countries, so the curator governs the rules, approves every new record, decides merges and splits, and writes only through previewed, reversible scripts."
+msgstr "Un nom surligné est une mention, pas encore un lien. Un modèle peut omettre un nom ou confondre un homonyme d’un pays à l’autre : le curateur gouverne donc les règles, approuve chaque nouvelle notice, décide les fusions et scissions, et n’écrit que par des scripts prévisualisés et réversibles."
+
+msgid "Illustrative example: the name variants and namesake pair come from real records in the IWAC index; the sentence around them is invented."
+msgstr "Exemple illustratif : les variantes du nom et la paire d’homonymes proviennent de notices réelles de l’index de la CIAO ; la phrase qui les entoure est inventée."
 
 msgid "Article"
 msgstr "Article"
@@ -845,6 +854,9 @@ msgstr "Sujet"
 
 msgid "Authority record"
 msgstr "Notice d’autorité"
+
+msgid "Same name"
+msgstr "Même nom"
 
 msgid "Needs review"
 msgstr "À vérifier"

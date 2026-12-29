@@ -15,7 +15,7 @@ const PRESETS = [
     // instance, preset, stages per route
     ['pipeline-1', 'topic-modelling', [5]],
     ['pipeline-2', 'ocr', [4, 4]],
-    ['pipeline-3', 'entity-enrichment', [4]],
+    ['pipeline-3', 'entity-enrichment', [5]],
     ['pipeline-4', 'albani-sermons', [5]],
     ['pipeline-5', 'issue-contents', [5]],
     ['pipeline-6', 'ask-ai', [5]],
