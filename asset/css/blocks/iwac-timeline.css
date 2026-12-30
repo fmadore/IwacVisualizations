@@ -57,6 +57,8 @@
 
 .iwac-vis-timeline__views { flex-wrap: wrap; }
 .iwac-vis-timeline__pager { flex: 1 1 auto; justify-content: center; min-width: 0; }
+.iwac-vis-timeline__actions-menu { position: relative; display: flex; }
+.iwac-vis-timeline button.iwac-vis-timeline__actions-toggle { display: none; }
 
 .iwac-vis-timeline button {
     min-height: var(--size-control-lg, 2.75rem);
@@ -670,15 +672,76 @@
 .iwac-vis-timeline--fullscreen .iwac-vis-timeline__event { scroll-margin-top: var(--space-20, 5rem); }
 
 @container iwac-timeline (max-width: 767px) {
-    /* The pager takes the first line; the views and the three actions share
-     * the next, and where the face or the text size leaves no room the
-     * actions wrap to a line of their own rather than breaking a view's
-     * label over two lines. */
+    /* The pager takes the first line; the views and the overflow disclosure
+     * share the next, and where the face or the text size leaves no room the
+     * disclosure wraps rather than breaking a view's label over two lines. */
     .iwac-vis-timeline__controls { display: flex; flex-wrap: wrap; justify-content: space-between; column-gap: var(--space-2, 0.5rem); }
     .iwac-vis-timeline__pager { order: -1; flex: 1 1 100%; }
     .iwac-vis-timeline__views { flex-wrap: nowrap; }
     .iwac-vis-timeline .iwac-vis-timeline__view { flex: 0 0 auto; padding-inline: var(--space-2, 0.5rem); white-space: nowrap; }
-    .iwac-vis-timeline__actions { gap: var(--space-1, 0.25rem); margin-inline-start: auto; }
+    .iwac-vis-timeline__actions-menu { margin-inline-start: auto; }
+    .iwac-vis-timeline button.iwac-vis-timeline__actions-toggle {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex: none;
+        width: var(--size-control-lg, 2.75rem);
+        padding: 0;
+    }
+    .iwac-vis-timeline button.iwac-vis-timeline__actions-toggle[aria-expanded="true"] {
+        border-color: var(--iwac-vis-selected-border);
+        background: var(--iwac-vis-selected-bg);
+        color: var(--iwac-vis-selected-ink);
+    }
+    .iwac-vis-timeline__actions {
+        display: none;
+        position: absolute;
+        top: calc(100% + var(--space-1, 0.25rem));
+        inset-inline-end: 0;
+        z-index: var(--iwac-vis-z-popover, 300);
+        flex-direction: column;
+        align-items: stretch;
+        gap: var(--space-1, 0.25rem);
+        width: min(19rem, 100cqw);
+        box-sizing: border-box;
+        padding: var(--space-1, 0.25rem);
+        border: 1px solid var(--border, #ced1d6);
+        border-radius: var(--radius-md, 0);
+        background: var(--surface-raised, #faf8f6);
+        box-shadow: var(--shadow-md, 0 0 0 0 transparent);
+    }
+    .iwac-vis-timeline__actions-toggle[aria-expanded="true"] + .iwac-vis-timeline__actions { display: flex; }
+    .iwac-vis-timeline .iwac-vis-timeline__actions > button {
+        display: flex;
+        justify-content: flex-start;
+        gap: var(--space-2, 0.5rem);
+        width: 100%;
+        height: auto;
+        box-sizing: border-box;
+        padding: var(--space-2, 0.5rem) var(--space-3, 0.75rem);
+        border: 0;
+        border-radius: var(--radius-sm, 0);
+        text-align: start;
+        white-space: normal;
+    }
+    .iwac-vis-timeline .iwac-vis-timeline__actions > button:focus-visible { outline-offset: -2px; }
+    .iwac-vis-timeline .iwac-vis-timeline__actions > button::after {
+        content: attr(aria-label);
+        min-width: 0;
+        overflow-wrap: anywhere;
+    }
+    .iwac-vis-timeline .iwac-vis-timeline__actions > button.iwac-vis-embed-btn--copied::after { content: attr(data-copied-label); }
+    /* Labelled rows keep full-contrast ink for the text; only the check mark
+     * takes --success (3.92:1 on the light panel clears 3:1, not 4.5:1). */
+    .iwac-vis-timeline .iwac-vis-timeline__actions > button.is-copied,
+    .iwac-vis-timeline .iwac-vis-timeline__actions > button.iwac-vis-embed-btn--copied {
+        background: transparent;
+        color: var(--ink-strong, #05070c);
+    }
+    .iwac-vis-timeline .iwac-vis-timeline__actions > button.is-copied:hover,
+    .iwac-vis-timeline .iwac-vis-timeline__actions > button.iwac-vis-embed-btn--copied:hover { background: var(--surface-sunken, #f4f1ef); }
+    .iwac-vis-timeline .iwac-vis-timeline__actions > button.is-copied > .iwac-vis-icon,
+    .iwac-vis-timeline .iwac-vis-timeline__actions > button.iwac-vis-embed-btn--copied > .iwac-vis-icon { color: var(--success, #2e9052); }
     .iwac-vis-timeline__menu { flex: 1 1 auto; }
     .iwac-vis-timeline__menu-panel { left: 0; right: 0; width: auto; transform: none; }
     .iwac-vis-timeline__navigation { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -688,6 +751,13 @@
     .iwac-vis-timeline__header h2 { font-size: var(--text-2xl, 1.875rem); }
     .iwac-vis-timeline__event h3 { font-size: var(--text-xl, 1.5rem); }
     .iwac-vis-timeline__media img { max-height: min(28rem, 60vh); }
+}
+
+/* Keep the French view labels at their normal size beside the 44px toggle. */
+@container iwac-timeline (max-width: 299px) {
+    .iwac-vis-timeline__controls { column-gap: var(--space-1, 0.25rem); }
+    .iwac-vis-timeline__views { gap: var(--space-1, 0.25rem); }
+    .iwac-vis-timeline .iwac-vis-timeline__view { padding-inline: var(--space-1, 0.25rem); }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -13,6 +13,10 @@ for how it is put together, and the [consolidated roadmap](https://github.com/fm
 for current maintenance status and decisions. Audit references in older entries
 link to the historical documents preserved in Git.
 
+### v2.22.1 — Compact timeline controls on mobile (2026-12-30)
+
+- On narrow timelines, “More actions” groups the event link, embed code (when available) and fullscreen control. Readers can still step between events, pick a date and switch views directly. On wide screens all actions remain visible.
+
 ### v2.22.0 — Exhibitions front page and live Omeka index count (2026-12-29)
 
 - The new Exhibitions page block features a lead story and four illustrated paths into the collection, using published pages and Omeka thumbnails.

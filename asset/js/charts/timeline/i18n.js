@@ -13,7 +13,8 @@
         'timeline_progress': 'Event {current} of {total}',
         'timeline_views': 'Timeline view',
         'timeline_new_tab': 'Opens in a new tab',
-        'timeline_copy_link': 'Copy link to this event'
+        'timeline_copy_link': 'Copy link to this event',
+        'timeline_more_actions': 'More actions'
     });
     ns.addTranslations('fr', {
         'timeline_narrative': 'Récit',
@@ -27,6 +28,7 @@
         'timeline_progress': 'Événement {current} sur {total}',
         'timeline_views': 'Vue de la chronologie',
         'timeline_new_tab': 'S’ouvre dans un nouvel onglet',
-        'timeline_copy_link': 'Copier le lien vers cet événement'
+        'timeline_copy_link': 'Copier le lien vers cet événement',
+        'timeline_more_actions': 'Autres actions'
     });
 }());

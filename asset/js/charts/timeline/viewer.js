@@ -3,7 +3,6 @@
     var ns = window.IWACVis;
     var P = ns.panels;
     var M = ns.timelineModel;
-
     /**
      * The whole timeline's copy-embed button, or null inside an embed, on a
      * block that is not embeddable, or where embed.js did not load.
@@ -78,16 +77,82 @@
         // without JavaScript keep that link (CSS hides it here).
         var copyLink = P.iconButton('link', ns.t('timeline_copy_link'), null, 'iwac-vis-timeline__copy-link');
         var fullscreen = P.iconButton('maximize', ns.t('Toggle fullscreen'), null, 'iwac-vis-timeline__fullscreen');
+        var actionsMenu = P.el('div', 'iwac-vis-timeline__actions-menu');
+        var actionsToggle = P.iconButton('ellipsis', ns.t('timeline_more_actions'), null, 'iwac-vis-timeline__actions-toggle');
+        actionsToggle.setAttribute('aria-expanded', 'false');
+        actionsToggle.setAttribute('aria-controls', instance + '-actions');
         var actions = P.el('div', 'iwac-vis-timeline__actions');
+        actions.id = instance + '-actions';
         actions.append(copyLink);
         // The copy-embed control rides the toolbar with the other actions
         // (the template sets `data-embed-own`, so embed.js adds none at the
         // block's foot, under the axis and the source list).
         var embed = embedButton(root);
-        if (embed) actions.append(embed);
+        if (embed) {
+            embed.dataset.copiedLabel = ns.t('Copied!');
+            actions.append(embed);
+        }
         actions.append(fullscreen);
-        toolbar.append(views, pager, actions);
+        actionsMenu.append(actionsToggle, actions);
+        toolbar.append(views, pager, actionsMenu);
         section.insertBefore(toolbar, stage);
+
+        // On narrow containers (≤ 767px) the three secondary actions fold
+        // behind `actionsToggle`; on wide ones the toggle is hidden and
+        // `.iwac-vis-timeline__actions` lays its direct buttons out inline.
+        function isDisclosureVisible() {
+            return actionsToggle.getClientRects().length > 0;
+        }
+
+        function isActionsOpen() {
+            return actionsToggle.getAttribute('aria-expanded') === 'true';
+        }
+
+        function outsideActions(event) {
+            if (!actionsMenu.contains(event.target)) closeActions(false);
+        }
+
+        function onActionsKey(event) {
+            if (event.key !== 'Escape' || !isActionsOpen()) return;
+            if (!isDisclosureVisible()) {
+                closeActions(false);
+                return;
+            }
+            if (menu.element.contains(event.target)) return;
+            event.preventDefault();
+            event.stopPropagation();
+            closeActions(true);
+        }
+
+        function openActions() {
+            if (!isDisclosureVisible() || isActionsOpen()) return;
+            menu.close(false);
+            actionsToggle.setAttribute('aria-expanded', 'true');
+            document.addEventListener('pointerdown', outsideActions, true);
+            document.addEventListener('focusin', outsideActions, true);
+            document.addEventListener('keydown', onActionsKey, true);
+        }
+
+        function closeActions(returnFocus) {
+            if (!isActionsOpen()) return;
+            actionsToggle.setAttribute('aria-expanded', 'false');
+            document.removeEventListener('pointerdown', outsideActions, true);
+            document.removeEventListener('focusin', outsideActions, true);
+            document.removeEventListener('keydown', onActionsKey, true);
+            if (returnFocus && isDisclosureVisible()) {
+                actionsToggle.focus({ preventScroll: true });
+            }
+        }
+
+        actionsToggle.addEventListener('click', function () {
+            if (isActionsOpen()) closeActions(true); else openActions();
+        });
+        var actionsResize = typeof ResizeObserver !== 'undefined'
+            ? new ResizeObserver(function () {
+                if (isActionsOpen() && !isDisclosureVisible()) closeActions(false);
+            })
+            : null;
+        if (actionsResize) actionsResize.observe(root);
 
         // The same steps after the event, for a reader who has scrolled to its end.
         var navigation = P.el('div', 'iwac-vis-timeline__navigation');
@@ -121,8 +186,16 @@
             stateClass: 'iwac-vis-timeline--fullscreen',
             onChange: function (full) {
                 P.setIcon(fullscreen, full ? 'minimize' : 'maximize');
+                if (full && !isDisclosureVisible() && document.activeElement === actionsToggle) {
+                    fullscreen.focus({ preventScroll: true });
+                } else if (!full && isDisclosureVisible() && actions.contains(document.activeElement)) {
+                    actionsToggle.focus({ preventScroll: true });
+                }
                 axis.update(ids[current], true);
             }
+        });
+        fullscreen.addEventListener('click', function () {
+            if (isActionsOpen()) closeActions(true);
         });
 
         function render(announce) {
@@ -242,7 +315,8 @@
         });
         root.addEventListener('keydown', function (event) {
             if (view !== 'narrative' || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey
-                || event.target.closest('input, select, textarea, a, [contenteditable="true"], .iwac-vis-timeline__menu')) return;
+                || event.target.closest('input, select, textarea, a, [contenteditable="true"], .iwac-vis-timeline__menu')
+                || (isActionsOpen() && actionsMenu.contains(event.target))) return;
             var index = { ArrowLeft: current - 1, ArrowRight: current + 1, Home: 0, End: ids.length - 1 }[event.key];
             if (index === undefined) return;
             event.preventDefault();
@@ -283,6 +357,15 @@
         followHash();
         render(false);
         // Page blocks are normally static; tests/admin previews can dispose explicitly.
-        return { destroy: function () { axis.destroy(); menu.close(false); clearTimeout(copiedTimer); window.removeEventListener('hashchange', followHash); } };
+        return {
+            destroy: function () {
+                axis.destroy();
+                menu.close(false);
+                closeActions(false);
+                if (actionsResize) actionsResize.disconnect();
+                clearTimeout(copiedTimer);
+                window.removeEventListener('hashchange', followHash);
+            }
+        };
     };
 }());

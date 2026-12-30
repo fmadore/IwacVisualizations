@@ -225,11 +225,95 @@ test('mobile targets, swipe, reduced motion and no horizontal page overflow', as
         const box = node.getBoundingClientRect(); return { w: box.width, h: box.height };
     }));
     expect(targets.every(box => box.w >= 44 && box.h >= 44)).toBe(true);
-    // The views never break a label over two lines; the actions wrap instead.
+    // Both views stay on a single line beside the actions toggle.
     expect(await root.locator('.iwac-vis-timeline__view').evaluateAll(nodes => nodes.map(node => node.getBoundingClientRect().height)))
         .toEqual([44, 44]);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     expect(await root.locator('[data-timeline-marker="later"]').evaluate(node => parseFloat(getComputedStyle(node).transitionDuration))).toBeLessThanOrEqual(0.001);
+});
+
+test('mobile actions are local to each timeline and keyboard dismissible', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.addInitScript(() => Object.defineProperty(navigator, 'clipboard', {
+        value: { writeText: async text => { window.copied = text; } },
+    }));
+    const root = await ready(page);
+    await root.locator('.iwac-vis-timeline__controls').getByRole('button', { name: 'Next event' }).click();
+    const toggle = root.getByRole('button', { name: 'More actions', exact: true });
+    const panel = root.locator('.iwac-vis-timeline__actions');
+    await expect(toggle).toBeVisible();
+    await expect(toggle.locator('svg.iwac-vis-icon')).toBeVisible();
+    await expect(toggle).toHaveAttribute('aria-controls', await panel.getAttribute('id'));
+    await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+    await expect(panel).toBeHidden();
+    await toggle.press('Enter');
+    await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+    await expect(panel.locator('button:visible')).toHaveCount(3);
+    await expect(page.locator('[data-instance="block-2"] .iwac-vis-timeline__actions')).toBeHidden();
+    await page.keyboard.press('Tab');
+    await expect(panel.locator('button:focus')).toHaveCount(1);
+    await page.keyboard.press('Escape');
+    await expect(toggle).toBeFocused();
+    await expect(panel).toBeHidden();
+    await toggle.click();
+    await panel.getByRole('button', { name: 'Copy link to this event' }).click();
+    await expect(root.locator('[role="status"]')).toHaveText('Link copied');
+    expect(await page.evaluate(() => window.copied)).toContain('#timeline=history&slide=later&block=block-1');
+    await root.locator('.iwac-vis-timeline__menu-toggle').click();
+    await expect(panel).toBeHidden();
+    await expect(root.locator('.iwac-vis-timeline__menu-panel')).toBeVisible();
+    await page.keyboard.press('Escape');
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await expect(toggle).toBeHidden();
+    await expect(panel.locator('button:visible')).toHaveCount(3);
+});
+
+test('mobile fullscreen fallback keeps a way back when the embed action is unavailable', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.addInitScript(() => Object.defineProperty(document, 'fullscreenEnabled', { value: false }));
+    await ready(page);
+    const root = page.locator('[data-instance="block-2"]');
+    const more = root.getByRole('button', { name: 'More actions', exact: true });
+    await more.click();
+    await expect(root.locator('.iwac-vis-timeline__actions button:visible')).toHaveCount(2);
+    const full = root.locator('.iwac-vis-timeline__fullscreen');
+    await full.click();
+    await expect(full).toHaveAttribute('aria-pressed', 'true');
+    await expect(more).toHaveAttribute('aria-expanded', 'false');
+    await more.click();
+    await page.keyboard.press('Escape');
+    await expect(more).toBeFocused();
+    await expect(full).toHaveAttribute('aria-pressed', 'true');
+    await page.keyboard.press('Escape');
+    await expect(full).toHaveAttribute('aria-pressed', 'false');
+    await expect(more).toBeFocused();
+});
+
+test('French timeline fits two toolbar rows at 320px with labelled actions in dark mode', async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 700 });
+    await page.route('**/fixtures/timeline.html', async route => {
+        const response = await route.fetch();
+        const body = (await response.text()).replace('<html lang="en">', '<html lang="fr">')
+            .replaceAll('.en.min.js', '.fr.min.js');
+        await route.fulfill({ response, body });
+    });
+    const root = await ready(page);
+    await switchTheme(page, root, 'dark');
+    const toggle = root.getByRole('button', { name: 'Autres actions', exact: true });
+    await expect(toggle).toBeVisible();
+    const views = root.locator('.iwac-vis-timeline__views');
+    expect(Math.abs((await views.boundingBox()).y - (await toggle.boundingBox()).y)).toBeLessThan(2);
+    await toggle.click();
+    const actions = root.locator('.iwac-vis-timeline__actions button:visible');
+    await expect(actions).toHaveCount(3);
+    for (const action of await actions.all()) {
+        const box = await action.boundingBox();
+        expect(box.x).toBeGreaterThanOrEqual(0);
+        expect(box.x + box.width).toBeLessThanOrEqual(320);
+        expect(box.height).toBeGreaterThanOrEqual(44);
+    }
+    await expect(actions.first()).toHaveAccessibleName('Copier le lien vers cet événement');
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
 
 test('complete reading view and native links work with JavaScript disabled', async ({ browser, baseURL }) => {
