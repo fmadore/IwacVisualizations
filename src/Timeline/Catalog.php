@@ -295,6 +295,15 @@ class Catalog
         return $picked;
     }
 
+    /** @return array{string, string} The introductory subtitle and its optional period. */
+    public static function introHeading(string $headline): array
+    {
+        if (preg_match('/^(.+),\s+(\d{4})\s*[-–—]\s*(\d{4})$/u', $headline, $parts)) {
+            return [$parts[1], $parts[2] . '–' . $parts[3]];
+        }
+        return [$headline, ''];
+    }
+
     public static function eventDate(array $event, string $locale): string
     {
         if (!empty($event['displayDate'])) {

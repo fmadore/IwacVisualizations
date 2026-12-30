@@ -88,13 +88,11 @@ ob_start();
     </div>
 
     <article class="iwac-vis-exhibitions__lead<?= $lead['thumbnail'] === '' ? ' iwac-vis-exhibitions__lead--no-media' : '' ?>" data-exhibition="<?= $escapeAttr($lead['id']) ?>">
-        <div class="iwac-vis-exhibitions__lead-copy">
+        <div class="iwac-vis-exhibitions__lead-heading">
             <?= $renderDateline($lead) ?>
             <<?= $leadLevel ?> class="iwac-vis-exhibitions__lead-title">
                 <a class="iwac-vis-exhibitions__link" href="<?= $escapeAttr($lead['url']) ?>"><?= $escapeHtml($lead['title']) ?></a>
             </<?= $leadLevel ?>>
-            <p class="iwac-vis-exhibitions__lead-lede"><?= $escapeHtml($lead['description']) ?></p>
-            <p class="iwac-vis-exhibitions__cta" aria-hidden="true"><span><?= $escapeHtml($openLabel) ?></span><?= $arrowSvg ?></p>
         </div>
 <?php if ($lead['thumbnail'] !== ''): ?>
         <figure class="iwac-vis-exhibitions__lead-plate">
@@ -111,6 +109,10 @@ ob_start();
 <?php endif; ?>
         </figure>
 <?php endif; ?>
+        <div class="iwac-vis-exhibitions__lead-copy">
+            <p class="iwac-vis-exhibitions__lead-lede"><?= $escapeHtml($lead['description']) ?></p>
+            <p class="iwac-vis-exhibitions__cta" aria-hidden="true"><span><?= $escapeHtml($openLabel) ?></span><?= $arrowSvg ?></p>
+        </div>
     </article>
 
 <?php if ($others):

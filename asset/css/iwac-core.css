@@ -924,7 +924,7 @@ body {
 
 .iwac-vis-panel-desc {
     margin: 0 0 var(--space-3, 0.75rem);
-    color: var(--ink-subtle, #5a5e63);
+    color: var(--ink-light, #3f4349);
     font-size: var(--text-sm, 0.9375rem);
     line-height: var(--line-height-normal, 1.5);
     /* Deliberately no max-width: the description should span the full
@@ -1213,7 +1213,7 @@ body {
 .iwac-vis-block-header__desc,
 .iwac-vis-section-desc {
     margin: 0;
-    color: var(--ink-subtle, #5a5e63);
+    color: var(--ink-light, #3f4349);
     font-size: var(--text-sm, 0.9375rem);
     line-height: 1.55;
 }
@@ -1520,7 +1520,7 @@ body {
 .iwac-vis-summary-card__label {
     order: 0;
     font-size: var(--text-xs, 0.8125rem);
-    color: var(--muted, #66696e);
+    color: var(--ink-light, #3f4349);
     font-weight: 600;
     line-height: 1.2;
 }
@@ -1975,7 +1975,7 @@ body {
 
 .iwac-vis-window-note__text {
     margin: 0;
-    color: var(--muted, #66696e);
+    color: var(--ink-light, #3f4349);
     font-size: var(--text-xs, 0.8125rem);
     line-height: var(--line-height-snug, 1.4);
 }
@@ -2760,7 +2760,7 @@ select.iwac-vis-control:hover {
 /* =================================================================== */
 
 .iwac-vis-muted {
-    color: var(--muted, #66696e);
+    color: var(--ink-light, #3f4349);
     font-size: var(--text-sm, 0.9375rem);
 }
 

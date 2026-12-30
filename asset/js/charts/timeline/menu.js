@@ -13,6 +13,51 @@
     var ns = window.IWACVis;
     var P = ns.panels;
 
+    /** Keep an open disclosure inside the visible part of the timeline's viewport. */
+    ns.fitTimelineDisclosure = function (toggle, panel, scrollable) {
+        var viewport = window.visualViewport;
+        var fullscreen = toggle.closest('.iwac-vis-timeline--fullscreen');
+        var header = fullscreen ? null : document.querySelector('.main-header');
+
+        function fit(event) {
+            if (event && event.target instanceof Node && panel.contains(event.target)) return;
+            var trigger = toggle.getBoundingClientRect();
+            var top = viewport ? viewport.offsetTop : 0;
+            var bottom = top + (viewport ? viewport.height : window.innerHeight);
+            if (fullscreen) {
+                var bounds = fullscreen.getBoundingClientRect();
+                top = Math.max(top, bounds.top);
+                bottom = Math.min(bottom, bounds.bottom);
+            } else if (header) {
+                top = Math.max(top, header.getBoundingClientRect().bottom);
+            }
+            var above = trigger.top - top;
+            var below = bottom - trigger.bottom;
+            // Leave room for the disclosure gap and frame.
+            var opensAbove = below < scrollable.scrollHeight + 8 && above > below;
+            panel.dataset.placement = opensAbove ? 'above' : 'below';
+            panel.style.setProperty('--iwac-vis-timeline-popup-height', Math.max(0, (opensAbove ? above : below) - 8) + 'px');
+        }
+
+        fit();
+        window.addEventListener('scroll', fit, true);
+        window.addEventListener('resize', fit);
+        if (viewport) {
+            viewport.addEventListener('scroll', fit);
+            viewport.addEventListener('resize', fit);
+        }
+        return function () {
+            window.removeEventListener('scroll', fit, true);
+            window.removeEventListener('resize', fit);
+            if (viewport) {
+                viewport.removeEventListener('scroll', fit);
+                viewport.removeEventListener('resize', fit);
+            }
+            delete panel.dataset.placement;
+            panel.style.removeProperty('--iwac-vis-timeline-popup-height');
+        };
+    };
+
     /**
      * @param {string} instance  the block id, to name the panel
      * @param {{id: string, date: string, headline: string}[]} entries  narrative order
@@ -43,6 +88,7 @@
         });
         panel.appendChild(list);
         wrap.append(toggle, panel);
+        var stopFitting;
 
         function current() {
             return buttons.find(function (b) { return b.getAttribute('aria-current') === 'true'; }) || buttons[0];
@@ -55,6 +101,7 @@
         function open() {
             panel.hidden = false;
             toggle.setAttribute('aria-expanded', 'true');
+            stopFitting = ns.fitTimelineDisclosure(toggle, panel, list);
             document.addEventListener('pointerdown', onPointer, true);
             var selected = current();
             // The list scrolls on its own; never the page under it.
@@ -66,6 +113,7 @@
             if (panel.hidden) return;
             panel.hidden = true;
             toggle.setAttribute('aria-expanded', 'false');
+            stopFitting();
             document.removeEventListener('pointerdown', onPointer, true);
             if (returnFocus) toggle.focus({ preventScroll: true });
         }

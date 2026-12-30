@@ -3,6 +3,36 @@
 const { test, expect } = require('@playwright/test');
 
 for (const lang of ['en', 'fr']) {
+    test(`Laïcité membership labels fit the block and its chart retains the counts (${lang})`, async ({ page }) => {
+        await page.setViewportSize({ width: 1440, height: 900 });
+        await page.goto(`/tests/browser/fixtures/dashboard.html?lang=${lang}`);
+        await page.addStyleTag({ url: '/asset/css/iwac-embed-tokens.css' });
+        await page.addStyleTag({ url: '/asset/css/blocks/laicite-overview.min.css' });
+        for (const url of ['/asset/js/charts/laicite/i18n.js', '/asset/js/charts/laicite/helpers.js',
+            '/asset/js/charts/laicite/overview.js']) await page.addScriptTag({ url });
+        await page.evaluate(() => {
+            const panel = window.IWACVis.laicite.buildVenn({ subsets: { articles: {
+                tagged_only: 60, tagged_and_said: 240, said_only: 700,
+            } } }, () => {});
+            document.querySelector('main').replaceChildren(panel);
+        });
+        const panel = page.locator('.iwac-vis-laicite-venn');
+        const segments = panel.locator('.iwac-vis-laicite-venn-seg');
+        const strip = panel.locator('.iwac-vis-laicite-venn-track');
+        await expect(strip).toBeHidden();
+        expect((await segments.first().boundingBox()).width).toBeLessThan((await segments.last().boundingBox()).width);
+        for (const width of [1280, 1024, 768, 390]) {
+            await page.setViewportSize({ width, height: 900 });
+            await expect(strip).toBeVisible();
+            const stripWidth = (await strip.boundingBox()).width;
+            await expect(segments.first()).toContainText(lang === 'fr' ? 'correspondance centrale' : 'core match');
+            expect((await segments.first().boundingBox()).width).toBeCloseTo(stripWidth, 0);
+            expect((await strip.locator('span').first().boundingBox()).width / stripWidth).toBeCloseTo(0.06, 3);
+            expect((await strip.locator('span').last().boundingBox()).width / stripWidth).toBeCloseTo(0.7, 3);
+            expect(await segments.evaluateAll(buttons => buttons.every(button => button.scrollWidth <= button.clientWidth))).toBe(true);
+        }
+    });
+
     test(`Laïcité coverage and timeline preserve denominators and combined filters (${lang})`, async ({ page }) => {
         const errors = [];
         page.on('pageerror', error => errors.push(error.message));

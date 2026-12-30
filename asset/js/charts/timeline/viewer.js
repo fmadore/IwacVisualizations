@@ -16,9 +16,11 @@
         var slug = block.getAttribute('data-embed-slug');
         var base = block.getAttribute('data-embed-base') || block.getAttribute('data-site-base') || '';
         var heading = root.querySelector('.iwac-vis-timeline__header h2');
+        var period = root.querySelector('.iwac-vis-timeline__period');
+        var title = heading ? heading.textContent.trim() : document.title;
         var btn = E.makeButton({
             src: function () { return E.url(base, slug, '', E.stateQuery(block)); },
-            snippetTitle: heading ? heading.textContent.trim() : document.title,
+            snippetTitle: period ? title + ', ' + period.textContent.trim() : title,
             height: 900
         });
         btn.classList.add('iwac-vis-timeline__embed');
@@ -70,7 +72,7 @@
             return i === 0 ? { id: ids[i], date: '', headline: ns.t('timeline_intro') }
                 : { id: ids[i], date: article.dataset.dateLabel, headline: headline(article) };
         }), function (id) { choose(id, true, view === 'list' ? 'list' : 'top'); });
-        pager.append(previous, menu.element, next);
+        pager.append(menu.element, previous, next);
         // The event's address, copied as an absolute URL. It replaces the
         // "Link to this event" at the end of the copy in the narrative view,
         // which moved with the length of the prose; the list view and a page
@@ -94,8 +96,9 @@
         }
         actions.append(fullscreen);
         actionsMenu.append(actionsToggle, actions);
-        toolbar.append(views, pager, actionsMenu);
+        toolbar.append(pager, views, actionsMenu);
         section.insertBefore(toolbar, stage);
+        var stopFittingActions;
 
         // On narrow containers (≤ 767px) the three secondary actions fold
         // behind `actionsToggle`; on wide ones the toggle is hidden and
@@ -128,6 +131,7 @@
             if (!isDisclosureVisible() || isActionsOpen()) return;
             menu.close(false);
             actionsToggle.setAttribute('aria-expanded', 'true');
+            stopFittingActions = ns.fitTimelineDisclosure(actionsToggle, actions, actions);
             document.addEventListener('pointerdown', outsideActions, true);
             document.addEventListener('focusin', outsideActions, true);
             document.addEventListener('keydown', onActionsKey, true);
@@ -136,6 +140,7 @@
         function closeActions(returnFocus) {
             if (!isActionsOpen()) return;
             actionsToggle.setAttribute('aria-expanded', 'false');
+            stopFittingActions();
             document.removeEventListener('pointerdown', outsideActions, true);
             document.removeEventListener('focusin', outsideActions, true);
             document.removeEventListener('keydown', onActionsKey, true);

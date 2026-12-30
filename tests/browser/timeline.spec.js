@@ -166,7 +166,7 @@ test('the copy-embed button sits in the toolbar, not at the block’s foot', asy
     await embed.click();
     const snippet = (await page.evaluate(() => window.copied))[0];
     expect(snippet).toContain('/s/iwac/iwac-embed/iwac-timeline?timeline=history');
-    expect(snippet).toContain('title="A history in the sources"');
+    expect(snippet).toContain('title="A history in the sources, 1970–1990"');
 });
 
 test('the introduction shows the clippings the events cite, each a link to its event', async ({ page }) => {
@@ -302,7 +302,7 @@ test('French timeline fits two toolbar rows at 320px with labelled actions in da
     const toggle = root.getByRole('button', { name: 'Autres actions', exact: true });
     await expect(toggle).toBeVisible();
     const views = root.locator('.iwac-vis-timeline__views');
-    expect(Math.abs((await views.boundingBox()).y - (await toggle.boundingBox()).y)).toBeLessThan(2);
+    expect(await views.evaluate(el => el.offsetTop)).toBe(await toggle.evaluate(el => el.parentElement.offsetTop));
     await toggle.click();
     const actions = root.locator('.iwac-vis-timeline__actions button:visible');
     await expect(actions).toHaveCount(3);
@@ -314,6 +314,36 @@ test('French timeline fits two toolbar rows at 320px with labelled actions in da
     }
     await expect(actions.first()).toHaveAccessibleName('Copier le lien vers cet événement');
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+});
+
+test('the mobile event picker uses the toolbar width and opens into available space', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 640 });
+    await ready(page);
+    const root = page.locator('[data-instance="block-2"]');
+    const header = root.locator('.iwac-vis-timeline__header');
+    await expect(header.getByRole('heading', { name: 'A history in the sources', exact: true })).toBeVisible();
+    await expect(header.locator('.iwac-vis-timeline__period')).toHaveText('1970–1990');
+    const toolbar = root.locator('.iwac-vis-timeline__controls');
+    const picker = root.locator('.iwac-vis-timeline__menu-toggle');
+    const panel = root.locator('.iwac-vis-timeline__menu-panel');
+    const trigger = await picker.boundingBox();
+    expect(trigger.width).toBeCloseTo((await toolbar.boundingBox()).width, 0);
+
+    for (const placement of ['below', 'above']) {
+        await picker.evaluate((element, position) => {
+            const rect = element.getBoundingClientRect();
+            window.scrollBy(0, position === 'below' ? rect.top - 24 : rect.bottom - innerHeight + 24);
+        }, placement);
+        await picker.click();
+        await expect(panel).toHaveAttribute('data-placement', placement);
+        const panelBox = await panel.boundingBox();
+        expect(panelBox.y).toBeGreaterThanOrEqual(0);
+        expect(panelBox.y + panelBox.height).toBeLessThanOrEqual(640);
+        await page.keyboard.press('End');
+        await expect(panel.locator('button').last()).toBeFocused();
+        await page.keyboard.press('Escape');
+        await expect(picker).toBeFocused();
+    }
 });
 
 test('complete reading view and native links work with JavaScript disabled', async ({ browser, baseURL }) => {

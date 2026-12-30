@@ -104,7 +104,7 @@ test('the landing page sums up every chapter, with no other page to make', async
     // Only "Landing page" ticked, and no other Albani page on the site.
     await page.goto(`${FIXTURE}?eager=1&sections=overview&nopages=1`);
     await expect(page.locator('.iwac-vis-albani__loading')).toHaveCount(0);
-    await expect(page.locator('.iwac-vis-albani__header')).toHaveCount(1);
+    await expect(page.locator('.iwac-vis-albani__header')).toHaveCount(0);
     await expect(page.locator('.iwac-vis-albani__section')).toHaveCount(0);
     await expect(page.locator('.iwac-vis-albani__toc')).toHaveCount(0);
     await expect(page.locator('.iwac-vis-albani__scope')).toHaveCount(0);
@@ -134,9 +134,8 @@ test('the landing page sums up every chapter, with no other page to make', async
         { title: 'How this was made', href: 'method', texts: true, sections: [] },
         { title: 'Scientific references', href: 'references', texts: true, sections: [] },
     ]);
-    // Each card has its number, its sentence and a way in naming the chapter.
-    await expect(page.locator('.iwac-vis-albani__card-number').first()).toHaveText('01');
-    await expect(page.locator('.iwac-vis-albani__card-more').nth(3)).toHaveAttribute('aria-label', 'Read the chapter: Youth and politics');
+    await expect(page.locator('.iwac-vis-albani__root > :first-child')).toHaveAccessibleName('Chapters');
+    await expect(page.locator('.iwac-vis-albani__status')).toContainText('one preacher');
     // The collection at a glance: one bar per recording, the undated after the dated.
     await expect(page.locator('.iwac-vis-albani__glance-bar')).toHaveCount(4);
     await expect(page.locator('.iwac-vis-albani__glance-plot')).toHaveAttribute('aria-label', /^4 recordings, dated 2008 to 2013/);
@@ -255,6 +254,31 @@ test('a link into a section of a chapter lands on it once drawn', async ({ page 
     })).toBe(true);
 });
 
+test('intro fragment links reach the chapters and recording list on reload', async ({ page }) => {
+    await page.route('**/albani-sermons.html*', async (route) => {
+        const response = await route.fetch();
+        const isRecordings = new URL(route.request().url()).searchParams.get('albani.chapter') === 'recordings';
+        let body = (await response.text())
+            .replace('<h1>Albani Zaria sermons</h1>', '<h1>Albani Zaria sermons</h1><p class="albani-links" id="albani-chapters">Exhibition links</p>');
+        if (isRecordings) {
+            body = body.replace(/<\/div>\s*<\/main>/, '    <span id="albani-corpus"></span></div></main>');
+        }
+        await route.fulfill({ response, body });
+    });
+    await page.goto(`${FIXTURE}?sections=overview#albani-chapters`);
+    await expect(page.getByRole('heading', { name: 'Chapters' })).toHaveAttribute('id', 'albani-chapters');
+    await expect(page.locator('#albani-chapters')).toHaveCount(1);
+
+    await page.goto(`${FIXTURE}?sections=overview&albani.chapter=recordings#albani-corpus`);
+    const heading = page.getByRole('heading', { name: 'The recordings', exact: true });
+    await expect(heading).toHaveAttribute('id', 'albani-corpus');
+    await expect(heading).toBeInViewport();
+    const corpus = page.locator('[data-iwac-section="corpus"]');
+    await expect(corpus.locator('[data-iwac-panel]').first()).toHaveAttribute('data-iwac-panel', 'albani-corpus-table');
+    await expect(corpus.locator('[data-iwac-panel="albani-corpus-table"]').getByRole('link').first()).toBeVisible();
+    await expect(page.locator('.iwac-vis-albani__scope')).toHaveCount(0);
+});
+
 test('a block without the setting is unchanged', async ({ page }) => {
     await ready(page);
     await expect(page.locator('.iwac-vis-albani__card')).toHaveCount(0);
@@ -265,7 +289,7 @@ test('a block without the setting is unchanged', async ({ page }) => {
 
 test('the French landing page reads French', async ({ page }) => {
     await page.goto(`${FIXTURE}?eager=1&sections=overview&nopages=1&lang=fr`);
-    await expect(page.locator('.iwac-vis-albani__overview')).toHaveAttribute('aria-label', 'L’exposition, chapitre par chapitre');
+    await expect(page.locator('.iwac-vis-albani__overview')).toHaveAccessibleName('Chapitres');
     await expect(page.locator('.iwac-vis-albani__card-link').nth(3)).toHaveText('Jeunesse et politique');
     await page.goto(`${FIXTURE}?eager=1&sections=overview&nopages=1&lang=fr&albani.chapter=method`);
     await expect(page.locator('.iwac-vis-albani__back')).toHaveText('Retour au sommaire');
@@ -574,7 +598,7 @@ test('the counting scope is one control, reflected in the address bar', async ({
 test('the French site reads French', async ({ page }) => {
     const problems = watch(page);
     await ready(page, '&lang=fr');
-    await expect(page.locator('.iwac-vis-block-header__title')).toHaveText('Les sermons du cheikh Albani Zaria');
+    await expect(page.locator('.iwac-vis-block-header__title')).toHaveText('À propos des enregistrements');
     await expect(page.locator('[data-iwac-section="youth"] .iwac-vis-section-heading')).toHaveText('La jeunesse');
     expect(problems).toEqual([]);
 });

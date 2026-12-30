@@ -304,6 +304,8 @@ check(substr_count($front, '<article ') === 5 && substr_count($front, '<img ') =
     && substr_count($front, '<a ') === 5, 'exhibitions: one story, thumbnail and link per public page');
 check(str_contains($front, '<h3 class="iwac-vis-exhibitions__lead-title">')
     && substr_count($front, '<h4 ') === 4, 'exhibitions: heading setting is applied throughout');
+check(preg_match('/lead-title.*lead-plate.*lead-lede/s', $front) === 1,
+    'exhibitions: the featured facsimile comes between the headline and introductory prose');
 $single = $indexView->render($tplPath, $fallbackFeature);
 check(str_contains($single, '1 exhibition') && !str_contains($single, '<img ')
     && !str_contains($single, 'More exhibitions'), 'exhibitions: a single unillustrated story stands alone');

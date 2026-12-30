@@ -76,6 +76,7 @@ final class PipelineFixtureView
     public function render(string $preset, string $level, string $instance): string
     {
         $content = PipelinePresets::content($preset, $level, fn (string $t): string => $this->translate($t));
+        $disclosure = $preset === 'albani-sermons';
         ob_start();
         include __DIR__ . '/../../view/common/block-layout/pipeline-explainer.phtml';
         return ob_get_clean();

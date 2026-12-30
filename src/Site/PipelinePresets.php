@@ -197,7 +197,7 @@ final class PipelinePresets
         // pipeline it reads (iwac-ai-pipelines `AI_audio_summary/`). When
         // the method section changes, this preset changes with it.
         'albani-sermons' => [
-            'title' => 'How the Albani Zaria sermons become figures', // @translate
+            'title' => 'Sermon analysis', // @translate
             'lede' => 'The Albani Zaria exhibition counts words, terms and names across the transcribed sermons and lessons of Shaykh Muhammad Auwal Albani Zaria. Every figure leads back to a passage, and every passage to its recording.', // @translate
             'routes' => [[
                 'id' => 'sermons',

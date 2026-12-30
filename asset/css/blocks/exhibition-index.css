@@ -214,7 +214,7 @@
     font-style: italic;
     font-weight: 400;
     line-height: var(--line-height-snug, 1.4);
-    color: var(--ink-subtle, #5a5e63);
+    color: var(--ink-light, #3f4349);
 }
 
 /*  Coordinated hover and keyboard-focus response across the full region. */
@@ -247,11 +247,12 @@
     position: relative;
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    gap: var(--space-6, 1.5rem);
+    gap: var(--space-4, 1rem);
     padding: var(--space-6, 1.5rem) 0 var(--space-8, 2rem);
 }
 
-.iwac-vis-exhibitions__lead-copy {
+.iwac-vis-exhibitions__lead-copy,
+.iwac-vis-exhibitions__lead-heading {
     display: flex;
     flex-direction: column;
     min-width: 0;
@@ -274,7 +275,7 @@
 }
 
 .iwac-vis-exhibitions__lead-lede {
-    margin: var(--space-4, 1rem) 0 0;
+    margin: 0;
     font-family: var(--font-serif-text, "Source Serif 4", "Source Serif Pro", Georgia, "Times New Roman", serif);
     font-size: var(--text-lg, 1.1875rem);
     font-weight: 400;
@@ -451,14 +452,20 @@
 @container iwac-exhibitions (min-width: 768px) {
     .iwac-vis-exhibitions__lead {
         grid-template-columns: minmax(0, 11fr) minmax(0, 9fr);
-        gap: var(--space-8, 2rem);
+        grid-template-areas: "heading plate" "copy plate";
+        column-gap: var(--space-8, 2rem);
         align-items: center;
         padding: var(--space-8, 2rem) 0 var(--space-10, 2.5rem);
     }
 
     .iwac-vis-exhibitions__lead--no-media {
         grid-template-columns: minmax(0, 1fr);
+        grid-template-areas: "heading" "copy";
     }
+
+    .iwac-vis-exhibitions__lead-heading { grid-area: heading; align-self: end; }
+    .iwac-vis-exhibitions__lead-copy { grid-area: copy; align-self: start; }
+    .iwac-vis-exhibitions__lead-plate { grid-area: plate; }
 
     /*  Upper band: 7 : 5 asymmetric editorial pair. */
     .iwac-vis-exhibitions__band--upper {

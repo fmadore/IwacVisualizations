@@ -13,6 +13,12 @@ for how it is put together, and the [consolidated roadmap](https://github.com/fm
 for current maintenance status and decisions. Audit references in older entries
 link to the historical documents preserved in Git.
 
+### v2.23.0 — Reading exhibitions on small screens (2026-12-30)
+
+- The Albani Zaria exhibition opens with its chapters and a direct path to recordings. The five-step explanation folds away, with transcription cautions kept alongside the data.
+- Timeline dates and headings have a clearer hierarchy. The event picker uses the available space above or below the control on phones.
+- The Laïcité comparison adapts to narrow panels without clipping French labels. Featured exhibition images appear earlier on phones, and secondary text is clearer in dark mode.
+
 ### v2.22.2 — Compact timeline controls on mobile (2026-12-30)
 
 - On narrow timelines, “More actions” groups the event link, optional embed code and fullscreen control. The view buttons share a row with it even when a wider fallback font is used. Desktop controls remain directly available.

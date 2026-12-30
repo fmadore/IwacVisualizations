@@ -25,7 +25,7 @@
 	import EmbeddingArt from './EmbeddingArt.svelte';
 	import PlacesArt from './PlacesArt.svelte';
 
-	let { content, instance } = $props();
+	let { content, instance, showTitle } = $props();
 
 	const ART = {
 		'topic-modelling': TopicArt,
@@ -93,16 +93,20 @@
 	data-preset={content.preset}
 	aria-labelledby={titleId}
 >
-	<div class="iwac-vis-pipeline__head">
-		<svelte:element this={content.headingLevel} class="iwac-vis-pipeline__title" id={titleId}
-			>{content.title}</svelte:element
-		>
-		{#if !reduced}
-			<button type="button" class="iwac-vis-btn iwac-vis-pipeline__replay" onclick={() => (runs += 1)}
-				>{content.replay}</button
+	{#if showTitle || !reduced}
+		<div class="iwac-vis-pipeline__head">
+			{#if showTitle}
+				<svelte:element this={content.headingLevel} class="iwac-vis-pipeline__title" id={titleId}
+					>{content.title}</svelte:element
+				>
+			{/if}
+			{#if !reduced}
+				<button type="button" class="iwac-vis-btn iwac-vis-pipeline__replay" onclick={() => (runs += 1)}
+					>{content.replay}</button
 			>
-		{/if}
-	</div>
+			{/if}
+		</div>
+	{/if}
 	<p class="iwac-vis-pipeline__lede">{content.lede}</p>
 	{#key runs}
 		<div class="iwac-vis-pipeline__routes">

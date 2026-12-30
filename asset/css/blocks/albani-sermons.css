@@ -102,7 +102,7 @@
     padding: var(--space-1, 0.25rem) var(--space-2, 0.5rem);
     font-size: var(--text-2xs, 0.6875rem);
     font-weight: 600;
-    color: var(--muted, #66696e);
+    color: var(--ink-light, #3f4349);
     background: transparent;
     border: 1px solid var(--border, #ced1d6);
     border-radius: var(--radius-sm, 0);
@@ -143,7 +143,7 @@
 .iwac-vis-albani__count {
     margin: 0;
     font-size: var(--text-xs, 0.8125rem);
-    color: var(--muted, #66696e);
+    color: var(--ink-light, #3f4349);
 }
 
 
@@ -208,18 +208,18 @@
 .iwac-vis-albani__vocab-gloss {
     font-size: var(--text-xs, 0.8125rem);
     font-style: italic;
-    color: var(--muted, #66696e);
+    color: var(--ink-light, #3f4349);
 }
 
 .iwac-vis-albani__excluded {
     font-size: var(--text-xs, 0.8125rem);
-    color: var(--muted, #66696e);
+    color: var(--ink-light, #3f4349);
 }
 
 .iwac-vis-albani__missing {
     margin-top: var(--space-3, 0.75rem);
     font-size: var(--text-xs, 0.8125rem);
-    color: var(--muted, #66696e);
+    color: var(--ink-light, #3f4349);
 }
 
 
@@ -277,7 +277,7 @@
 .iwac-vis-albani__segment-meta {
     margin: var(--space-1, 0.25rem) 0 0;
     font-size: var(--text-xs, 0.8125rem);
-    color: var(--muted, #66696e);
+    color: var(--ink-light, #3f4349);
 }
 
 
@@ -352,7 +352,7 @@
 }
 
 .iwac-vis-albani__reference-use {
-    color: var(--muted, #66696e);
+    color: var(--ink-light, #3f4349);
 }
 
 
@@ -406,14 +406,14 @@
 
 .iwac-vis-albani__ledger-spread {
     font-size: var(--text-xs, 0.8125rem);
-    color: var(--muted, #66696e);
+    color: var(--ink-light, #3f4349);
 }
 
 .iwac-vis-albani__ledger-key {
     margin: var(--space-3, 0.75rem) 0 0;
     max-width: var(--measure-base, 52.5rem);
     font-size: var(--text-xs, 0.8125rem);
-    color: var(--muted, #66696e);
+    color: var(--ink-light, #3f4349);
 }
 
 .iwac-vis-albani__strip {
@@ -506,7 +506,7 @@
     margin: var(--space-1, 0.25rem) 0 0;
     font-size: var(--text-xs, 0.8125rem);
     font-variant-numeric: tabular-nums;
-    color: var(--muted, #66696e);
+    color: var(--ink-light, #3f4349);
 }
 
 .iwac-vis-albani__sig-words {
@@ -549,7 +549,7 @@
     font-family: var(--font-body, "Public Sans", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif);
     font-size: var(--text-2xs, 0.6875rem);
     font-style: italic;
-    color: var(--muted, #66696e);
+    color: var(--ink-light, #3f4349);
 }
 
 /*  The keyness ratio, for screen readers only (a `title` never reaches
@@ -571,7 +571,7 @@
     margin: 0 0 var(--space-2, 0.5rem);
     font-size: var(--text-2xs, 0.6875rem);
     font-weight: 600;
-    color: var(--muted, #66696e);
+    color: var(--ink-light, #3f4349);
 }
 
 .iwac-vis-albani__toc-list {
@@ -592,7 +592,7 @@
 .iwac-vis-albani__toc-item::before {
     content: counter(albani-toc) ". ";
     font-variant-numeric: tabular-nums;
-    color: var(--muted, #66696e);
+    color: var(--ink-light, #3f4349);
 }
 
 .iwac-vis-albani__toc-link {
@@ -682,7 +682,7 @@
 .iwac-vis-albani__pager-label {
     font-size: var(--text-2xs, 0.6875rem);
     font-weight: 600;
-    color: var(--muted, #66696e);
+    color: var(--ink-light, #3f4349);
 }
 
 .iwac-vis-albani__pager-link--prev .iwac-vis-albani__pager-label::before {
@@ -709,7 +709,7 @@
 
 /*  The landing page, set like a broadsheet's front page: the collection at a
  *  glance under the figures, then the chapters as an index of ruled
- *  columns — a large serif numeral, the title, one sentence, what is
+ *  columns with a linked title, one sentence and what is
  *  inside, and the way in pinned to the foot so the row lines up. */
 
 /*  The collection at a glance: one bar per recording, height = running time. */
@@ -724,7 +724,7 @@
     font-weight: 600;
     letter-spacing: var(--tracking-wide, 0.04em);
     text-transform: uppercase;
-    color: var(--muted, #66696e);
+    color: var(--ink-light, #3f4349);
 }
 
 .iwac-vis-albani__glance-plot {
@@ -771,7 +771,7 @@
     margin-top: var(--space-1, 0.25rem);
     font-size: var(--text-2xs, 0.6875rem);
     font-feature-settings: "lnum";
-    color: var(--muted, #66696e);
+    color: var(--ink-light, #3f4349);
 }
 
 .iwac-vis-albani__glance-run--undated .iwac-vis-albani__glance-axis {
@@ -790,7 +790,7 @@
     padding: 0;
     list-style: none;
     font-size: var(--text-xs, 0.8125rem);
-    color: var(--muted, #66696e);
+    color: var(--ink-light, #3f4349);
 }
 
 .iwac-vis-albani__glance-key-item {
@@ -840,14 +840,10 @@
 .iwac-vis-albani__glance-note {
     margin: var(--space-1, 0.25rem) 0 0;
     font-size: var(--text-xs, 0.8125rem);
-    color: var(--muted, #66696e);
+    color: var(--ink-light, #3f4349);
 }
 
 /*  The chapters. */
-.iwac-vis-albani__overview {
-    margin-top: var(--space-10, 2.5rem);
-}
-
 .iwac-vis-albani__overview-title {
     margin: 0 0 var(--space-5, 1.25rem);
     padding-top: var(--space-3, 0.75rem);
@@ -880,15 +876,6 @@
     border-top-color: var(--primary, #18298d);
 }
 
-.iwac-vis-albani__card-number {
-    font-family: var(--font-headings, "Besley", "Source Serif 4", Georgia, "Times New Roman", serif);
-    font-weight: 800;
-    font-size: var(--text-3xl, clamp(2.25rem, 1.9rem + 1.8vw, 3rem));
-    line-height: 1;
-    font-feature-settings: "lnum";
-    color: var(--muted, #66696e);
-}
-
 .iwac-vis-albani__card-title {
     margin: var(--space-2, 0.5rem) 0 var(--space-2, 0.5rem);
     font-family: var(--font-headings, "Besley", "Source Serif 4", Georgia, "Times New Roman", serif);
@@ -899,21 +886,20 @@
 }
 
 .iwac-vis-albani__card-link {
-    color: var(--ink, #13161c);
-    text-decoration: none;
-}
-
-.iwac-vis-albani__card-link:hover {
     color: var(--primary, #18298d);
     text-decoration: underline;
     text-underline-offset: 0.15em;
+}
+
+.iwac-vis-albani__card-link:hover {
+    color: var(--primary-hover, #132278);
 }
 
 .iwac-vis-albani__card-text {
     margin: 0;
     font-size: var(--text-sm, 0.9375rem);
     line-height: 1.55;
-    color: var(--muted, #66696e);
+    color: var(--ink-light, #3f4349);
 }
 
 .iwac-vis-albani__card-sections {
@@ -937,30 +923,6 @@
     color: var(--primary, #18298d);
     text-decoration: underline;
 }
-
-.iwac-vis-albani__card-more {
-    margin-top: auto;
-    padding-top: var(--space-4, 1rem);
-    font-size: var(--text-sm, 0.9375rem);
-    font-weight: 600;
-    color: var(--primary, #18298d);
-    text-decoration: none;
-}
-
-/*  The theme's `a:visited` (0,1,1) would grey it (issue #51). */
-.iwac-vis-albani__card-more:visited {
-    color: var(--primary, #18298d);
-}
-
-.iwac-vis-albani__card-more::after {
-    content: " →" / "";
-}
-
-.iwac-vis-albani__card-more:hover {
-    text-decoration: underline;
-    text-underline-offset: 0.15em;
-}
-
 
 /* =================================================================== */
 /*  People and places                                                    */
@@ -1003,7 +965,7 @@
 .iwac-vis-albani__map-note {
     margin-top: var(--space-2, 0.5rem);
     font-size: var(--text-xs, 0.8125rem);
-    color: var(--muted, #66696e);
+    color: var(--ink-light, #3f4349);
 }
 
 /*  The name ledgers: one ruled block per kind of person or body. */
@@ -1049,7 +1011,7 @@ a.iwac-vis-albani__ledger-name:hover {
 
 .iwac-vis-albani__ledger-full {
     font-size: var(--text-xs, 0.8125rem);
-    color: var(--muted, #66696e);
+    color: var(--ink-light, #3f4349);
 }
 
 .iwac-vis-albani__ledger--names .iwac-vis-albani__ledger-count {
@@ -1135,7 +1097,7 @@ a.iwac-vis-albani__ledger-name:hover {
 .iwac-vis-albani__ref-publisher {
     font-size: var(--text-sm, 0.9375rem);
     font-style: italic;
-    color: var(--muted, #66696e);
+    color: var(--ink-light, #3f4349);
 }
 
 @media (max-width: 767px) { /* < md */

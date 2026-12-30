@@ -29,7 +29,13 @@
     text-wrap: balance;
 }
 
-.iwac-vis-timeline__header h2 { font-size: var(--text-3xl, clamp(2.25rem, 1.9rem + 1.8vw, 3rem)); }
+.iwac-vis-timeline__header h2 {
+    margin-bottom: 0;
+    max-width: var(--measure-base, 52.5rem);
+    font-size: var(--text-xl, 1.5rem);
+}
+
+.iwac-vis-timeline__header .iwac-vis-timeline__period { margin: var(--space-2, 0.5rem) 0 0; }
 
 /* -------------------------------------------------------------------
  *  Toolbar — every control a reader uses repeatedly sits ABOVE the
@@ -56,7 +62,7 @@
 }
 
 .iwac-vis-timeline__views { flex-wrap: wrap; }
-.iwac-vis-timeline__pager { flex: 1 1 auto; justify-content: center; min-width: 0; }
+.iwac-vis-timeline__pager { flex: 1 1 auto; min-width: 0; }
 .iwac-vis-timeline__actions-menu { position: relative; display: flex; }
 .iwac-vis-timeline button.iwac-vis-timeline__actions-toggle { display: none; }
 
@@ -138,10 +144,9 @@
 .iwac-vis-timeline__menu-panel {
     position: absolute;
     top: calc(100% + var(--space-1, 0.25rem));
-    left: 50%;
+    inset-inline-start: 0;
     z-index: var(--iwac-vis-z-popover, 300);
-    width: min(30rem, 100cqw - 2 * var(--space-4, 1rem));
-    transform: translateX(-50%);
+    width: min(30rem, 100cqw);
     border: 1px solid var(--border, #ced1d6);
     border-radius: var(--radius-md, 0);
     background: var(--surface-raised, #faf8f6);
@@ -149,7 +154,8 @@
 }
 
 .iwac-vis-timeline__menu-list {
-    max-height: min(28rem, 60vh);
+    box-sizing: border-box;
+    max-height: min(28rem, var(--iwac-vis-timeline-popup-height, 60vh));
     margin: 0;
     padding: var(--space-1, 0.25rem);
     overflow-y: auto;
@@ -157,6 +163,12 @@
     list-style: none;
     scrollbar-width: thin;
     scrollbar-color: var(--border-strong, #aeb1b7) transparent;
+}
+
+.iwac-vis-timeline__menu-panel[data-placement="above"],
+.iwac-vis-timeline__actions[data-placement="above"] {
+    top: auto;
+    bottom: calc(100% + var(--space-1, 0.25rem));
 }
 
 .iwac-vis-timeline button.iwac-vis-timeline__menu-item {
@@ -661,7 +673,6 @@
 }
 
 .iwac-vis-timeline--fullscreen .iwac-vis-timeline__header { margin-bottom: var(--space-2, 0.5rem); padding-top: var(--space-6, 1.5rem); border-top: 0; }
-.iwac-vis-timeline--fullscreen .iwac-vis-timeline__header h2 { font-size: var(--text-2xl, 1.875rem); }
 .iwac-vis-timeline--fullscreen .iwac-vis-timeline__controls {
     position: sticky;
     top: 0;
@@ -672,12 +683,16 @@
 .iwac-vis-timeline--fullscreen .iwac-vis-timeline__event { scroll-margin-top: var(--space-20, 5rem); }
 
 @container iwac-timeline (max-width: 767px) {
-    /* Reserve the second row for the views and the disclosure. Wider
-     * fallback fonts and enlarged text can wrap inside a view button. */
-    .iwac-vis-timeline__controls { display: flex; flex-wrap: wrap; justify-content: space-between; column-gap: var(--space-2, 0.5rem); }
-    .iwac-vis-timeline__pager { order: -1; flex: 1 1 100%; }
-    .iwac-vis-timeline__views { flex: 1 1 0%; min-width: 0; flex-wrap: nowrap; align-items: stretch; }
-    .iwac-vis-timeline .iwac-vis-timeline__view { padding-inline: var(--space-2, 0.5rem); white-space: normal; overflow-wrap: anywhere; text-wrap: balance; }
+    /* A full-width picker above the steps, views and secondary actions. */
+    .iwac-vis-timeline__controls {
+        display: grid;
+        grid-template-columns: auto auto minmax(0, 1fr) auto;
+        align-items: stretch;
+        column-gap: var(--space-1, 0.25rem);
+    }
+    .iwac-vis-timeline__pager { display: contents; }
+    .iwac-vis-timeline__views { min-width: 0; flex-wrap: nowrap; align-items: stretch; gap: var(--space-1, 0.25rem); }
+    .iwac-vis-timeline .iwac-vis-timeline__view { padding-inline: var(--space-1, 0.25rem); white-space: normal; overflow-wrap: anywhere; text-wrap: balance; }
     .iwac-vis-timeline__view:first-child { flex: none; max-width: 45%; }
     .iwac-vis-timeline__actions-menu { flex: none; align-self: stretch; }
     .iwac-vis-timeline button.iwac-vis-timeline__actions-toggle {
@@ -703,8 +718,11 @@
         align-items: stretch;
         gap: var(--space-1, 0.25rem);
         width: min(19rem, 100cqw);
+        max-height: var(--iwac-vis-timeline-popup-height, 60vh);
         box-sizing: border-box;
         padding: var(--space-1, 0.25rem);
+        overflow-y: auto;
+        overscroll-behavior: contain;
         border: 1px solid var(--border, #ced1d6);
         border-radius: var(--radius-md, 0);
         background: var(--surface-raised, #faf8f6);
@@ -713,6 +731,7 @@
     .iwac-vis-timeline__actions-toggle[aria-expanded="true"] + .iwac-vis-timeline__actions { display: flex; }
     .iwac-vis-timeline .iwac-vis-timeline__actions > button {
         display: flex;
+        flex: none;
         justify-content: flex-start;
         gap: var(--space-2, 0.5rem);
         width: 100%;
@@ -742,22 +761,15 @@
     .iwac-vis-timeline .iwac-vis-timeline__actions > button.iwac-vis-embed-btn--copied:hover { background: var(--surface-sunken, #f4f1ef); }
     .iwac-vis-timeline .iwac-vis-timeline__actions > button.is-copied > .iwac-vis-icon,
     .iwac-vis-timeline .iwac-vis-timeline__actions > button.iwac-vis-embed-btn--copied > .iwac-vis-icon { color: var(--success, #2e9052); }
-    .iwac-vis-timeline__menu { flex: 1 1 auto; }
-    .iwac-vis-timeline__menu-panel { left: 0; right: 0; width: auto; transform: none; }
+    .iwac-vis-timeline__menu { grid-column: 1 / -1; }
+    .iwac-vis-timeline__menu-panel { inset-inline: 0; width: auto; }
     .iwac-vis-timeline__navigation { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .iwac-vis-timeline__progress { grid-column: 1 / -1; grid-row: 1; text-align: center; }
     .iwac-vis-timeline__navigation button { min-width: 0; white-space: normal; }
     .iwac-vis-timeline__event { grid-template-columns: minmax(0, 1fr); gap: var(--space-4, 1rem); }
-    .iwac-vis-timeline__header h2 { font-size: var(--text-2xl, 1.875rem); }
+    .iwac-vis-timeline__header h2 { font-size: var(--text-lg, 1.1875rem); }
     .iwac-vis-timeline__event h3 { font-size: var(--text-xl, 1.5rem); }
     .iwac-vis-timeline__media img { max-height: min(28rem, 60vh); }
-}
-
-/* Keep the French view labels at their normal size beside the 44px toggle. */
-@container iwac-timeline (max-width: 299px) {
-    .iwac-vis-timeline__controls { column-gap: var(--space-1, 0.25rem); }
-    .iwac-vis-timeline__views { gap: var(--space-1, 0.25rem); }
-    .iwac-vis-timeline .iwac-vis-timeline__view { padding-inline: var(--space-1, 0.25rem); }
 }
 
 @media (prefers-reduced-motion: reduce) {

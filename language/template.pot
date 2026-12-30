@@ -172,7 +172,7 @@ msgid "Sections"
 msgstr ""
 
 #: src/Site/BlockLayout/AlbaniSermons.php:115
-msgid "Which sections this block shows. Leave all unticked to show the whole exhibition. To spread it over sub-pages, add this block to each page with the sections that page should show: the contents and the links between pages follow by themselves. Or tick \"Landing page\" alone: the block shows the introduction, the figures and a card for each chapter, and opens the chapter a reader picks on the same page, with no other page to create."
+msgid "Which sections this block shows. Leave all unticked to show the whole exhibition. To spread it over sub-pages, add this block to each page with the sections that page should show: the contents and the links between pages follow by themselves. Or tick \"Landing page\" alone: the block shows the figures and a card for each chapter, and opens the chapter a reader picks on the same page, with no other page to create."
 msgstr ""
 
 #: src/Site/BlockLayout/CollectionIntro.php:33 src/Site/BlockLayout/ExhibitionIndex.php:54 src/Site/BlockLayout/PipelineExplainer.php:72
@@ -1112,7 +1112,7 @@ msgid "Illustrative example: the name variants and namesake pair come from real 
 msgstr ""
 
 #: src/Site/PipelinePresets.php:200
-msgid "How the Albani Zaria sermons become figures"
+msgid "Sermon analysis"
 msgstr ""
 
 #: src/Site/PipelinePresets.php:201
@@ -1711,11 +1711,11 @@ msgstr ""
 msgid "Visualisations"
 msgstr ""
 
-#: view/common/block-layout/albani-sermons.phtml:52
+#: view/common/block-layout/albani-sermons.phtml:60
 msgid "Loading the Albani Zaria sermons"
 msgstr ""
 
-#: view/common/block-layout/collection-intro.phtml:75 view/common/block-layout/pipeline-explainer.phtml:74
+#: view/common/block-layout/collection-intro.phtml:75 view/common/block-layout/pipeline-explainer.phtml:88
 msgid "Replay animation"
 msgstr ""
 
@@ -1735,7 +1735,7 @@ msgstr ""
 msgid "No published exhibitions are available on this site yet."
 msgstr ""
 
-#: view/common/block-layout/exhibition-index.phtml:122
+#: view/common/block-layout/exhibition-index.phtml:124
 msgid "More exhibitions"
 msgstr ""
 
@@ -1753,6 +1753,10 @@ msgstr ""
 
 #: view/common/block-layout/on-this-day.phtml:75
 msgid "Loading on this day"
+msgstr ""
+
+#: view/common/block-layout/pipeline-explainer.phtml:49
+msgid "From recordings to figures in five steps"
 msgstr ""
 
 #: view/common/iwac-assets.phtml:347
@@ -1791,27 +1795,27 @@ msgstr ""
 msgid "Show reasoning"
 msgstr ""
 
-#: view/common/timeline-reading.phtml:33
+#: view/common/timeline-reading.phtml:37
 msgid "Introduction"
 msgstr ""
 
-#: view/common/timeline-reading.phtml:52
+#: view/common/timeline-reading.phtml:56
 msgid "Link to this event"
 msgstr ""
 
-#: view/common/timeline-reading.phtml:56
+#: view/common/timeline-reading.phtml:60
 msgid "Documents in this timeline"
 msgstr ""
 
-#: view/common/timeline-reading.phtml:86
+#: view/common/timeline-reading.phtml:90
 msgid "Source document"
 msgstr ""
 
-#: view/common/timeline-reading.phtml:89
+#: view/common/timeline-reading.phtml:93
 msgid "View location"
 msgstr ""
 
-#: view/common/timeline-reading.phtml:89
+#: view/common/timeline-reading.phtml:93
 msgid "Open linked media"
 msgstr ""
 

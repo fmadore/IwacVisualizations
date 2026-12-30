@@ -30,12 +30,15 @@ function rgb(hex) {
     return `rgb(${(n >> 16) & 255}, ${(n >> 8) & 255}, ${n & 255})`;
 }
 
-async function open(page, locale = 'en', query = '') {
+async function open(page, locale = 'en', query = '', { expandAlbani = true } = {}) {
     const errors = [];
     page.on('pageerror', (error) => errors.push(error.message));
     await page.goto(`${URL}.${locale}.html${query}`);
     for (const [instance] of PRESETS) {
         await expect(page.locator(`[data-instance="${instance}"]`)).toHaveAttribute('data-pipeline-ready', 'true');
+    }
+    if (expandAlbani) {
+        await page.locator('[data-instance="pipeline-4"] details').evaluate((details) => { details.open = true; });
     }
     return errors;
 }
@@ -52,6 +55,7 @@ test('without JavaScript the server reading is complete and ordered', async ({ b
     await page.goto(`${URL}.en.html`);
     for (const [instance, , routes] of PRESETS) {
         const block = page.locator(`[data-instance="${instance}"]`);
+        if (instance === 'pipeline-4') await block.locator('summary').click();
         const lists = block.locator('ol.iwac-vis-pipeline__stages');
         await expect(lists).toHaveCount(routes.length);
         for (const [r, count] of routes.entries()) {
@@ -67,6 +71,30 @@ test('without JavaScript the server reading is complete and ordered', async ({ b
     await expect(page.getByRole('region', { name: 'Post-correction of noisy OCR' })).toBeVisible();
     await context.close();
 });
+
+for (const [locale, heading, disclosure] of [
+    ['en', 'Sermon analysis', 'From recordings to figures in five steps'],
+    ['fr', 'Analyse des sermons', 'Des enregistrements aux chiffres en cinq étapes'],
+]) {
+    test(`Albani methodology opens and closes from the keyboard (${locale})`, async ({ page }) => {
+        await open(page, locale, '', { expandAlbani: false });
+        const block = page.locator('[data-instance="pipeline-4"]');
+        const summary = block.locator('summary');
+        await expect(block.getByRole('heading', { name: heading })).toBeVisible();
+        await expect(summary).toHaveText(disclosure);
+        await expect(block.getByRole('figure')).toHaveCount(0);
+        await summary.focus();
+        await page.keyboard.press('Enter');
+        await expect(block.getByRole('figure')).toHaveAccessibleName(heading);
+        await expect(block.getByRole('listitem')).toHaveCount(5);
+        await expect(block.locator('.iwac-vis-pipeline__caveat')).toBeVisible();
+        await expect(summary).toBeFocused();
+        await page.keyboard.press('Space');
+        await expect(block.getByRole('figure')).toHaveCount(0);
+        await expect(summary).toBeFocused();
+        await expect(page.locator('[data-instance="pipeline-3"] details')).toHaveCount(0);
+    });
+}
 
 test('each block mounts its own diagram over the same words', async ({ page }) => {
     const errors = await open(page);

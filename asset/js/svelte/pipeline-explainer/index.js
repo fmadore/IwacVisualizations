@@ -23,9 +23,13 @@ ns.mountPipelineExplainer = function (root) {
     // everything the diagram would.
     const content = JSON.parse(island.textContent);
     mount(Explainer, {
-        target: root,
+        target: reading.parentElement,
         anchor: reading,
-        props: { content, instance: root.dataset.instance || 'pipeline' },
+        props: {
+            content,
+            instance: root.dataset.instance || 'pipeline',
+            showTitle: !reading.closest('.iwac-vis-pipeline__disclosure'),
+        },
     });
     reading.remove();
     root.dataset.pipelineReady = 'true';

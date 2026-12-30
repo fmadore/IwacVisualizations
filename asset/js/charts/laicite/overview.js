@@ -85,12 +85,17 @@
         var bar = P.el('div', 'iwac-vis-laicite-venn-bar');
         bar.setAttribute('role', 'group');
         bar.setAttribute('aria-label', P.t('laicite.venn_title'));
+        var track = P.el('div', 'iwac-vis-laicite-venn-track');
+        track.setAttribute('aria-hidden', 'true');
         var cells = [
             { key: 'tagged_only', n: tagOnly, labelKey: 'laicite.venn_tagged_only', cls: 'is-tagged', routes: false },
             { key: 'both', n: both, labelKey: 'laicite.venn_both', cls: 'is-both', routes: true },
             { key: 'said_only', n: saidOnly, labelKey: 'laicite.venn_said_only', cls: 'is-said', routes: true }
         ];
         cells.forEach(function (cell) {
+            var mark = P.el('span', cell.cls);
+            mark.style.flexGrow = String(cell.n);
+            track.appendChild(mark);
             var seg = P.el('button', 'iwac-vis-laicite-venn-seg ' + cell.cls);
             seg.type = 'button';
             seg.style.flexGrow = String(Math.max(cell.n, total * 0.06));
@@ -108,6 +113,7 @@
             }
             bar.appendChild(seg);
         });
+        panel.appendChild(track);
         panel.appendChild(bar);
         var routes = buildRouteBreakdown(metadata);
         if (routes) panel.appendChild(routes);

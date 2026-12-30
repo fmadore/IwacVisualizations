@@ -113,9 +113,11 @@
      * The embed route renders none, and a list whose items are all private
      * is none: the section then points to the collection's references.
      */
-    /** Whether any of these sections counts words: the reference list does not. */
+    /** Whether a section uses the counting and translation controls. */
     function readsControls(sections) {
-        return sections.some(function (def) { return def.key !== 'references'; });
+        return sections.some(function (def) {
+            return ['corpus', 'method', 'references'].indexOf(def.key) === -1;
+        });
     }
 
     // A list, not a panel: nothing in it is embeddable on its own.
@@ -340,20 +342,25 @@
     }
 
     /**
-     * The summary: a card per chapter, in reading order: its number, its
-     * title, one sentence, the sections inside it as links straight to
-     * them, and a way into the chapter.
+     * The summary: a linked title and short description for each chapter,
+     * with direct links when it contains more than one section.
      */
     function chapterCards(root) {
         var nav = P.el('nav', 'iwac-vis-albani__overview');
-        nav.setAttribute('aria-label', P.t('albani_overview'));
-        nav.appendChild(P.el('h3', 'iwac-vis-albani__overview-title', P.t('albani_overview')));
+        var heading = P.el('h2', 'iwac-vis-albani__overview-title', P.t('albani_overview'));
+        heading.id = 'albani-chapters';
+        var placeholder = document.getElementById(heading.id);
+        if (placeholder && placeholder.matches('p.albani-links')) {
+            placeholder.removeAttribute('id');
+        } else if (placeholder) {
+            heading.id += '-' + Math.random().toString(36).slice(2, 7);
+        }
+        nav.setAttribute('aria-labelledby', heading.id);
+        nav.appendChild(heading);
         var list = P.el('ol', 'iwac-vis-albani__cards');
-        CHAPTERS.forEach(function (chapter, i) {
+        CHAPTERS.forEach(function (chapter) {
             var card = P.el('li', 'iwac-vis-albani__card');
-            card.appendChild(P.el('span', 'iwac-vis-albani__card-number',
-                (i + 1 < 10 ? '0' : '') + (i + 1)));
-            var title = P.el('h4', 'iwac-vis-albani__card-title');
+            var title = P.el('h3', 'iwac-vis-albani__card-title');
             title.appendChild(link('iwac-vis-albani__card-link', P.t(chapter.title), chapterHref(chapter)));
             card.appendChild(title);
             card.appendChild(P.el('p', 'iwac-vis-albani__card-text', P.t(CHAPTER_LEDE[chapter.key])));
@@ -368,11 +375,6 @@
                 });
                 card.appendChild(items);
             }
-            var more = link('iwac-vis-albani__card-more', P.t('albani_card_more'), chapterHref(chapter));
-            // The title already names the chapter; this link repeats it for
-            // a screen reader rather than reading "Read the chapter" seven times.
-            more.setAttribute('aria-label', P.t('albani_card_more_label', { chapter: P.t(chapter.title) }));
-            card.appendChild(more);
             list.appendChild(card);
         });
         nav.appendChild(list);
@@ -543,8 +545,8 @@
     /**
      * The header. The provenance badges go on every page; the rest as `show`
      * says:
-     * - `intro`: the title, the introduction, the figures and the
-     *   transcription status — on the landing page, or with the recordings;
+     * - `intro`: the collection introduction on standalone pages;
+     * - `figures`: the counts and transcription status;
      * - `toc`: the contents — everywhere but the landing page, whose cards
      *   are its contents;
      * - `controls`: the counting scope and translations switches — wherever
@@ -576,7 +578,7 @@
         badges.appendChild(P.el('a', 'iwac-vis-albani__jump', P.t('albani_method_jump')));
         root.appendChild(badges);
 
-        if (intro) introFigures(root, metadata, totals);
+        if (show.figures) introFigures(root, metadata, totals);
 
         // The contents, filled once the sections exist (render()).
         if (show.toc) {
@@ -603,6 +605,7 @@
         ]));
 
         var status = P.el('div', 'iwac-vis-albani__status');
+        status.appendChild(A.note(P.t('albani_corpus_scope')));
         status.appendChild(A.note(P.t('albani_status', {
             analysed: P.formatNumber(totals.analysed || 0),
             total: P.formatNumber(totals.recordings || 0)
@@ -717,6 +720,7 @@
 
         header(root, metadata, store, {
             intro: local.indexOf('corpus') !== -1,
+            figures: local.indexOf('corpus') !== -1,
             toc: true,
             controls: readsControls(shown)
         });
@@ -759,8 +763,8 @@
     }
 
     /**
-     * A landing block. Without a chapter in the address: the introduction,
-     * the figures and a card per chapter, then any section ticked beside
+     * A landing block. Without a chapter in the address: the chapter links,
+     * the figures, then any section ticked beside
      * the summary. With one: a way back, the chapter's title, the switches,
      * its sections, and the previous/next chapters.
      */
@@ -772,15 +776,16 @@
                 root.appendChild(P.el('h3', 'iwac-vis-block-header__title iwac-vis-albani__chapter-title',
                     P.t(view.chapter.title)));
             }
+        } else {
+            chapterCards(root);
         }
         header(root, metadata, store, {
-            intro: !view.chapter,
+            figures: !view.chapter,
             toc: false,
             controls: readsControls(view.shown)
         });
         if (!view.chapter) {
             collectionGlance(root, metadata);
-            chapterCards(root);
         }
         view.shown.forEach(section);
 

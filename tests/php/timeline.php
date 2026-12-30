@@ -13,6 +13,17 @@ use IwacVisualizations\Timeline\Catalog;
 use IwacVisualizations\Timeline\Migration;
 use IwacVisualizations\Timeline\Sources;
 
+foreach ([
+    'From the overland road to the organised hajj, 1940–2013' => ['From the overland road to the organised hajj', '1940–2013'],
+    'De la route terrestre au hadj organisé, 1940-2013' => ['De la route terrestre au hadj organisé', '1940–2013'],
+    'From the first Muslim youth groups to the AEEMB at thirty, 1970–2016' => ['From the first Muslim youth groups to the AEEMB at thirty', '1970–2016'],
+    'Des premiers regroupements de jeunes musulmans aux trente ans de l’AEEMB, 1970–2016' => ['Des premiers regroupements de jeunes musulmans aux trente ans de l’AEEMB', '1970–2016'],
+    'A history in the sources' => ['A history in the sources', ''],
+] as $introHeading => $expectedHeading) {
+    check(Catalog::introHeading($introHeading) === $expectedHeading,
+        'timeline introduction should separate a terminal period from its subtitle');
+}
+
 check(Catalog::validDate(['value' => '2000-02-29', 'precision' => 'day']), 'leap date rejected');
 check(!Catalog::validDate(['value' => '1900-02-29', 'precision' => 'day']), 'invalid leap date accepted');
 check(!Catalog::validDate(['value' => '1970-02', 'precision' => 'year']), 'precision mismatch accepted');

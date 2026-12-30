@@ -18,6 +18,7 @@
  * @var \Omeka\Api\Representation\SitePageBlockRepresentation $block
  * @var array  $content   PipelinePresets::content(), already translated.
  * @var string $instance  Unique per block on the page, for the heading ids.
+ * @var bool|null $disclosure whether the figure starts inside a disclosure.
  */
 
 $escapeHtml = $this->plugin('escapeHtml');
@@ -37,13 +38,22 @@ $level = $content['headingLevel'];
 $routeLevel = $content['routeHeadingLevel'];
 $titleId = $instance . '-title';
 $several = count($content['routes']) > 1;
+$disclosure = !empty($disclosure);
 
 ob_start();
 ?>
+<?php if ($disclosure): ?>
+<div class="iwac-vis-pipeline__section block--self-ruled">
+    <<?= $level ?> class="iwac-vis-pipeline__title" id="<?= $escapeAttr($titleId) ?>"><?= $escapeHtml($content['title']) ?></<?= $level ?>>
+    <details class="iwac-vis-pipeline__disclosure">
+        <summary><?= $escapeHtml($this->translate('From recordings to figures in five steps')) ?></summary>
+<?php endif; ?>
 <figure class="iwac-vis-pipeline__figure block--self-ruled" data-preset="<?= $escapeAttr($content['preset']) ?>" aria-labelledby="<?= $escapeAttr($titleId) ?>">
+<?php if (!$disclosure): ?>
     <div class="iwac-vis-pipeline__head">
         <<?= $level ?> class="iwac-vis-pipeline__title" id="<?= $escapeAttr($titleId) ?>"><?= $escapeHtml($content['title']) ?></<?= $level ?>>
     </div>
+<?php endif; ?>
     <p class="iwac-vis-pipeline__lede"><?= $escapeHtml($content['lede']) ?></p>
     <div class="iwac-vis-pipeline__routes">
 <?php foreach ($content['routes'] as $route): ?>
@@ -70,6 +80,10 @@ ob_start();
         <p class="iwac-vis-pipeline__example"><?= $escapeHtml($content['example']) ?></p>
     </figcaption>
 </figure>
+<?php if ($disclosure): ?>
+    </details>
+</div>
+<?php endif; ?>
 <script type="application/json" class="iwac-vis-pipeline__content"><?= json_encode(
     $content + ['replay' => $this->translate('Replay animation')],
     JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT

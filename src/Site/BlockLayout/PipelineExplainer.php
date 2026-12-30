@@ -96,6 +96,7 @@ class PipelineExplainer extends AbstractIwacBlockLayout implements ConfiguredEmb
             'block' => $block,
             'content' => $content,
             'instance' => 'pipeline-' . $block->id(),
+            'disclosure' => $content['preset'] === 'albani-sermons',
         ]);
     }
 }

@@ -82,8 +82,8 @@ class AlbaniSermons extends AbstractIwacBlockLayout
     ];
 
     /**
-     * Not a section: makes the block a landing page — the introduction, the
-     * figures and a card per chapter, each chapter opening on the same page
+     * Not a section: makes the block a landing page — a card per chapter
+     * and collection figures, each chapter opening on the same page
      * at `?albani.chapter=<key>` (the chapters are `CHAPTERS` in the JS).
      * Listed first in the form; the JS knows it as `OVERVIEW`.
      */
@@ -110,7 +110,7 @@ class AlbaniSermons extends AbstractIwacBlockLayout
         $select->setOption('info', 'Which sections this block shows. Leave all unticked to show the whole '
             . 'exhibition. To spread it over sub-pages, add this block to each page with the sections that '
             . 'page should show: the contents and the links between pages follow by themselves. Or tick '
-            . '"Landing page" alone: the block shows the introduction, the figures and a card for each '
+            . '"Landing page" alone: the block shows the figures and a card for each '
             . 'chapter, and opens the chapter a reader picks on the same page, with no other page to '
             . 'create.'); // @translate
         $select->setValueOptions($options);
@@ -313,6 +313,7 @@ class AlbaniSermons extends AbstractIwacBlockLayout
             'block'      => $block,
             'sections'   => $sections,
             'pages'      => $this->sitePages($view, $block),
+            'recordingsChapter' => $chapter === 'recordings' && in_array(self::OVERVIEW, $sections, true),
             'references' => self::shows($sections, 'references', $chapter)
                 ? $this->referenceCards($view)
                 : [],

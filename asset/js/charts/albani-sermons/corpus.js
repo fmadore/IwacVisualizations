@@ -114,21 +114,6 @@
         var recordings = (metadata && metadata.recordings) || [];
         var undated = recordings.filter(function (r) { return dateValue(r.d) == null || !r.dur; }).length;
 
-        A.chartPanel(section, P.t('albani_corpus_timeline'),
-            P.t('albani_corpus_timeline_desc', { count: undated }),
-            function () { return timelineOption(recordings); },
-            {
-                wide: true,
-                key: KEY.timeline,
-                chartClass: 'iwac-vis-albani__timeline',
-                onClick: function (p) {
-                    var rec = p.data && p.data.rec;
-                    if (!rec) return;
-                    var href = A.itemHref(ctx, rec.o, rec.u);
-                    if (href) window.open(href, '_blank', 'noopener');
-                }
-            });
-
         var panel = P.buildPanel('iwac-vis-panel iwac-vis-panel--wide',
             P.t('albani_corpus_table'), P.t('albani_corpus_table_desc'),
             { key: KEY.table });
@@ -203,5 +188,20 @@
             });
             table.update(filtered, 0);
         }
+
+        A.chartPanel(section, P.t('albani_corpus_timeline'),
+            P.t('albani_corpus_timeline_desc', { count: undated }),
+            function () { return timelineOption(recordings); },
+            {
+                wide: true,
+                key: KEY.timeline,
+                chartClass: 'iwac-vis-albani__timeline',
+                onClick: function (p) {
+                    var rec = p.data && p.data.rec;
+                    if (!rec) return;
+                    var href = A.itemHref(ctx, rec.o, rec.u);
+                    if (href) window.open(href, '_blank', 'noopener');
+                }
+            });
     };
 })();
