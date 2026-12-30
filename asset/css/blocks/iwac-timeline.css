@@ -672,14 +672,14 @@
 .iwac-vis-timeline--fullscreen .iwac-vis-timeline__event { scroll-margin-top: var(--space-20, 5rem); }
 
 @container iwac-timeline (max-width: 767px) {
-    /* The pager takes the first line; the views and the overflow disclosure
-     * share the next, and where the face or the text size leaves no room the
-     * disclosure wraps rather than breaking a view's label over two lines. */
+    /* Reserve the second row for the views and the disclosure. Wider
+     * fallback fonts and enlarged text can wrap inside a view button. */
     .iwac-vis-timeline__controls { display: flex; flex-wrap: wrap; justify-content: space-between; column-gap: var(--space-2, 0.5rem); }
     .iwac-vis-timeline__pager { order: -1; flex: 1 1 100%; }
-    .iwac-vis-timeline__views { flex-wrap: nowrap; }
-    .iwac-vis-timeline .iwac-vis-timeline__view { flex: 0 0 auto; padding-inline: var(--space-2, 0.5rem); white-space: nowrap; }
-    .iwac-vis-timeline__actions-menu { margin-inline-start: auto; }
+    .iwac-vis-timeline__views { flex: 1 1 0%; min-width: 0; flex-wrap: nowrap; align-items: stretch; }
+    .iwac-vis-timeline .iwac-vis-timeline__view { padding-inline: var(--space-2, 0.5rem); white-space: normal; overflow-wrap: anywhere; text-wrap: balance; }
+    .iwac-vis-timeline__view:first-child { flex: none; max-width: 45%; }
+    .iwac-vis-timeline__actions-menu { flex: none; align-self: stretch; }
     .iwac-vis-timeline button.iwac-vis-timeline__actions-toggle {
         display: inline-flex;
         align-items: center;
