@@ -59,8 +59,8 @@ class ParserTests(unittest.TestCase):
         shapes = [(s.part, s.ordinal, s.index, s.total, s.start_seconds, s.end_seconds,
                    s.explicit) for s in tr.segments]
         self.assertEqual(shapes, [
-            (1, 1, 1, 2, 0, 1200, True),
-            (1, 1, 2, 2, 1200, None, True),
+            (1, 1, 1, 2, 0, 900, True),
+            (1, 1, 2, 2, 900, None, True),
             # Part 2 is shorter than a window: one implicit 1/1 segment.
             (2, 2, 1, 1, 0, None, False),
         ])
@@ -112,13 +112,13 @@ class ParserTests(unittest.TestCase):
         broken = {
             "unknown marker": CURRENT.replace("[Speaker seg1-spk:0]", "[Narrator]"),
             "text before a turn": "matasa\n" + CURRENT,
-            "segment gap": CURRENT.replace("[Segment 2/2 | 00:20:00–end]",
-                                           "[Segment 2/2 | 00:40:00–end]"),
+            "segment gap": CURRENT.replace("[Segment 2/2 | 00:15:00–end]",
+                                           "[Segment 2/2 | 00:30:00–end]"),
             "wrong segment speaker": CURRENT.replace("[Speaker seg2-spk:1]",
                                                      "[Speaker seg1-spk:1]"),
-            "missing final window": CURRENT.replace("[Segment 2/2 | 00:20:00–end]",
-                                                    "[Segment 2/3 | 00:20:00–00:40:00]"),
-            "hyphen for en dash": CURRENT.replace("00:00:00–00:20:00", "00:00:00-00:20:00"),
+            "missing final window": CURRENT.replace("[Segment 2/2 | 00:15:00–end]",
+                                                    "[Segment 2/3 | 00:15:00–00:30:00]"),
+            "hyphen for en dash": CURRENT.replace("00:00:00–00:15:00", "00:00:00-00:15:00"),
             "stray banner": CURRENT.replace("[Speaker unknown]", "=" * 60 + "\n[Speaker unknown]"),
             "empty": "   \n",
         }
@@ -130,28 +130,29 @@ class ParserTests(unittest.TestCase):
     def test_a_window_is_labelled_as_a_window(self):
         tr = parse_transcript(CURRENT)
         self.assertEqual([window_label(s) for s in tr.segments],
-                         ["00:00–00:20", "00:20–end", "00:00–end"])
+                         ["00:00–00:15", "00:15–end", "00:00–end"])
 
-    def test_ten_minute_windows_are_joined_into_twenty_minute_segments(self):
-        # Part 4 of 15878 (the November 2026 re-transcription) is cut every
-        # ten minutes; the block counts and links 20-minute segments.
-        text = "\n".join(
-            "[Segment {i}/5 | {s}–{e}]\n[Speaker seg{i}-spk:0]\nmatasa {i}".format(
-                i=i, s="00:{:02d}:00".format((i - 1) * 10) if i < 7 else "01:00:00",
-                e="00:{:02d}:00".format(i * 10) if i < 5 else "end")
-            for i in range(1, 6))
-        tr = parse_transcript(text)
-        self.assertEqual([window_label(s) for s in tr.segments],
-                         ["00:00–00:20", "00:20–00:40", "00:40–end"])
-        self.assertEqual([(s.index, s.total) for s in tr.segments], [(1, 3), (2, 3), (3, 3)])
-        self.assertEqual([text[t.start:t.end] for t in tr.segments[0].turns],
-                         ["matasa 1", "matasa 2"])
-        # Ten minutes is the only other window: a part keeps the one it opens with.
+    def test_only_fifteen_minute_windows_are_accepted(self):
+        for bad_end in ("00:10:00", "00:20:00"):
+            with self.subTest(bad_end), self.assertRaises(TranscriptFormatError):
+                parse_transcript(CURRENT.replace("00:00:00–00:15:00", f"00:00:00–{bad_end}"))
+
+    def test_previous_segment_speaker_carryover_is_allowed_on_first_turn_only(self):
+        # Part 3 of 15881 carries seg1-spk:0 onto the opening turn of Segment 2.
+        carryover = CURRENT.replace(
+            "[Segment 2/2 | 00:15:00–end]\n[Speaker seg2-spk:0]",
+            "[Segment 2/2 | 00:15:00–end]\n[Speaker seg1-spk:0]",
+        )
+        tr = parse_transcript(carryover)
+        self.assertEqual([t.speaker for t in tr.segments[1].turns], ["spk:0", "spk:1", "spk:0"])
+        # Later in the segment, or from a non-adjacent segment, is still an error.
         with self.assertRaises(TranscriptFormatError):
-            parse_transcript(text.replace("[Segment 2/5 | 00:10:00–00:20:00]",
-                                          "[Segment 2/5 | 00:10:00–00:30:00]"))
+            parse_transcript(CURRENT.replace("[Speaker seg2-spk:1]", "[Speaker seg1-spk:1]"))
         with self.assertRaises(TranscriptFormatError):
-            parse_transcript(CURRENT.replace("00:00:00–00:20:00", "00:00:00–00:15:00"))
+            parse_transcript(CURRENT.replace(
+                "[Segment 2/2 | 00:15:00–end]\n[Speaker seg2-spk:0]",
+                "[Segment 2/2 | 00:15:00–end]\n[Speaker seg3-spk:0]",
+            ))
 
 
 class NormalizeTests(unittest.TestCase):
@@ -345,8 +346,8 @@ class CorpusTests(unittest.TestCase):
     def test_exchange_segments_are_kept_separable(self):
         talk = " ".join(["matasa sun zo wurin malam"] * 6)
         text = "\n".join([
-            "[Segment 1/2 | 00:00:00–00:20:00]", "[Speaker seg1-spk:0]", talk,
-            "[Segment 2/2 | 00:20:00–end]",
+            "[Segment 1/2 | 00:00:00–00:15:00]", "[Speaker seg1-spk:0]", talk,
+            "[Segment 2/2 | 00:15:00–end]",
             "[Speaker seg2-spk:0]", talk, "[Speaker seg2-spk:1]", talk,
             "[Speaker seg2-spk:0]", talk,
         ])
@@ -360,8 +361,8 @@ class CorpusTests(unittest.TestCase):
     def test_the_score_has_one_cell_per_segment_in_scope(self):
         talk = " ".join(["matasa sun zo wurin malam"] * 6)
         text = "\n".join([
-            "[Segment 1/2 | 00:00:00–00:20:00]", "[Speaker seg1-spk:0]", talk,
-            "[Segment 2/2 | 00:20:00–end]",
+            "[Segment 1/2 | 00:00:00–00:15:00]", "[Speaker seg1-spk:0]", talk,
+            "[Segment 2/2 | 00:15:00–end]",
             "[Speaker seg2-spk:0]", talk, "[Speaker seg2-spk:1]", talk,
             "[Speaker seg2-spk:0]", talk,
         ])
@@ -370,7 +371,7 @@ class CorpusTests(unittest.TestCase):
         cells = scopes["all"]["grid"]
         self.assertEqual([(c["k"], c["md"], c["y"]) for c in cells],
                          [(0, MONOLOGUE, 6), (1, EXCHANGE, 18)])
-        self.assertEqual(cells[1]["s"], 1200)
+        self.assertEqual(cells[1]["s"], 900)
         self.assertIsNone(cells[1]["e"])
         # The exchange segment leaves the monologue score, by position.
         self.assertEqual([c["k"] for c in scopes[MONOLOGUE]["grid"]], [0])

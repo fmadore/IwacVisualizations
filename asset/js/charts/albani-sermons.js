@@ -15,7 +15,7 @@
  *   3 youth     the lexicon, a recording × category profile, collocates,
  *               network, passages
  *   4 politics  the same instrument on the political lexicon
- *   5 overlap   the score (recording × 20-minute segment), which terms
+ *   5 overlap   the score (recording × 15-minute segment), which terms
  *               meet, the words around them, where to listen
  *   6 keyness   signature cards: what sets each recording, period and
  *               segment kind apart

@@ -97,7 +97,7 @@ def main() -> None:
                              "(default: %(default)s).")
     parser.add_argument("--min-segments", type=int, default=3,
                         help="A collocate or frequent word must occur in this many "
-                             "20-minute segments (default: %(default)s).")
+                             "15-minute segments (default: %(default)s).")
     parser.add_argument("--min-recordings", type=int, default=2,
                         help="…and in this many recordings (default: %(default)s).")
     parser.add_argument("--kwic-per-entry", type=int, default=100,

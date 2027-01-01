@@ -600,7 +600,7 @@ heuristic, scopes, the rights boundary).
 
 - **Scope:** `audiovisual` rows with `source_type == "deposited"` whose
   pipe-split `creator` includes *Muhammad Auwal Albani Zaria*.
-- **Strict transcripts.** The current markup (`[Part]`, 20-minute
+- **Strict transcripts.** The current markup (`[Part]`, 15-minute
   `[Segment n/N | hh:mm:ss–hh:mm:ss]`, `[Speaker segN-spk:K]`) is parsed and
   never counted. The older Gemini format (15850, 15878 until they are redone)
   is listed and left out of every statistic; any other unreadable transcript

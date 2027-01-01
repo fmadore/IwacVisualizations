@@ -2,7 +2,7 @@
  * IWAC Visualizations — Albani Zaria sermons: shared helpers.
  *
  * Stateless builders the section modules share: the lazy section loader,
- * the 20-minute window link, the word scatter (collocates), the
+ * the 15-minute window link, the word scatter (collocates), the
  * recording order every matrix shares, rates and labels. Everything hangs off `ns.albaniSermons`.
  *
  * Depends on: panels.js (P), chart-options*.js (C), dashboard-core.js.

@@ -7,7 +7,7 @@
 	// method section cites (ƙasa, ɗan, da, wato, matasa, shehu…).
 	let { kind, labels } = $props();
 
-	/** A waveform of 30 bars, cut into three 20-minute segments. */
+	/** A waveform of 30 bars, cut into three 15-minute segments. */
 	const BARS = Array.from({ length: 30 }, (_, k) =>
 		k % 10 === 9 ? 2 : 4 + Math.round(20 * Math.abs(Math.sin(k * 1.7) * Math.cos(k * 0.45)))
 	);

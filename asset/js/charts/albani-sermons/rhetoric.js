@@ -8,7 +8,7 @@
  * from candidate tropes flagged for specialist review (Tier 2).
  *
  * Three panels, all reading rhetoric.json lazily:
- *   albani-rhetoric-score      recording × 20-minute segment heatmap, shaded
+ *   albani-rhetoric-score      recording × 15-minute segment heatmap, shaded
  *                              by measurable rhetorical device; click opens
  *                              the audio at that window
  *   albani-rhetoric-profile    rates per 10,000 words across recordings or
@@ -65,7 +65,7 @@
     }
 
     /* ----------------------------------------------------------------- */
-    /*  Panel 1: rhetorical score (recording × 20-minute segment)         */
+    /*  Panel 1: rhetorical score (recording × 15-minute segment)         */
     /* ----------------------------------------------------------------- */
 
     function scoreOption(rows, grid, measureKey, devicesById, scope, chartEl) {

@@ -8,14 +8,14 @@ Writes ``asset/data/albani-sermons/``:
 ``collocates.json``   which words travel with each category (G² gate, log-ratio rank)
 ``network.json``      lexicon terms and their strongest collocates, as a graph
 ``overlap.json``      where the youth and politics lexicons fire together, and
-                      both counted in every 20-minute segment (the "score")
+                      both counted in every 15-minute segment (the "score")
 ``keyness.json``      each recording / period / mode against the rest
 ``entities.json``     the curated people, places and organisations, counted
 ``concordance-<theme>.json``  KWIC lines — RIGHTS-GATED on ``OCR_is_public``
 
 **Units.** The speaker turn is the unit of co-occurrence: a window never
 crosses into the next speaker's words, because the text is ASR output whose
-punctuation cannot be trusted for sentences. The 20-minute segment is the
+punctuation cannot be trusted for sentences. The 15-minute segment is the
 "document" for dispersion, document-frequency floors and keyness.
 
 **Scopes.** Every count that could mix voices is published twice: ``all``
@@ -756,7 +756,7 @@ class AlbaniSermonsGenerator:
                 row["meetings"] += seg_meet
                 row["segments_both"] += 1 if seg_youth and seg_pol else 0
                 # Every counted segment, for the block's "score": recording
-                # by 20-minute window, in listening order (`k` is the
+                # by 15-minute window, in listening order (`k` is the
                 # segment's position across all of the recording's parts).
                 grid.append({
                     "o": rec.o_id, "k": positions[id(seg)], "p": seg.segment.ordinal,

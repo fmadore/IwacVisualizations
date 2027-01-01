@@ -522,7 +522,7 @@ test('a rhetoric passage links to its media file at the window, in either publis
     };
 
     await ready(page);
-    expect(await passageHrefs()).toEqual([MEDIA + '#t=1200', MEDIA + '#t=1200', MEDIA + '#t=1200']);
+    expect(await passageHrefs()).toEqual([MEDIA + '#t=900', MEDIA + '#t=900', MEDIA + '#t=900']);
 
     // The data published before the fix: objects, not strings. The block
     // reads both until the archive is regenerated.
@@ -530,14 +530,14 @@ test('a rhetoric passage links to its media file at the window, in either publis
         const response = await route.fetch();
         const rhetoric = await response.json();
         rhetoric.passages.items.forEach((item) => {
-            item.m = item.m.map((url) => ({ url, duration: 1200 }));
+            item.m = item.m.map((url) => ({ url, duration: 900 }));
         });
         await route.fulfill({ response, json: rhetoric });
     });
     await ready(page);
     const legacy = await passageHrefs();
     expect(legacy.every((href) => !href.includes('[object'))).toBe(true);
-    expect(legacy).toEqual([MEDIA + '#t=1200', MEDIA + '#t=1200', MEDIA + '#t=1200']);
+    expect(legacy).toEqual([MEDIA + '#t=900', MEDIA + '#t=900', MEDIA + '#t=900']);
 
     // No media at all (no IIIF manifest): the item page.
     await page.unroute('**/albani-sermons/rhetoric.json*');

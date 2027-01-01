@@ -5,7 +5,7 @@
  * A "meeting" is a youth term and a political term within a few words of
  * each other in one speaker turn. The section locates those passages:
  *
- *   the score     every recording as a row of 20-minute segments, in
+ *   the score     every recording as a row of 15-minute segments, in
  *                 listening order, shaded by youth terms, political terms
  *                 or meetings — click a segment to hear it
  *   the matrix    which youth term meets which political term
@@ -42,7 +42,7 @@
     /**
      * The score's three readings, the grid field each one shades by, and
      * its count bins, lowest first. Raw counts, not rates: segments are all
-     * 20 minutes long but the last of a part, and a rate on a two-minute
+     * 15 minutes long but the last of a part, and a rate on a two-minute
      * tail would paint it the darkest cell of the recording. The bins sit
      * near the quintiles of the November 2026 data — meetings are rare (64
      * of 330 segments, eight at most), political terms dense — so each

@@ -207,7 +207,7 @@ final class PipelinePresets
                     [
                         'art' => 'recording',
                         'name' => 'The recordings', // @translate
-                        'caption' => 'Speech recognition writes each recording out word for word, in 20-minute segments, and estimates who is speaking. Recordings not yet transcribed, and passages in English, are left out.', // @translate
+                        'caption' => 'Speech recognition writes each recording out word for word, in 15-minute segments, and estimates who is speaking. Recordings not yet transcribed, and passages in English, are left out.', // @translate
                         'note' => 'Both can be wrong, so every passage links back to the recording.', // @translate
                     ],
                     [

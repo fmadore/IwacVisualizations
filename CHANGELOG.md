@@ -13,6 +13,10 @@ for how it is put together, and the [consolidated roadmap](https://github.com/fm
 for current maintenance status and decisions. Audit references in older entries
 link to the historical documents preserved in Git.
 
+### v2.23.1 — 15-minute Albani sermon segments (2027-01-01)
+
+- The Albani Zaria sermon pipeline and exhibition copy now match the 15-minute transcription windows across all 44 transcribed recordings, and tolerate a previous-segment speaker label carried over onto the opening turn of the next segment.
+
 ### v2.23.0 — Reading exhibitions on small screens (2026-12-30)
 
 - The Albani Zaria exhibition opens with its chapters and a direct path to recordings. The five-step explanation folds away, with transcription cautions kept alongside the data.

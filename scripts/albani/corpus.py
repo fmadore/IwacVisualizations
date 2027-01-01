@@ -234,7 +234,7 @@ def fetch_media(rec: Recording, timeout: float = 20.0) -> None:
     The k-th ``[Part]`` of a transcript is the k-th video canvas (part
     *numbers* are not contiguous — 15857's are 4, 7, 8, 9). A failure is
     logged and leaves ``media`` empty: the concordance then links the item
-    page instead of the 20-minute window, which is a weaker link, not a
+    page instead of the 15-minute window, which is a weaker link, not a
     wrong one.
     """
     if not rec.manifest_url:

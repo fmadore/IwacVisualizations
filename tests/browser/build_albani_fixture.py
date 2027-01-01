@@ -56,7 +56,7 @@ def main() -> None:
         # The others keep none, and link to the item page.
         for rec in gen.load():
             if rec.o_id == "15889":
-                rec.media = [{"url": MEDIA_URL.format(o=rec.o_id, part=part), "duration": 1200}
+                rec.media = [{"url": MEDIA_URL.format(o=rec.o_id, part=part), "duration": 900}
                              for part in range(1, rec.parts + 1)]
         bundles = gen.build_all()
         gen.check_rights(bundles)
