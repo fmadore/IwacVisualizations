@@ -111,8 +111,11 @@
 		<ol class="iwac-vis-pipeline__toc">
 			{#each CONTENTS as [pages, title], j (pages)}
 				<li
-					class="iwac-vis-pipeline__toc-entry iwac-vis-pipeline__rise"
-					class:iwac-vis-pipeline__toc-entry--merged={j === 1}
+					class={[
+						'iwac-vis-pipeline__toc-entry',
+						'iwac-vis-pipeline__rise',
+						{ 'iwac-vis-pipeline__toc-entry--merged': j === 1 }
+					]}
 					style:--iwac-vis-pipeline-j={j}
 				>
 					<span class="iwac-vis-pipeline__pages">{pages}</span><span class="iwac-vis-pipeline__toc-entry-title">{title}</span>

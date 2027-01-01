@@ -65,7 +65,7 @@
 {:else if kind === 'prepare'}
 	<ul class="iwac-vis-pipeline__tokens">
 		{#each PREPARE as row, j (row.from)}
-			<li class="iwac-vis-pipeline__token" class:iwac-vis-pipeline__token--dropped={!row.to}>
+			<li class={['iwac-vis-pipeline__token', { 'iwac-vis-pipeline__token--dropped': !row.to }]}>
 				<span class="iwac-vis-pipeline__word" style:--iwac-vis-pipeline-j={j}>{row.from}</span>
 				{#if row.to}
 					<span class="iwac-vis-pipeline__becomes">→</span>

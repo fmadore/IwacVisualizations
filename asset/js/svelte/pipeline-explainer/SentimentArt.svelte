@@ -48,8 +48,8 @@
 		     dot; the second column sits half a row lower, its lines passing
 		     between the first column's dots. -->
 		{#each MODELS as m (m)}
-			{@const cx = m < 3 ? 94 : 122}
-			{@const cy = 18 + (m % 3) * 27 + (m < 3 ? 0 : 13)}
+			{const cx = $derived(m < 3 ? 94 : 122)}
+			{const cy = $derived(18 + (m % 3) * 27 + (m < 3 ? 0 : 13))}
 			<path
 				class="iwac-vis-pipeline__route-line iwac-vis-pipeline__draw"
 				style:--iwac-vis-pipeline-j={m * 0.25}
@@ -70,9 +70,13 @@
 				<p class="iwac-vis-pipeline__steps">
 					{#each { length: steps } as _, k (k)}
 						<span
-							class="iwac-vis-pipeline__step"
-							class:iwac-vis-pipeline__step--on={k === on}
-							class:iwac-vis-pipeline__rise={k === on}
+							class={[
+								'iwac-vis-pipeline__step',
+								{
+									'iwac-vis-pipeline__step--on': k === on,
+									'iwac-vis-pipeline__rise': k === on
+								}
+							]}
 							style:--iwac-vis-pipeline-j={j * 0.6}
 						></span>
 					{/each}
@@ -97,8 +101,11 @@
 			<text class="iwac-vis-pipeline__num" x="34" y={14 + a * 11}>{a + 1}</text>
 			{#each MODELS as b (b)}
 				<rect
-					class="iwac-vis-pipeline__cell iwac-vis-pipeline__rise"
-					class:iwac-vis-pipeline__cell--self={a === b}
+					class={[
+						'iwac-vis-pipeline__cell',
+						'iwac-vis-pipeline__rise',
+						{ 'iwac-vis-pipeline__cell--self': a === b }
+					]}
 					style:--iwac-vis-pipeline-j={(a + b) * 0.15}
 					x={40 + b * 11}
 					y={5 + a * 11}

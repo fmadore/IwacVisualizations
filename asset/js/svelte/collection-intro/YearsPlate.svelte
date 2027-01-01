@@ -20,8 +20,7 @@
 <p class="iwac-vis-intro__caption">{labels.perYear}</p>
 <div class="iwac-vis-intro__chart">
 	<p
-		class="iwac-vis-intro__peak iwac-vis-intro__rise"
-		class:iwac-vis-intro__peak--end={peakAt > 60}
+		class={['iwac-vis-intro__peak', 'iwac-vis-intro__rise', { 'iwac-vis-intro__peak--end': peakAt > 60 }]}
 		style:--iwac-vis-intro-x="{peakAt}%"
 		style:--iwac-vis-intro-j={4}
 	>
@@ -38,8 +37,7 @@
 		{#each data.bars as bar, j (bar.year)}
 			{#if bar.count > 0}
 				<rect
-					class="iwac-vis-intro__bar"
-					class:iwac-vis-intro__bar--peak={j === data.peak.index}
+					class={['iwac-vis-intro__bar', { 'iwac-vis-intro__bar--peak': j === data.peak.index }]}
 					x={j + 0.14}
 					width="0.72"
 					y={100 - height(bar.count)}

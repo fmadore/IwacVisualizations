@@ -61,7 +61,7 @@
 {:else if kind === 'normalise'}
 	<ul class="iwac-vis-pipeline__tokens">
 		{#each NORMALISE as row, j (row.from)}
-			<li class="iwac-vis-pipeline__token" class:iwac-vis-pipeline__token--dropped={!row.to}>
+			<li class={['iwac-vis-pipeline__token', { 'iwac-vis-pipeline__token--dropped': !row.to }]}>
 				<span class="iwac-vis-pipeline__word" style:--iwac-vis-pipeline-j={j}>{row.from}</span>
 				{#if row.to}
 					<span class="iwac-vis-pipeline__becomes">→</span>
@@ -96,7 +96,7 @@
 	     entries, an ambiguous spelling stays a dashed proposal, left out. -->
 	<ul class="iwac-vis-pipeline__candidates">
 		{#each NAMES as entry, j (entry.name)}
-			<li class="iwac-vis-pipeline__candidate" class:iwac-vis-pipeline__candidate--chosen={entry.kept}>
+			<li class={['iwac-vis-pipeline__candidate', { 'iwac-vis-pipeline__candidate--chosen': entry.kept }]}>
 				<span class="iwac-vis-pipeline__tick iwac-vis-pipeline__rise" style:--iwac-vis-pipeline-j={j}
 					>{entry.kept ? '✓' : '×'}</span
 				>

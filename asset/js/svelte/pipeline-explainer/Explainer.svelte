@@ -87,8 +87,12 @@
 
 <figure
 	bind:this={figure}
-	class="iwac-vis-pipeline__figure iwac-vis-pipeline__figure--drawn block--self-ruled"
-	class:iwac-vis-pipeline__figure--playing={runs > 0 && !reduced}
+	class={[
+		'iwac-vis-pipeline__figure',
+		'iwac-vis-pipeline__figure--drawn',
+		'block--self-ruled',
+		{ 'iwac-vis-pipeline__figure--playing': runs > 0 && !reduced }
+	]}
 	style:--iwac-vis-pipeline-stagger="{stagger}ms"
 	data-preset={content.preset}
 	aria-labelledby={titleId}

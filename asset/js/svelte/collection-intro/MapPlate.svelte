@@ -19,7 +19,7 @@
 	const rank = (row) => (row ? data.rows.indexOf(row) : data.rows.length);
 </script>
 
-<div class="iwac-vis-intro__geo" class:iwac-vis-intro__geo--mapped={data.map}>
+<div class={['iwac-vis-intro__geo', { 'iwac-vis-intro__geo--mapped': data.map }]}>
 	{#if data.map}
 		<svg
 			class="iwac-vis-intro__map"
@@ -46,8 +46,13 @@
 						/>
 					{/if}
 					<text
-						class="iwac-vis-intro__place-name"
-						class:iwac-vis-intro__place-name--on-primary={!shape.label.leader && shape.row && shape.row.step === 4}
+						class={[
+							'iwac-vis-intro__place-name',
+							{
+								'iwac-vis-intro__place-name--on-primary':
+									!shape.label.leader && shape.row && shape.row.step === 4
+							}
+						]}
 						x={shape.label.x}
 						y={shape.label.y}
 						text-anchor={shape.label.anchor}

@@ -54,7 +54,7 @@
 		<rect class="iwac-vis-pipeline__overlap" x="6" y="38" width="42" height="6" />
 		<rect class="iwac-vis-pipeline__overlap" x="6" y="58" width="42" height="6" />
 		{#each ZONES as [top, bottom], j (top)}
-			{@const bx = j === 1 ? 59 : 54}
+			{const bx = $derived(j === 1 ? 59 : 54)}
 			<path
 				class="iwac-vis-pipeline__bracket iwac-vis-pipeline__rise"
 				style:--iwac-vis-pipeline-j={j * 0.5}
@@ -128,12 +128,15 @@
 	<!-- Pairs ranked by score; the dashed cut-off sends only the first on to the reprint check. -->
 	<svg viewBox="0 0 136 96" width="136" height="96">
 		{#each SCORES as [pair, score], k (pair)}
-			{@const y = k === 0 ? 14 : 34 + k * 22}
+			{const y = $derived(k === 0 ? 14 : 34 + k * 22)}
 			<text class="iwac-vis-pipeline__num iwac-vis-pipeline__num--start" x="4" y={y + 4}>{pair}</text>
 			<line class="iwac-vis-pipeline__axis" x1="30" y1={y} x2="100" y2={y} />
 			<rect
-				class="iwac-vis-pipeline__chart-bar iwac-vis-pipeline__grow"
-				class:iwac-vis-pipeline__chart-bar--over={score >= CUT}
+				class={[
+					'iwac-vis-pipeline__chart-bar',
+					'iwac-vis-pipeline__grow',
+					{ 'iwac-vis-pipeline__chart-bar--over': score >= CUT }
+				]}
 				style:--iwac-vis-pipeline-j={k * 0.8}
 				x="30"
 				y={y - 3}
@@ -154,7 +157,7 @@
 	<div class="iwac-vis-pipeline__space">
 		<svg viewBox="0 0 136 90" width="136" height="90">
 			{#each [0, 1] as s (s)}
-				{@const x = 4 + s * 70}
+				{const x = $derived(4 + s * 70)}
 				<rect class="iwac-vis-pipeline__paper" {x} y="4" width="58" height="62" rx="2" />
 				{#if s === 0}
 					<rect class="iwac-vis-pipeline__ink" x={x + 5} y="8" width="42" height="6" rx="1" />
