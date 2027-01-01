@@ -115,7 +115,7 @@
 	<!-- One long text, cut into sections that each fit a request. -->
 	<svg viewBox="0 0 140 96" width="140" height="96">
 		{#each [0, 1, 2] as j (j)}
-			{@const x = 18 + j * 38}
+			{const x = $derived(18 + j * 38)}
 			<g class="iwac-vis-pipeline__fan" style:--iwac-vis-pipeline-j={j} style:--iwac-vis-pipeline-dx="{56 - x}px">
 				<rect class="iwac-vis-pipeline__paper" {x} y="10" width="28" height="56" rx="2" />
 				{#each { length: 8 } as _, k (k)}
@@ -144,7 +144,7 @@
 						>{/if} mosquée
 				</p>
 				<p class="iwac-vis-pipeline__ocr-line">
-					au <span class:iwac-vis-pipeline__kept={side === 1}>Dahomey</span>
+					au <span class={{ 'iwac-vis-pipeline__kept': side === 1 }}>Dahomey</span>
 				</p>
 			</div>
 		{/each}

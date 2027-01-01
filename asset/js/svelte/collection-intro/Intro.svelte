@@ -106,13 +106,17 @@
 	<p class="iwac-vis-intro__lede">{content.lede}</p>
 	<div class="iwac-vis-intro__chapters">
 		{#each chapters as chapter (chapter.id)}
-			{@const data = model[chapter.id]}
-			{@const Plate = PLATES[chapter.id]}
+			{const data = $derived(model[chapter.id])}
+			{const Plate = $derived(PLATES[chapter.id])}
 			<div
 				bind:this={chapterEls[chapter.id]}
-				class="iwac-vis-intro__chapter"
-				class:iwac-vis-intro__chapter--drawn={data}
-				class:iwac-vis-intro__chapter--playing={data && runs[chapter.id] > 0 && !reduced}
+				class={[
+					'iwac-vis-intro__chapter',
+					{
+						'iwac-vis-intro__chapter--drawn': data,
+						'iwac-vis-intro__chapter--playing': data && runs[chapter.id] > 0 && !reduced
+					}
+				]}
 				data-chapter={chapter.id}
 			>
 				<div class="iwac-vis-intro__text">
